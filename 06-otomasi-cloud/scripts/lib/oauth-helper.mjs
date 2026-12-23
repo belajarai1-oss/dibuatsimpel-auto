@@ -139,6 +139,7 @@ function ekstrakDariInputManual(teks) {
       via: 'manual-query',
     };
   }
+  if (bersih.length < 20) return null;
   return {code: bersih, state: '', error: '', errorDesc: '', via: 'manual-code'};
 }
 

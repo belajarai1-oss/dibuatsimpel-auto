@@ -161,13 +161,43 @@ async function main() {
   pagesUrl.searchParams.set('access_token', longUserToken);
 
   const pagesData = await fetchJson(pagesUrl.toString());
-  const pages = Array.isArray(pagesData.data) ? pagesData.data : [];
+  let pages = Array.isArray(pagesData.data) ? pagesData.data : [];
+
+  // Fallback: jika Page berada di Meta Business Portfolio, coba ambil dari /me/businesses
+  if (pages.length === 0) {
+    try {
+      const bizUrl = new URL(`https://graph.facebook.com/${GRAPH_VER}/me/businesses`);
+      bizUrl.searchParams.set(
+        'fields',
+        'id,name,owned_pages{id,name,access_token,instagram_business_account{id,username,name},connected_instagram_account{id,username,name}}',
+      );
+      bizUrl.searchParams.set('access_token', longUserToken);
+      const bizData = await fetchJson(bizUrl.toString());
+      for (const b of bizData.data || []) {
+        for (const p of b.owned_pages?.data || []) {
+          pages.push(p);
+        }
+      }
+    } catch {
+      // Abaikan jika tidak ada izin business_management
+    }
+  }
 
   if (pages.length === 0) {
+    try {
+      const dbgUrl = new URL(`https://graph.facebook.com/${GRAPH_VER}/debug_token`);
+      dbgUrl.searchParams.set('input_token', longUserToken);
+      dbgUrl.searchParams.set('access_token', `${APP_ID}|${APP_SECRET}`);
+      const dbg = await fetchJson(dbgUrl.toString());
+      console.error('\n🔍 Diagnostik Token User:', JSON.stringify({
+        scopes: dbg.data?.scopes || [],
+        granular_scopes: dbg.data?.granular_scopes || [],
+      }, null, 2));
+    } catch {}
     console.error('\n⛔ Daftar Facebook Page kosong (data: []).');
-    console.error('   Meta mewajibkan akun IG Profesional tertaut ke sebuah Facebook Page (meski kita TIDAK posting ke FB).');
-    console.error('   Cek: saat popup izin Facebook, centang Page yang tertaut ke @dibuatsimpel26,');
-    console.error('   atau jalankan ulang dengan: node 06-otomasi-cloud/scripts/dapatkan-token-meta.mjs --with-business');
+    console.error('   Alternatif PALING CEPAT (tanpa Facebook Page):');
+    console.error('   Buka Meta App Dashboard -> Use cases -> Manage messaging & content on Instagram -> Customize');
+    console.error('   -> klik "Generate token" untuk @dibuatsimpel26, lalu masukkan token IG... itu ke GitHub Secret INSTAGRAM_ACCESS_TOKEN!');
     process.exit(1);
   }
 

@@ -1,20 +1,43 @@
-// Upload resmi ke Instagram Reels lewat Meta Graph API v24.0 (100% gratis).
-// Membutuhkan akun IG Profesional (@dibuatsimpel26) yang tertaut ke Facebook Page
-// + URL MP4 & Cover 4:5 publik (disediakan otomatis oleh GitHub Release di render-video.mjs).
+// Upload resmi ke Instagram Reels lewat Meta / Instagram Graph API v24.0 (100% gratis).
+// Mendukung OTOMATIS 2 jenis token Meta:
+//   1. Page Access Token via Facebook Login (diawali "EAA...") -> graph.facebook.com (permanen)
+//   2. Instagram User Access Token via Instagram Login (diawali "IG...") -> graph.instagram.com (tanpa Facebook Page)
+// Membutuhkan URL MP4 & Cover 4:5 publik (disediakan otomatis oleh GitHub Release di render-video.mjs).
 const GRAPH_VER = 'v24.0';
 const tunggu = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function uploadInstagram({videoUrl, coverUrl = null, caption}) {
-  const token = process.env.INSTAGRAM_ACCESS_TOKEN || process.env.META_PAGE_ACCESS_TOKEN;
-  const igId = process.env.INSTAGRAM_ACCOUNT_ID;
-  if (!token || !igId) {
+  const token = (process.env.INSTAGRAM_ACCESS_TOKEN || process.env.META_PAGE_ACCESS_TOKEN || '').trim();
+  let igId = (process.env.INSTAGRAM_ACCOUNT_ID || '').trim();
+  if (!token) {
     return {
       status: 'BELUM_DIATUR',
-      pesan: 'Secret INSTAGRAM_ACCOUNT_ID / META_PAGE_ACCESS_TOKEN belum diisi.',
+      pesan: 'Secret META_PAGE_ACCESS_TOKEN / INSTAGRAM_ACCESS_TOKEN belum diisi.',
     };
   }
   if (!videoUrl) {
-    throw new Error('Instagram Graph API butuh URL video MP4 publik (videoUrl kosong).');
+    throw new Error('Instagram API butuh URL video MP4 publik (videoUrl kosong).');
+  }
+
+  const isIgLogin = token.startsWith('IG');
+  const host = isIgLogin ? 'https://graph.instagram.com' : 'https://graph.facebook.com';
+
+  // Jika pakai Instagram Login token dan INSTAGRAM_ACCOUNT_ID kosong / "me", ambil user_id otomatis
+  if (!igId || igId.toLowerCase() === 'me') {
+    if (!isIgLogin) {
+      return {
+        status: 'BELUM_DIATUR',
+        pesan: 'Secret INSTAGRAM_ACCOUNT_ID belum diisi.',
+      };
+    }
+    const meRes = await fetch(
+      `${host}/${GRAPH_VER}/me?fields=user_id,username&access_token=${encodeURIComponent(token)}`,
+    );
+    const meData = await meRes.json().catch(() => ({}));
+    if (!meRes.ok || (!meData.user_id && !meData.id)) {
+      throw new Error(`IG /me gagal: ${meData?.error?.message || meRes.status}`);
+    }
+    igId = String(meData.user_id || meData.id);
   }
 
   // Langkah 1: Buat media container Reels (+ cover 4:5-safe otomatis bila tersedia)
@@ -27,7 +50,7 @@ export async function uploadInstagram({videoUrl, coverUrl = null, caption}) {
   });
   if (coverUrl) createParams.set('cover_url', coverUrl);
 
-  const createRes = await fetch(`https://graph.facebook.com/${GRAPH_VER}/${igId}/media?${createParams}`, {
+  const createRes = await fetch(`${host}/${GRAPH_VER}/${igId}/media?${createParams}`, {
     method: 'POST',
   });
   const createData = await createRes.json().catch(() => ({}));
@@ -42,7 +65,7 @@ export async function uploadInstagram({videoUrl, coverUrl = null, caption}) {
   for (let i = 0; i < 48; i++) {
     await tunggu(5000);
     const cekRes = await fetch(
-      `https://graph.facebook.com/${GRAPH_VER}/${creationId}?fields=status_code,status&access_token=${encodeURIComponent(token)}`,
+      `${host}/${GRAPH_VER}/${creationId}?fields=status_code,status&access_token=${encodeURIComponent(token)}`,
     );
     const cekData = await cekRes.json().catch(() => ({}));
     if (cekData.status_code === 'FINISHED') {
@@ -60,7 +83,7 @@ export async function uploadInstagram({videoUrl, coverUrl = null, caption}) {
     creation_id: creationId,
     access_token: token,
   });
-  const pubRes = await fetch(`https://graph.facebook.com/${GRAPH_VER}/${igId}/media_publish?${pubParams}`, {
+  const pubRes = await fetch(`${host}/${GRAPH_VER}/${igId}/media_publish?${pubParams}`, {
     method: 'POST',
   });
   const pubData = await pubRes.json().catch(() => ({}));
@@ -68,11 +91,10 @@ export async function uploadInstagram({videoUrl, coverUrl = null, caption}) {
     throw new Error(`IG publish gagal: ${pubData?.error?.message || pubRes.status}`);
   }
 
-  // Ambil permalink Reels (opsional agar laporan Telegram langsung berisi tautan postingan)
   let permalink = 'https://www.instagram.com/dibuatsimpel26/';
   try {
     const pRes = await fetch(
-      `https://graph.facebook.com/${GRAPH_VER}/${pubData.id}?fields=permalink&access_token=${encodeURIComponent(token)}`,
+      `${host}/${GRAPH_VER}/${pubData.id}?fields=permalink&access_token=${encodeURIComponent(token)}`,
     );
     const pData = await pRes.json().catch(() => ({}));
     if (pRes.ok && pData.permalink) permalink = pData.permalink;
