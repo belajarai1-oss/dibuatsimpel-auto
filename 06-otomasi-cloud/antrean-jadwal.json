@@ -51,7 +51,7 @@
     "judul": "Lanjutan Studio Baru — 1 Pengaturan Simpel Biar AI Langsung Paham Gayamu",
     "sumber": "bank-fyp-#1",
     "outroMode": "community",
-    "status": "MENUNGGU_SETUJU_RENDER",
+    "status": "MENUNGGU_SETUJU_UPLOAD",
     "tanggalTargetWIB": "2026-12-24",
     "jadwalLabel": "Kam, 2026-12-24 pukul 12:00 WIB",
     "platform": [
@@ -68,7 +68,14 @@
       "ctaKeyword": "SIMPEL",
       "outroMode": "community"
     },
-    "diperbaruiPada": "2026-12-23T10:50:17.966Z"
+    "diperbaruiPada": "2026-12-23T20:14:57.454Z",
+    "fileRelatif": "06-otomasi-cloud/proyek/DS-01/output/DS-01.mp4",
+    "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-01/DS-01.mp4",
+    "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-01/cover-DS-01.jpg",
+    "releaseTag": "render-DS-01",
+    "ukuranMB": 34.5,
+    "durasiDetik": 50.7,
+    "ttsDipakai": "gemini"
   },
   "riwayat": []
 }
