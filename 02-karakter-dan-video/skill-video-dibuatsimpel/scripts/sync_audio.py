@@ -488,7 +488,14 @@ def align_with_gemini_flash(
         'JSON schema: {"scenes": [{"id": "...", "start": 0.00, "end": 2.85}]}.\n\n'
         + json.dumps(scene_list, ensure_ascii=False)
     )
-    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent"
+    align_models = [
+        os.environ.get("GEMINI_MODEL") or "",
+        "gemini-3-flash-preview",
+        "gemini-3.5-flash-lite",
+        "gemini-flash-latest",
+        "gemini-3.8-flash",
+    ]
+    align_models = [m for i, m in enumerate(align_models) if m and m not in align_models[:i]]
     body = {
         "contents": [{"parts": [
             {"inlineData": {"mimeType": "audio/mpeg", "data": b64_audio}},
@@ -497,18 +504,29 @@ def align_with_gemini_flash(
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.0},
     }
 
-    print("[Gemini Align] Mengekstrak timestamp presisi setiap adegan via gemini-flash-latest...")
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(body).encode("utf-8"),
-        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            rj = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as he:
-        raise RuntimeError(f"Gemini Align HTTP {he.code}: {he.read().decode('utf-8', errors='ignore')[:400]}")
+    rj = None
+    last_align_err = ""
+    for am in align_models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{am}:generateContent"
+        print(f"[Gemini Align] Mengekstrak timestamp presisi setiap adegan via {am}...")
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(body).encode("utf-8"),
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                rj = json.loads(resp.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as he:
+            last_align_err = f"{am} HTTP {he.code}: {he.read().decode('utf-8', errors='ignore')[:220]}"
+            print(f"[Gemini Align] Gagal {last_align_err}")
+        except Exception as exc:
+            last_align_err = f"{am}: {exc}"
+            print(f"[Gemini Align] Gagal {last_align_err}")
+    if rj is None:
+        raise RuntimeError(f"Gemini Align gagal semua model: {last_align_err}")
     raw_txt = rj["candidates"][0]["content"]["parts"][0]["text"]
     parsed = json.loads(raw_txt)
     timed = parsed.get("scenes", []) if isinstance(parsed, dict) else parsed
@@ -767,11 +785,23 @@ def main() -> None:
         tts_engine = args.tts or sb.get("tts") or ("gemini" if has_gemini_key else "edge")
 
         if tts_engine == "gemini":
-            g_voice = args.voice or sb.get("geminiVoice") or env_cfg.get("GEMINI_VOICE") or "Puck"
-            g_model = env_cfg.get("GEMINI_TTS_MODEL") or "gemini-2.5-flash-preview-tts"
-            samples, words, resolved_scenes = synthesize_gemini_tts_mode(
-                scenes, g_voice, out_wav, args.whisper_model, api_key, g_model
-            )
+            g_voice = args.voice or sb.get("geminiVoice") or os.environ.get("SUARA") or env_cfg.get("GEMINI_VOICE") or "Puck"
+            g_model = os.environ.get("GEMINI_TTS_MODEL") or env_cfg.get("GEMINI_TTS_MODEL") or "gemini-2.5-flash-preview-tts"
+            tts_candidates = [g_model, "gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts"]
+            tts_candidates = [m for i, m in enumerate(tts_candidates) if m and m not in tts_candidates[:i]]
+            last_tts_exc = None
+            for tm in tts_candidates:
+                try:
+                    samples, words, resolved_scenes = synthesize_gemini_tts_mode(
+                        scenes, g_voice, out_wav, args.whisper_model, api_key, tm
+                    )
+                    last_tts_exc = None
+                    break
+                except Exception as exc:
+                    last_tts_exc = exc
+                    print(f"[Gemini TTS] Model {tm} gagal ({exc}), mencoba model cadangan...")
+            if last_tts_exc is not None:
+                raise last_tts_exc
             duration = len(samples) / SR
             lip_sync = compute_lipsync_curve(samples, fps)
             vo_mode = f"gemini_tts:{g_voice}"

@@ -124,17 +124,24 @@ async function panggilGeminiJSON(prompt) {
   }
 
   const kandidatModel = [
-    process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+    process.env.GEMINI_MODEL,
+    'gemini-3-flash-preview',
+    'gemini-3.5-flash-lite',
+    'gemini-flash-latest',
+    'gemini-3.8-flash',
+    'gemini-3.5-flash',
     'gemini-2.5-flash',
-    'gemini-2.0-flash',
   ].filter((v, i, a) => v && a.indexOf(v) === i);
 
-  let lastErr = '';
+  const ringkasanErr = [];
   for (const model of kandidatModel) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     const res = await fetch(url, {
       method: 'POST',
-      headers: {'Content-Type': 'application/json'},
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+      },
       body: JSON.stringify({
         contents: [{role: 'user', parts: [{text: prompt}]}],
         generationConfig: {
@@ -145,15 +152,17 @@ async function panggilGeminiJSON(prompt) {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      lastErr = `${model} (${res.status}): ${data?.error?.message || 'error'}`;
-      console.warn(`⚠️ Gemini ${lastErr}`);
+      const msg = `${model} (${res.status}): ${(data?.error?.message || 'error').slice(0, 140)}`;
+      ringkasanErr.push(msg);
+      console.warn(`⚠️ Gemini ${msg}`);
       continue;
     }
     const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
     if (!text) {
-      lastErr = `${model} mengembalikan respons kosong.`;
+      ringkasanErr.push(`${model}: respons kosong`);
       continue;
     }
+    console.log(`🤖 Storyboard berhasil dibuat dengan model: ${model}`);
     const bersih = text
       .trim()
       .replace(/^```json\s*/i, '')
@@ -162,7 +171,7 @@ async function panggilGeminiJSON(prompt) {
       .trim();
     return JSON.parse(bersih);
   }
-  throw new Error(`Semua model Gemini gagal: ${lastErr}`);
+  throw new Error(`Semua model Gemini gagal: ${ringkasanErr.slice(0, 3).join(' | ')}`);
 }
 
 function sanitasiCard(card, {fallbackKeyword = 'SIMPEL', outroMode = 'save'} = {}) {
