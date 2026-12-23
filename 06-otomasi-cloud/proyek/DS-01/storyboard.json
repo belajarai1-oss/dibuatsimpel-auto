@@ -219,10 +219,10 @@
       "text": "Sekarang AI langsung paham gayamu tanpa perlu diulang.",
       "tone": "santai",
       "bgMode": "studio_corner",
-      "cameraMode": "explain",
+      "cameraMode": "zoom_computer",
       "pose": "mengangguk",
       "transition": "none",
-      "sfx": null,
+      "sfx": "click",
       "card": {
         "type": "screen_gemini",
         "url": "gemini.google.com/saved-info",
@@ -230,21 +230,22 @@
         "highlightTarget": "input-box",
         "panelTitle": "Pengaturan AI Pribadi",
         "panelSub": "Otomatis aktif di setiap obrolan baru",
-        "typedText": "",
+        "typedText": "Jawab dengan Bahasa Indonesia santai, langsung ke inti, dan tanya dulu jika data kurang.",
         "chips": [
           "Bahasa santai",
-          "Langsung ke inti"
+          "Langsung ke inti",
+          "Tanya dulu"
         ],
-        "callout": "Pasang sekali, pakai setiap hari",
+        "callout": "Pasang sekali, langsung klik Simpan",
         "cursorFrom": [
-          64,
-          58
+          52,
+          56
         ],
         "cursorTo": [
-          28,
-          44
+          82,
+          86
         ],
-        "clickAtProgress": 0.55
+        "clickAtProgress": 0.68
       }
     },
     {

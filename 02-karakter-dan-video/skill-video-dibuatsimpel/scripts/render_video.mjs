@@ -255,24 +255,32 @@ async function main() {
   const stageUrl = `http://127.0.0.1:${port}/_skill/resources/stage.html`;
 
   let browser;
-  try {
-    browser = await chromium.launch({
-      channel: 'chrome',
-      headless: true,
-      args: ['--use-gl=angle', '--enable-webgl', '--ignore-gpu-blocklist']
-    });
-  } catch {
-    browser = await chromium.launch({
-      headless: true,
-      args: [
-        '--use-gl=angle',
-        '--use-angle=swiftshader',
-        '--enable-webgl',
-        '--enable-unsafe-swiftshader',
-        '--ignore-gpu-blocklist',
-        '--no-sandbox'
-      ]
-    });
+  const isCiLinux = Boolean(process.env.CI) || process.platform === 'linux';
+  const swiftshaderArgs = [
+    '--use-gl=angle',
+    '--use-angle=swiftshader',
+    '--enable-webgl',
+    '--enable-unsafe-swiftshader',
+    '--ignore-gpu-blocklist',
+    '--no-sandbox',
+    '--disable-dev-shm-usage'
+  ];
+  if (isCiLinux) {
+    try {
+      browser = await chromium.launch({ headless: true, args: swiftshaderArgs });
+    } catch {
+      browser = await chromium.launch({ channel: 'chrome', headless: true, args: swiftshaderArgs });
+    }
+  } else {
+    try {
+      browser = await chromium.launch({
+        channel: 'chrome',
+        headless: true,
+        args: ['--use-gl=angle', '--enable-webgl', '--ignore-gpu-blocklist']
+      });
+    } catch {
+      browser = await chromium.launch({ headless: true, args: swiftshaderArgs });
+    }
   }
 
   try {

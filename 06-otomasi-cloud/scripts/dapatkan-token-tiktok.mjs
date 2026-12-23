@@ -35,6 +35,7 @@ const modeDirect = args.includes('--direct');
 const pakaiPkce = args.includes('--pkce');
 const modeMinimal = args.includes('--minimal');
 const tanpaBrowser = args.includes('--no-browser');
+const modeAuto = args.includes('--auto');
 
 const REDIRECT_URI = (process.env.TIKTOK_REDIRECT_URI || WORKER_OAUTH_CALLBACK).trim();
 
@@ -188,7 +189,9 @@ async function main() {
 
   const publishMode = modeDirect && scopeDiberikan.includes('video.publish') ? 'DIRECT' : 'INBOX';
 
-  const simpan = await tanya('\n💾 Simpan hasil ini ke 06-otomasi-cloud/.env untuk tes lokal juga? (Y/n): ');
+  const simpan = modeAuto
+    ? 'y'
+    : await tanya('\n💾 Simpan hasil ini ke 06-otomasi-cloud/.env untuk tes lokal juga? (Y/n): ');
   if (!simpan || simpan.toLowerCase().startsWith('y')) {
     simpanKeEnvLokal({
       TIKTOK_CLIENT_KEY: CLIENT_KEY,

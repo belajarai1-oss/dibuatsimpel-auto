@@ -34,6 +34,7 @@ const pakaiLocalhost = args.includes('--localhost');
 const pakaiExplorer = args.includes('--explorer');
 const pakaiBusiness = args.includes('--with-business');
 const tanpaBrowser = args.includes('--no-browser');
+const modeAuto = args.includes('--auto');
 
 const REDIRECT_URI = pakaiLocalhost
   ? `http://localhost:${PORT}/callback`
@@ -178,16 +179,21 @@ async function main() {
       const igInfo = ig ? `IG: @${ig.username || ig.id}` : 'IG belum tertaut';
       console.log(`   [${i + 1}] ${p.name} (ID: ${p.id}) — ${igInfo}`);
     });
-    const defaultIdx = Math.max(
-      1,
-      pages.findIndex((p) => {
-        const ig = p.instagram_business_account || p.connected_instagram_account;
-        return ig && /dibuatsimpel/i.test(`${ig.username || ''} ${p.name || ''}`);
-      }) + 1,
-    );
-    const pilihan = await tanya(`\nPilih nomor Page yang tertaut ke @dibuatsimpel26 [1-${pages.length}] (default ${defaultIdx}): `);
-    const idx = Math.max(0, Math.min(pages.length - 1, (Number(pilihan) || defaultIdx) - 1));
-    pageTerpilih = pages[idx];
+    const idxDibuatSimpel = pages.findIndex((p) => {
+      const ig = p.instagram_business_account || p.connected_instagram_account;
+      return ig && /dibuatsimpel/i.test(`${ig.username || ''} ${p.name || ''}`);
+    });
+    const idxIgAda = pages.findIndex((p) => p.instagram_business_account || p.connected_instagram_account);
+    const defaultIdx = idxDibuatSimpel >= 0 ? idxDibuatSimpel + 1 : idxIgAda >= 0 ? idxIgAda + 1 : 1;
+
+    if (modeAuto) {
+      pageTerpilih = pages[defaultIdx - 1];
+      console.log(`🤖 Mode --auto memilih [${defaultIdx}] ${pageTerpilih.name}`);
+    } else {
+      const pilihan = await tanya(`\nPilih nomor Page yang tertaut ke @dibuatsimpel26 [1-${pages.length}] (default ${defaultIdx}): `);
+      const idx = Math.max(0, Math.min(pages.length - 1, (Number(pilihan) || defaultIdx) - 1));
+      pageTerpilih = pages[idx];
+    }
   }
 
   const pageId = pageTerpilih.id;
@@ -247,7 +253,9 @@ async function main() {
     console.log('   dan ditautkan ke Facebook Page di atas lewat Meta Accounts Center / Business Suite, lalu ulangi skrip ini.');
   }
 
-  const simpan = await tanya('\n💾 Simpan hasil ini ke 06-otomasi-cloud/.env untuk tes lokal juga? (Y/n): ');
+  const simpan = modeAuto
+    ? 'y'
+    : await tanya('\n💾 Simpan hasil ini ke 06-otomasi-cloud/.env untuk tes lokal juga? (Y/n): ');
   if (!simpan || simpan.toLowerCase().startsWith('y')) {
     simpanKeEnvLokal({
       META_PAGE_ACCESS_TOKEN: pageToken,
