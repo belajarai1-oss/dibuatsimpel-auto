@@ -1,0 +1,301 @@
+{
+  "title": "Lanjutan Studio Baru — 1 Pengaturan Simpel Biar AI Langsung Paham Gayamu",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "pose": "melambai",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Studio Baru · Trik AI"
+  },
+  "highlightWords": [
+    "simpel",
+    "AI",
+    "gratis",
+    "praktis",
+    "profil"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Trik AI Langsung",
+    "headlineAccent": "Paham Gayamu",
+    "headlineLine2": "Cukup Sekali Atur Saja",
+    "subtext": "Hemat waktu dan lebih akurat",
+    "bgMode": "studio_corner",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Halo. Terima kasih banyak buat sekitar enam puluh teman.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_greet",
+      "text": "Senang sekali kalian mampir dari video studio kemarin.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s03_intro",
+      "text": "Kita lanjut belajar bareng pelan-pelan di sini ya.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s04_problem",
+      "text": "Capek tidak kalau harus ketik latar belakang terus?",
+      "tone": "tanya",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_stat",
+        "tag": "POIN PRAKTIS",
+        "value": "Repetisi",
+        "label": "Ketik prompt yang sama setiap hari"
+      }
+    },
+    {
+      "id": "s05_context",
+      "text": "Setiap tanya AI kita harus jelaskan lagi semuanya.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s06_solution",
+      "text": "Ada satu trik simpel biar AI ingat namamu.",
+      "tone": "hook",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s07_demo_start",
+      "text": "Kamu cukup isi pengaturan profil atau saved info.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s08_three_points",
+      "text": "Masukkan tiga poin penting ini sekali saja ya.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s09_step1",
+      "text": "Pertama jelaskan siapa kamu dan apa pekerjaanmu sekarang.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Isi Profil AI",
+        "titleAccent": "",
+        "steps": [
+          "Siapa Kamu",
+          "Gaya Bahasa",
+          "Aturan Tanya"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s10_step2",
+      "text": "Kedua minta gaya bahasa santai tanpa basa-basi.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Isi Profil AI",
+        "titleAccent": "",
+        "steps": [
+          "Siapa Kamu",
+          "Gaya Bahasa",
+          "Aturan Tanya"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s11_step3",
+      "text": "Ketiga suruh AI tanya dulu jika data kurang.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Isi Profil AI",
+        "titleAccent": "",
+        "steps": [
+          "Siapa Kamu",
+          "Gaya Bahasa",
+          "Aturan Tanya"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s12_result",
+      "text": "Sekarang AI langsung paham gayamu tanpa perlu diulang.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s13_benefit",
+      "text": "Hasilnya jadi jauh lebih akurat dan sangat cepat.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_takeaway",
+      "text": "Kamu tidak perlu lagi mengetik hal yang sama.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s15_community_ask",
+      "text": "Kamu paling sering pakai AI buat bantu apa?",
+      "tone": "tanya",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s16_closing",
+      "text": "Tulis di komentar ya nanti aku buatkan simpelnya.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_cta",
+        "variant": "community",
+        "promptLabel": "Cerita di bawah yuk!",
+        "dmTitle": "Pakai AI buat apa?",
+        "dmBody": "Tulis di komentar ya, nanti aku bantu buatkan versi simpelnya!"
+      }
+    }
+  ]
+}
