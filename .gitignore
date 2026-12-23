@@ -1,0 +1,42 @@
+# Node, Python & build
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+02-karakter-dan-video/skill-video-dibuatsimpel/node_modules/
+06-otomasi-cloud/bot-telegram-worker/node_modules/
+06-otomasi-cloud/bot-telegram-worker/.wrangler/
+
+# Rahasia lokal (JANGAN pernah di-push ke GitHub)
+.env
+*.env
+.dev.vars
+06-otomasi-cloud/.env
+06-otomasi-cloud/bot-telegram-worker/.dev.vars
+02-karakter-dan-video/skill-video-dibuatsimpel/.env
+
+# File video, audio & arsip besar (di cloud disimpan di GitHub Release sementara)
+*.mp4
+*.mov
+*.zip
+*.wav
+*.mp3
+*.m4a
+# Wajib sertakan aset SFX bawaan mesin video-dibuatsimpel
+!02-karakter-dan-video/skill-video-dibuatsimpel/assets/sfx/*.wav
+
+# Folder produk berbayar, arsip lama & proyek berat (TIDAK ikut ke repo GitHub publik)
+04-produk-digital/
+_ARSIP-LAMA/
+02-karakter-dan-video/hasil-video/
+02-karakter-dan-video/karakter-simo-remotion/
+02-karakter-dan-video/video-3d-gemini/
+
+# Build sementara otomasi cloud
+06-otomasi-cloud/.tmp/
+06-otomasi-cloud/proyek/*/build/
+06-otomasi-cloud/proyek/*/output/
+
+# Sampah OS
+.DS_Store
+Thumbs.db

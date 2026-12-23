@@ -1,0 +1,126 @@
+# Panduan Setup Otomasi Cloud `@dibuatsimpel26` (100% Gratis · Rp0 · 24/7)
+
+Sistem ini mengotomatiskan alur **Storyboard AI (08:00 WIB) → Persetujuan HP → Render Video 3D + Cover 4:5 di Cloud → Persetujuan HP → Tayang Harian 12:00 WIB** khusus untuk **Instagram Reels & TikTok** (tanpa YouTube dan tanpa Facebook Page posting), tetap jalan 24/7 walau laptop mati.
+
+---
+
+## Ringkasan Arsitektur (Rp0 / Bulan)
+1. **Telegram Bot Khusus DibuatSimpel** → kendali tombol persetujuan & pratinjau langsung di HP (`TELEGRAM_CHAT_ID: 9137008849`).
+2. **GitHub Actions (Repo Public: `belajarai1-oss/dibuatsimpel-auto`)** → menit render **unlimited gratis**, cron 08:00 WIB & 12:00 WIB, dan GitHub Release URL publik MP4 + Cover 4:5 untuk dibaca Instagram Graph API v24.0.
+   *(Produk berbayar `04-produk-digital/`, arsip lama, video lokal, dan `.env` otomatis diblokir `.gitignore` sehingga 100% aman!)*
+3. **Cloudflare Worker (`dibuatsimpel-bot-persetujuan.belajarai124.workers.dev`)** → menerima klik tombol Telegram 24/7 + menyediakan endpoint HTTPS resmi:
+   - Callback OAuth: `https://dibuatsimpel-bot-persetujuan.belajarai124.workers.dev/oauth/callback`
+   - Privacy Policy: `https://dibuatsimpel-bot-persetujuan.belajarai124.workers.dev/privacy`
+   - Terms of Service: `https://dibuatsimpel-bot-persetujuan.belajarai124.workers.dev/terms`
+4. **Gemini API + Meta Graph API v24.0 (IG Reels) + TikTok Content Posting API v2 (Sandbox INBOX)** → semuanya gratis.
+
+---
+
+## Langkah 1 · Buat Bot Telegram Baru untuk `@dibuatsimpel26` (1 Menit)
+1. Buka Telegram di HP → cari **@BotFather** → ketik `/newbot`.
+2. Beri nama misal `Asisten DibuatSimpel` dan username misal `dibuatsimpel_auto_bot`.
+3. Simpan **`TELEGRAM_BOT_TOKEN`** yang diberikan BotFather.
+4. `TELEGRAM_CHAT_ID` kamu tetap **`9137008849`**.
+
+---
+
+## Langkah 2 · Buat Repo GitHub Public & Push Proyek (3 Menit)
+1. Buka [github.com/new](https://github.com/new) → buat repo **Public** bernama **`dibuatsimpel-auto`** (di akun `belajarai1-oss`).
+2. Di PowerShell folder `D:\Internet\01_DIBUATSIMPEL`, jalankan:
+   ```powershell
+   git init
+   git branch -M main
+   git add .
+   git status
+   ```
+   *(Pastikan `04-produk-digital/`, `_ARSIP-LAMA/`, dan `.env` TIDAK muncul di daftar commit!)*
+3. Lanjutkan commit & push:
+   ```powershell
+   git commit -m "Setup otomasi cloud DibuatSimpel (IG Reels & TikTok)"
+   git remote add origin https://github.com/belajarai1-oss/dibuatsimpel-auto.git
+   git push -u origin main
+   ```
+4. Buat **GitHub Fine-Grained Personal Access Token** (sekali saja untuk Cloudflare Worker):
+   - Buka GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+   - Pilih repo **`dibuatsimpel-auto`** saja → Permissions: **Actions (Read and write)** & **Contents (Read-only)**.
+   - Simpan token ini sebagai `GITHUB_TOKEN`.
+
+---
+
+## Langkah 3 · Isi Secret Cloudflare Worker & Aktifkan Webhook Telegram (2 Menit)
+Worker `dibuatsimpel-bot-persetujuan` sudah di-deploy ke `https://dibuatsimpel-bot-persetujuan.belajarai124.workers.dev`.
+Di PowerShell folder `D:\Internet\01_DIBUATSIMPEL\06-otomasi-cloud\bot-telegram-worker`, isi 5 secret Worker:
+
+```powershell
+npx wrangler secret put TELEGRAM_BOT_TOKEN
+npx wrangler secret put TELEGRAM_CHAT_ID
+npx wrangler secret put GITHUB_TOKEN
+npx wrangler secret put GITHUB_REPO
+npx wrangler secret put TELEGRAM_WEBHOOK_SECRET
+```
+
+Nilai isiannya:
+- `TELEGRAM_BOT_TOKEN`: token bot baru dari Langkah 1
+- `TELEGRAM_CHAT_ID`: `9137008849`
+- `GITHUB_TOKEN`: Fine-grained PAT dari Langkah 2
+- `GITHUB_REPO`: `belajarai1-oss/dibuatsimpel-auto`
+- `TELEGRAM_WEBHOOK_SECRET`: kata sandi acak bebas (mis. `dibuatsimpel2026rahasia`)
+
+Lalu buka 1× di browser untuk mengaktifkan webhook:
+```text
+https://dibuatsimpel-bot-persetujuan.belajarai124.workers.dev/setup-webhook?key=dibuatsimpel2026rahasia
+```
+Tes kirim `/menu` ke bot baru kamu di HP!
+
+---
+
+## Langkah 4 · Isi GitHub Secrets Wajib (AI & Telegram)
+Buka `https://github.com/belajarai1-oss/dibuatsimpel-auto/settings/secrets/actions` → **New repository secret**:
+- `GEMINI_API_KEY` (dari [aistudio.google.com](https://aistudio.google.com))
+- `TELEGRAM_BOT_TOKEN` (token bot baru)
+- `TELEGRAM_CHAT_ID` (`9137008849`)
+
+*(Opsional: tambah `TTS_ENGINE=gemini`, `SUARA=Puck`, `RENDER_FPS=60` — sudah otomatis pakai nilai ini sebagai default.)*
+
+---
+
+## Langkah 5 · Hubungkan Instagram Reels & TikTok (Bisa Bertahap!)
+
+### A. Instagram Reels (Meta Graph API v24.0 — Langsung Tayang + Cover 4:5)
+1. Pastikan akun IG **`@dibuatsimpel26`** sudah berstatus **Profesional (Creator/Business)** dan tertaut ke sebuah Facebook Page (syarat wajib Meta Graph API; sistem ini **tidak** pernah posting ke Facebook Page).
+2. Di [developers.facebook.com](https://developers.facebook.com) (boleh pakai App Meta yang sama atau buat App Business baru):
+   - Tambahkan URL berikut di **Valid OAuth Redirect URIs**:
+     `https://dibuatsimpel-bot-persetujuan.belajarai124.workers.dev/oauth/callback`
+   - Privacy Policy URL: `https://dibuatsimpel-bot-persetujuan.belajarai124.workers.dev/privacy`
+   - Terms URL: `https://dibuatsimpel-bot-persetujuan.belajarai124.workers.dev/terms`
+3. Jalankan skrip helper sekali di laptop:
+   ```powershell
+   node 06-otomasi-cloud/scripts/dapatkan-token-meta.mjs
+   ```
+4. Masukkan 2 secret hasil skrip ke **GitHub Secrets**:
+   - `META_PAGE_ACCESS_TOKEN`
+   - `INSTAGRAM_ACCOUNT_ID`
+
+### B. TikTok (Content Posting API v2 — Mode INBOX/Draft di HP via Sandbox)
+1. Di [developers.tiktok.com](https://developers.tiktok.com) → buat/buka App (Sandbox) → aktifkan **Login Kit** & **Content Posting API** → tambahkan akun **`@dibuatsimpel26`** di **Target Users**.
+2. Di pengaturan App / Login Kit (Web), masukkan 3 URL HTTPS Worker:
+   - **Redirect URI:** `https://dibuatsimpel-bot-persetujuan.belajarai124.workers.dev/oauth/callback`
+   - **Terms of Service URL:** `https://dibuatsimpel-bot-persetujuan.belajarai124.workers.dev/terms`
+   - **Privacy Policy URL:** `https://dibuatsimpel-bot-persetujuan.belajarai124.workers.dev/privacy`
+3. Jalankan skrip helper sekali di laptop:
+   ```powershell
+   node 06-otomasi-cloud/scripts/dapatkan-token-tiktok.mjs
+   ```
+4. Masukkan 4 secret hasil skrip ke **GitHub Secrets**:
+   - `TIKTOK_CLIENT_KEY`
+   - `TIKTOK_CLIENT_SECRET`
+   - `TIKTOK_REFRESH_TOKEN`
+   - `TIKTOK_PUBLISH_MODE` (`INBOX`)
+
+---
+
+## Alur Harian dari HP Saja (Laptop Boleh Mati)
+- **08:00 WIB:** Bot Telegram kirim storyboard ide berikutnya (urut dari 25 episode FYP problem-first di `06-otomasi-cloud/bank-ide-fyp.json` — dimulai dari `DS-01` lanjutan studio baru, rasio 84% murni bantu masalah + 16% soft CTA gratis, wajib Studio Kamar Baru + Opening Diorama 2.1 dtk + visual hook 0.3 dtk, gaya santai & rendah hati).
+- **Di HP:** Klik **`✅ Setuju & Mulai Render Cloud`** (atau `🔄 Buat Ulang AI`, atau balas `/revisi [catatan]`).
+- **Selesai Render:** Bot kirim **Cover 4:5**, **QA Contact Sheet**, dan **pratinjau Video 3D** → klik **`🚀 Setuju Upload (Jadwal 12:00 WIB)`** (atau `⚡ Tayang Sekarang`).
+- **12:00 WIB:** Cloud otomatis publish ke **Instagram Reels** (langsung tayang + cover 4:5) & mengirim video ke **Inbox/Draft TikTok HP** lengkap dengan caption siap tempel!

@@ -1,0 +1,73 @@
+name: 01 - Storyboard Harian @dibuatsimpel26 (08.00 WIB)
+
+on:
+  schedule:
+    # 01:00 UTC = 08:00 WIB setiap hari (Sen-Min)
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Kode episode (mis. DS-01, opsional)'
+        required: false
+        default: ''
+      ulang:
+        description: 'Buat ulang pakai AI (true/false)'
+        required: false
+        default: 'false'
+      revisi:
+        description: 'Catatan revisi dari Telegram HP (opsional)'
+        required: false
+        default: ''
+      paksa:
+        description: 'Paksa buat storyboard walau masih ada pekerjaan aktif (true/false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  siapkan-storyboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Ambil kode proyek
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Buat Storyboard & Kirim Persetujuan ke Telegram HP
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          SUARA: ${{ secrets.SUARA || 'Puck' }}
+          RENDER_FPS: ${{ secrets.RENDER_FPS || '60' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          INPUT_TARGET: ${{ github.event.inputs.target || '' }}
+          INPUT_ULANG: ${{ github.event.inputs.ulang || 'false' }}
+          INPUT_REVISI: ${{ github.event.inputs.revisi || '' }}
+          INPUT_PAKSA: ${{ github.event.inputs.paksa || 'false' }}
+        run: |
+          ARGS=()
+          if [ -n "$INPUT_TARGET" ]; then ARGS+=("--target=${INPUT_TARGET}"); fi
+          if [ "$INPUT_ULANG" = "true" ]; then ARGS+=("--ulang"); fi
+          if [ -n "$INPUT_REVISI" ]; then ARGS+=("--revisi=${INPUT_REVISI}"); fi
+          if [ "$INPUT_PAKSA" = "true" ]; then ARGS+=("--paksa"); fi
+          node 06-otomasi-cloud/scripts/buat-storyboard.mjs "${ARGS[@]}"
+
+      - name: Simpan storyboard & status antrean ke repo
+        run: |
+          git config user.name "DibuatSimpel Bot"
+          git config user.email "bot@dibuatsimpel.local"
+          git add 06-otomasi-cloud/antrean-jadwal.json 06-otomasi-cloud/proyek/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(otomasi): perbarui storyboard & antrean [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push origin main && break
+              sleep 3
+            done
+          fi

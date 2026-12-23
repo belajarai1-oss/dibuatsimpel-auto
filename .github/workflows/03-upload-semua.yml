@@ -1,0 +1,59 @@
+name: 03 - Upload IG Reels & TikTok (Setelah Disetujui HP)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Kode episode (mis. DS-01)'
+        required: true
+      mode:
+        description: 'jadwal (12:00 WIB) atau sekarang'
+        required: false
+        default: 'jadwal'
+
+permissions:
+  contents: write
+
+jobs:
+  upload-ig-tiktok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Ambil kode proyek
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Proses Upload / Jadwal IG Reels & TikTok
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_PUBLISH_MODE: ${{ secrets.TIKTOK_PUBLISH_MODE || 'INBOX' }}
+          INPUT_TARGET: ${{ github.event.inputs.target }}
+          INPUT_MODE: ${{ github.event.inputs.mode || 'jadwal' }}
+        run: |
+          node 06-otomasi-cloud/scripts/upload-semua.mjs --target="${INPUT_TARGET}" --mode="${INPUT_MODE}"
+
+      - name: Simpan status & riwayat upload
+        run: |
+          git config user.name "DibuatSimpel Bot"
+          git config user.email "bot@dibuatsimpel.local"
+          git add 06-otomasi-cloud/antrean-jadwal.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(otomasi): perbarui status upload [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push origin main && break
+              sleep 3
+            done
+          fi

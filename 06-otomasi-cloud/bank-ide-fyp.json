@@ -1,0 +1,282 @@
+{
+  "versi": "2.0-fyp-growth",
+  "fokusFase": "Fase Pertumbuhan Organik (~60 -> 1.000+ pengikut): 84% murni bantu beresin masalah harian pakai AI gratis, 16% soft CTA catatan gratis SIMPEL. Gaya santai, jujur, rendah hati, langsung ke isi.",
+  "episodes": [
+    {
+      "nomor": 1,
+      "pilar": "Lanjutan Studio Baru + Trik Praktis #1",
+      "outroMode": "community",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Lanjutan Studio Baru · Trik AI",
+      "judul": "Lanjutan Studio Baru — 1 Pengaturan Simpel Biar AI Langsung Paham Gayamu",
+      "hook": "Halo, terima kasih banyak buat sekitar enam puluh teman yang sudah mampir dari video buka studio baru kemarin.",
+      "ringkasan": "Sapaan singkat dan rendah hati sebagai lanjutan ringan dari video buka studio baru (akun masih sekitar 60 pengikut, bersyukur dan semangat belajar bareng). Setelah 2-3 kalimat sapaan (~8 detik), langsung masuk ke 1 tutorial AI gratis yang praktis: pasang profil singkat sekali saja di pengaturan AI (Saved Info / Personalisasi) berisi 3 hal — peran kita, gaya bahasa santai tanpa basa-basi, dan aturan tanya dulu kalau data kurang — biar enggak perlu mengetik ulang latar belakang setiap hari.",
+      "ctaTeks": "Kamu paling sering pakai AI buat bantu kerjaan apa? Tulis di komentar ya, nanti aku buatkan versi simpelnya.",
+      "instruksiTambahan": "Sapaan penonton baru cukup 2-3 scene pertama (hangat, rendah hati, sebut masih sekitar 60 pengikut dan berterima kasih sudah mampir dari video buka studio baru). Pakai closeup saat menyapa, lalu pan ke studio_corner dan zoom_computer untuk 3 poin profil singkat + demo layar pengaturan. Penutup ajak komentar santai (bukan hard-sell); boleh sebut halus di caption kalau catatan gratisnya ada di bio."
+    },
+    {
+      "nomor": 2,
+      "pilar": "Pejuang AI Gratis · Hemat Kuota",
+      "outroMode": "save",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Kenapa Limit AI Cepat Habis?",
+      "judul": "Kenapa Limit AI Gratismu Cepat Habis Padahal Chat Cuma Sedikit?",
+      "hook": "Pernah baru tanya tiga kali, eh limit AI gratismu tiba-tiba habis?",
+      "ringkasan": "Bongkar salah kaprah umum: banyak orang mengira mengetik perintah pendek itu hemat kuota. Faktanya, perintah pendek tanpa arah justru bikin revisi 4 sampai 5 kali, dan setiap revisi AI membaca ulang dari pesan pertama sehingga kuota malah cepat habis. Solusi praktis: kasih 3 info singkat di awal (peran, tujuan, format hasil) supaya jawaban pertama langsung mendekati pas.",
+      "ctaTeks": "Simpan dulu video ini biar nanti pas pakai AI gratis kuotamu jauh lebih awet."
+    },
+    {
+      "nomor": 3,
+      "pilar": "Pejuang AI Gratis · Anti Mentok Limit",
+      "outroMode": "save",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Limit Habis? Pakai Trik Estafet",
+      "judul": "Limit AI Gratis Habis di Tengah Kerjaan? Pakai Trik Estafet Ini",
+      "hook": "Lagi nanggung beresin kerjaan, eh AI gratisnya malah suruh tunggu beberapa jam?",
+      "ringkasan": "Trik ala pejuang AI gratis untuk orang awam: enggak perlu panik atau langsung langganan mahal. Sebelum pindah ke AI gratis lain (misalnya dari ChatGPT ke Gemini atau Claude), ketik 1 kalimat estafet: 'Rangkum obrolan kita dalam 5 poin singkat beserta progres terakhir agar bisa aku lanjutkan di chat baru.' Tinggal salin 5 poin itu ke AI gratis sebelah — langsung nyambung tanpa jelasin ulang dari nol.",
+      "ctaTeks": "Simpan dulu trik estafet ini buat jaga-jaga kalau limit AI gratis habis pas lagi butuh."
+    },
+    {
+      "nomor": 4,
+      "pilar": "Masalah Kerja · Rapat & Catatan",
+      "outroMode": "save",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Foto Catatan Jadi Notulen 1 Menit",
+      "judul": "Foto Papan Tulis Rapat Acak-Acakan Jadi Notulen Rapi dalam 1 Menit",
+      "hook": "Habis rapat, catatan di papan tulis atau kertas malah acak-acakan dan malas ngetik ulang?",
+      "ringkasan": "Cara praktis pakai AI gratis di HP: foto papan tulis atau catatan tangan → unggah ke Gemini atau ChatGPT → minta 3 keluaran sekaligus: ringkasan keputusan, tabel tugas siapa mengerjakan apa, dan versi singkat siap kirim ke grup WhatsApp. Tambah 1 rem pengaman: kalau tenggat waktu belum tertulis di foto, tulis [Perlu dicek] supaya AI tidak mengarang.",
+      "ctaTeks": "Simpan dulu biar rapat berikutnya kamu enggak perlu lembur ngetik notulen lagi."
+    },
+    {
+      "nomor": 5,
+      "pilar": "Privasi & Aman Pakai AI (High-Share)",
+      "outroMode": "community",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "4 Data Jangan Masuk ke AI",
+      "judul": "4 Data Pribadi yang Jangan Pernah Kamu Ketik atau Foto ke AI",
+      "hook": "Sebelum unggah foto dokumen atau chat ke AI, cek dulu empat hal ini ya.",
+      "ringkasan": "Edukasi jujur soal batas aman privasi: jangan pernah masukkan (1) NIK/KTP/KK, (2) PIN/password/kode OTP, (3) nomor rekening atau kartu, dan (4) nama serta kontak asli pelanggan atau siswa. Cara amannya simpel: ganti nama asli dengan 'Klien A' dan coret atau tutup nomor penting sebelum memfoto dokumen.",
+      "ctaTeks": "Boleh kirim video ini ke teman atau keluarga yang sering pakai AI ya, biar sama-sama aman."
+    },
+    {
+      "nomor": 6,
+      "pilar": "Masalah Gaya Bahasa AI",
+      "outroMode": "keyword",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Biar AI Enggak Kaku Kayak Robot",
+      "judul": "Biar Jawaban AI Enggak Terdengar Kaku Kayak Robot, Tambah 2 Baris Ini",
+      "hook": "Suka sebel enggak sih kalau jawaban AI bahasanya kaku banget dan penuh basa-basi?",
+      "ringkasan": "Orang lain langsung tahu kalau tulisan kita 100% salin tempel dari AI karena gaya pembukanya klise dan terlalu formal. Solusi praktis: tambahkan 2 baris aturan sederhana — 'Tulis pakai Bahasa Indonesia obrolan sehari-hari yang ringkas, tanpa kalimat pembuka klise, dan langsung ke inti.' Hasilnya langsung luwes dan enak dibaca di layar HP.",
+      "ctaTeks": "Kalau kamu mau catatan lengkap contoh aturan dan rumus S.I.M.P.E.L. gratis, boleh komen SIMPEL ya."
+    },
+    {
+      "nomor": 7,
+      "pilar": "Masalah Belajar · Pelajar & Mahasiswa",
+      "outroMode": "save",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "PDF 40 Halaman Besok Ujian?",
+      "judul": "Besok Ujian Tapi PDF Materi 40 Halaman Belum Kebaca? Jangan Cuma Minta Ringkas",
+      "hook": "Punya file materi puluhan halaman yang bikin ngantuk baru baca halaman kedua?",
+      "ringkasan": "Kalau cuma bilang 'ringkasin PDF ini', biasanya kita tetap lupa 10 menit kemudian. Coba pakai 3 langkah ini di AI gratis: (1) minta jelaskan konsep intinya pakai analogi sehari-hari, (2) minta 3 contoh nyata, dan (3) suruh AI kasih 3 pertanyaan uji paham satu per satu tanpa langsung membocorkan kunci jawabannya.",
+      "ctaTeks": "Simpan video ini biar nanti pas kepepet belajar materi tebal langsung tinggal praktik."
+    },
+    {
+      "nomor": 8,
+      "pilar": "Masalah UMKM & Admin WhatsApp",
+      "outroMode": "community",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Balas Chat Pembeli Lebih Luwes",
+      "judul": "Cara Bikin Draf Balasan Chat Pembeli Pakai AI yang Luwes dan Enggak Kaku",
+      "hook": "Lagi ramai chat pembeli tanya hal yang sama, tapi takut balasan AI terasa kayak mesin?",
+      "ringkasan": "Untuk admin UMKM atau jualan online: kasih AI 2 baris situasi pelanggan lalu minta 2 opsi balasan pendek maksimal 4 baris yang ramah, natural untuk WhatsApp, dan tidak mengarang harga atau stok. Cukup baca sekilas, sesuaikan sedikit, lalu kirim — hemat tenaga tanpa bikin pembeli ilfeel.",
+      "ctaTeks": "Kalau kamu jualan atau jadi admin, pertanyaan pelanggan apa yang paling sering bikin capek balas? Tulis di komentar ya."
+    },
+    {
+      "nomor": 9,
+      "pilar": "Kebiasaan Kerja Pro di Akun Gratis",
+      "outroMode": "save",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Suruh AI Setor Rencana Dulu",
+      "judul": "Jangan Langsung Suruh AI Nulis Panjang! Pakai Trik Minta Rencana Dulu",
+      "hook": "Sering kan suruh AI bikin laporan panjang, eh hasilnya melenceng dan harus ngulang dari awal?",
+      "ringkasan": "Kebiasaan sederhana yang bikin kerjaan jauh lebih cepat dan hemat kuota di akun gratis: sebelum AI menulis panjang (laporan, proposal, atau SOP), tambah kalimat 'Buatkan kerangka 4 poin dulu, tunggu persetujuanku baru tulis penuh.' Kita cukup koreksi 1 kalimat di kerangka, baru AI menulis versi lengkap yang langsung tepat sasaran.",
+      "ctaTeks": "Simpan dulu trik ini, coba sekali pas bikin dokumen panjang berikutnya."
+    },
+    {
+      "nomor": 10,
+      "pilar": "Masalah AI Suka Mengarang",
+      "outroMode": "save",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "1 Kalimat Rem Biar AI Jujur",
+      "judul": "AI Sering Mengarang Harga atau Data? Pasang 1 Kalimat Rem Ini",
+      "hook": "Hati-hati ya, AI itu sering tetap menjawab percaya diri walaupun datanya sebenarnya enggak ada.",
+      "ringkasan": "Biar kamu enggak kena malu karena angka, harga, atau aturan yang dikarang AI, sisipkan 1 kalimat rem ini di setiap tugas penting: 'Kalau angka, harga, atau datanya belum aku berikan, jangan mengarang — cukup tulis [Perlu dicek].' Hasilnya jadi jauh lebih aman dan kita langsung tahu bagian mana yang harus diisi sendiri.",
+      "ctaTeks": "Simpan dulu kalimat rem ini biar kerjaanmu bareng AI tetap aman dan akurat."
+    },
+    {
+      "nomor": 11,
+      "pilar": "Kebiasaan Kerja Rapi · Anti Campur",
+      "outroMode": "community",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "1 Chat = 1 Tugas Biar Fokus",
+      "judul": "Ini Alasan Jawaban AI Tiba-Tiba Ngawur Nyambung ke Topik Kemarin",
+      "hook": "Pernah ngerasa jawaban AI makin lama makin melantur enggak nyambung sama pertanyaanmu?",
+      "ringkasan": "Penyebabnya sering kali sederhana: semua urusan dicampur dalam satu ruang chat — mulai dari nanya resep, curhat, sampai bikin laporan kerja. Pakai aturan laci meja kerja: 1 ruang chat khusus 1 peran (misalnya 1 chat khusus notulen, 1 chat khusus belajar), beri nama jelas lalu sematkan di akun gratismu.",
+      "ctaTeks": "Jujur nih, kamu tim yang pisahin chat per topik atau semua dicampur jadi satu? Jawab di komentar ya."
+    },
+    {
+      "nomor": 12,
+      "pilar": "Trik Kualitas Hasil di Akun Gratis",
+      "outroMode": "keyword",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Suruh AI Cek Kesalahannya Sendiri",
+      "judul": "Trik Gratis: Suruh AI Mengecek Ulang Jawabannya Sendiri Sebelum Tampil",
+      "hook": "Tahu enggak, AI gratis bisa disuruh mengecek kesalahannya sendiri sebelum jawabannya muncul?",
+      "ringkasan": "Setelah memberi tugas, tambahkan 1 baris di akhir: 'Sebelum menampilkan jawaban, periksa ulang dulu apakah ada bagian yang bertele-tele, mengarang data, atau susah dibaca di layar HP, lalu langsung tampilkan versi terbaiknya.' Trik kecil ini bikin kualitas jawaban naik tanpa perlu revisi berkali-kali.",
+      "ctaTeks": "Kalau mau kumpulan trik dan panduan prompting S.I.M.P.E.L. versi gratis, boleh komen SIMPEL ya."
+    },
+    {
+      "nomor": 13,
+      "pilar": "Masalah UMKM & Budget Harian",
+      "outroMode": "save",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Bagi Budget Terbatas Bareng AI",
+      "judul": "Budget Belanja Terbatas Tapi Kebutuhan Numpuk? Minta AI Urutkan Prioritasnya",
+      "hook": "Punya anggaran terbatas, misalnya satu setengah juta, tapi daftar kebutuhannya panjang banget?",
+      "ringkasan": "Daripada bingung sendiri, ketik daftar kebutuhan dan batas anggarannya ke AI gratis, lalu minta dibagi jadi 3 kelompok: wajib beli sekarang, bisa ditunda bulan depan, dan alternatif lebih hemat — dengan catatan tulis [Isi harga lokal] agar AI tidak asal menebak harga pasar.",
+      "ctaTeks": "Simpan dulu cara ini buat bantu atur belanja bulanan atau kebutuhan usaha kecilmu."
+    },
+    {
+      "nomor": 14,
+      "pilar": "Masalah Buntu Ide & Menulis",
+      "outroMode": "community",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Balik Posisi: AI yang Wawancara",
+      "judul": "Biar Tulisan dari AI Terasa Asli Suaramu, Suruh AI Wawancara Kamu Dulu",
+      "hook": "Kalau disuruh nulis dari kosong, hasil AI biasanya terasa hambar dan mirip tulisan semua orang.",
+      "ringkasan": "Coba balik posisinya: jangan suruh AI langsung menulis. Bilang saja, 'Aku mau bikin tulisan tentang topik ini, tolong tanyakan aku tiga pertanyaan singkat dulu satu per satu supaya bahannya benar-benar dari pengalamanku.' Setelah kamu jawab santai, baru minta AI merapikannya — hasilnya jauh lebih jujur dan personal.",
+      "ctaTeks": "Sudah pernah coba dibalik jadi AI yang wawancara kamu? Cerita pengalamanmu di komentar ya."
+    },
+    {
+      "nomor": 15,
+      "pilar": "Masalah Komunikasi Kerja & Kampus",
+      "outroMode": "save",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Chat Sopan ke Atasan & Dosen",
+      "judul": "Bingung Merangkai Pesan Sopan ke Atasan, Dosen, atau Klien? Pakai 2 Versi Ini",
+      "hook": "Sering habis sepuluh menit cuma buat ngetik dan hapus pesan ke atasan atau dosen?",
+      "ringkasan": "Cukup tulis maksudmu dengan bahasa apa adanya ke AI gratis, lalu minta dibuatkan 2 opsi sekaligus: versi rapi sopan untuk email, dan versi ringkas hangat untuk WhatsApp. Kamu tinggal pilih nada yang paling pas dengan hubunganmu — enggak perlu bingung mikir kata-kata lagi.",
+      "ctaTeks": "Simpan video ini biar nanti pas butuh kirim pesan penting enggak perlu mikir lama."
+    },
+    {
+      "nomor": 16,
+      "pilar": "Pejuang AI Gratis · Pilih Alat yang Pas",
+      "outroMode": "save",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Beda 3 AI Gratis (Jujur & Simpel)",
+      "judul": "ChatGPT, Gemini, atau Claude Gratis? Ini Beda Praktisnya Buat Pemula",
+      "hook": "Bingung sebenarnya mending pakai ChatGPT, Gemini, atau Claude buat kebutuhan harian?",
+      "ringkasan": "Ringkasan jujur buat pengguna akun gratis: Gemini enak kalau banyak urusan dengan file Google Drive, foto, atau cari info cepat; ChatGPT enak buat brainstorming serba bisa; Claude sering terasa paling rapi dan natural untuk menyusun tulisan panjang. Pakai ketiganya bergantian gratis justru bikin kerjaan makin lancar.",
+      "ctaTeks": "Simpan perbandingan singkat ini biar enggak bingung pilih AI gratis yang pas."
+    },
+    {
+      "nomor": 17,
+      "pilar": "Masalah Sehari-hari · Menolak Halus",
+      "outroMode": "community",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Cara Menolak Halus Tanpa Canggung",
+      "judul": "Enggak Enakan Pas Harus Menolak Permintaan? Minta AI Bantu Rangkai Kalimatnya",
+      "hook": "Kadang jadwal sudah penuh, tapi susah banget cari kata buat menolak secara halus.",
+      "ringkasan": "Kamu bisa cerita jujur situasinya dalam dua baris ke AI gratis, lalu minta 2 contoh kalimat penolakan yang tetap menghargai lawan bicara, tidak bertele-tele, dan langsung memberi alternatif waktu lain. Sederhana, tapi sering bikin pikiran jauh lebih lega.",
+      "ctaTeks": "Situasi apa yang paling bikin kamu bingung cari kata-kata? Tulis di komentar, nanti kita bahas."
+    },
+    {
+      "nomor": 18,
+      "pilar": "Edukasi Inti · Rumus S.I.M.P.E.L.",
+      "outroMode": "keyword",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Rumus 1 Kata Biar AI Paham",
+      "judul": "Satu Kata Ini Bikin Perintahmu ke AI Langsung Jelas Tanpa Bahasa Teknis",
+      "hook": "Bingung harus nulis apa biar AI langsung paham tanpa menghafal rumus rumit?",
+      "ringkasan": "Cukup ingat tiga huruf awal dari S.I.M.P.E.L. buat mulai: Situasi (siapa peran AI), Instruksi (langkah yang kamu mau), dan Materi (bahan singkatnya), lalu tambah Pantangan biar enggak kaku atau mengarang. Simpel, gampang diingat, dan bisa dipakai di AI gratis apa saja.",
+      "ctaTeks": "Kalau mau e-book ringkas 10 halaman rumus S.I.M.P.E.L. gratis, boleh komen SIMPEL ya."
+    },
+    {
+      "nomor": 19,
+      "pilar": "Masalah Belajar Skill Baru",
+      "outroMode": "save",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Belajar Skill Baru 15 Menit/Hari",
+      "judul": "Mau Belajar Skill Baru Tapi Bingung Mulai dari Mana? Minta Rencana 15 Menit Sehari",
+      "hook": "Pengen belajar Excel, desain, atau kerjaan baru, tapi baru buka tutorial malah kewalahan?",
+      "ringkasan": "Ketik ke AI gratis: 'Aku pemula total di bidang ini, cuma punya waktu 15 menit sehari. Buatkan rencana latihan 7 hari yang isinya 1 praktik kecil per hari tanpa teori panjang.' Fokus ke satu langkah kecil tiap hari jauh lebih mungkin selesai daripada beli kursus yang cuma ditonton setengah.",
+      "ctaTeks": "Simpan dulu prompt pendek ini, lalu coba untuk 1 skill yang paling pengen kamu pelajari."
+    },
+    {
+      "nomor": 20,
+      "pilar": "Masalah Dokumen & Aturan Panjang",
+      "outroMode": "save",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Cek Poin Penting Dokumen Panjang",
+      "judul": "Dapat Dokumen Aturan atau Syarat Panjang? Begini Cara Cek Poin Pentingnya Pakai AI",
+      "hook": "Pernah dapat dokumen syarat panjang banget yang bahasanya bikin pusing sebelum tanda tangan?",
+      "ringkasan": "Setelah menyamarkan data pribadi sensitif, salin teks aturannya ke AI gratis dan minta 3 hal: ringkas kewajiban utama dengan bahasa sederhana, tandai poin yang berpotensi merugikan atau ada biaya tersembunyi, dan buat 3 pertanyaan klarifikasi yang sebaiknya kita tanyakan dulu. Tetap baca ulang bagian pentingnya ya.",
+      "ctaTeks": "Simpan cara ini biar lebih teliti sebelum menyetujui dokumen atau perjanjian penting."
+    },
+    {
+      "nomor": 21,
+      "pilar": "Cerita Jujur · Behind The Scenes",
+      "outroMode": "community",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Enggak Harus Jago IT Pakai AI",
+      "judul": "Enggak Harus Punya Background IT Buat Terbantu AI — Mulai dari 1 Tugas Paling Capek",
+      "hook": "Banyak yang mengira biar jago pakai AI harus paham bahasa pemrograman dulu.",
+      "ringkasan": "Cerita jujur di balik @dibuatsimpel26: enggak perlu langsung belajar semua alat AI sekaligus karena memang bikin pusing. Cukup pilih 1 pekerjaan rutin yang paling menyita waktumu minggu ini, lalu rapikan cara kamu minta bantuan AI di satu tugas itu dulu sampai beres.",
+      "ctaTeks": "Kalau boleh pilih 1 kerjaan yang paling pengen dibantu AI minggu ini, apa itu? Tulis di komentar ya."
+    },
+    {
+      "nomor": 22,
+      "pilar": "Masalah Baca Artikel / Info Panjang",
+      "outroMode": "save",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Ambil Inti Artikel 10 Detik",
+      "judul": "Malas Baca Artikel Panjang yang Muter-Muter? Pakai Cara 3 Fakta + 1 Dampak Ini",
+      "hook": "Pernah buka artikel panjang, sudah gulir sampai bawah tapi intinya ternyata cuma dua paragraf?",
+      "ringkasan": "Tempel teks artikelnya ke AI gratis lalu minta format: (1) tiga fakta utama tanpa opini, (2) satu hal praktis yang bisa kita lakukan dari info itu, dan (3) satu hal yang masih perlu dicek sumber aslinya. Hemat waktu baca tanpa ketinggalan konteks penting.",
+      "ctaTeks": "Simpan dulu format ringkas ini buat baca berita, artikel, atau laporan panjang."
+    },
+    {
+      "nomor": 23,
+      "pilar": "Masalah Kewalahan Kerjaan Numpuk",
+      "outroMode": "community",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Rapikan Tugas Numpuk dalam 1 Menit",
+      "judul": "Kerjaan Numpuk Sampai Bingung Mau Mulai dari Mana? Tumpahkan Saja ke AI",
+      "hook": "Pas tugas datang barengan, kadang yang paling bikin capek bukan kerjanya, tapi bingung mulai dari mana.",
+      "ringkasan": "Ketik saja semua daftar tugasmu secara acak ke AI gratis (tanpa perlu rapi), sebutkan kamu punya waktu berapa jam hari ini, lalu minta urutkan jadi 3 daftar: wajib selesai hari ini, bisa dicicil besok, dan tugas kecil 5 menit biar cepat dapat momentum.",
+      "ctaTeks": "Kamu tim yang suka bikin daftar tugas rapi atau langsung kerjakan mana yang ingat dulu? Komen ya."
+    },
+    {
+      "nomor": 24,
+      "pilar": "Anti-Bingung Menu AI Berubah",
+      "outroMode": "keyword",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Menu AI Berubah? Kirim Screenshot",
+      "judul": "Tombol Aplikasi AI di HP Beda sama Tutorial? Jangan Dihafal, Pakai Cara Ini",
+      "hook": "Sering ikut tutorial AI tapi pas buka di HP sendiri, letak tombolnya ternyata beda?",
+      "ringkasan": "Tampilan Gemini, ChatGPT, dan Claude memang sering berubah setiap beberapa minggu. Trik paling aman: jangan hafalkan nama menunya — cukup screenshot layar aplikasimu, kirim ke AI-nya sendiri, lalu tanya 'Aku mau atur instruksi pribadi, tombol mana yang harus aku ketuk di layar ini?'",
+      "ctaTeks": "Kalau mau panduan rapi cara menata AI gratis biar makin praktis, boleh komen SIMPEL ya."
+    },
+    {
+      "nomor": 25,
+      "pilar": "Masalah UMKM & Keuangan Harian",
+      "outroMode": "save",
+      "ctaKeyword": "SIMPEL",
+      "openingHook": "Foto Struk Jadi Tabel Rapi",
+      "judul": "Foto Struk Belanja Jadi Tabel Rapi Siap Tempel ke Excel atau Sheets",
+      "hook": "Capek ngetik satu-satu angka dari tumpukan struk belanja bulanan atau nota warung?",
+      "ringkasan": "Foto struknya dengan cahaya jelas (tutup nomor rekening kalau ada), unggah ke AI gratis, lalu minta diubah jadi tabel berisi tanggal, nama barang, jumlah, dan harga yang siap disalin ke Excel atau Google Sheets — plus minta tandai tulisan yang buram supaya tetap kita cek ulang manual.",
+      "ctaTeks": "Simpan dulu trik ini biar rekap nota akhir bulan jadi jauh lebih cepat."
+    }
+  ]
+}

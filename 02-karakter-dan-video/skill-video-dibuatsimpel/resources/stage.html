@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1.0" />
+<title>@dibuatsimpel26 — Three.js + GSAP 60fps Engine</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="/_skill/assets/fonts/nunito.css" />
+<script src="/_skill/assets/vendor/gsap.min.js"></script>
+<style>
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #0a1326;
+    font-family: 'Nunito', sans-serif;
+    position: relative;
+  }
+
+  #three-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    display: block;
+  }
+
+  #readability-veil {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 14, 28, 0.28) 0%,
+      rgba(8, 14, 28, 0.04) 34%,
+      rgba(8, 14, 28, 0.04) 76%,
+      rgba(8, 14, 28, 0.36) 100%
+    );
+  }
+
+  /* Header Brand Bar with Offline Logo & Avatar inside 9:16 Safe Zone */
+  .header-bar {
+    position: absolute;
+    top: 128px;
+    left: 72px;
+    right: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 12;
+  }
+
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 22px 8px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.68);
+    border: 1.5px solid rgba(45, 212, 191, 0.42);
+    backdrop-filter: blur(10px);
+    color: #f8fafc;
+    font-size: 25px;
+    font-weight: 800;
+  }
+
+  .brand-logo-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .handle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 18px 6px 8px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.52);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    color: rgba(248, 250, 252, 0.9);
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .handle-avatar-img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #2dd4bf;
+  }
+
+  /* Top 2D B-Roll Card Stage — strictly above character head (never covers head!) */
+  #card-stage {
+    position: absolute;
+    top: 208px;
+    left: 72px;
+    right: 112px;
+    z-index: 16;
+    transform-origin: center top;
+  }
+
+  /* Card: Stat */
+  .card-stat {
+    background: rgba(13, 23, 44, 0.90);
+    border: 2px solid rgba(45, 212, 191, 0.48);
+    border-radius: 34px;
+    padding: 40px 40px;
+    text-align: center;
+    box-shadow: 0 28px 65px rgba(4, 9, 22, 0.56);
+    backdrop-filter: blur(14px);
+  }
+  .card-stat .tag {
+    display: inline-block;
+    background: rgba(45, 212, 191, 0.16);
+    color: #5eead4;
+    font-size: 23px;
+    font-weight: 800;
+    padding: 7px 20px;
+    border-radius: 999px;
+    letter-spacing: 0.9px;
+    margin-bottom: 16px;
+  }
+  .card-stat .value {
+    font-size: 124px;
+    font-weight: 900;
+    line-height: 1.02;
+    color: #2dd4bf;
+    text-shadow: 0 0 38px rgba(45, 212, 191, 0.45);
+    margin-bottom: 14px;
+  }
+  .card-stat .label {
+    font-size: 35px;
+    font-weight: 800;
+    color: #f8fafc;
+    line-height: 1.24;
+  }
+
+  /* Card: Steps */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 34px;
+    padding: 34px 36px;
+    box-shadow: 0 26px 60px rgba(4, 9, 22, 0.50), 0 0 0 2px rgba(45, 212, 191, 0.35);
+    color: #0f172a;
+  }
+  .card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(20, 184, 166, 0.14);
+    color: #0f766e;
+    font-size: 22px;
+    font-weight: 800;
+    padding: 7px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .card-title {
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.18;
+    color: #0f172a;
+    margin-bottom: 20px;
+  }
+  .card-title span { color: #0d9488; }
+  .step-list { display: flex; flex-direction: column; gap: 13px; }
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 15px 20px;
+    border-radius: 20px;
+    background: #f1f5f9;
+    font-size: 27px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+  .step-item.active {
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+    border-left: 8px solid #2dd4bf;
+  }
+  .step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #14b8a6;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .step-item:not(.active) .step-num { background: #cbd5e1; color: #334155; }
+
+  /* Card: Comparison (Before vs After 2D B-Roll) */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .comp-col {
+    border-radius: 22px;
+    padding: 20px;
+  }
+  .comp-col.bad { background: #fff1f2; border: 2px solid #fecdd3; }
+  .comp-col.good { background: #0f172a; border: 2px solid #2dd4bf; color: #ffffff; }
+  .comp-head { font-size: 25px; font-weight: 900; margin-bottom: 12px; }
+  .comp-col.bad .comp-head { color: #e11d48; }
+  .comp-col.good .comp-head { color: #2dd4bf; }
+  .comp-item { font-size: 22px; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
+
+  /* Browser / Computer Screen Frame */
+  .monitor-frame {
+    background: #0b1120;
+    border-radius: 28px;
+    border: 4px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 30px 70px rgba(3, 8, 20, 0.65), 0 0 0 3px rgba(45, 212, 191, 0.45);
+    position: relative;
+  }
+  .browser-topbar {
+    height: 50px;
+    background: #151e32;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 12px;
+  }
+  .win-dots { display: flex; gap: 8px; }
+  .win-dot { width: 13px; height: 13px; border-radius: 50%; }
+  .win-url {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    font-size: 19px;
+    font-weight: 700;
+    padding: 5px 15px;
+    border-radius: 999px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .gemini-body {
+    display: flex;
+    height: 430px;
+    background: #131824;
+    color: #e2e8f0;
+    position: relative;
+  }
+  .gemini-sidebar {
+    width: 240px;
+    background: #0e1420;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .gemini-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 900;
+    color: #f8fafc;
+    padding: 4px 10px 14px;
+  }
+  .gemini-spark {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #38bdf8, #2dd4bf);
+  }
+  .nav-group { display: flex; flex-direction: column; gap: 7px; }
+  .nav-item {
+    padding: 11px 13px;
+    border-radius: 14px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #94a3b8;
+    border: 2px solid transparent;
+  }
+  .nav-item.active { background: rgba(45, 212, 191, 0.16); color: #ffffff; }
+  .hl-target {
+    border: 3px solid #2dd4bf !important;
+    box-shadow: 0 0 24px rgba(45, 212, 191, 0.55) !important;
+  }
+  .gemini-main {
+    flex: 1;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .gemini-header { font-size: 27px; font-weight: 900; color: #ffffff; margin-bottom: 5px; }
+  .gemini-sub { font-size: 18px; font-weight: 600; color: #94a3b8; margin-bottom: 14px; }
+  .gemini-input-box {
+    background: #1b2436;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 16px 18px;
+    min-height: 132px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #f8fafc;
+  }
+  .typing-caret {
+    display: inline-block;
+    width: 3px;
+    height: 24px;
+    background: #2dd4bf;
+    vertical-align: middle;
+    margin-left: 3px;
+  }
+  .gemini-chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+  .gemini-chip {
+    background: rgba(45, 212, 191, 0.14);
+    border: 1.5px solid rgba(45, 212, 191, 0.4);
+    color: #5eead4;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .gemini-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+  .gemini-save-btn {
+    background: #14b8a6;
+    color: #05221f;
+    font-size: 20px;
+    font-weight: 900;
+    padding: 10px 26px;
+    border-radius: 999px;
+    border: 3px solid transparent;
+  }
+
+  .screenshot-viewport { position: relative; width: 100%; height: 430px; overflow: hidden; background: #0f172a; }
+  .screenshot-img { width: 100%; height: 100%; object-fit: cover; }
+  .screenshot-hl-box {
+    position: absolute;
+    border: 4px solid #2dd4bf;
+    border-radius: 14px;
+    background: rgba(45, 212, 191, 0.12);
+    box-shadow: 0 0 26px rgba(45, 212, 191, 0.65);
+    pointer-events: none;
+  }
+  .screen-callout {
+    margin-top: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.90);
+    border: 2px solid #2dd4bf;
+    color: #ffffff;
+    padding: 9px 22px;
+    border-radius: 16px;
+    font-size: 24px;
+    font-weight: 800;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  }
+  .fake-cursor {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    pointer-events: none;
+    z-index: 35;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+  }
+  .click-ripple {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 4px solid #2dd4bf;
+    pointer-events: none;
+    z-index: 34;
+  }
+
+  /* Card: CTA with Offline Avatar */
+  .card-cta {
+    background: rgba(15, 25, 48, 0.92);
+    border: 2px solid rgba(45, 212, 191, 0.55);
+    border-radius: 34px;
+    padding: 32px 36px;
+    text-align: center;
+    box-shadow: 0 28px 65px rgba(4, 9, 22, 0.58);
+  }
+  .cta-label { font-size: 27px; font-weight: 800; color: #cbd5e1; margin-bottom: 14px; }
+  .cta-input-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-radius: 999px;
+    padding: 12px 16px 12px 30px;
+    margin-bottom: 18px;
+  }
+  .cta-keyword { font-size: 44px; font-weight: 900; color: #0f172a; letter-spacing: 1px; }
+  .cta-send-btn { background: #14b8a6; color: #05221f; font-size: 25px; font-weight: 900; padding: 11px 26px; border-radius: 999px; }
+  .cta-dm-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(45, 212, 191, 0.35);
+    border-radius: 22px;
+    padding: 16px 20px;
+    text-align: left;
+  }
+  .cta-dm-avatar { width: 64px; height: 64px; border-radius: 50%; border: 2px solid #2dd4bf; flex-shrink: 0; }
+  .cta-dm-head { display: flex; justify-content: space-between; color: #5eead4; font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+  .cta-dm-title { color: #ffffff; font-size: 26px; font-weight: 900; margin-bottom: 2px; }
+  .cta-dm-body { color: #cbd5e1; font-size: 21px; font-weight: 600; }
+
+  /* Karaoke Subtitle Zone — ALWAYS BELOW CHARACTER, safely above TikTok/Reels 1600px caption zone & left of right icons! */
+  #subtitle-zone {
+    position: absolute;
+    top: 1485px;
+    left: 60px;
+    right: 124px;
+    text-align: center;
+    z-index: 28;
+  }
+  .subtitle-line {
+    display: inline-block;
+    max-width: 880px;
+    background: rgba(6, 12, 26, 0.86);
+    border: 1.5px solid rgba(45, 212, 191, 0.36);
+    backdrop-filter: blur(10px);
+    padding: 11px 26px;
+    border-radius: 22px;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.18;
+    color: #ffffff;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56);
+    letter-spacing: -0.2px;
+  }
+  .sub-word { display: inline-block; margin: 0 5px; color: #ffffff; }
+  .sub-word.spoken {
+    color: #2dd4bf;
+    transform: scale(1.06);
+    text-shadow: 0 0 24px rgba(45, 212, 191, 0.65);
+  }
+  .sub-word.kw { color: #5eead4; }
+
+  /* Subtle top retention progress bar (safely below top UI band) */
+  #progress-track {
+    position: absolute;
+    top: 108px;
+    left: 72px;
+    right: 72px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    z-index: 32;
+    opacity: 0;
+  }
+  #progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #14b8a6 0%, #2dd4bf 100%);
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.7);
+  }
+
+  /* Opening Diorama Instant Visual Hook Banner (stops scroll in 0.3s!) */
+  #opening-hook {
+    position: absolute;
+    top: 235px;
+    left: 72px;
+    right: 72px;
+    text-align: center;
+    z-index: 30;
+    pointer-events: none;
+    display: none;
+  }
+  .opening-hook-badge {
+    display: inline-block;
+    background: rgba(15, 23, 42, 0.86);
+    border: 1.5px solid rgba(45, 212, 191, 0.65);
+    color: #5eead4;
+    font-size: 24px;
+    font-weight: 800;
+    padding: 6px 20px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    letter-spacing: 0.4px;
+  }
+  .opening-hook-title {
+    display: inline-block;
+    max-width: 900px;
+    background: rgba(8, 15, 30, 0.80);
+    border: 1.5px solid rgba(45, 212, 191, 0.32);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1.12;
+    padding: 16px 32px;
+    border-radius: 26px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Non-spam Community & Save Outro Cards (85% organic FYP endings) */
+  .card-outro {
+    background: rgba(10, 19, 38, 0.92);
+    border: 2px solid rgba(45, 212, 191, 0.55);
+    border-radius: 34px;
+    padding: 34px 36px;
+    box-shadow: 0 24px 56px rgba(4, 10, 24, 0.55);
+    text-align: center;
+  }
+  .outro-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(20, 184, 166, 0.16);
+    border: 1.5px solid rgba(45, 212, 191, 0.52);
+    color: #5eead4;
+    font-size: 24px;
+    font-weight: 800;
+    padding: 8px 22px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .outro-title {
+    color: #ffffff;
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.18;
+    margin-bottom: 16px;
+  }
+  .outro-sub {
+    color: #cbd5e1;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.35;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    padding: 16px 22px;
+  }
+
+  /* Subtle cinematic lower fade behind subtitle so half-body character blends ultra-cleanly */
+  #lower-fade {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 490px;
+    background: linear-gradient(180deg, rgba(9, 16, 32, 0.0) 0%, rgba(9, 16, 32, 0.58) 54%, rgba(9, 16, 32, 0.92) 100%);
+    pointer-events: none;
+    z-index: 22;
+    opacity: 0;
+  }
+
+  /* Cover top contrast scrim so white headline pops even in front of bright studio posters */
+  #cover-scrim {
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 1020px;
+    background: linear-gradient(180deg, rgba(6, 12, 26, 0.86) 0%, rgba(6, 12, 26, 0.72) 52%, rgba(6, 12, 26, 0.24) 82%, rgba(6, 12, 26, 0.0) 100%);
+    pointer-events: none;
+    z-index: 16;
+    display: none;
+  }
+
+  /* Diagonal Tosca Wipe Overlay (GSAP-driven!) */
+  #wipe-overlay {
+    position: absolute;
+    inset: -220px;
+    background: linear-gradient(135deg, #0d9488 0%, #2dd4bf 50%, #0f172a 100%);
+    z-index: 50;
+    pointer-events: none;
+    display: none;
+  }
+
+  /* Cover Overlay (Strict 4:5 Safe inside Y: 285..1635) */
+  #cover-overlay {
+    position: absolute;
+    top: 325px;
+    left: 72px;
+    right: 72px;
+    text-align: center;
+    z-index: 20;
+    display: none;
+  }
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 2px solid #2dd4bf;
+    color: #2dd4bf;
+    padding: 8px 24px 8px 10px;
+    border-radius: 999px;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+  .cover-badge img { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #2dd4bf; }
+  .cover-headline {
+    font-size: 84px;
+    font-weight: 900;
+    line-height: 1.08;
+    color: #ffffff;
+    -webkit-text-stroke: 2.5px rgba(6, 12, 26, 0.72);
+    paint-order: stroke fill;
+    text-shadow: 0 8px 26px rgba(4, 10, 24, 0.92), 0 2px 6px rgba(4, 10, 24, 0.95);
+    margin-bottom: 20px;
+  }
+  .cover-headline .accent { color: #2dd4bf; }
+  .cover-sub {
+    display: inline-block;
+    background: rgba(10, 19, 38, 0.82);
+    border: 1.5px solid rgba(45, 212, 191, 0.46);
+    backdrop-filter: blur(10px);
+    color: #f1f5f9;
+    font-size: 31px;
+    font-weight: 800;
+    padding: 11px 28px;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(4, 10, 24, 0.50);
+  }
+
+  /* QA / Crop Safe Guides */
+  #crop-guide {
+    position: absolute;
+    left: 0; right: 0; top: 285px; height: 1350px;
+    border-top: 4px dashed rgba(45, 212, 191, 0.9);
+    border-bottom: 4px dashed rgba(45, 212, 191, 0.9);
+    pointer-events: none;
+    z-index: 60;
+    display: none;
+  }
+  #crop-guide .crop-label {
+    position: absolute; right: 24px; top: 10px;
+    background: rgba(20, 184, 166, 0.92); color: #06211e;
+    font-size: 22px; font-weight: 900; padding: 6px 14px; border-radius: 8px;
+  }
+
+  #qa-safe-guides {
+    position: absolute; inset: 0; pointer-events: none; z-index: 58; display: none;
+  }
+  .qa-band-top { position: absolute; left:0; right:0; top:0; height:120px; background:rgba(244,63,94,0.18); border-bottom:2px dashed #f43f5e; }
+  .qa-band-right { position: absolute; right:0; top:850px; width:112px; height:750px; background:rgba(244,63,94,0.18); border-left:2px dashed #f43f5e; }
+  .qa-band-bottom { position: absolute; left:0; right:0; bottom:0; height:320px; background:rgba(244,63,94,0.18); border-top:2px dashed #f43f5e; }
+</style>
+</head>
+<body>
+  <canvas id="three-canvas"></canvas>
+  <div id="readability-veil"></div>
+  <div id="cover-scrim"></div>
+  <div id="lower-fade"></div>
+
+  <div id="progress-track"><div id="progress-fill"></div></div>
+
+  <div class="header-bar" id="header-bar">
+    <div class="brand-pill">
+      <img class="brand-logo-img" src="/_skill/assets/brand/logo_aku.png" alt="logo" />
+      <span id="brand-name-el">dibuat simpel</span>
+    </div>
+    <div class="handle-pill">
+      <img class="handle-avatar-img" src="/_skill/assets/brand/avatar_aku.png" alt="avatar" />
+      <span id="handle-el">@dibuatsimpel26</span>
+    </div>
+  </div>
+
+  <div id="opening-hook">
+    <div class="opening-hook-badge" id="opening-hook-badge">@dibuatsimpel26</div><br/>
+    <div class="opening-hook-title" id="opening-hook-title"></div>
+  </div>
+
+  <div id="card-stage"></div>
+  <div id="subtitle-zone"></div>
+  <div id="wipe-overlay"></div>
+
+  <div id="cover-overlay">
+    <div class="cover-badge">
+      <img src="/_skill/assets/brand/avatar_aku.png" alt="avatar" />
+      <span id="cover-badge-el">@dibuatsimpel26</span>
+    </div>
+    <div class="cover-headline" id="cover-headline-el"></div>
+    <div class="cover-sub" id="cover-sub-el"></div>
+  </div>
+
+  <div id="crop-guide"><div class="crop-label">ZONA AMAN CROP 4:5 (1080×1350)</div></div>
+  <div id="qa-safe-guides">
+    <div class="qa-band-top"></div>
+    <div class="qa-band-right"></div>
+    <div class="qa-band-bottom"></div>
+  </div>
+
+  <script type="module">
+    import * as THREE from '/_skill/assets/vendor/three.module.js';
+
+    const W = 1080;
+    const H = 1920;
+
+    const canvas = document.getElementById('three-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(1);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#10203b');
+    scene.fog = new THREE.Fog('#10203b', 14, 28);
+
+    const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 60);
+
+    const mat = (color, roughness = 0.68, metalness = 0.04) =>
+      new THREE.MeshStandardMaterial({ color, roughness, metalness });
+
+    const emissiveMat = (color, intensity = 1.4) =>
+      new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: intensity, roughness: 0.3 });
+
+    function addBox(parent, w, h, d, material, x = 0, y = 0, z = 0, cast = true, receive = true) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+      m.position.set(x, y, z);
+      m.castShadow = cast;
+      m.receiveShadow = receive;
+      parent.add(m);
+      return m;
+    }
+
+    function addCyl(parent, rt, rb, h, material, x = 0, y = 0, z = 0, seg = 36, cast = true, receive = true) {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), material);
+      m.position.set(x, y, z);
+      m.castShadow = cast;
+      m.receiveShadow = receive;
+      parent.add(m);
+      return m;
+    }
+
+    // Soft radial bokeh sprite texture generator
+    function makeBokehTexture(hexColor, innerAlpha = 0.85, ringBoost = false) {
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 128;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 60);
+      g.addColorStop(0, hexColor);
+      g.addColorStop(ringBoost ? 0.68 : 0.45, hexColor);
+      if (ringBoost) g.addColorStop(0.84, hexColor);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = innerAlpha;
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(64, 64, 60, 0, Math.PI * 2);
+      ctx.fill();
+      return new THREE.CanvasTexture(c);
+    }
+
+    // Seeded pseudo-random for deterministic 60fps bokeh positions
+    function mulberry32(seed) {
+      return function() {
+        let t = (seed += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // =========================================================================
+    // 1. APPROVED STUDIO 3D v3 (No floor circle, left desk/PC 0.84, right eye-level shelf 0.84)
+    // =========================================================================
+    const studio = new THREE.Group();
+    scene.add(studio);
+
+    const wallNavy = mat('#132440', 0.86, 0.02);
+    const wallTrim = mat('#0e1c33', 0.82, 0.03);
+    const floorNavy = mat('#0d172a', 0.72, 0.06);
+    const furnWhite = mat('#f3f5f8', 0.42, 0.05);
+    const furnCream = mat('#ebeae4', 0.52, 0.03);
+    const metalSilver = mat('#94a3b8', 0.32, 0.65);
+    const toscaMat = mat('#1ec8b4', 0.48, 0.05);
+    const toscaGlow = emissiveMat('#2dd4bf', 1.45);
+    const warmWood = mat('#b0835c', 0.62, 0.04);
+
+    addBox(studio, 22, 16, 0.3, wallNavy, 0, 6.5, -2.55, false, true);
+    addBox(studio, 22, 0.24, 0.08, wallTrim, 0, 0.12, -2.38, false, true);
+    addBox(studio, 22, 0.3, 16, floorNavy, 0, -0.15, 2.5, false, true);
+
+    const deskArea = new THREE.Group();
+    deskArea.position.set(-1.58, 0, -1.40);
+    deskArea.rotation.y = 0.18;
+    deskArea.scale.setScalar(0.84);
+    studio.add(deskArea);
+
+    addBox(deskArea, 2.75, 0.10, 1.15, furnWhite, 0, 1.08, 0, true, true);
+    addCyl(deskArea, 0.04, 0.04, 1.06, metalSilver, -1.22, 0.53, -0.45);
+    addCyl(deskArea, 0.04, 0.04, 1.06, metalSilver, 1.22, 0.53, -0.45);
+    addCyl(deskArea, 0.04, 0.04, 1.06, metalSilver, -1.22, 0.53, 0.45);
+    addCyl(deskArea, 0.04, 0.04, 1.06, metalSilver, 1.22, 0.53, 0.45);
+    addBox(deskArea, 2.35, 0.03, 0.03, toscaGlow, 0, 1.04, -0.57, false, false);
+
+    const monitor = new THREE.Group();
+    monitor.position.set(0.08, 1.13, -0.18);
+    deskArea.add(monitor);
+    addBox(monitor, 0.56, 0.035, 0.36, furnWhite, 0, 0.018, 0);
+    addBox(monitor, 0.10, 0.38, 0.07, furnWhite, 0, 0.22, -0.05);
+    addBox(monitor, 1.98, 1.22, 0.08, furnWhite, 0, 0.94, 0.02);
+
+    const sCanvas = document.createElement('canvas');
+    sCanvas.width = 512; sCanvas.height = 316;
+    const sctx = sCanvas.getContext('2d');
+    const bgGrad = sctx.createLinearGradient(0, 0, 512, 316);
+    bgGrad.addColorStop(0, '#0f766e'); bgGrad.addColorStop(1, '#14b8a6');
+    sctx.fillStyle = bgGrad; sctx.fillRect(0, 0, 512, 316);
+    sctx.fillStyle = 'rgba(11, 20, 38, 0.22)'; sctx.fillRect(20, 20, 472, 276);
+    sctx.fillStyle = '#ffffff'; sctx.fillRect(232, 96, 48, 42);
+    sctx.fillStyle = '#0f172a'; sctx.fillRect(240, 110, 12, 10); sctx.fillRect(260, 110, 12, 10);
+    sctx.fillStyle = '#ffffff';
+    sctx.fillRect(238, 142, 36, 44); sctx.fillRect(224, 146, 10, 34); sctx.fillRect(278, 146, 10, 34);
+    sctx.fillRect(240, 190, 12, 26); sctx.fillRect(260, 190, 12, 26);
+    sctx.fillStyle = 'rgba(255,255,255,0.65)'; sctx.fillRect(216, 240, 80, 7);
+
+    const screenTex = new THREE.CanvasTexture(sCanvas);
+    const screenPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.82, 1.06),
+      new THREE.MeshStandardMaterial({ map: screenTex, emissiveMap: screenTex, emissive: '#ffffff', emissiveIntensity: 0.52, roughness: 0.22 })
+    );
+    screenPlane.position.set(0, 0.94, 0.065);
+    monitor.add(screenPlane);
+
+    const deskBook = new THREE.Group();
+    deskBook.position.set(-0.98, 1.13, 0.22); deskBook.rotation.y = 0.06;
+    deskArea.add(deskBook);
+    addBox(deskBook, 0.52, 0.05, 0.38, toscaMat, 0, 0.025, 0);
+    addBox(deskBook, 0.48, 0.055, 0.35, furnCream, 0.01, 0.075, 0);
+    addBox(deskArea, 0.78, 0.03, 0.24, furnCream, 0.05, 1.145, 0.26);
+
+    const mug = new THREE.Group();
+    mug.position.set(0.92, 1.13, 0.24);
+    deskArea.add(mug);
+    addCyl(mug, 0.095, 0.088, 0.21, furnCream, 0, 0.105, 0, 24);
+    addCyl(mug, 0.078, 0.078, 0.02, mat('#3f2618', 0.4), 0, 0.205, 0, 20);
+
+    const chair = new THREE.Group();
+    chair.position.set(-0.48, 0, 0.72); chair.rotation.y = 0.32;
+    deskArea.add(chair);
+    addCyl(chair, 0.40, 0.42, 0.055, toscaMat, 0, 0.028, 0, 36);
+    addCyl(chair, 0.055, 0.055, 0.62, metalSilver, 0, 0.36, 0, 20);
+    addCyl(chair, 0.42, 0.40, 0.16, furnCream, 0, 0.72, 0, 36);
+    addBox(chair, 0.76, 0.56, 0.14, furnCream, 0, 1.08, 0.30);
+    addBox(chair, 0.10, 0.24, 0.06, metalSilver, 0, 0.78, 0.34);
+
+    const shelfArea = new THREE.Group();
+    shelfArea.position.set(1.56, 0.28, -1.52); shelfArea.rotation.y = -0.18; shelfArea.scale.setScalar(0.84);
+    studio.add(shelfArea);
+    addBox(shelfArea, 0.05, 1.55, 0.05, metalSilver, -0.78, 1.65, -0.22);
+    addBox(shelfArea, 0.05, 1.55, 0.05, metalSilver, 0.78, 1.65, -0.22);
+    addBox(shelfArea, 1.92, 0.08, 0.52, furnWhite, 0, 1.92, 0, true, true);
+    addBox(shelfArea, 1.68, 0.025, 0.03, toscaGlow, 0, 1.87, -0.22, false, false);
+
+    const topBooks = [
+      { w: 0.15, h: 0.58, col: '#1c355e' }, { w: 0.13, h: 0.52, col: '#f3f5f8' },
+      { w: 0.16, h: 0.62, col: '#14b8a6' }, { w: 0.13, h: 0.50, col: '#e2d7c5' },
+      { w: 0.15, h: 0.56, col: '#264473' }, { w: 0.12, h: 0.48, col: '#2dd4bf' }
+    ];
+    let bx = -0.74;
+    topBooks.forEach((b) => {
+      addBox(shelfArea, b.w, b.h, 0.38, mat(b.col, 0.64), bx, 1.96 + b.h / 2, 0.02);
+      bx += b.w + 0.028;
+    });
+    const lean1 = addBox(shelfArea, 0.13, 0.54, 0.36, mat('#f8fafc', 0.58), bx + 0.11, 2.21, 0.02);
+    lean1.rotation.z = 0.26;
+
+    const miniPlant = new THREE.Group();
+    miniPlant.position.set(0.68, 1.96, 0.04);
+    shelfArea.add(miniPlant);
+    addCyl(miniPlant, 0.15, 0.12, 0.24, furnCream, 0, 0.12, 0, 24);
+    const leafA = mat('#1eb39e', 0.58), leafB = mat('#2dd4bf', 0.58);
+    [
+      [0, 0.34, 0, 0.08, 0.24, 0.08, 0, 0, 0, leafA],
+      [-0.11, 0.38, 0.03, 0.18, 0.07, 0.12, 0.1, 0.2, 0.42, leafB],
+      [0.12, 0.40, -0.02, 0.18, 0.07, 0.12, -0.1, -0.1, -0.4, leafA],
+      [0.02, 0.46, 0.08, 0.15, 0.07, 0.14, 0.42, 0, 0.1, leafB]
+    ].forEach(([x, y, z, w, h, d, rx, ry, rz, m]) => {
+      const lm = addBox(miniPlant, w, h, d, m, x, y, z); lm.rotation.set(rx, ry, rz);
+    });
+
+    addBox(shelfArea, 1.92, 0.08, 0.52, furnWhite, 0, 1.18, 0, true, true);
+    addBox(shelfArea, 0.62, 0.10, 0.40, mat('#1e3a5f', 0.65), -0.42, 1.27, 0.03);
+    const sb2 = addBox(shelfArea, 0.56, 0.09, 0.38, furnCream, -0.40, 1.365, 0.03); sb2.rotation.y = 0.06;
+    const sb3 = addBox(shelfArea, 0.50, 0.08, 0.35, toscaMat, -0.42, 1.45, 0.02); sb3.rotation.y = -0.05;
+    const shelfLamp = new THREE.Group();
+    shelfLamp.position.set(0.42, 1.22, 0.04);
+    shelfArea.add(shelfLamp);
+    addBox(shelfLamp, 0.26, 0.06, 0.26, warmWood, 0, 0.03, 0);
+    addBox(shelfLamp, 0.22, 0.28, 0.22, emissiveMat('#fff1d6', 1.5), 0, 0.20, 0, false, false);
+
+    // =========================================================================
+    // 2. FIVE (5) MODERN ARCHITECTURAL 3D BACKGROUNDS (NO WHITE BUBBLES!)
+    // =========================================================================
+    const BOKEH_THEMES = {
+      bokeh_navy_tosca: { bg: '#091426', style: 'light_beams', accent: '#2dd4bf' },
+      bokeh_warm_studio: { bg: '#0e172a', style: 'warm_slats', accent: '#f5b971' },
+      bokeh_cyber_grid: { bg: '#071122', style: 'tech_grid', accent: '#2dd4bf' },
+      bokeh_emerald_mist: { bg: '#081822', style: 'glass_monoliths', accent: '#14b8a6' },
+      bokeh_sunset_navy: { bg: '#10152b', style: 'editorial_pillars', accent: '#fb7185' }
+    };
+
+    const bokehGroups = {};
+    Object.entries(BOKEH_THEMES).forEach(([key, cfg], idx) => {
+      const grp = new THREE.Group();
+      grp.visible = false;
+      const rand = mulberry32(2600 + idx * 137);
+      const items = [];
+
+      // Subtle architectural backdrop wall for clean studio depth
+      const backWall = new THREE.Mesh(
+        new THREE.PlaneGeometry(24, 18),
+        new THREE.MeshStandardMaterial({ color: cfg.bg, roughness: 0.92, metalness: 0.04 })
+      );
+      backWall.position.set(0, 5.5, -5.8);
+      backWall.receiveShadow = true;
+      grp.add(backWall);
+
+      if (cfg.style === 'light_beams') {
+        // Modern diagonal architectural translucent light beams + thin tosca horizon accent
+        const beamMat = new THREE.MeshBasicMaterial({ color: '#2dd4bf', transparent: true, opacity: 0.075, side: THREE.DoubleSide, depthWrite: false });
+        const beamMat2 = new THREE.MeshBasicMaterial({ color: '#38bdf8', transparent: true, opacity: 0.055, side: THREE.DoubleSide, depthWrite: false });
+        for (let i = 0; i < 6; i++) {
+          const bw = 0.65 + (i % 3) * 0.45;
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(bw, 14), i % 2 === 0 ? beamMat : beamMat2);
+          const x0 = -3.8 + i * 1.55;
+          m.position.set(x0, 4.2, -3.4 - (i % 3) * 0.7);
+          m.rotation.z = -0.32;
+          grp.add(m);
+          items.push({ obj: m, x0, y0: 4.2, z0: m.position.z, spd: 0.35 + i * 0.08, amp: 0.14, ph: i * 1.1 });
+        }
+        // Thin crisp glowing horizon bar & architectural frame lines
+        addBox(grp, 14, 0.028, 0.04, emissiveMat('#2dd4bf', 1.5), 0, 1.85, -3.8, false, false);
+        addBox(grp, 14, 0.015, 0.04, emissiveMat('#38bdf8', 0.8), 0, 4.65, -4.4, false, false);
+      } else if (cfg.style === 'warm_slats') {
+        // Sleek executive vertical matte-navy architectural slats + warm indirect golden rim bars!
+        const slatMat = mat('#15223b', 0.72, 0.08);
+        for (let i = 0; i < 16; i++) {
+          const x0 = -5.2 + i * 0.70;
+          addBox(grp, 0.24, 12, 0.32, slatMat, x0, 4.5, -3.9, false, true);
+        }
+        // Soft warm amber vertical recessed light strips (modern luxury studio look)
+        addBox(grp, 0.045, 9.5, 0.04, emissiveMat('#ffd28e', 1.6), -2.4, 4.2, -3.68, false, false);
+        addBox(grp, 0.045, 9.5, 0.04, emissiveMat('#2dd4bf', 1.3), 2.5, 4.2, -3.68, false, false);
+        const warmWash = new THREE.PointLight('#ffd28e', 7.0, 11, 1.6);
+        warmWash.position.set(-2.2, 3.8, -2.5);
+        grp.add(warmWash);
+      } else if (cfg.style === 'tech_grid') {
+        // Crisp minimalist perspective grid + subtle glowing horizon + pinpoint micro-nodes (tiny, sleek!)
+        const grid = new THREE.GridHelper(26, 32, '#2dd4bf', '#16304e');
+        grid.position.set(0, -0.02, -3.2);
+        grid.material.transparent = true;
+        grid.material.opacity = 0.42;
+        grp.add(grid);
+        addBox(grp, 16, 0.035, 0.05, emissiveMat('#2dd4bf', 1.7), 0, 0.08, -5.2, false, false);
+        const nodeMat = emissiveMat('#5eead4', 1.6);
+        for (let i = 0; i < 22; i++) {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.06), nodeMat);
+          const x0 = (rand() - 0.5) * 8.5, y0 = 0.6 + rand() * 6.5, z0 = -2.6 - rand() * 3.0;
+          m.position.set(x0, y0, z0);
+          grp.add(m);
+          items.push({ obj: m, x0, y0, z0, spd: 0.45 + rand() * 0.6, amp: 0.14, ph: rand() * 6.28, spin: true });
+        }
+      } else if (cfg.style === 'glass_monoliths') {
+        // Sleek dark-teal frosted glass architectural slabs with fine glowing tosca edges!
+        const slabMat = new THREE.MeshStandardMaterial({ color: '#0f2738', roughness: 0.22, metalness: 0.35, transparent: true, opacity: 0.72 });
+        const edgeMat = new THREE.LineBasicMaterial({ color: '#2dd4bf', transparent: true, opacity: 0.48 });
+        for (let i = 0; i < 9; i++) {
+          const w = 0.55 + rand() * 0.65, h = 1.6 + rand() * 2.2, d = 0.18;
+          const geo = new THREE.BoxGeometry(w, h, d);
+          const slab = new THREE.Mesh(geo, slabMat);
+          const wire = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat);
+          slab.add(wire);
+          const x0 = -3.8 + i * 0.98 + (rand() - 0.5) * 0.3;
+          const y0 = 1.6 + rand() * 4.2;
+          const z0 = -2.8 - rand() * 2.6;
+          slab.position.set(x0, y0, z0);
+          slab.rotation.y = (rand() - 0.5) * 0.55;
+          grp.add(slab);
+          items.push({ obj: slab, x0, y0, z0, spd: 0.3 + rand() * 0.35, amp: 0.16, ph: rand() * 6.28, slowSpinY: true });
+        }
+      } else if (cfg.style === 'editorial_pillars') {
+        // Clean modern matte navy pillars with warm coral & tosca indirect rim accents
+        const pillarMat = mat('#151e38', 0.68, 0.12);
+        const xs = [-3.6, -2.1, -0.7, 0.8, 2.2, 3.6];
+        xs.forEach((px, pi) => {
+          addBox(grp, 0.62, 11, 0.62, pillarMat, px, 4.4, -3.5 - (pi % 2) * 0.9, false, true);
+          const stripCol = pi % 2 === 0 ? '#2dd4bf' : '#fb7185';
+          addBox(grp, 0.035, 9.0, 0.035, emissiveMat(stripCol, 1.35), px + 0.32, 4.2, -3.18 - (pi % 2) * 0.9, false, false);
+        });
+        const coralLight = new THREE.PointLight('#fb7185', 5.0, 10, 1.7);
+        coralLight.position.set(2.4, 3.5, -2.2);
+        grp.add(coralLight);
+      }
+
+      // Clean matte studio floor receiver
+      const floorFade = new THREE.Mesh(
+        new THREE.PlaneGeometry(20, 14),
+        new THREE.MeshStandardMaterial({ color: cfg.bg, roughness: 0.86, metalness: 0.05 })
+      );
+      floorFade.rotation.x = -Math.PI / 2;
+      floorFade.position.set(0, -0.01, 0.5);
+      floorFade.receiveShadow = true;
+      grp.add(floorFade);
+
+      grp.userData = { items, bg: cfg.bg };
+      scene.add(grp);
+      bokehGroups[key] = grp;
+    });
+
+    function animateBokeh(bgKey, t) {
+      Object.entries(bokehGroups).forEach(([k, grp]) => {
+        const active = (k === bgKey);
+        grp.visible = active;
+        if (!active) return;
+        for (const it of grp.userData.items) {
+          it.obj.position.y = it.y0 + Math.sin(t * it.spd + it.ph) * it.amp;
+          it.obj.position.x = it.x0 + Math.cos(t * it.spd * 0.6 + it.ph) * (it.amp * 0.4);
+          if (it.spin) {
+            it.obj.rotation.x = t * 0.45 * it.spd + it.ph;
+            it.obj.rotation.y = t * 0.55 * it.spd;
+          } else if (it.slowSpinY) {
+            it.obj.rotation.y = Math.sin(t * 0.35 + it.ph) * 0.35;
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 3. RIGGED 3D VOXEL CHARACTER @dibuatsimpel26 (6 Poses + Auto Blink + 60fps Lip-Sync)
+    // =========================================================================
+    function buildRiggedCharacter() {
+      const root = new THREE.Group();
+      const bodyWrap = new THREE.Group();
+      root.add(bodyWrap);
+
+      const skinMat = mat('#fae0c8', 0.64), blushMat = mat('#f59eb0', 0.72);
+      const hairMat = mat('#44291a', 0.74), hairDark = mat('#341e12', 0.78);
+      const glassFrame = mat('#111622', 0.30, 0.2), glassLensMat = mat('#151c2b', 0.14, 0.35);
+      const eyeWhite = emissiveMat('#ffffff', 1.5);
+      const toscaJacket = mat('#22cbb7', 0.58), toscaDark = mat('#149e8f', 0.64);
+      const shirtWhite = mat('#ffffff', 0.70), navyCloth = mat('#172544', 0.74), navyDark = mat('#0e172c', 0.80);
+      const shoeWhite = mat('#f8fafc', 0.60);
+
+      addBox(bodyWrap, 0.78, 0.24, 0.52, navyCloth, 0, 0.94, 0);
+      const leftLeg = new THREE.Group(); leftLeg.position.set(-0.20, 0.84, 0);
+      addBox(leftLeg, 0.32, 0.64, 0.42, navyCloth, 0, -0.32, 0);
+      addBox(leftLeg, 0.34, 0.16, 0.48, shoeWhite, 0, -0.70, 0.04);
+      addBox(leftLeg, 0.35, 0.07, 0.50, navyDark, 0, -0.805, 0.04);
+      bodyWrap.add(leftLeg);
+
+      const rightLeg = new THREE.Group(); rightLeg.position.set(0.20, 0.84, 0);
+      addBox(rightLeg, 0.32, 0.64, 0.42, navyCloth, 0, -0.32, 0);
+      addBox(rightLeg, 0.34, 0.16, 0.48, shoeWhite, 0, -0.70, 0.04);
+      addBox(rightLeg, 0.35, 0.07, 0.50, navyDark, 0, -0.805, 0.04);
+      bodyWrap.add(rightLeg);
+
+      const torso = new THREE.Group(); torso.position.set(0, 1.06, 0); bodyWrap.add(torso);
+      addBox(torso, 0.76, 0.82, 0.48, shirtWhite, 0, 0.41, 0);
+      addBox(torso, 0.04, 0.72, 0.03, mat('#cbd5e1', 0.7), 0, 0.40, 0.245);
+      addBox(torso, 0.045, 0.045, 0.03, navyCloth, 0, 0.60, 0.255);
+      addBox(torso, 0.045, 0.045, 0.03, navyCloth, 0, 0.42, 0.255);
+      addBox(torso, 0.045, 0.045, 0.03, navyCloth, 0, 0.24, 0.255);
+      addBox(torso, 0.28, 0.84, 0.54, toscaJacket, -0.29, 0.42, 0);
+      addBox(torso, 0.28, 0.84, 0.54, toscaJacket, 0.29, 0.42, 0);
+      addBox(torso, 0.86, 0.84, 0.24, toscaJacket, 0, 0.42, -0.15);
+      addBox(torso, 0.10, 0.16, 0.56, toscaDark, -0.20, 0.78, 0.01);
+      addBox(torso, 0.10, 0.16, 0.56, toscaDark, 0.20, 0.78, 0.01);
+      addBox(torso, 0.29, 0.08, 0.55, toscaDark, -0.29, 0.04, 0);
+      addBox(torso, 0.29, 0.08, 0.55, toscaDark, 0.29, 0.04, 0);
+
+      const strap = addBox(torso, 0.09, 1.04, 0.58, navyCloth, 0.0, 0.41, 0.02); strap.rotation.z = 0.62;
+      const bagPivot = new THREE.Group(); bagPivot.position.set(0.32, 0.12, 0.28); torso.add(bagPivot);
+      addBox(bagPivot, 0.34, 0.30, 0.16, navyCloth, 0, -0.12, 0);
+      addBox(bagPivot, 0.35, 0.06, 0.17, toscaJacket, 0, -0.06, 0.01);
+      addBox(bagPivot, 0.08, 0.06, 0.04, mat('#cbd5e1', 0.4, 0.5), 0, -0.10, 0.09);
+
+      const rightArmPivot = new THREE.Group(); rightArmPivot.position.set(-0.56, 0.74, 0); torso.add(rightArmPivot);
+      addBox(rightArmPivot, 0.26, 0.62, 0.30, toscaJacket, 0, -0.26, 0);
+      addBox(rightArmPivot, 0.27, 0.08, 0.31, toscaDark, 0, -0.56, 0);
+      addBox(rightArmPivot, 0.22, 0.20, 0.24, skinMat, 0, -0.68, 0);
+
+      const leftArmPivot = new THREE.Group(); leftArmPivot.position.set(0.56, 0.74, 0); torso.add(leftArmPivot);
+      addBox(leftArmPivot, 0.26, 0.62, 0.30, toscaJacket, 0, -0.26, 0);
+      addBox(leftArmPivot, 0.27, 0.08, 0.31, toscaDark, 0, -0.56, 0);
+      addBox(leftArmPivot, 0.22, 0.20, 0.24, skinMat, 0, -0.68, 0);
+
+      const headPivot = new THREE.Group(); headPivot.position.set(0, 0.88, 0); torso.add(headPivot);
+      addBox(headPivot, 1.38, 1.12, 1.10, skinMat, 0, 0.58, 0);
+      addBox(headPivot, 1.44, 0.28, 1.18, hairMat, 0, 1.18, -0.02);
+      addBox(headPivot, 1.44, 0.88, 0.26, hairDark, 0, 0.76, -0.49);
+      addBox(headPivot, 0.16, 0.52, 1.12, hairDark, -0.68, 0.92, -0.02);
+      addBox(headPivot, 0.16, 0.44, 1.12, hairDark, 0.68, 0.96, -0.02);
+      addBox(headPivot, 0.46, 0.34, 0.18, hairMat, -0.46, 1.00, 0.52);
+      addBox(headPivot, 0.30, 0.24, 0.16, hairMat, -0.10, 1.06, 0.52);
+      addBox(headPivot, 0.36, 0.16, 0.14, hairMat, 0.30, 1.10, 0.52);
+      addBox(headPivot, 0.18, 0.08, 0.04, blushMat, -0.44, 0.33, 0.55);
+      addBox(headPivot, 0.18, 0.08, 0.04, blushMat, 0.44, 0.33, 0.55);
+
+      const glasses = new THREE.Group(); glasses.position.set(0, 0.54, 0.56); headPivot.add(glasses);
+      [-0.30, 0.30].forEach((gx) => {
+        addBox(glasses, 0.46, 0.34, 0.09, glassFrame, gx, 0, 0);
+        addBox(glasses, 0.36, 0.24, 0.04, glassLensMat, gx, 0, 0.04);
+      });
+      addBox(glasses, 0.18, 0.08, 0.08, glassFrame, 0, 0.04, 0);
+      addBox(glasses, 0.20, 0.06, 0.07, glassFrame, -0.61, 0.04, -0.02);
+      addBox(glasses, 0.20, 0.06, 0.07, glassFrame, 0.61, 0.04, -0.02);
+      addBox(glasses, 0.06, 0.07, 0.72, glassFrame, -0.70, 0.04, -0.36);
+      addBox(glasses, 0.06, 0.07, 0.72, glassFrame, 0.70, 0.04, -0.36);
+
+      const eyesHappy = new THREE.Group(), eyesNormal = new THREE.Group(), eyesSad = new THREE.Group(), eyesBlink = new THREE.Group();
+      glasses.add(eyesHappy, eyesNormal, eyesSad, eyesBlink);
+      [-0.30, 0.30].forEach((gx) => {
+        // Happy ^ ^ (upward chevron arrows!)
+        const l1 = addBox(eyesHappy, 0.13, 0.042, 0.03, eyeWhite, gx - 0.042, 0.01, 0.068, false, false); l1.rotation.z = 0.65;
+        const l2 = addBox(eyesHappy, 0.13, 0.042, 0.03, eyeWhite, gx + 0.042, 0.01, 0.068, false, false); l2.rotation.z = -0.65;
+        // Normal / Focused - -
+        addBox(eyesNormal, 0.17, 0.05, 0.03, eyeWhite, gx, 0.0, 0.068, false, false);
+        // Sad slanted lines / \ (gentle inner-up, outer-down sad slant — NOT sharp V!)
+        const sadLine = addBox(eyesSad, 0.18, 0.045, 0.03, eyeWhite, gx, 0.0, 0.068, false, false);
+        sadLine.rotation.z = gx < 0 ? 0.28 : -0.28;
+        // Blink dimmed
+        addBox(eyesBlink, 0.16, 0.024, 0.03, mat('#475569', 0.5), gx, -0.02, 0.068, false, false);
+      });
+
+      const mouthPivot = new THREE.Group(); mouthPivot.position.set(0, 0.25, 0.555); headPivot.add(mouthPivot);
+      const smileGroup = new THREE.Group();
+      addBox(smileGroup, 0.18, 0.045, 0.04, mat('#1f2937', 0.6), 0, -0.02, 0, false, false);
+      addBox(smileGroup, 0.045, 0.055, 0.04, mat('#1f2937', 0.6), -0.10, 0.01, 0, false, false);
+      addBox(smileGroup, 0.045, 0.055, 0.04, mat('#1f2937', 0.6), 0.10, 0.01, 0, false, false);
+      mouthPivot.add(smileGroup);
+
+      const sadMouthGroup = new THREE.Group();
+      addBox(sadMouthGroup, 0.18, 0.045, 0.04, mat('#1f2937', 0.6), 0, 0.01, 0, false, false);
+      addBox(sadMouthGroup, 0.045, 0.055, 0.04, mat('#1f2937', 0.6), -0.10, -0.02, 0, false, false);
+      addBox(sadMouthGroup, 0.045, 0.055, 0.04, mat('#1f2937', 0.6), 0.10, -0.02, 0, false, false);
+      sadMouthGroup.visible = false;
+      mouthPivot.add(sadMouthGroup);
+
+      const talkGroup = new THREE.Group();
+      addBox(talkGroup, 0.22, 0.20, 0.05, mat('#241418', 0.9), 0, -0.01, 0, false, false);
+      addBox(talkGroup, 0.14, 0.065, 0.03, mat('#e56b7b', 0.7), 0, -0.06, 0.018, false, false);
+      mouthPivot.add(talkGroup);
+
+      return { root, bodyWrap, torso, headPivot, rightArmPivot, leftArmPivot, leftLeg, rightLeg, bagPivot, eyesHappy, eyesNormal, eyesSad, eyesBlink, smileGroup, sadMouthGroup, talkGroup };
+    }
+
+    const rig = buildRiggedCharacter();
+    scene.add(rig.root);
+
+    // Lighting
+    scene.add(new THREE.HemisphereLight('#eaf3ff', '#16243e', 1.05));
+    const keyLight = new THREE.DirectionalLight('#fff8ee', 1.85);
+    keyLight.position.set(-3.2, 6.2, 6.5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 1; keyLight.shadow.camera.far = 22;
+    keyLight.shadow.camera.left = -6.5; keyLight.shadow.camera.right = 6.5;
+    keyLight.shadow.camera.top = 7; keyLight.shadow.camera.bottom = -2;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight('#dff6f3', 0.68);
+    fillLight.position.set(4.0, 3.0, 5.2);
+    scene.add(fillLight);
+
+    const shelfGlow = new THREE.PointLight('#ffdca8', 4.5, 5.5, 1.8);
+    shelfGlow.position.set(1.95, 1.65, -1.15);
+    studio.add(shelfGlow);
+
+    const deskToscaLight = new THREE.PointLight('#2dd4bf', 3.5, 6.0, 1.7);
+    deskToscaLight.position.set(-1.55, 1.65, -1.75);
+    studio.add(deskToscaLight);
+
+    // =========================================================================
+    // 3B. CORNER DIORAMA STUDIO ROOM (studio_corner / _window / _shelf + Isometric Opening!)
+    // =========================================================================
+    const cornerRoom = new THREE.Group();
+    cornerRoom.visible = false;
+    scene.add(cornerRoom);
+
+    const cornerPopItems = [];
+    function regCornerPop(group, start, dur = 0.34, fromY = -0.35) {
+      cornerPopItems.push({ group, start, dur, fromY, basePos: group.position.clone(), baseScale: group.scale.clone() });
+      return group;
+    }
+
+    function loadImgAsync(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function makeCornerWoodTex() {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 1024;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#18253a';
+      ctx.fillRect(0, 0, 1024, 1024);
+      const plankH = 64;
+      const pal = ['#1b2a42', '#17243a', '#1f304b', '#162236', '#213452'];
+      for (let row = 0; row < 16; row++) {
+        const y = row * plankH;
+        const offset = (row % 3) * 180 + (row % 2) * 90;
+        for (let col = -1; col < 4; col++) {
+          const x = col * 360 + offset - 200;
+          ctx.fillStyle = pal[(row * 5 + col + 10) % pal.length];
+          ctx.fillRect(x, y, 356, plankH - 3);
+          ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+          ctx.lineWidth = 1.5;
+          for (let g = 0; g < 6; g++) {
+            const gy = y + 8 + g * 9;
+            ctx.beginPath();
+            ctx.moveTo(x + 4, gy);
+            ctx.bezierCurveTo(x + 120, gy + ((row + g) % 2 ? 2 : -2), x + 240, gy - 1, x + 350, gy);
+            ctx.stroke();
+          }
+        }
+        ctx.fillStyle = '#0d1524';
+        ctx.fillRect(0, y + plankH - 3, 1024, 3);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(2.2, 2.2);
+      return tex;
+    }
+
+    function makeCornerMainScreenTex(logoImg) {
+      const c = document.createElement('canvas'); c.width = 768; c.height = 460;
+      const ctx = c.getContext('2d');
+      const bg = ctx.createLinearGradient(0, 0, 768, 460);
+      bg.addColorStop(0, '#0a162b'); bg.addColorStop(0.55, '#102645'); bg.addColorStop(1, '#0b3a44');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 768, 460);
+      ctx.strokeStyle = 'rgba(45, 212, 191, 0.08)'; ctx.lineWidth = 1.5;
+      for (let x = 0; x < 768; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 460); ctx.stroke(); }
+      for (let y = 0; y < 460; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(768, y); ctx.stroke(); }
+      const aura = ctx.createRadialGradient(384, 195, 16, 384, 195, 210);
+      aura.addColorStop(0, 'rgba(45, 212, 191, 0.36)'); aura.addColorStop(1, 'rgba(10, 22, 43, 0)');
+      ctx.fillStyle = aura; ctx.fillRect(0, 0, 768, 460);
+      ctx.drawImage(logoImg, 384 - 96, 82, 192, 192);
+      ctx.fillStyle = '#f8fafc'; ctx.font = '900 44px Nunito, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('dibuat simpel', 384, 336);
+      ctx.fillStyle = '#5eead4'; ctx.font = '700 22px Nunito, sans-serif';
+      ctx.fillText('@dibuatsimpel26', 384, 372);
+      ctx.fillStyle = 'rgba(255,255,255,0.10)'; ctx.beginPath(); ctx.roundRect(244, 412, 280, 26, 13); ctx.fill();
+      for (let i = 0; i < 6; i++) {
+        ctx.fillStyle = i === 2 ? '#2dd4bf' : 'rgba(255,255,255,0.45)';
+        ctx.beginPath(); ctx.arc(284 + i * 40, 425, 7, 0, Math.PI * 2); ctx.fill();
+      }
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+    }
+
+    function makeCornerVertScreenTex(logoImg) {
+      const c = document.createElement('canvas'); c.width = 420; c.height = 720;
+      const ctx = c.getContext('2d');
+      const bg = ctx.createLinearGradient(0, 0, 420, 720);
+      bg.addColorStop(0, '#0a1a33'); bg.addColorStop(0.5, '#0f2d47'); bg.addColorStop(1, '#0c4a4c');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 420, 720);
+      ctx.fillStyle = 'rgba(45, 212, 191, 0.14)';
+      ctx.beginPath(); ctx.moveTo(0, 460); ctx.lineTo(420, 340); ctx.lineTo(420, 450); ctx.lineTo(0, 570); ctx.closePath(); ctx.fill();
+      const aura = ctx.createRadialGradient(210, 320, 14, 210, 320, 175);
+      aura.addColorStop(0, 'rgba(45, 212, 191, 0.35)'); aura.addColorStop(1, 'rgba(10, 22, 43, 0)');
+      ctx.fillStyle = aura; ctx.fillRect(0, 0, 420, 720);
+      ctx.drawImage(logoImg, 210 - 105, 195, 210, 210);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 34px Nunito, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('dibuat', 210, 468);
+      ctx.fillStyle = '#2dd4bf'; ctx.fillText('simpel', 210, 508);
+      ctx.fillStyle = 'rgba(248, 250, 252, 0.65)'; ctx.font = '700 20px Nunito, sans-serif';
+      ctx.fillText('@dibuatsimpel26', 210, 560);
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+    }
+
+    function makeCornerLaptopScreenTex(logoImg) {
+      const c = document.createElement('canvas'); c.width = 640; c.height = 400;
+      const ctx = c.getContext('2d');
+      const bg = ctx.createLinearGradient(0, 0, 640, 400);
+      bg.addColorStop(0, '#0b1930'); bg.addColorStop(1, '#0e3645');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 640, 400);
+      const aura = ctx.createRadialGradient(320, 185, 10, 320, 185, 160);
+      aura.addColorStop(0, 'rgba(45, 212, 191, 0.38)'); aura.addColorStop(1, 'rgba(11, 25, 48, 0)');
+      ctx.fillStyle = aura; ctx.fillRect(0, 0, 640, 400);
+      ctx.drawImage(logoImg, 320 - 87.5, 78, 175, 175);
+      ctx.fillStyle = '#f8fafc'; ctx.font = '900 36px Nunito, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('dibuat simpel', 320, 308);
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+    }
+
+    function makeCornerPoster1() {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 720;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f4f6f8'; ctx.fillRect(0, 0, 512, 720);
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.08)'; ctx.lineWidth = 2; ctx.strokeRect(32, 32, 448, 656);
+      ctx.fillStyle = '#64748b'; ctx.font = '800 18px Nunito, sans-serif';
+      ctx.fillText('EDITION 01', 54, 78); ctx.textAlign = 'right'; ctx.fillText('CLARITY', 458, 78); ctx.textAlign = 'left';
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(92, 148, 328, 78); ctx.fillRect(92, 226, 92, 110); ctx.fillRect(92, 316, 328, 78);
+      ctx.fillRect(328, 394, 92, 110); ctx.fillRect(92, 484, 328, 78);
+      ctx.fillStyle = '#14b8a6'; ctx.fillRect(232, 240, 188, 54); ctx.fillRect(92, 412, 188, 54);
+      ctx.fillStyle = '#0f172a'; ctx.font = '900 32px Nunito, sans-serif'; ctx.fillText('SIMPEL', 54, 634);
+      ctx.fillStyle = '#0d9488'; ctx.font = '800 18px Nunito, sans-serif'; ctx.fillText('LESS NOISE • MORE FOCUS', 54, 662);
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(446, 646, 10, 0, Math.PI * 2); ctx.fill();
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+    }
+
+    function makeCornerPoster2() {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 720;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f4f6f8'; ctx.fillRect(0, 0, 512, 720);
+      ctx.fillStyle = '#0f172a'; ctx.font = '900 18px Nunito, sans-serif'; ctx.fillText('SYSTEMS', 48, 70);
+      ctx.fillStyle = '#64748b'; ctx.font = '700 14px Nunito, sans-serif'; ctx.fillText('RHYTHM & STRUCTURE', 48, 90);
+      const gx = 56, gy = 122, cell = 200;
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(gx, gy, 100, 100); ctx.fillRect(gx + 100, gy + 100, 100, 100);
+      ctx.fillRect(gx + 200, gy + 200, 100, 100); ctx.fillRect(gx, gy + 400, 100, 100);
+      ctx.fillStyle = '#14b8a6'; ctx.fillRect(gx + 300, gy + 300, 100, 100);
+      const centers = [
+        [gx + 100, gy + 100, '#0f172a', false], [gx + 300, gy + 100, '#14b8a6', true],
+        [gx + 100, gy + 300, '#0d9488', true], [gx + 300, gy + 300, '#0f172a', false],
+        [gx + 100, gy + 500, '#0f172a', false], [gx + 300, gy + 500, '#14b8a6', true]
+      ];
+      centers.forEach(([cx, cy, col, filled]) => {
+        for (let r = 92; r >= 12; r -= 10) {
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.strokeStyle = col; ctx.lineWidth = r % 20 === 12 ? 4.5 : 2.5; ctx.stroke();
+        }
+        if (filled) { ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI * 2); ctx.fill(); }
+      });
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+    }
+
+    function makeCornerPoster3() {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 720;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f4f6f8'; ctx.fillRect(0, 0, 512, 720);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(62, 110, 112, 370); ctx.fillRect(200, 210, 112, 270);
+      ctx.fillStyle = '#14b8a6'; ctx.fillRect(338, 110, 112, 370);
+      ctx.fillStyle = '#f4f6f8'; ctx.beginPath(); ctx.arc(256, 260, 88, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(256, 260, 44, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(62, 520, 388, 6);
+      ctx.font = '900 38px Nunito, sans-serif'; ctx.fillText('mulai simpel.', 62, 588);
+      ctx.fillStyle = '#0d9488'; ctx.font = '800 20px Nunito, sans-serif'; ctx.fillText('BUILD • LEARN • REPEAT', 62, 624);
+      ctx.fillStyle = '#64748b'; ctx.font = '700 17px Nunito, sans-serif'; ctx.fillText('STUDIO EDITION // 2026', 62, 658);
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+    }
+
+    const crWallMain = mat('#132440', 0.85, 0.03), crWallSide = mat('#10203a', 0.86, 0.03);
+    const crWallCap = mat('#0b162a', 0.78, 0.05), crBaseboard = mat('#dce5f0', 0.55, 0.04);
+    const crSlabNavy = mat('#0c172b', 0.74, 0.08), crLightGrey = mat('#e2e8f0', 0.55, 0.04);
+    const crBlack = mat('#0e1525', 0.42, 0.35), crTosca = mat('#14b8a6', 0.48, 0.06);
+    const crToscaBright = mat('#2dd4bf', 0.44, 0.05), crNavyFab = mat('#172544', 0.85, 0.02);
+    const crLeafDark = mat('#13796a', 0.62, 0.02), crLeafMid = mat('#1ca58f', 0.58, 0.02), crLeafBright = mat('#2dd4bf', 0.55, 0.02);
+
+    const crLedTosca = new THREE.MeshStandardMaterial({ color: '#2dd4bf', emissive: '#2dd4bf', emissiveIntensity: 1.8, roughness: 0.2 });
+    const crLightbarGlow = new THREE.MeshStandardMaterial({ color: '#f8fafc', emissive: '#e0f7fa', emissiveIntensity: 1.6, roughness: 0.2 });
+    const crBlindsGlow = new THREE.MeshStandardMaterial({ color: '#ffe5b4', emissive: '#ffcf86', emissiveIntensity: 1.35, roughness: 0.35 });
+    const crShelfLampGlow = new THREE.MeshStandardMaterial({ color: '#fff1d6', emissive: '#ffd9a0', emissiveIntensity: 1.6, roughness: 0.25 });
+    const crMainScreenMat = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 0.78, roughness: 0.18 });
+    const crVertScreenMat = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 0.78, roughness: 0.18 });
+    const crLaptopScreenMat = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 0.72, roughness: 0.18 });
+
+    // Cutaway Shell (7.2x7.2 floor, 5.75 tall walls)
+    const crShell = new THREE.Group(); cornerRoom.add(crShell); regCornerPop(crShell, 0.0, 0.36, -0.55);
+    const crFloorMat = new THREE.MeshStandardMaterial({ map: makeCornerWoodTex(), roughness: 0.62, metalness: 0.08 });
+    const crFloor = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.24, 7.2), [crSlabNavy, crSlabNavy, crFloorMat, crSlabNavy, crSlabNavy, crSlabNavy]);
+    crFloor.position.set(0, -0.12, 0); crFloor.receiveShadow = true; crFloor.castShadow = true; crShell.add(crFloor);
+    addBox(crShell, 7.42, 0.22, 7.42, crSlabNavy, 0, -0.35, 0, true, true);
+    addBox(crShell, 7.46, 0.035, 7.46, crLedTosca, 0, -0.23, 0, false, false);
+    addBox(crShell, 7.2, 5.75, 0.30, crWallMain, 0, 2.875, -3.45, true, true);
+    addBox(crShell, 7.24, 0.08, 0.34, crWallCap, 0, 5.78, -3.45, false, true);
+    addBox(crShell, 6.95, 0.20, 0.05, crBaseboard, 0.12, 0.10, -3.28, false, true);
+    addBox(crShell, 0.30, 5.75, 7.2, crWallSide, -3.45, 2.875, 0, true, true);
+    addBox(crShell, 0.34, 0.08, 7.24, crWallCap, -3.45, 5.78, 0, false, true);
+    addBox(crShell, 0.05, 0.20, 6.95, crBaseboard, -3.28, 0.10, 0.12, false, true);
+
+    // Sunlit Venetian Window Blinds (Left Wall)
+    const crWindow = new THREE.Group(); crWindow.position.set(-3.29, 2.72, -0.82); cornerRoom.add(crWindow); regCornerPop(crWindow, 0.16, 0.34, -0.25);
+    addBox(crWindow, 0.06, 2.75, 2.65, crBlindsGlow, -0.02, 0, 0, false, false);
+    addBox(crWindow, 0.14, 0.12, 2.86, furnWhite, 0.03, 1.41, 0); addBox(crWindow, 0.14, 0.12, 2.86, furnWhite, 0.03, -1.41, 0);
+    addBox(crWindow, 0.14, 2.86, 0.12, furnWhite, 0.03, 0, -1.39); addBox(crWindow, 0.14, 2.86, 0.12, furnWhite, 0.03, 0, 1.39);
+    const crSlatMat = mat('#f5ebd9', 0.48, 0.04);
+    for (let i = 0; i < 22; i++) {
+      const slat = addBox(crWindow, 0.09, 0.024, 2.62, crSlatMat, 0.07, -1.24 + i * 0.118, 0);
+      slat.rotation.z = 0.24;
+    }
+    addBox(crWindow, 0.015, 2.65, 0.015, mat('#cbd5e1', 0.6), 0.10, 0, -0.82, false, false);
+    addBox(crWindow, 0.015, 2.65, 0.015, mat('#cbd5e1', 0.6), 0.10, 0, 0.82, false, false);
+
+    // Keyboard Display Cabinet under Window
+    const crKbCab = new THREE.Group(); crKbCab.position.set(-2.90, 0, 0.85); cornerRoom.add(crKbCab); regCornerPop(crKbCab, 0.28, 0.34, -0.35);
+    addBox(crKbCab, 0.72, 1.05, 1.48, furnWhite, 0, 0.525, 0);
+    addBox(crKbCab, 0.62, 0.38, 1.28, mat('#0f1a30', 0.8), 0.07, 0.28, 0, false, true);
+    addBox(crKbCab, 0.62, 0.38, 1.28, mat('#0f1a30', 0.8), 0.07, 0.75, 0, false, true);
+    addCyl(crKbCab, 0.09, 0.07, 0.15, crLightGrey, 0.12, 0.18, 0.32, 18);
+    addBox(crKbCab, 0.18, 0.16, 0.18, crLeafMid, 0.12, 0.32, 0.32);
+    [{ z: -0.26, col: '#f8fafc', keyCol: '#cbd5e1', acc: '#14b8a6' }, { z: 0.30, col: '#1e293b', keyCol: '#334155', acc: '#2dd4bf' }].forEach((kb) => {
+      const k = new THREE.Group(); k.position.set(0.02, 1.18, kb.z); k.rotation.set(0, 0.08, -0.58);
+      addBox(k, 0.26, 0.045, 0.52, mat(kb.col, 0.45), 0, 0, 0);
+      addBox(k, 0.20, 0.03, 0.44, mat(kb.keyCol, 0.55), 0, 0.03, 0);
+      addBox(k, 0.05, 0.032, 0.08, mat(kb.acc, 0.4), -0.06, 0.032, -0.17);
+      crKbCab.add(k);
+    });
+
+    // Corner Standing Desk + Tech Setup
+    const crDesk = new THREE.Group(); crDesk.position.set(-1.38, 0, -2.55); cornerRoom.add(crDesk); regCornerPop(crDesk, 0.26, 0.36, -0.45);
+    addBox(crDesk, 3.55, 0.09, 1.32, furnWhite, 0, 1.18, 0);
+    addBox(crDesk, 0.26, 0.08, 0.10, crBlack, -1.52, 1.10, 0.62);
+    [-1.48, 1.48].forEach((lx) => {
+      addBox(crDesk, 0.14, 0.62, 0.16, crBlack, lx, 0.85, 0.05);
+      addBox(crDesk, 0.11, 0.56, 0.13, crBlack, lx, 0.30, 0.05);
+      addBox(crDesk, 0.16, 0.06, 1.06, crBlack, lx, 0.03, 0.05);
+      addBox(crDesk, 0.10, 0.06, 0.92, crBlack, lx, 1.11, 0.0);
+    });
+    addBox(crDesk, 2.90, 0.06, 0.08, crBlack, 0, 1.11, -0.06);
+    addBox(crDesk, 3.32, 0.04, 0.04, crLedTosca, 0, 1.14, -0.66, false, false);
+
+    const crTech = new THREE.Group(); crTech.position.set(-1.38, 1.225, -2.55); cornerRoom.add(crTech); regCornerPop(crTech, 0.56, 0.34, -0.25);
+    addBox(crTech, 1.92, 0.014, 0.72, crLightGrey, -0.18, 0.007, 0.16, false, true);
+    // Vertical Monitor
+    const crVertMon = new THREE.Group(); crVertMon.position.set(-1.12, 0, -0.24); crVertMon.rotation.y = 0.22; crTech.add(crVertMon);
+    addBox(crVertMon, 0.24, 0.025, 0.22, crBlack, 0, 0.012, -0.04); addBox(crVertMon, 0.06, 0.42, 0.06, crBlack, 0, 0.22, -0.08);
+    addBox(crVertMon, 0.64, 1.06, 0.055, crBlack, 0, 0.58, 0);
+    const crVertScr = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.99), crVertScreenMat); crVertScr.position.set(0, 0.58, 0.032); crVertMon.add(crVertScr);
+    // Main Landscape Monitor + Lightbar
+    const crMainMon = new THREE.Group(); crMainMon.position.set(-0.04, 0, -0.24); crTech.add(crMainMon);
+    addBox(crMainMon, 0.42, 0.028, 0.28, metalSilver, 0, 0.014, -0.04); addBox(crMainMon, 0.08, 0.34, 0.06, metalSilver, 0, 0.18, -0.08);
+    const crMainPivot = new THREE.Group(); crMainPivot.position.set(0, 0.50, -0.02); crMainPivot.rotation.x = -0.10; crMainMon.add(crMainPivot);
+    addBox(crMainPivot, 1.36, 0.80, 0.055, crBlack, 0, 0, 0);
+    const crMainScr = new THREE.Mesh(new THREE.PlaneGeometry(1.28, 0.72), crMainScreenMat); crMainScr.position.set(0, 0, 0.032); crMainPivot.add(crMainScr);
+    const crLb = addCyl(crMainPivot, 0.028, 0.028, 0.92, crBlack, 0, 0.43, 0.05, 20); crLb.rotation.z = Math.PI / 2;
+    addBox(crMainPivot, 0.84, 0.018, 0.024, crLightbarGlow, 0, 0.405, 0.065, false, false);
+    // Open Laptop on Stand
+    const crLap = new THREE.Group(); crLap.position.set(1.18, 0, -0.10); crLap.rotation.y = -0.24; crTech.add(crLap);
+    addBox(crLap, 0.52, 0.025, 0.42, crBlack, 0, 0.012, 0);
+    const crLapTilt = new THREE.Group(); crLapTilt.position.set(0, 0.12, 0.02); crLapTilt.rotation.x = 0.26; crLap.add(crLapTilt);
+    addBox(crLapTilt, 0.72, 0.032, 0.50, crBlack, 0, 0, 0); addBox(crLapTilt, 0.62, 0.01, 0.26, mat('#1e293b', 0.6), 0, 0.018, -0.05);
+    const crLapLid = new THREE.Group(); crLapLid.position.set(0, 0.015, -0.24); crLapLid.rotation.x = -0.40; crLapTilt.add(crLapLid);
+    addBox(crLapLid, 0.72, 0.48, 0.025, crBlack, 0, 0.24, 0);
+    const crLapScr = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.41), crLaptopScreenMat); crLapScr.position.set(0, 0.245, 0.016); crLapLid.add(crLapScr);
+    // Keyboard, Mouse & Swing-Arm Lamp
+    const crKbMain = new THREE.Group(); crKbMain.position.set(-0.34, 0.032, 0.26); crKbMain.rotation.x = 0.08; crTech.add(crKbMain);
+    addBox(crKbMain, 0.72, 0.045, 0.26, furnWhite, 0, 0, 0); addBox(crKbMain, 0.66, 0.024, 0.20, mat('#cbd5e1', 0.55), 0, 0.028, 0);
+    addBox(crKbMain, 0.07, 0.028, 0.05, crToscaBright, -0.28, 0.030, -0.06); addBox(crKbMain, 0.16, 0.028, 0.045, crTosca, 0.0, 0.030, 0.07);
+    addBox(crTech, 0.13, 0.045, 0.22, crBlack, 0.26, 0.032, 0.28);
+    const crArmLamp = new THREE.Group(); crArmLamp.position.set(1.62, 0, -0.45); crTech.add(crArmLamp);
+    addBox(crArmLamp, 0.10, 0.12, 0.10, crBlack, 0, 0.06, 0);
+    const crA1 = addBox(crArmLamp, 0.045, 1.38, 0.045, crBlack, 0, 0.72, 0); crA1.rotation.z = -0.08;
+    const crA2 = addBox(crArmLamp, 1.15, 0.045, 0.05, crBlack, -0.52, 1.42, 0.12); crA2.rotation.z = 0.06;
+    addBox(crArmLamp, 0.85, 0.022, 0.03, crLightbarGlow, -0.62, 1.38, 0.12, false, false);
+
+    // 3 Framed Minimalist @dibuatsimpel26 Posters (No pegboard, centered cleanly above desk!)
+    [{ x: -2.18, tex: makeCornerPoster1(), start: 0.74 }, { x: -0.94, tex: makeCornerPoster2(), start: 0.82 }, { x: 0.30, tex: makeCornerPoster3(), start: 0.90 }].forEach((ps) => {
+      const pg = new THREE.Group(); pg.position.set(ps.x, 3.16, -3.26); cornerRoom.add(pg); regCornerPop(pg, ps.start, 0.30, 0.25);
+      addBox(pg, 1.04, 1.46, 0.055, crBlack, 0, 0, 0);
+      const art = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 1.38), new THREE.MeshStandardMaterial({ map: ps.tex, roughness: 0.58, metalness: 0.02 }));
+      art.position.set(0, 0, 0.032); pg.add(art);
+    });
+
+    // Ergonomic Chair
+    const crChair = new THREE.Group(); crChair.position.set(-1.56, 0, -1.32); crChair.rotation.y = 0.42; cornerRoom.add(crChair); regCornerPop(crChair, 0.36, 0.34, -0.30);
+    addCyl(crChair, 0.38, 0.40, 0.055, crBlack, 0, 0.03, 0, 28); addCyl(crChair, 0.05, 0.05, 0.58, metalSilver, 0, 0.34, 0, 18);
+    addBox(crChair, 0.70, 0.12, 0.64, crNavyFab, 0, 0.66, 0); addBox(crChair, 0.68, 0.72, 0.11, crNavyFab, 0, 1.08, 0.28);
+    addBox(crChair, 0.60, 0.06, 0.12, crTosca, 0, 1.44, 0.28);
+    addBox(crChair, 0.07, 0.24, 0.40, crBlack, -0.37, 0.80, 0.04); addBox(crChair, 0.07, 0.24, 0.40, crBlack, 0.37, 0.80, 0.04);
+
+    // Tall Modern Bookshelf (Right Side)
+    const crShelf = new THREE.Group(); crShelf.position.set(2.58, 0, -2.86); cornerRoom.add(crShelf); regCornerPop(crShelf, 0.40, 0.36, -0.40);
+    addBox(crShelf, 1.48, 3.25, 0.06, mat('#152542', 0.72), 0, 1.625, -0.28);
+    addBox(crShelf, 0.09, 3.25, 0.62, furnWhite, -0.70, 1.625, 0); addBox(crShelf, 0.09, 3.25, 0.62, furnWhite, 0.70, 1.625, 0);
+    [0.08, 0.82, 1.56, 2.30, 3.20].forEach((sy) => addBox(crShelf, 1.48, 0.08, 0.62, furnWhite, 0, sy, 0));
+    const crShelfDec = new THREE.Group(); crShelf.add(crShelfDec); regCornerPop(crShelfDec, 0.80, 0.32, -0.15);
+    const crBkCols = ['#14b8a6', '#f3f5f8', '#1d355e', '#2dd4bf', '#e2d7c5', '#264473'];
+    for (let i = 0; i < 6; i++) { const h = 0.40 + (i % 3) * 0.07; addBox(crShelfDec, 0.12, h, 0.36, mat(crBkCols[i], 0.62), -0.50 + i * 0.15, 0.86 + h / 2, 0.02); }
+    addBox(crShelfDec, 0.30, 0.06, 0.30, warmWood, 0.34, 1.63, 0.04); addBox(crShelfDec, 0.24, 0.30, 0.24, crShelfLampGlow, 0.34, 1.81, 0.04, false, false);
+    addBox(crShelfDec, 0.54, 0.10, 0.38, mat('#1d355e', 0.65), -0.26, 1.65, 0.02); addBox(crShelfDec, 0.48, 0.09, 0.36, furnWhite, -0.24, 1.745, 0.02); addBox(crShelfDec, 0.42, 0.08, 0.34, crTosca, -0.26, 1.83, 0.02);
+    for (let i = 0; i < 4; i++) { const h = 0.42 + (i % 2) * 0.09; addBox(crShelfDec, 0.13, h, 0.36, mat(crBkCols[(i + 2) % 6], 0.62), -0.48 + i * 0.16, 2.34 + h / 2, 0.02); }
+    addCyl(crShelfDec, 0.14, 0.11, 0.22, furnWhite, 0.36, 2.45, 0.04, 20); addBox(crShelfDec, 0.24, 0.22, 0.22, crLeafBright, 0.36, 2.66, 0.04);
+    addBox(crShelf, 1.28, 0.025, 0.025, crLedTosca, 0, 3.14, -0.22, false, false);
+
+    // Cozy Bed + Round Rug + Floor Plant
+    const crBed = new THREE.Group(); crBed.position.set(2.38, 0, 1.48); cornerRoom.add(crBed); regCornerPop(crBed, 0.46, 0.36, -0.35);
+    addBox(crBed, 1.98, 0.32, 2.60, warmWood, 0, 0.20, 0); addBox(crBed, 1.98, 0.92, 0.16, warmWood, 0, 0.56, -1.24);
+    addBox(crBed, 1.82, 0.26, 2.38, furnWhite, 0, 0.48, 0.02);
+    addBox(crBed, 1.88, 0.23, 1.72, crNavyFab, 0, 0.565, 0.34);
+    addBox(crBed, 1.94, 0.26, 0.50, crTosca, 0, 0.59, 0.99);
+    const crP1 = addBox(crBed, 0.72, 0.22, 0.44, furnWhite, -0.40, 0.72, -0.86); crP1.rotation.x = 0.22;
+    const crP2 = addBox(crBed, 0.72, 0.22, 0.44, furnWhite, 0.40, 0.72, -0.86); crP2.rotation.x = 0.22;
+    const crP3 = addBox(crBed, 0.44, 0.20, 0.24, crToscaBright, 0.0, 0.74, -0.58); crP3.rotation.x = 0.30;
+
+    const crRug = new THREE.Group(); crRug.position.set(-0.35, 0.012, 0.65); cornerRoom.add(crRug); regCornerPop(crRug, 0.32, 0.30, -0.05);
+    addCyl(crRug, 1.65, 1.68, 0.025, mat('#103c42', 0.92), 0, 0, 0, 48, false, true);
+    addCyl(crRug, 1.48, 1.48, 0.028, mat('#124a52', 0.92), 0, 0.002, 0, 48, false, true);
+
+    const crPlant = new THREE.Group(); crPlant.position.set(-2.65, 0, 2.48); cornerRoom.add(crPlant); regCornerPop(crPlant, 0.86, 0.32, -0.25);
+    addCyl(crPlant, 0.30, 0.24, 0.48, furnWhite, 0, 0.24, 0, 24); addCyl(crPlant, 0.26, 0.26, 0.04, mat('#3b281c', 0.9), 0, 0.47, 0, 20);
+    [[0,0.72,0,0.10,0.48,0.10,0,0,0,crLeafDark],[-0.20,0.82,0.08,0.36,0.10,0.24,0.2,0.3,0.45,crLeafMid],[0.22,0.88,-0.06,0.36,0.10,0.24,-0.15,-0.2,-0.42,crLeafBright],[0.04,0.98,0.18,0.30,0.10,0.26,0.48,0.1,0.08,crLeafMid]].forEach(([x,y,z,w,h,d,rx,ry,rz,m]) => {
+      const lm = addBox(crPlant, w, h, d, m, x, y, z); lm.rotation.set(rx, ry, rz);
+    });
+
+    // Corner Room Local Accent Lights (active only when cornerRoom is visible)
+    const crDeskLedLight = new THREE.PointLight('#2dd4bf', 7.5, 6.5, 1.5); crDeskLedLight.position.set(-1.40, 1.65, -2.95); cornerRoom.add(crDeskLedLight);
+    const crLbPoint = new THREE.PointLight('#e0f7fa', 3.5, 3.8, 1.6); crLbPoint.position.set(-1.42, 2.05, -2.45); cornerRoom.add(crLbPoint);
+    const crWinSunLight = new THREE.PointLight('#ffdfb0', 5.2, 6.2, 1.5); crWinSunLight.position.set(-2.55, 2.65, -0.75); cornerRoom.add(crWinSunLight);
+    const crShelfLight = new THREE.PointLight('#ffd9a0', 4.0, 4.8, 1.6); crShelfLight.position.set(2.85, 2.0, -2.45); cornerRoom.add(crShelfLight);
+
+    const CORNER_BG_MODES = new Set(['studio_corner', 'studio_corner_window', 'studio_corner_shelf']);
+    const isCornerBg = (bg) => CORNER_BG_MODES.has(bg);
+
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const easeOutBack = (x) => { const c = clamp01(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2); };
+
+    function applyCornerAssembly(t) {
+      for (const it of cornerPopItems) {
+        if (t < it.start) {
+          it.group.visible = false;
+        } else {
+          it.group.visible = true;
+          const raw = clamp01((t - it.start) / it.dur);
+          const s = Math.max(0.001, easeOutBack(raw));
+          it.group.scale.set(it.baseScale.x * s, it.baseScale.y * s, it.baseScale.z * s);
+          const yOff = lerp(it.fromY, 0, clamp01(easeInOut(raw * 1.15)));
+          it.group.position.set(it.basePos.x, it.basePos.y + yOff, it.basePos.z);
+        }
+      }
+      const pwr = easeInOut((t - 0.86) / 0.44);
+      crMainScreenMat.emissiveIntensity = lerp(0.02, 0.78, pwr);
+      crVertScreenMat.emissiveIntensity = lerp(0.02, 0.78, pwr);
+      crLaptopScreenMat.emissiveIntensity = lerp(0.02, 0.72, pwr);
+      crLedTosca.emissiveIntensity = lerp(0.05, 1.95, pwr);
+      crLightbarGlow.emissiveIntensity = lerp(0.05, 1.65, pwr);
+      crBlindsGlow.emissiveIntensity = lerp(0.15, 1.35, clamp01((t - 0.30) / 0.55));
+      crShelfLampGlow.emissiveIntensity = lerp(0.05, 1.65, pwr);
+      crDeskLedLight.intensity = lerp(0.0, 7.5, pwr);
+      crLbPoint.intensity = lerp(0.0, 3.5, pwr);
+      crWinSunLight.intensity = lerp(0.6, 5.2, clamp01((t - 0.30) / 0.55));
+      crShelfLight.intensity = lerp(0.0, 4.0, pwr);
+    }
+
+    // =========================================================================
+    // 4. CAMERA PRESETS, GSAP DETERMINISTIC TIMELINE & POSE CONTROLLER
+    // =========================================================================
+    const PRESETS = {
+      studio: { camPos: [0.0, 2.25, 10.65], camLook: [0.0, 1.55, -0.6], charPos: [0.0, 0.0, 0.78], charRotY: 0.03, charScale: 0.84, veilOpacity: 0.52, lowerFade: 0.35 },
+      explain: { camPos: [0.0, 2.75, 10.75], camLook: [0.0, 2.22, -0.6], charPos: [0.68, 0.0, 1.02], charRotY: -0.20, charScale: 0.76, veilOpacity: 0.72, lowerFade: 0.45 },
+      explain_halfbody: {
+        // True half-body medium close-up: head + torso/waist cleanly between top white card (Y<755)
+        // and bottom subtitle (Y=1410), Studio 3D visible behind, legs softly faded below waist!
+        camPos: [0.14, 2.38, 8.55],
+        camLook: [0.10, 1.98, -0.6],
+        charPos: [0.18, -0.18, 1.05],
+        charRotY: -0.10,
+        charScale: 0.88,
+        veilOpacity: 0.65,
+        lowerFade: 0.96
+      },
+      zoom_computer: { camPos: [0.0, 2.75, 10.75], camLook: [0.0, 2.22, -0.6], charPos: [0.68, 0.0, 1.02], charRotY: -0.20, charScale: 0.78, veilOpacity: 0.18, lowerFade: 0.45 },
+      monitor_dive: { camPos: [-1.42, 1.72, 1.35], camLook: [-1.52, 1.72, -1.55] },
+      cover: { camPos: [0.0, 2.60, 10.75], camLook: [0.0, 2.36, -0.6], charPos: [0.0, 0.0, 0.82], charRotY: 0.03, charScale: 0.86, veilOpacity: 0.74, lowerFade: 0.0 }
+    };
+
+    // Camera Presets per Studio Side inside the new Corner Room!
+    // Tuned so character sits cleanly between top B-roll card (Y<755) and bottom subtitle (Y=1455)
+    // + includes intimate `closeup` angle for honest storytelling & high-retention pattern interrupts!
+    const ISO_OPENING_CAM = { camPos: [16.8, 13.8, 17.0], camLook: [-0.05, 1.50, -0.05], fov: 38 };
+    const CORNER_PRESETS = {
+      studio_corner: {
+        studio: { camPos: [1.95, 2.28, 8.15], camLook: [-1.25, 1.62, -2.25], fov: 34, charPos: [-0.42, 0.08, -0.35], charRotY: 0.26, charScale: 0.68, veilOpacity: 0.34, lowerFade: 0.22 },
+        closeup: { camPos: [1.22, 2.18, 5.55], camLook: [-1.06, 1.58, -2.25], fov: 29, charPos: [-0.38, 0.08, -0.32], charRotY: 0.24, charScale: 0.70, veilOpacity: 0.38, lowerFade: 0.44 },
+        explain: { camPos: [2.05, 2.42, 8.35], camLook: [-1.22, 1.98, -2.25], fov: 34, charPos: [-0.30, 0.22, -0.45], charRotY: 0.18, charScale: 0.56, veilOpacity: 0.48, lowerFade: 0.26 },
+        explain_halfbody: { camPos: [1.62, 2.42, 7.05], camLook: [-1.14, 2.02, -2.25], fov: 32, charPos: [-0.36, 0.18, -0.34], charRotY: 0.22, charScale: 0.64, veilOpacity: 0.44, lowerFade: 0.54 },
+        zoom_computer: { camPos: [1.25, 2.45, 7.35], camLook: [-1.25, 2.04, -2.25], fov: 34, charPos: [-0.32, 0.16, -0.45], charRotY: 0.16, charScale: 0.52, veilOpacity: 0.60, lowerFade: 0.36 },
+        monitor_dive: { camPos: [-1.38, 1.72, -0.65], camLook: [-1.42, 1.72, -2.85], fov: 34 },
+        cover: { camPos: [1.95, 2.48, 8.15], camLook: [-1.24, 2.18, -2.25], fov: 34, charPos: [-0.38, 0.0, -0.32], charRotY: 0.24, charScale: 0.70, veilOpacity: 0.48, lowerFade: 0.0 }
+      },
+      studio_corner_window: {
+        studio: { camPos: [7.95, 2.28, -0.15], camLook: [-3.25, 1.66, 0.25], fov: 34, charPos: [-0.55, 0.08, 0.10], charRotY: 1.52, charScale: 0.68, veilOpacity: 0.34, lowerFade: 0.22 },
+        closeup: { camPos: [5.35, 2.18, -0.08], camLook: [-3.25, 1.60, 0.20], fov: 29, charPos: [-0.56, 0.08, 0.10], charRotY: 1.50, charScale: 0.70, veilOpacity: 0.38, lowerFade: 0.44 },
+        explain: { camPos: [8.05, 2.42, -0.20], camLook: [-3.25, 2.00, 0.25], fov: 34, charPos: [-0.65, 0.22, 0.24], charRotY: 1.48, charScale: 0.56, veilOpacity: 0.48, lowerFade: 0.26 },
+        explain_halfbody: { camPos: [6.65, 2.42, -0.15], camLook: [-3.25, 2.04, 0.22], fov: 32, charPos: [-0.60, 0.18, 0.12], charRotY: 1.50, charScale: 0.64, veilOpacity: 0.44, lowerFade: 0.54 },
+        zoom_computer: { camPos: [1.25, 2.45, 7.35], camLook: [-1.25, 2.04, -2.25], fov: 34, charPos: [-0.32, 0.16, -0.45], charRotY: 0.16, charScale: 0.52, veilOpacity: 0.60, lowerFade: 0.36 },
+        monitor_dive: { camPos: [-1.38, 1.72, -0.65], camLook: [-1.42, 1.72, -2.85], fov: 34 },
+        cover: { camPos: [7.95, 2.48, -0.15], camLook: [-3.25, 2.18, 0.25], fov: 34, charPos: [-0.55, 0.0, 0.10], charRotY: 1.52, charScale: 0.70, veilOpacity: 0.48, lowerFade: 0.0 }
+      },
+      studio_corner_shelf: {
+        studio: { camPos: [-3.15, 2.28, 7.25], camLook: [2.25, 1.64, -2.45], fov: 34, charPos: [0.65, 0.08, -0.45], charRotY: -0.52, charScale: 0.68, veilOpacity: 0.34, lowerFade: 0.22 },
+        closeup: { camPos: [-1.95, 2.18, 4.95], camLook: [2.15, 1.60, -2.45], fov: 29, charPos: [0.66, 0.08, -0.46], charRotY: -0.50, charScale: 0.70, veilOpacity: 0.38, lowerFade: 0.44 },
+        explain: { camPos: [-3.20, 2.42, 7.45], camLook: [2.25, 1.98, -2.45], fov: 34, charPos: [0.82, 0.22, -0.55], charRotY: -0.46, charScale: 0.56, veilOpacity: 0.48, lowerFade: 0.26 },
+        explain_halfbody: { camPos: [-2.35, 2.42, 6.00], camLook: [2.20, 2.02, -2.45], fov: 32, charPos: [0.68, 0.18, -0.48], charRotY: -0.50, charScale: 0.64, veilOpacity: 0.44, lowerFade: 0.54 },
+        zoom_computer: { camPos: [1.25, 2.45, 7.35], camLook: [-1.25, 2.04, -2.25], fov: 34, charPos: [-0.32, 0.16, -0.45], charRotY: 0.16, charScale: 0.52, veilOpacity: 0.60, lowerFade: 0.36 },
+        monitor_dive: { camPos: [-1.38, 1.72, -0.65], camLook: [-1.42, 1.72, -2.85], fov: 34 },
+        cover: { camPos: [-3.15, 2.48, 7.25], camLook: [2.25, 2.18, -2.45], fov: 34, charPos: [0.65, 0.0, -0.45], charRotY: -0.52, charScale: 0.70, veilOpacity: 0.48, lowerFade: 0.0 }
+      }
+    };
+
+    function getPresetFor(bgMode, camMode) {
+      if (isCornerBg(bgMode)) {
+        const set = CORNER_PRESETS[bgMode] || CORNER_PRESETS.studio_corner;
+        return set[camMode] || set.studio;
+      }
+      return PRESETS[camMode] || PRESETS.studio;
+    }
+
+    const easeInOut = (x) => { const c = Math.max(0, Math.min(1, x)); return c < 0.5 ? 4*c*c*c : 1 - Math.pow(-2*c+2, 3)/2; };
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    function applyPoseAndLipSync(pose, t, mouthOpen) {
+      rig.bodyWrap.position.set(0, 0, 0);
+      rig.torso.rotation.set(0, 0, 0);
+      rig.headPivot.rotation.set(0, 0, 0);
+      rig.rightArmPivot.rotation.set(0, 0, 0);
+      rig.leftArmPivot.rotation.set(0, 0, 0);
+      rig.leftLeg.rotation.set(0, 0, 0);
+      rig.rightLeg.rotation.set(0, 0, 0);
+      rig.bagPivot.rotation.set(0, 0, 0);
+      rig.torso.position.y = 1.06 + Math.sin(t * 2.4) * 0.015;
+
+      let eyeStyle = 'normal';
+      if (pose === 'melambai') {
+        eyeStyle = 'happy';
+        rig.rightArmPivot.rotation.z = -1.92 + Math.sin(t * 7.5) * 0.24;
+        rig.rightArmPivot.rotation.x = -0.18;
+        rig.leftArmPivot.rotation.z = 0.12;
+        rig.headPivot.rotation.z = Math.sin(t * 2.8) * 0.05;
+        rig.headPivot.rotation.y = 0.05;
+        rig.bagPivot.rotation.z = Math.sin(t * 3.0) * 0.05;
+      } else if (pose === 'mengangguk') {
+        rig.headPivot.rotation.x = 0.10 + Math.abs(Math.sin(t * 4.4)) * 0.20;
+        rig.rightArmPivot.rotation.z = -0.12; rig.leftArmPivot.rotation.z = 0.12;
+        rig.torso.rotation.x = Math.abs(Math.sin(t * 4.4)) * 0.04;
+      } else if (pose === 'loncat') {
+        eyeStyle = 'happy';
+        const hop = Math.abs(Math.sin(t * 5.2));
+        rig.bodyWrap.position.y = hop * 0.34;
+        rig.rightArmPivot.rotation.z = -0.35 - hop * 0.65;
+        rig.leftArmPivot.rotation.z = 0.35 + hop * 0.65;
+        rig.bagPivot.rotation.z = 0.08 + hop * 0.28;
+        rig.bagPivot.rotation.x = -hop * 0.18;
+        rig.headPivot.rotation.z = Math.sin(t * 5.2) * 0.06;
+      } else if (pose === 'menunjuk') {
+        rig.rightArmPivot.rotation.z = -2.22 + Math.sin(t * 4.0) * 0.08;
+        rig.rightArmPivot.rotation.x = -0.22;
+        rig.leftArmPivot.rotation.z = 0.14;
+        rig.headPivot.rotation.y = -0.14 + Math.sin(t * 2.2) * 0.04;
+        rig.headPivot.rotation.x = -0.04;
+        rig.bagPivot.rotation.z = 0.06;
+      } else if (pose === 'jalan') {
+        const step = Math.sin(t * 6.8);
+        rig.leftLeg.rotation.x = step * 0.42; rig.rightLeg.rotation.x = -step * 0.42;
+        rig.rightArmPivot.rotation.x = -step * 0.36; rig.leftArmPivot.rotation.x = step * 0.36;
+        rig.rightArmPivot.rotation.z = -0.12; rig.leftArmPivot.rotation.z = 0.12;
+        rig.bodyWrap.position.y = Math.abs(Math.cos(t * 6.8)) * 0.08;
+        rig.bagPivot.rotation.z = step * 0.22;
+        rig.headPivot.rotation.y = Math.sin(t * 3.4) * 0.06;
+      } else if (pose === 'sedih') {
+        eyeStyle = 'sad';
+        rig.headPivot.rotation.x = 0.16 + Math.sin(t * 2.0) * 0.04;
+        rig.headPivot.rotation.z = -0.06;
+        rig.torso.rotation.x = 0.06;
+        rig.rightArmPivot.rotation.z = -0.06;
+        rig.leftArmPivot.rotation.z = 0.06;
+      } else if (pose === 'berkedip') {
+        eyeStyle = 'blink';
+        rig.rightArmPivot.rotation.z = -0.10; rig.leftArmPivot.rotation.z = 0.10;
+      } else {
+        rig.rightArmPivot.rotation.z = -0.12; rig.leftArmPivot.rotation.z = 0.12;
+      }
+
+      const blinkCycle = t % 3.2;
+      const finalEye = (eyeStyle === 'blink' || (blinkCycle > 2.96 && blinkCycle < 3.10)) ? 'blink' : eyeStyle;
+      rig.eyesHappy.visible = (finalEye === 'happy');
+      rig.eyesNormal.visible = (finalEye === 'normal');
+      rig.eyesSad.visible = (finalEye === 'sad');
+      rig.eyesBlink.visible = (finalEye === 'blink');
+
+      if (mouthOpen > 0.14) {
+        rig.smileGroup.visible = false;
+        rig.sadMouthGroup.visible = false;
+        rig.talkGroup.visible = true;
+        rig.talkGroup.scale.set(0.85 + mouthOpen * 0.22, 0.38 + mouthOpen * 0.85, 1);
+      } else {
+        rig.talkGroup.visible = false;
+        rig.smileGroup.visible = (eyeStyle !== 'sad');
+        rig.sadMouthGroup.visible = (eyeStyle === 'sad');
+      }
+    }
+
+    // =========================================================================
+    // 5. GSAP-POWERED 2D B-ROLL CARDS & KARAOKE SUBTITLES
+    // =========================================================================
+    const cardStage = document.getElementById('card-stage');
+    const subZone = document.getElementById('subtitle-zone');
+    const wipeEl = document.getElementById('wipe-overlay');
+    const headerBar = document.getElementById('header-bar');
+    const coverOverlay = document.getElementById('cover-overlay');
+    const cropGuide = document.getElementById('crop-guide');
+    const qaGuides = document.getElementById('qa-safe-guides');
+    const veilEl = document.getElementById('readability-veil');
+    const lowerFadeEl = document.getElementById('lower-fade');
+    const coverScrimEl = document.getElementById('cover-scrim');
+    const progressTrackEl = document.getElementById('progress-track');
+    const progressFillEl = document.getElementById('progress-fill');
+    const openingHookEl = document.getElementById('opening-hook');
+    const openingHookBadgeEl = document.getElementById('opening-hook-badge');
+    const openingHookTitleEl = document.getElementById('opening-hook-title');
+
+    let APP_DATA = null;
+    let lastCardSceneKey = null;
+    let cardTl = null;
+
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const cursorSvg = () => `<svg viewBox="0 0 32 32" width="34" height="34"><path d="M5 3 L5 26 L11.5 20.5 L16 29 L20 27 L15.5 18.5 L24 18.5 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
+
+    function renderCursorOverlay(card, progress) {
+      if (!card.cursorFrom || !card.cursorTo) return '';
+      const moveP = easeInOut(Math.min(1, progress / Math.max(0.15, card.clickAtProgress || 0.45)));
+      const cx = lerp(card.cursorFrom[0], card.cursorTo[0], moveP);
+      const cy = lerp(card.cursorFrom[1], card.cursorTo[1], moveP);
+      const clickAt = card.clickAtProgress ?? 0.45;
+      const since = progress - clickAt;
+      let ripple = '';
+      if (since >= 0 && since < 0.28) {
+        const rp = since / 0.28;
+        ripple = `<div class="click-ripple" style="left:${cx}%;top:${cy}%;opacity:${Math.max(0, 1-rp)};transform:translate(-50%,-50%) scale(${0.4+rp*1.6});"></div>`;
+      }
+      const csc = (since >= 0 && since < 0.08) ? 0.85 : 1.0;
+      return `${ripple}<div class="fake-cursor" style="left:${cx}%;top:${cy}%;transform:translate(-4px,-2px) scale(${csc});">${cursorSvg()}</div>`;
+    }
+
+    // Build GSAP paused timeline per card entrance so GSAP eases run deterministically at exact 60fps time!
+    function buildCardGsapTimeline() {
+      if (cardTl) cardTl.kill();
+      cardTl = window.gsap.timeline({ paused: true });
+      cardTl.fromTo(cardStage,
+        { opacity: 0, y: 38, scale: 0.91 },
+        { opacity: 1, y: 0, scale: 1.0, duration: 0.36, ease: 'back.out(1.45)' },
+        0
+      );
+      const staggerItems = cardStage.querySelectorAll('.step-item, .comp-col, .gemini-chip');
+      if (staggerItems.length) {
+        cardTl.fromTo(staggerItems,
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.28, stagger: 0.07, ease: 'power2.out' },
+          0.10
+        );
+      }
+    }
+
+    function renderCard(sceneId, card, sceneElapsed, sceneDur) {
+      if (!card) {
+        cardStage.innerHTML = '';
+        lastCardSceneKey = null;
+        return;
+      }
+      const progress = Math.max(0, Math.min(1, sceneElapsed / Math.max(0.2, sceneDur)));
+      const needsDynamicDom = (card.type === 'screen_gemini' || card.type === 'card_screenshot');
+
+      if (lastCardSceneKey !== sceneId || needsDynamicDom) {
+        if (card.type === 'card_stat') {
+          cardStage.innerHTML = `<div class="card-stat">${card.tag ? `<div class="tag">${esc(card.tag)}</div>` : ''}<div class="value">${esc(card.value)}</div><div class="label">${esc(card.label)}</div></div>`;
+        } else if (card.type === 'card_steps') {
+          const stepsHtml = (card.steps || []).map((s, i) => `<div class="step-item ${i === card.activeIndex ? 'active' : ''}"><div class="step-num">${i + 1}</div><div>${esc(s)}</div></div>`).join('');
+          cardStage.innerHTML = `<div class="glass-card">${card.tag ? `<div class="card-tag">✦ ${esc(card.tag)}</div>` : ''}<div class="card-title">${esc(card.title)} ${card.titleAccent ? `<span>${esc(card.titleAccent)}</span>` : ''}</div><div class="step-list">${stepsHtml}</div></div>`;
+        } else if (card.type === 'card_comparison') {
+          const lHtml = (card.leftItems || []).map((x) => `<div class="comp-item">✕ ${esc(x)}</div>`).join('');
+          const rHtml = (card.rightItems || []).map((x) => `<div class="comp-item">✓ ${esc(x)}</div>`).join('');
+          cardStage.innerHTML = `<div class="glass-card">${card.tag ? `<div class="card-tag">✦ ${esc(card.tag)}</div>` : ''}<div class="card-title">${esc(card.title)}</div><div class="comp-grid"><div class="comp-col bad"><div class="comp-head">${esc(card.leftTitle || 'Sebelum')}</div>${lHtml}</div><div class="comp-col good"><div class="comp-head">${esc(card.rightTitle || 'Sesudah')}</div>${rHtml}</div></div></div>`;
+        } else if (card.type === 'screen_gemini') {
+          const active = card.sidebarActive || 'saved-info';
+          const hl = card.highlightTarget || '';
+          const clickAt = card.clickAtProgress ?? 0.35;
+          const fullText = card.typedText || '';
+          const typeStart = Math.max(0.12, clickAt * 0.65);
+          const typeFrac = Math.max(0, Math.min(1, (progress - typeStart) / Math.max(0.25, 0.85 - typeStart)));
+          const shownText = fullText.slice(0, Math.floor(fullText.length * typeFrac));
+          const caret = (Math.floor(sceneElapsed * 5) % 2 === 0) ? 1 : 0;
+          const chipsHtml = (card.chips || []).map((c) => `<span class="gemini-chip">✓ ${esc(c)}</span>`).join('');
+          cardStage.innerHTML = `
+            <div class="monitor-frame">
+              <div class="browser-topbar">
+                <div class="win-dots"><span class="win-dot" style="background:#f43f5e"></span><span class="win-dot" style="background:#fbbf24"></span><span class="win-dot" style="background:#2dd4bf"></span></div>
+                <div class="win-url">🔒 ${esc(card.url || 'gemini.google.com/saved-info')}</div>
+              </div>
+              <div class="gemini-body">
+                <div class="gemini-sidebar">
+                  <div>
+                    <div class="gemini-logo"><span class="gemini-spark"></span>Gemini</div>
+                    <div class="nav-group">
+                      <div class="nav-item ${active==='chat'?'active':''}">💬 Obrolan Baru</div>
+                      <div class="nav-item ${active==='gems'?'active':''} ${hl==='sidebar-gems'?'hl-target':''}">💎 Gem Manager</div>
+                      <div class="nav-item ${active==='saved-info'?'active':''} ${hl==='sidebar-saved'?'hl-target':''}">✨ Saved Info</div>
+                    </div>
+                  </div>
+                  <div class="nav-item ${active==='settings'?'active':''} ${hl==='sidebar-settings'?'hl-target':''}">⚙️ Settings</div>
+                </div>
+                <div class="gemini-main">
+                  <div>
+                    <div class="gemini-header">${esc(card.panelTitle || 'Info yang Disimpan')}</div>
+                    <div class="gemini-sub">${esc(card.panelSub || 'Atur gaya jawaban agar Gemini selalu paham maumu')}</div>
+                    <div class="gemini-input-box ${hl==='input-box'?'hl-target':''}">${esc(shownText)}${fullText ? `<span class="typing-caret" style="opacity:${caret}"></span>` : ''}</div>
+                    ${chipsHtml ? `<div class="gemini-chips">${chipsHtml}</div>` : ''}
+                  </div>
+                  <div class="gemini-actions"><div class="gemini-save-btn ${hl==='save-button'?'hl-target':''}">Simpan Pengaturan</div></div>
+                </div>
+                ${renderCursorOverlay(card, progress)}
+              </div>
+            </div>
+            ${card.callout ? `<div style="text-align:center"><div class="screen-callout">👉 ${esc(card.callout)}</div></div>` : ''}`;
+        } else if (card.type === 'card_screenshot') {
+          const zNow = lerp(1.0, card.zoom || 1.25, easeInOut(Math.min(1, progress * 1.4)));
+          const hb = card.highlightBox;
+          const hlHtml = hb ? `<div class="screenshot-hl-box" style="left:${hb.x}%;top:${hb.y}%;width:${hb.w}%;height:${hb.h}%;"></div>` : '';
+          cardStage.innerHTML = `
+            <div class="monitor-frame">
+              <div class="browser-topbar">
+                <div class="win-dots"><span class="win-dot" style="background:#f43f5e"></span><span class="win-dot" style="background:#fbbf24"></span><span class="win-dot" style="background:#2dd4bf"></span></div>
+                <div class="win-url">🔒 ${esc(card.url || 'Layar Komputer')}</div>
+              </div>
+              <div class="screenshot-viewport">
+                <img class="screenshot-img" src="${esc(card.image)}" style="transform-origin:${card.focusX ?? 50}% ${card.focusY ?? 50}%;transform:scale(${zNow});" />
+                ${hlHtml}
+                ${renderCursorOverlay(card, progress)}
+              </div>
+            </div>
+            ${card.callout ? `<div style="text-align:center"><div class="screen-callout">👉 ${esc(card.callout)}</div></div>` : ''}`;
+        } else if (card.type === 'card_cta') {
+          const variant = card.variant || 'keyword';
+          if (variant === 'save' || variant === 'community') {
+            const badgeText = variant === 'save' ? '🔖 SIMPAN BIAR GAMPANG DICOBA' : '💬 NGOBROL DI KOMENTAR';
+            cardStage.innerHTML = `
+              <div class="card-outro">
+                <div class="outro-pill">${esc(card.promptLabel || badgeText)}</div>
+                <div class="outro-title">${esc(card.dmTitle || (variant === 'save' ? 'Simpan video ini buat nanti!' : 'Punya kerjaan ribet yang mau dibikin simpel?'))}</div>
+                <div class="outro-sub">${esc(card.dmBody || (variant === 'save' ? 'Biar pas butuh tinggal buka dan praktik.' : 'Tulis di komentar ya, nanti kita bahas bareng.'))}</div>
+              </div>`;
+          } else {
+            cardStage.innerHTML = `
+              <div class="card-cta">
+                <div class="cta-label">${esc(card.promptLabel || 'Kalau mau catatannya, boleh komen:')}</div>
+                <div class="cta-input-pill"><div class="cta-keyword">${esc(card.keyword || 'SIMPEL')}</div><div class="cta-send-btn">Kirim</div></div>
+                <div class="cta-dm-box">
+                  <img class="cta-dm-avatar" src="/_skill/assets/brand/avatar_aku.png" alt="avatar" />
+                  <div style="flex:1">
+                    <div class="cta-dm-head"><span>${esc(APP_DATA?.storyboard?.handle || '@dibuatsimpel26')}</span><span>DM • catatan gratis</span></div>
+                    <div class="cta-dm-title">${esc(card.dmTitle || 'Catatan Dibuat Simpel ✨')}</div>
+                    <div class="cta-dm-body">${esc(card.dmBody || 'Nanti langsung aku kirimkan ke DM ya.')}</div>
+                  </div>
+                </div>
+              </div>`;
+          }
+        }
+        if (lastCardSceneKey !== sceneId) {
+          buildCardGsapTimeline();
+          lastCardSceneKey = sceneId;
+        }
+      }
+      if (cardTl) cardTl.time(sceneElapsed);
+    }
+
+    function renderSubtitle(t) {
+      const subs = APP_DATA?.sync?.subtitles || [];
+      const activeChunk = subs.find((c) => t >= c.start - 0.04 && t <= c.end + 0.14);
+      if (!activeChunk) { subZone.innerHTML = ''; return; }
+      const wordsHtml = activeChunk.words.map((w) => {
+        const isSpoken = t >= w.start - 0.03 && t <= w.end + 0.08;
+        const cls = isSpoken ? 'sub-word spoken' : (w.highlight ? 'sub-word kw' : 'sub-word');
+        return `<span class="${cls}">${esc(w.word)}</span>`;
+      }).join(' ');
+      subZone.innerHTML = `<div class="subtitle-line">${wordsHtml}</div>`;
+    }
+
+    // =========================================================================
+    // 6. DETERMINISTIC ENGINE API (Called by render_video.mjs for --qa-only & 60fps MP4)
+    // =========================================================================
+    window.initProject = async function(payload) {
+      APP_DATA = payload;
+      const sb = payload.storyboard || {};
+      document.getElementById('brand-name-el').textContent = sb.brandName || 'dibuat simpel';
+      document.getElementById('handle-el').textContent = sb.handle || '@dibuatsimpel26';
+      try {
+        const logoImg = await loadImgAsync('/_skill/assets/brand/logo_aku.png');
+        const mainTex = makeCornerMainScreenTex(logoImg);
+        const vertTex = makeCornerVertScreenTex(logoImg);
+        const lapTex = makeCornerLaptopScreenTex(logoImg);
+        crMainScreenMat.map = mainTex; crMainScreenMat.emissiveMap = mainTex; crMainScreenMat.needsUpdate = true;
+        crVertScreenMat.map = vertTex; crVertScreenMat.emissiveMap = vertTex; crVertScreenMat.needsUpdate = true;
+        crLaptopScreenMat.map = lapTex; crLaptopScreenMat.emissiveMap = lapTex; crLaptopScreenMat.needsUpdate = true;
+      } catch (e) {
+        console.warn('[LOGO TEXTURE WARN]', e);
+      }
+      window.__STAGE_READY__ = true;
+    };
+
+    window.renderCover = function(debugGuides = false) {
+      const sb = APP_DATA?.storyboard || {};
+      const cov = sb.cover || {};
+      const bgMode = cov.bgMode || sb.defaultBgMode || 'studio';
+
+      headerBar.style.display = 'none';
+      progressTrackEl.style.opacity = '0';
+      openingHookEl.style.display = 'none';
+      cardStage.innerHTML = '';
+      subZone.innerHTML = '';
+      wipeEl.style.display = 'none';
+      qaGuides.style.display = 'none';
+      coverScrimEl.style.display = 'block';
+      coverOverlay.style.display = 'block';
+      cropGuide.style.display = debugGuides ? 'block' : 'none';
+
+      document.getElementById('cover-badge-el').textContent = cov.badge || sb.handle || '@dibuatsimpel26';
+      const line1 = `${esc(cov.headline || sb.title || 'Video 3D')} ${cov.headlineAccent ? `<span class="accent">${esc(cov.headlineAccent)}</span>` : ''}`;
+      const line2 = cov.headlineLine2 ? `<br/>${esc(cov.headlineLine2)}` : '';
+      document.getElementById('cover-headline-el').innerHTML = line1 + line2;
+      document.getElementById('cover-sub-el').textContent = cov.subtext || 'Minimalis • Rapi • Otomatis';
+
+      if (isCornerBg(bgMode)) {
+        studio.visible = false;
+        cornerRoom.visible = true;
+        applyCornerAssembly(5.0);
+        animateBokeh('', 0);
+        scene.background.set('#091326');
+        scene.fog.near = 24; scene.fog.far = 54;
+      } else if (bgMode === 'studio') {
+        studio.visible = true;
+        cornerRoom.visible = false;
+        animateBokeh('', 0);
+        scene.background.set('#10203b');
+        scene.fog.near = 14; scene.fog.far = 28;
+      } else {
+        studio.visible = false;
+        cornerRoom.visible = false;
+        animateBokeh(bgMode, 1.2);
+        scene.background.set(BOKEH_THEMES[bgMode]?.bg || '#0a1326');
+        scene.fog.near = 14; scene.fog.far = 28;
+      }
+
+      const p = getPresetFor(bgMode, 'cover');
+      veilEl.style.opacity = String(p.veilOpacity);
+      lowerFadeEl.style.opacity = '0';
+      camera.fov = p.fov || 36;
+      camera.updateProjectionMatrix();
+      camera.position.set(...p.camPos);
+      camera.lookAt(...p.camLook);
+      rig.root.visible = true;
+      rig.root.position.set(...p.charPos);
+      rig.root.rotation.y = p.charRotY;
+      rig.root.scale.setScalar(p.charScale);
+
+      applyPoseAndLipSync(cov.pose || 'melambai', 0.4, 0.0);
+      renderer.render(scene, camera);
+    };
+
+    window.renderFrame = function(frameIndex, showQaGuides = false) {
+      const sync = APP_DATA.sync;
+      const sb = APP_DATA.storyboard || {};
+      const fps = sync.fps || 60;
+      const t = frameIndex / fps;
+      const scenes = sync.scenes || [];
+      const defaultBg = sb.defaultBgMode || 'studio';
+
+      coverOverlay.style.display = 'none';
+      coverScrimEl.style.display = 'none';
+      cropGuide.style.display = 'none';
+      qaGuides.style.display = showQaGuides ? 'block' : 'none';
+
+      const totalDur = Math.max(1.0, Number(sync.duration || 45));
+      progressFillEl.style.width = `${Math.min(100, Math.max(0, (t / totalDur) * 100)).toFixed(2)}%`;
+
+      // --- OPTIONAL ISOMETRIC WHOLE-ROOM OPENING (0.0s .. opening.duration) ---
+      const opening = sync.opening || sb.opening;
+      if (opening && opening.enabled) {
+        const openDur = Math.max(1.8, Number(opening.duration || 2.1));
+        if (t < openDur) {
+          const targetBg = opening.targetBgMode || (isCornerBg(defaultBg) ? defaultBg : 'studio_corner');
+          const firstScene = scenes[0] || {};
+          const dstBg = isCornerBg(firstScene.bgMode || targetBg) ? (firstScene.bgMode || targetBg) : 'studio_corner';
+          const firstCam = ['explain_halfbody', 'explain', 'closeup'].includes(firstScene.cameraMode) ? firstScene.cameraMode : 'studio';
+          const dst = getPresetFor(dstBg, firstCam);
+
+          studio.visible = false;
+          cornerRoom.visible = true;
+          animateBokeh('', t);
+          scene.background.set('#091326');
+          scene.fog.near = 24; scene.fog.far = 54;
+
+          // Normalize pop-in to scale smoothly with openDur
+          const timeScale = 3.0 / openDur;
+          applyCornerAssembly(t * timeScale);
+
+          const swoopStart = openDur * 0.46;
+          const swoopLen = openDur * 0.42;
+          const swoopP = easeInOut(clamp01((t - swoopStart) / swoopLen));
+
+          const orbitAngle = lerp(-0.07, 0.05, clamp01(t / swoopStart));
+          const cosA = Math.cos(orbitAngle), sinA = Math.sin(orbitAngle);
+          const isoX = ISO_OPENING_CAM.camPos[0] * cosA - ISO_OPENING_CAM.camPos[2] * sinA;
+          const isoZ = ISO_OPENING_CAM.camPos[0] * sinA + ISO_OPENING_CAM.camPos[2] * cosA;
+          const isoY = ISO_OPENING_CAM.camPos[1] + Math.sin(t * 1.4) * 0.16;
+          const arcBoost = Math.sin(swoopP * Math.PI) * 1.15;
+
+          camera.position.set(
+            lerp(isoX, dst.camPos[0], swoopP),
+            lerp(isoY, dst.camPos[1], swoopP) + arcBoost,
+            lerp(isoZ, dst.camPos[2], swoopP)
+          );
+          camera.lookAt(
+            lerp(ISO_OPENING_CAM.camLook[0], dst.camLook[0], swoopP),
+            lerp(ISO_OPENING_CAM.camLook[1], dst.camLook[1], swoopP),
+            lerp(ISO_OPENING_CAM.camLook[2], dst.camLook[2], swoopP)
+          );
+          camera.fov = lerp(ISO_OPENING_CAM.fov, dst.fov || 34, swoopP);
+          camera.updateProjectionMatrix();
+
+          const charStart = openDur * 0.62;
+          const charP = clamp01((t - charStart) / (openDur * 0.18));
+          if (charP <= 0.001) {
+            rig.root.visible = false;
+          } else {
+            rig.root.visible = true;
+            rig.root.scale.setScalar(dst.charScale * Math.max(0.001, easeOutBack(charP)));
+            rig.root.position.set(dst.charPos[0], lerp(-0.45, dst.charPos[1], easeInOut(charP)), dst.charPos[2]);
+            rig.root.rotation.y = dst.charRotY;
+            const mouthOpen = (sync.lipSync && sync.lipSync[frameIndex]) ? sync.lipSync[frameIndex] : 0.0;
+            applyPoseAndLipSync(opening.pose || 'melambai', t, mouthOpen);
+          }
+
+          // Instant visual hook text during diorama build (0.12s .. swoop mid) so scroll-stop works at 0.3s!
+          const hookText = (opening.hookText || sb.opening?.hookText || '').trim();
+          if (hookText) {
+            const fadeIn = easeInOut(clamp01((t - 0.10) / 0.22));
+            const fadeOut = 1 - easeInOut(clamp01((t - openDur * 0.56) / (openDur * 0.22)));
+            const hAlpha = fadeIn * fadeOut;
+            if (hAlpha > 0.02) {
+              openingHookEl.style.display = 'block';
+              openingHookEl.style.opacity = String(hAlpha);
+              openingHookEl.style.transform = `translateY(${lerp(18, 0, fadeIn)}px)`;
+              openingHookBadgeEl.textContent = opening.hookBadge || sb.opening?.hookBadge || sb.handle || '@dibuatsimpel26';
+              openingHookTitleEl.textContent = hookText;
+            } else {
+              openingHookEl.style.display = 'none';
+            }
+          } else {
+            openingHookEl.style.display = 'none';
+          }
+
+          headerBar.style.display = 'flex';
+          const hdrA = easeInOut(clamp01((t - openDur * 0.70) / (openDur * 0.16)));
+          headerBar.style.opacity = String(hdrA);
+          progressTrackEl.style.opacity = String(hdrA);
+          veilEl.style.opacity = String(lerp(0.18, dst.veilOpacity ?? 0.34, swoopP));
+          lowerFadeEl.style.opacity = String(lerp(0.0, dst.lowerFade ?? 0.22, swoopP));
+          cardStage.innerHTML = '';
+          lastCardSceneKey = null;
+          wipeEl.style.display = 'none';
+          subZone.style.top = '1485px';
+          renderSubtitle(t);
+          renderer.render(scene, camera);
+          return;
+        }
+      }
+
+      openingHookEl.style.display = 'none';
+      headerBar.style.display = 'flex';
+      headerBar.style.opacity = '1';
+      progressTrackEl.style.opacity = '1';
+      rig.root.visible = true;
+
+      let idx = scenes.findIndex((s) => t >= s.start && t < s.end);
+      if (idx === -1) idx = Math.max(0, scenes.length - 1);
+      const cur = scenes[idx];
+      const prev = idx > 0 ? scenes[idx - 1] : cur;
+
+      const sceneElapsed = Math.max(0, t - cur.start);
+      const sceneDur = Math.max(0.2, cur.end - cur.start);
+
+      const curBg = cur.bgMode || defaultBg;
+      const prevBg = prev.bgMode || defaultBg;
+      const curIsCorner = isCornerBg(curBg);
+      const prevIsCorner = isCornerBg(prevBg);
+
+      const pFrom = getPresetFor(prevBg, prev.cameraMode || 'studio');
+      const pTo = getPresetFor(curBg, cur.cameraMode || 'studio');
+      const enteringComputer = (cur.cameraMode === 'zoom_computer' && prev.cameraMode !== 'zoom_computer');
+      const exitingComputer = (cur.cameraMode !== 'zoom_computer' && prev.cameraMode === 'zoom_computer');
+      const inComputerMode = (cur.cameraMode === 'zoom_computer');
+
+      const toExtraY = (!curIsCorner && cur.cameraMode === 'studio' && cur.card) ? 0.85 : 0.0;
+      const fromExtraY = (!prevIsCorner && prev.cameraMode === 'studio' && prev.card) ? 0.85 : 0.0;
+      const diveDur = 0.42;
+
+      if (enteringComputer && sceneElapsed < diveDur) {
+        const dp = easeInOut(sceneElapsed / diveDur);
+        const divePreset = prevIsCorner ? CORNER_PRESETS[prevBg].monitor_dive : PRESETS.monitor_dive;
+        studio.visible = !prevIsCorner;
+        cornerRoom.visible = prevIsCorner;
+        if (prevIsCorner) applyCornerAssembly(5.0);
+        animateBokeh('', t);
+        scene.background.set(prevIsCorner ? '#091326' : '#10203b');
+        scene.fog.near = prevIsCorner ? 24 : 14; scene.fog.far = prevIsCorner ? 54 : 28;
+        camera.fov = lerp(pFrom.fov || 36, divePreset.fov || 36, dp);
+        camera.updateProjectionMatrix();
+        camera.position.set(lerp(pFrom.camPos[0], divePreset.camPos[0], dp), lerp(pFrom.camPos[1], divePreset.camPos[1], dp), lerp(pFrom.camPos[2], divePreset.camPos[2], dp));
+        camera.lookAt(lerp(pFrom.camLook[0], divePreset.camLook[0], dp), lerp(pFrom.camLook[1], divePreset.camLook[1], dp), lerp(pFrom.camLook[2], divePreset.camLook[2], dp));
+        rig.root.position.set(...pFrom.charPos); rig.root.rotation.y = pFrom.charRotY; rig.root.scale.setScalar(pFrom.charScale);
+        veilEl.style.opacity = String(lerp(pFrom.veilOpacity, 0.95, dp));
+      } else if (inComputerMode) {
+        if (curIsCorner) {
+          // Keep the cozy new corner room softly visible behind the glowing screen UI!
+          studio.visible = false;
+          cornerRoom.visible = true;
+          applyCornerAssembly(5.0);
+          animateBokeh('', t);
+          scene.background.set('#091326');
+          scene.fog.near = 24; scene.fog.far = 54;
+        } else {
+          studio.visible = false;
+          cornerRoom.visible = false;
+          const bokehKey = (curBg !== 'studio') ? curBg : 'bokeh_navy_tosca';
+          animateBokeh(bokehKey, t);
+          scene.background.set(BOKEH_THEMES[bokehKey]?.bg || '#0a1326');
+          scene.fog.near = 14; scene.fog.far = 28;
+        }
+        const compPush = clamp01(sceneElapsed / sceneDur) * 0.025;
+        camera.fov = (pTo.fov || 34) - compPush * 24;
+        camera.updateProjectionMatrix();
+        camera.position.set(
+          pTo.camPos[0] + Math.sin(t * 0.8) * 0.03,
+          pTo.camPos[1] + Math.cos(t * 0.6) * 0.02,
+          pTo.camPos[2]
+        );
+        camera.lookAt(...pTo.camLook);
+        rig.root.position.set(...pTo.charPos); rig.root.rotation.y = pTo.charRotY; rig.root.scale.setScalar(pTo.charScale);
+        veilEl.style.opacity = String(pTo.veilOpacity);
+      } else if (exitingComputer && sceneElapsed < diveDur && (curBg === 'studio' || curIsCorner)) {
+        const dp = easeInOut(sceneElapsed / diveDur);
+        const divePreset = curIsCorner ? CORNER_PRESETS[curBg].monitor_dive : PRESETS.monitor_dive;
+        studio.visible = !curIsCorner;
+        cornerRoom.visible = curIsCorner;
+        if (curIsCorner) applyCornerAssembly(5.0);
+        animateBokeh('', t);
+        scene.background.set(curIsCorner ? '#091326' : '#10203b');
+        scene.fog.near = curIsCorner ? 24 : 14; scene.fog.far = curIsCorner ? 54 : 28;
+        camera.fov = lerp(divePreset.fov || 36, pTo.fov || 36, dp); camera.updateProjectionMatrix();
+        camera.position.set(lerp(divePreset.camPos[0], pTo.camPos[0], dp), lerp(divePreset.camPos[1], pTo.camPos[1] + toExtraY * 0.4, dp), lerp(divePreset.camPos[2], pTo.camPos[2], dp));
+        camera.lookAt(lerp(divePreset.camLook[0], pTo.camLook[0], dp), lerp(divePreset.camLook[1], pTo.camLook[1] + toExtraY, dp), lerp(divePreset.camLook[2], pTo.camLook[2], dp));
+        rig.root.position.set(...pTo.charPos); rig.root.rotation.y = pTo.charRotY; rig.root.scale.setScalar(pTo.charScale);
+        veilEl.style.opacity = String(lerp(0.95, pTo.veilOpacity, dp));
+      } else {
+        if (curIsCorner) {
+          studio.visible = false;
+          cornerRoom.visible = true;
+          applyCornerAssembly(5.0);
+          animateBokeh('', t);
+          scene.background.set('#091326');
+          scene.fog.near = 24; scene.fog.far = 54;
+        } else if (curBg === 'studio') {
+          studio.visible = true;
+          cornerRoom.visible = false;
+          animateBokeh('', t);
+          scene.background.set('#10203b');
+          scene.fog.near = 14; scene.fog.far = 28;
+        } else {
+          studio.visible = false;
+          cornerRoom.visible = false;
+          animateBokeh(curBg, t);
+          scene.background.set(BOKEH_THEMES[curBg]?.bg || '#091428');
+          scene.fog.near = 14; scene.fog.far = 28;
+        }
+        // Smooth camera pan when switching sides inside the SAME corner room + subtle cinema dolly micro-motion!
+        const sameWorld = (curIsCorner === prevIsCorner);
+        const camBlend = (idx === 0 || !sameWorld) ? 1 : easeInOut(Math.min(1, sceneElapsed / 0.50));
+        const sceneProgress = clamp01(sceneElapsed / sceneDur);
+        const dollyPush = sceneProgress * 0.035; // gentle 3.5% forward dolly so shots feel alive
+        const driftX = Math.sin(t * 0.9) * 0.035;
+        const driftY = Math.cos(t * 0.7) * 0.020;
+
+        const baseCamX = lerp(pFrom.camPos[0], pTo.camPos[0], camBlend);
+        const baseCamY = lerp(pFrom.camPos[1] + fromExtraY * 0.4, pTo.camPos[1] + toExtraY * 0.4, camBlend);
+        const baseCamZ = lerp(pFrom.camPos[2], pTo.camPos[2], camBlend);
+        const baseLookX = lerp(pFrom.camLook[0], pTo.camLook[0], camBlend);
+        const baseLookY = lerp(pFrom.camLook[1] + fromExtraY, pTo.camLook[1] + toExtraY, camBlend);
+        const baseLookZ = lerp(pFrom.camLook[2], pTo.camLook[2], camBlend);
+
+        camera.fov = lerp(pFrom.fov || 36, pTo.fov || 36, camBlend);
+        camera.updateProjectionMatrix();
+        camera.position.set(
+          lerp(baseCamX, baseLookX, dollyPush) + driftX,
+          lerp(baseCamY, baseLookY, dollyPush * 0.5) + driftY,
+          lerp(baseCamZ, baseLookZ, dollyPush)
+        );
+        camera.lookAt(baseLookX, baseLookY, baseLookZ);
+        rig.root.position.set(
+          lerp(pFrom.charPos[0], pTo.charPos[0], camBlend),
+          lerp(pFrom.charPos[1], pTo.charPos[1], camBlend),
+          lerp(pFrom.charPos[2], pTo.charPos[2], camBlend)
+        );
+        rig.root.rotation.y = lerp(pFrom.charRotY, pTo.charRotY, camBlend);
+        rig.root.scale.setScalar(lerp(pFrom.charScale, pTo.charScale, camBlend));
+        veilEl.style.opacity = String(lerp(pFrom.veilOpacity, pTo.veilOpacity, camBlend));
+      }
+
+      // Subtitle is ALWAYS positioned cleanly BELOW the character (safely above TikTok/Reels 1600px bar!)
+      subZone.style.top = curIsCorner ? '1485px' : '1410px';
+      lowerFadeEl.style.opacity = String(lerp(pFrom.lowerFade ?? 0.35, pTo.lowerFade ?? 0.35, idx === 0 ? 1 : easeInOut(Math.min(1, sceneElapsed / 0.45))));
+
+      const mouthOpen = (sync.lipSync && sync.lipSync[frameIndex]) ? sync.lipSync[frameIndex] : 0.0;
+      applyPoseAndLipSync(cur.pose || 'melambai', t, mouthOpen);
+
+      if (enteringComputer && sceneElapsed < diveDur * 0.72) {
+        cardStage.innerHTML = '';
+        lastCardSceneKey = null;
+      } else {
+        const cardElapsed = enteringComputer ? Math.max(0, sceneElapsed - diveDur * 0.72) : sceneElapsed;
+        const cardDur = enteringComputer ? Math.max(0.2, sceneDur - diveDur * 0.72) : sceneDur;
+        renderCard(cur.id || `sc_${idx}`, cur.card, cardElapsed, cardDur);
+      }
+      renderSubtitle(t);
+
+      // GSAP Diagonal Tosca Wipe Transition
+      if (cur.transition === 'wipe' && sceneElapsed < 0.36) {
+        const wp = easeInOut(sceneElapsed / 0.36);
+        wipeEl.style.display = 'block';
+        window.gsap.set(wipeEl, { xPercent: lerp(-140, 140, wp), skewX: -16 });
+      } else {
+        wipeEl.style.display = 'none';
+      }
+
+      renderer.render(scene, camera);
+    };
+  </script>
+</body>
+</html>

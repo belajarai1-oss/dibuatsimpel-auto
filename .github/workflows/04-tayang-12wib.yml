@@ -1,0 +1,52 @@
+name: 04 - Tayang Tepat Jam 12.00 WIB (IG Reels & TikTok)
+
+on:
+  schedule:
+    # 05:00 UTC = 12:00 WIB setiap hari (jam istirahat siang)
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tayang-12wib:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Ambil kode proyek
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Publish IG Reels & TikTok Tepat Jam 12.00 WIB
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_PUBLISH_MODE: ${{ secrets.TIKTOK_PUBLISH_MODE || 'INBOX' }}
+        run: |
+          node 06-otomasi-cloud/scripts/upload-semua.mjs --khusus-tayang-terjadwal
+
+      - name: Simpan status selesai tayang
+        run: |
+          git config user.name "DibuatSimpel Bot"
+          git config user.email "bot@dibuatsimpel.local"
+          git add 06-otomasi-cloud/antrean-jadwal.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(otomasi): selesai tayang 12.00 WIB [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push origin main && break
+              sleep 3
+            done
+          fi

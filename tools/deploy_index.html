@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dibuat simpel — Metode S.I.M.P.E.L. &amp; Customize AI Tanpa Coding</title>
+  <meta name="description" content="Ubah AI polos menjadi asisten kerja, UMKM, dan belajar pribadimu tanpa coding. Pelajari Metode S.I.M.P.E.L., praktik lewat Prompt Vault 1-klik salin, dan akses panduan di Lynk.id." />
+  <meta name="theme-color" content="#0A1326" />
+
+  <!-- Open Graph & Social Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="dibuat simpel" />
+  <meta property="og:title" content="dibuat simpel — Ubah AI Polos Jadi Asisten Kebutuhan Pribadimu" />
+  <meta property="og:description" content="Panduan praktis Metode S.I.M.P.E.L. &amp; Customize AI untuk pekerja kantor, UMKM, dan pelajar tanpa coding. Jalan di Google Gemini, ChatGPT, &amp; Claude versi gratis." />
+  <meta property="og:image" content="og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="dibuat simpel — Metode S.I.M.P.E.L. &amp; Customize AI Tanpa Coding" />
+  <meta name="twitter:description" content="Ubah AI polos jadi asisten kerja, UMKM, &amp; belajar pribadimu tanpa coding. Ambil E-book Gratis di Lynk.id." />
+  <meta name="twitter:image" content="og-preview.png" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%230A1326' stroke='%232DD4BF' stroke-width='5'/%3E%3Crect x='13' y='21' width='16' height='12' rx='4' fill='%23070E1D' stroke='%232DD4BF' stroke-width='3.5'/%3E%3Crect x='35' y='21' width='16' height='12' rx='4' fill='%23070E1D' stroke='%232DD4BF' stroke-width='3.5'/%3E%3Cline x1='29' y1='27' x2='35' y2='27' stroke='%232DD4BF' stroke-width='3.5'/%3E%3Cpath d='M18 29L21 25L24 29M40 29L43 25L46 29' fill='none' stroke='%23FFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 43C28 46.5 36 46.5 39 43' fill='none' stroke='%232DD4BF' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy-950: #070E1D;
+      --navy-900: #0A1326;
+      --navy-800: #112240;
+      --tosca-600: #0D9488;
+      --tosca-500: #14B8A6;
+      --tosca-400: #2DD4BF;
+      --coral-600: #E11D48;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-500: #64748B;
+      --slate-200: #E2E8F0;
+      --surface: #F5F7FA;
+      --white: #FFFFFF;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-soft: 0 10px 28px rgba(10, 19, 38, 0.06);
+      --shadow-lift: 0 16px 38px rgba(10, 19, 38, 0.11);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--slate-900);
+      background: var(--white);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Mobile-first Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 19, 38, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav-inner {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--white);
+      font-weight: 900;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .brand-link img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: none; align-items: center; gap: 22px; }
+    .nav-links a {
+      color: #CBD5E1;
+      font-size: 14px;
+      font-weight: 800;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 14.5px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--tosca-500);
+      color: var(--navy-950);
+      box-shadow: 0 6px 18px rgba(20, 184, 166, 0.25);
+    }
+    .btn-primary:hover { background: var(--tosca-400); transform: translateY(-1px); }
+    .btn-secondary-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .btn-secondary-dark:hover { background: rgba(255, 255, 255, 0.14); }
+    .btn-outline-light {
+      background: var(--white);
+      color: var(--navy-900);
+      border: 1.5px solid var(--slate-200);
+    }
+    .btn-outline-light:hover { border-color: var(--navy-900); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+    .btn-full { width: 100%; }
+
+    /* Hero (Mobile-first stacked, Desktop 2-col) */
+    .hero {
+      background: radial-gradient(circle at 84% 16%, rgba(20, 184, 166, 0.17), transparent 46%),
+                  linear-gradient(160deg, var(--navy-950) 0%, var(--navy-900) 58%, #0E1F3D 100%);
+      color: var(--white);
+      padding: 44px 0 54px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--tosca-400);
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(31px, 6.2vw, 48px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 15px;
+    }
+    .hero-lead {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #CBD5E1;
+      line-height: 1.62;
+      margin-bottom: 24px;
+      max-width: 530px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .hero-meta {
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #94A3B8;
+    }
+    .hero-meta strong { color: #E2E8F0; }
+
+    /* Hero Interactive Demo Card */
+    .demo-card {
+      background: rgba(17, 34, 64, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
+    }
+    .demo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+    }
+    .demo-host { display: flex; align-items: center; gap: 10px; }
+    .demo-host img { width: 38px; height: 38px; border-radius: 50%; }
+    .demo-host-name { font-size: 13.5px; font-weight: 900; color: var(--white); line-height: 1.2; }
+    .demo-host-sub { font-size: 11.5px; font-weight: 700; color: #94A3B8; }
+    .demo-toggle {
+      display: inline-flex;
+      background: rgba(7, 14, 29, 0.84);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+    .demo-tab {
+      background: transparent;
+      border: none;
+      color: #94A3B8;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .demo-tab.active { background: var(--tosca-500); color: var(--navy-950); font-weight: 900; }
+    .demo-tab.active-bad { background: var(--coral-600); color: var(--white); font-weight: 900; }
+    .demo-output {
+      background: rgba(7, 14, 29, 0.74);
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 13.2px;
+      font-weight: 700;
+      color: #E2E8F0;
+      line-height: 1.56;
+      min-height: 168px;
+    }
+    .demo-label {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .demo-label.bad { color: #FDA4AF; }
+    .demo-label.good { color: var(--tosca-400); }
+    .demo-note { margin-top: 11px; font-size: 12px; font-weight: 800; color: #94A3B8; }
+
+    /* Sections */
+    .section { padding: 52px 0; }
+    .section-surface { background: var(--surface); }
+    .section-dark { background: var(--navy-900); color: var(--white); }
+    .section-head { max-width: 640px; margin-bottom: 30px; }
+    .section-head h2 {
+      font-size: clamp(24px, 4.5vw, 34px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 9px;
+    }
+    .section-head p { font-size: 15px; font-weight: 700; color: var(--slate-500); }
+    .section-dark .section-head p { color: #CBD5E1; }
+
+    /* Problem Strip */
+    .problem-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .problem-item {
+      padding: 22px 20px;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .problem-num { font-size: 12.5px; font-weight: 900; color: var(--tosca-600); letter-spacing: 0.08em; margin-bottom: 8px; }
+    .problem-item h3 { font-size: 17px; font-weight: 900; color: var(--navy-900); margin-bottom: 6px; }
+    .problem-item p { font-size: 14px; font-weight: 700; color: var(--slate-700); }
+
+    /* Interactive SIMPEL Explorer */
+    .simpel-explorer { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .simpel-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .simpel-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 12px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .simpel-btn:hover { border-color: var(--navy-900); }
+    .simpel-btn.active {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: var(--white);
+      box-shadow: var(--shadow-soft);
+    }
+    .simpel-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      background: rgba(20, 184, 166, 0.16);
+      color: var(--tosca-600);
+      flex-shrink: 0;
+    }
+    .simpel-btn.active .simpel-key { background: var(--tosca-500); color: var(--navy-950); }
+    .simpel-btn span:last-child { font-size: 13px; font-weight: 800; line-height: 1.2; }
+
+    .simpel-detail {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+    .simpel-detail-tag {
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tosca-600);
+      margin-bottom: 6px;
+    }
+    .simpel-detail h3 { font-size: 22px; font-weight: 900; color: var(--navy-900); margin-bottom: 10px; }
+    .simpel-detail p { font-size: 14.5px; font-weight: 700; color: var(--slate-700); margin-bottom: 16px; }
+    .simpel-example {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    /* Products Grid */
+    .product-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+    }
+    .product-card.featured {
+      background: var(--navy-900);
+      color: var(--white);
+      border-color: var(--navy-800);
+    }
+    .product-step {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--tosca-600);
+      margin-bottom: 7px;
+    }
+    .product-card.featured .product-step { color: var(--tosca-400); }
+    .product-card h3 { font-size: 20px; font-weight: 900; line-height: 1.24; margin-bottom: 8px; }
+    .product-price { font-size: 24px; font-weight: 900; margin-bottom: 12px; color: var(--navy-900); }
+    .product-card.featured .product-price { color: var(--tosca-400); }
+    .product-price small {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-decoration: line-through;
+      margin-left: 6px;
+    }
+    .product-card.featured .product-price small { color: #94A3B8; }
+    .product-desc { font-size: 13.8px; font-weight: 700; color: var(--slate-700); margin-bottom: 16px; }
+    .product-card.featured .product-desc { color: #CBD5E1; }
+    .product-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 22px;
+      font-size: 13.3px;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+    .product-card.featured .product-list { color: #E2E8F0; }
+    .product-card .btn { margin-top: auto; width: 100%; }
+
+    /* Integrated Prompt Vault Universal (1-Klik Salin) */
+    .vault-shell {
+      background: var(--navy-900);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-lift);
+    }
+    .vault-modes {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .vault-mode-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #CBD5E1;
+      font-family: inherit;
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .vault-mode-btn.active {
+      background: rgba(20, 184, 166, 0.18);
+      border-color: var(--tosca-400);
+      color: var(--white);
+    }
+    .vault-mode-btn strong { display: block; font-size: 13.8px; font-weight: 900; }
+    .vault-mode-btn span { display: block; font-size: 12px; font-weight: 700; opacity: 0.82; margin-top: 2px; }
+
+    .vault-panel { display: none; }
+    .vault-panel.active { display: block; }
+    .vault-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .v-field label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #E2E8F0;
+      margin-bottom: 4px;
+    }
+    .v-dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      background: var(--tosca-600);
+      color: var(--white);
+    }
+    .v-field input {
+      width: 100%;
+      background: var(--navy-950);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+    }
+    .v-field input:focus { border-color: var(--tosca-400); }
+    .vault-preview {
+      background: var(--navy-950);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 13px;
+      padding: 15px;
+      font-size: 12.8px;
+      line-height: 1.62;
+      color: #E2E8F0;
+      font-weight: 600;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 14px;
+    }
+    .vault-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .vault-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .vault-status-badge.preview {
+      background: rgba(225, 29, 72, 0.18);
+      border: 1px solid #FB7185;
+      color: #FECDD3;
+    }
+    .vault-status-badge.full {
+      background: rgba(20, 184, 166, 0.2);
+      border: 1px solid var(--tosca-400);
+      color: var(--tosca-400);
+    }
+    .vault-lock-wrap {
+      position: relative;
+      border-radius: 13px;
+      overflow: hidden;
+    }
+    .vault-blurred {
+      filter: blur(5.5px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .vault-lock-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      background: rgba(7, 14, 29, 0.78);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      border-radius: 13px;
+      gap: 10px;
+    }
+    .vault-lock-overlay strong { color: var(--white); font-size: 15px; font-weight: 900; }
+    .vault-lock-overlay p { color: #CBD5E1; font-size: 13px; font-weight: 700; max-width: 440px; }
+    .is-full .vault-blurred { filter: none; user-select: auto; pointer-events: auto; opacity: 1; }
+    .is-full .vault-lock-overlay { display: none; }
+    .product-card.fast-track {
+      border: 2px solid var(--coral-600);
+      background: #FFF9FA;
+    }
+    .product-card.fast-track .product-step { color: var(--coral-600); }
+
+    /* Story / About */
+    .story-grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; }
+    .story-avatar {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .story-copy h2 { font-size: clamp(24px, 4.5vw, 30px); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .story-copy p { font-size: 15px; font-weight: 700; color: #CBD5E1; margin-bottom: 18px; max-width: 660px; }
+    .social-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Footer */
+    .footer {
+      background: var(--navy-950);
+      color: #94A3B8;
+      padding: 26px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--tosca-400);
+      color: var(--navy-950);
+      font-weight: 900;
+      font-size: 13.5px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 99;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Desktop Breakpoints (Mobile-first progressive enhancement) */
+    @media (min-width: 640px) {
+      .hero-actions { flex-direction: row; flex-wrap: wrap; }
+      .vault-modes, .vault-grid { grid-template-columns: 1fr 1fr; }
+      .vault-shell { padding: 28px; }
+    }
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+      .nav-inner { height: 68px; }
+      .hero { padding: 72px 0 82px; }
+      .hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 44px; }
+      .section { padding: 76px 0; }
+      .problem-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .simpel-explorer { grid-template-columns: 310px 1fr; gap: 24px; }
+      .simpel-tabs { grid-template-columns: 1fr; }
+      .simpel-btn span:last-child { font-size: 14.5px; }
+      .simpel-detail { padding: 32px; display: flex; flex-direction: column; justify-content: center; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+      .story-grid { grid-template-columns: 156px 1fr; gap: 34px; }
+      .story-avatar { width: 146px; height: 146px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand-link" href="#top" id="nav-brand">
+        <img src="data:image/webp;base64,UklGRmIFAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSBABAAABgBxJtttmH/4v3OhNXDiTkpJBDASDYBwspiHvzZ0f76+8wfKqqohg5LaNI2t62d2jvU/Ad1iMht/SyddZAIByOPojwxIAgv1CAehXq+3p08sfeTrdrqo+EH6xOq/P2Rnn9fynRTOcXJFtaj3/GW9TS16dwOy7WlhDpszOyIlsrLBvdosNk7NTPHFTfN0MWHPPztlzjfClLj6qoiw+FbPJvbtC7vcTMyCiZqKExBoRht5Ndo083/RgERVbimhZIUY0OamUcoNo2CmbHQzlOV0l53kJDJ+YVcp8GgKjF6VeRv8/dQC+Qe9b9L5J79v0vlHvW+W+We/b5blBnlv0uUme2+S5UZ5b1bn5cHK7/L8BAFZQOCAsBAAAcBMAnQEqQABAAD5hKJFFpCKhlgTMQAYEtgBYj9yf+KcdBRfXrvKv+j2gD/D9SXzAY5Fz5nsYfs96PVH9yAf7zwq7S3943uTG3EBpesV/6S+t9nP+dvYK/kf9m6snouftyJOH3RgW8I9zM5ZLZKWn+Z3XV3wTj0QX5+9w6nbK6ebk4LmXAFkvS6LMsJEekVbR/MQO+Q1AVQ0g1tXQPFPXGJc9EWgA/owPqedB91LzEWEAjQsJdMkQJHqmjAJI9wByjpLr73v6tmDqgDcAUw6iMBpfTReZo+LuNOYO8rST/EMdIf2Pt5c3zsS2cGgFpIMl28vL/9Vs0hvt2Q+v/4br62ep//Dy038peKbT3NAWIWiGyaFaSIwnsoteocITGqCQFQwyS3BAt0gIfc2WVSy6WXeCKtbMEf+neEy34QiUW6zcoEHbEojV31C5U+wCf/wk0zUCUvFSG632VPzggOWJXSbn7ea1COCCCYEI/MaPfaGFR/WMbonOn5tE+eILt6pjtxFLW4+X5I6rTcMCPGEAd4BC8JtIHLv32gW5h12qHVohC+eKw7XnUArLk5LEGAnbv/lzEE6kb3k0BxOl1s0UKfO69nuaiz7vijW3OAXv/jDxc2Yh4g7ltUy+QHDnvoTuP/HxyPvrz75Ts/UGXTwdzWII/39PWFX++6kxLIEeIC1v8/+lBPoLpsc0C+DNOYVB6djf17HOrerv9ZWR1xyq4LW5U+vqv8b7gz4/nHA/nUr1myZZE/0XkY5a0+wIL9fMzG/4t7pe9Mpn8OSA4/50AG16X0SuA/Kp3OwvyKOVbFWbmfMNBLh0/RRCN/0dDzy8UgsyGOE24QQuFm//JQuQSAJn0YXUOx21YeP18XfFWvCUoIpCLV/5oE7j0v/lX9RgrvjYcQK/h3OxotbhOhre6KSQY+tJSgsaXm96ypxRqcGaoLhA0He82WFNVF5kPAeDTvOT8vH/r9GmSrHzPIgNevRNgD1XsPYdtMRo5mnpCURXZh4KPhcIz/IRd2eVs77vtt88tr/9fUURropui/HFl/i8PR4VQ8WfNXJl9mhoE/OsQW8o+vZ99ph/oMu/VVnaS52U8764X9//JxyLa7gGb5RYIFafHf0xGhatnkL8zM2/HyYMSDsXbB5NmX794unfWmJCxjYkLAuegQ07vplK2sbR1sGoFVbeswDbbf92ISK9aaum9WB4h3VLeU4e1fQe+/2z9Fstf2zNtxr9KunMnhJwRFcidfn4MfDNyw5iAW0vnzvwygKDnpXFP6kDJ3CWi7B7T/8BLyUH0lvh9TA7NdHXVpPjSTqYrOt1iG+HcVhZoNEZvBzOd8T1xCJo0pGF2bWXS1NK7aP1JXMwMmX6zclmdOSo3CLxQyJymtz++rEWIr92EEspHG42K7JNFVgU1A/r1wahpow+AAAA" alt="Logo dibuat simpel" width="32" height="32" />
+        <span>dibuat simpel</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#metode">Metode S.I.M.P.E.L.</a>
+        <a href="#produk">Produk</a>
+        <a href="#vault">Prompt Vault</a>
+        <a href="#cerita">Tentang</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" id="nav-cta" href="https://lynk.id/dibuatsimpel" target="_blank" rel="noopener">
+        E-book Gratis
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Metode S.I.M.P.E.L. • Customize AI Tanpa Coding</div>
+          <h1>Ubah AI Polos Jadi Asisten Kebutuhan Pribadimu.</h1>
+          <p class="hero-lead">
+            Panduan praktis tanpa coding untuk pekerja kantor, UMKM, dan pelajar — mulai dari cara bicara yang benar ke AI hingga merakit asisten permanen di Google Gemini, ChatGPT, dan Claude.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="hero-cta-lynk" href="https://lynk.id/dibuatsimpel" target="_blank" rel="noopener">
+              Ambil E-book Gratis di Lynk.id →
+            </a>
+            <a class="btn btn-secondary-dark" id="hero-cta-vault" href="#vault">
+              Coba Prompt Vault (1-Klik Salin)
+            </a>
+          </div>
+          <p class="hero-meta">
+            Bisa langsung dipakai di <strong>Google Gemini, ChatGPT, &amp; Claude</strong> — termasuk <strong>akun versi gratis</strong>.
+          </p>
+        </div>
+
+        <!-- Demo Interaktif -->
+        <aside class="demo-card" aria-label="Perbandingan hasil AI polos dan Metode SIMPEL">
+          <div class="demo-top">
+            <div class="demo-host">
+              <img src="data:image/webp;base64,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" alt="Karakter 3D @dibuatsimpel26" width="38" height="38" />
+              <div>
+                <div class="demo-host-name">@dibuatsimpel26</div>
+                <div class="demo-host-sub">Klik untuk lihat bedanya</div>
+              </div>
+            </div>
+            <div class="demo-toggle" role="tablist">
+              <button class="demo-tab" id="tab-bad" role="tab" aria-selected="false" onclick="switchDemo('bad')">AI Polos</button>
+              <button class="demo-tab active" id="tab-good" role="tab" aria-selected="true" onclick="switchDemo('good')">S.I.M.P.E.L.</button>
+            </div>
+          </div>
+
+          <div class="demo-output" id="demo-output">
+            <div class="demo-label good">Hasil Metode S.I.M.P.E.L. (Siap Kirim)</div>
+            <strong>Info Perubahan Jadwal Rapat</strong><br /><br />
+            Halo tim, rapat minggu depan digeser ke:<br />
+            • <strong>Hari/Jam:</strong> Kamis, 10.00 WIB<br />
+            • <strong>Lokasi:</strong> Ruang Meeting 2<br />
+            • <strong>Bawaan:</strong> Laporan progres masing-masing<br /><br />
+            Jika berhalangan, kabari Rina maksimal Rabu sore ya. Terima kasih!
+          </div>
+          <div class="demo-note" id="demo-note">
+            1× kirim langsung rapi, natural di layar HP, dan hemat limit chat.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Masalah Utama -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Sudah Pakai AI Setiap Hari, Tapi Apakah Sudah Maksimal?</h2>
+          <p>Kebanyakan kendala bukan di aplikasinya, melainkan cara kita memberi konteks dan menata aturan kerjanya sejak awal.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="problem-item">
+            <div class="problem-num">01</div>
+            <h3>Hasil Kaku &amp; Limit Chat Cepat Habis</h3>
+            <p>Prompt terlalu singkat memicu 4–5× revisi. Setiap revisi, AI membaca ulang seluruh obrolan dari pesan pertama sehingga kuota cepat terkuras.</p>
+          </article>
+          <article class="problem-item">
+            <div class="problem-num">02</div>
+            <h3>Mengetik Ulang Latar Belakang Tiap Pagi</h3>
+            <p>Setiap buka chat baru harus menjelaskan ulang bidang pekerjaan, info usaha, atau gaya bahasa dari nol.</p>
+          </article>
+          <article class="problem-item">
+            <div class="problem-num">03</div>
+            <h3>Tenggelam di Koleksi Prompt Acak</h3>
+            <p>Menyimpan ratusan prompt tanpa paham strukturnya tetap membuatmu capek mengedit ulang hasilnya secara manual.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metode SIMPEL -->
+    <section class="section section-surface" id="metode">
+      <div class="container">
+        <div class="section-head">
+          <h2>Satu Struktur Berkualitas: Metode S.I.M.P.E.L.</h2>
+          <p>Sentuh tiap huruf untuk melihat 6 langkah praktis yang mudah diaplikasikan pemula di pekerjaan kantor, internal UMKM, maupun belajar.</p>
+        </div>
+
+        <div class="simpel-explorer">
+          <div class="simpel-tabs" role="tablist">
+            <button class="simpel-btn active" onclick="selectSimpel('S', this)"><span class="simpel-key">S</span><span>Situasi, Peran, &amp; Tujuan</span></button>
+            <button class="simpel-btn" onclick="selectSimpel('I', this)"><span class="simpel-key">I</span><span>Instruksi &amp; Alur</span></button>
+            <button class="simpel-btn" onclick="selectSimpel('M', this)"><span class="simpel-key">M</span><span>Materi &amp; Referensi</span></button>
+            <button class="simpel-btn" onclick="selectSimpel('P', this)"><span class="simpel-key">P</span><span>Pantangan &amp; Gaya</span></button>
+            <button class="simpel-btn" onclick="selectSimpel('E', this)"><span class="simpel-key">E</span><span>Ekspektasi Hasil</span></button>
+            <button class="simpel-btn" onclick="selectSimpel('L', this)"><span class="simpel-key">L</span><span>Latih &amp; Simpan</span></button>
+          </div>
+
+          <div class="simpel-detail">
+            <div class="simpel-detail-tag" id="sd-tag">Huruf S • Langkah 1 dari 6</div>
+            <h3 id="sd-title">Situasi, Peran, &amp; Tujuan</h3>
+            <p id="sd-desc">Beri tahu peran AI ("Bertindaklah sebagai..."), siapa pembacanya, dan tujuan akhirnya agar jawaban tidak melenceng jadi jawaban umum.</p>
+            <div class="simpel-example" id="sd-ex">Contoh: "Bertindaklah sebagai konsultan UMKM untuk merapikan rencana belanja alat dengan budget Rp1,5 juta."</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tangga Produk Resmi -->
+    <section class="section" id="produk">
+      <div class="container">
+        <div class="section-head">
+          <h2>Mulai Sesuai Tahapmu</h2>
+          <p>Semua produk digital resmi tersedia di toko <strong>Lynk.id</strong> kami. Mulai dari E-book Gratis dulu, atau langsung pilih jalur Customize AI yang paling cocok dengan gayamu.</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-step">Tahap 1 • Mulai Gratis</div>
+            <h3>E-book Gratis: Panduan Prompting S.I.M.P.E.L.</h3>
+            <div class="product-price">Gratis <small>Rp0</small></div>
+            <p class="product-desc">Pahami kunci konteks, cara hemat kuota chat, dan rumus universal S.I.M.P.E.L. dalam bacaan padat 10 halaman + akses Prompt Vault Full.</p>
+            <ul class="product-list">
+              <li>✓ Kerangka Universal siap salin ke AI</li>
+              <li>✓ Bonus Prompt Pekerja (Notulen &amp; PIC)</li>
+              <li>✓ Bonus Prompt UMKM Internal (Keuangan, Sarpras, QC)</li>
+              <li>✓ Bonus Prompt Pelajar + Cheat Sheet 1 halaman</li>
+            </ul>
+            <a class="btn btn-outline-light" id="prod-free-btn" href="https://lynk.id/dibuatsimpel" target="_blank" rel="noopener">
+              Ambil Gratis di Lynk.id →
+            </a>
+          </article>
+
+          <article class="product-card fast-track">
+            <div class="product-step">Tahap 2A • Jalur Kilat (5 Menit Jadi)</div>
+            <h3>Kartu Prompt Perakit Customize AI</h3>
+            <div class="product-price">Rp10.000 <small>Rp29.000</small></div>
+            <p class="product-desc">Malas baca e-book panjang? Tinggal tempel 1 kartu ke AI favoritmu — AI otomatis mewawancarai &amp; merakitkan asisten pribadimu sendiri.</p>
+            <ul class="product-list">
+              <li>✓ 3 Kartu Prompt (.txt) Gemini, ChatGPT, &amp; Claude</li>
+              <li>✓ 100% langsung salin-tempel tanpa edit</li>
+              <li>✓ Wawancara ramah HP (2 tanya/balasan + contoh)</li>
+              <li>✓ Panduan Visual PDF Mini 5 halaman + 1 file Cara Pakai</li>
+            </ul>
+            <a class="btn btn-outline-light" id="prod-kartu-btn" href="https://lynk.id/dibuatsimpel" target="_blank" rel="noopener">
+              Ambil Jalur Kilat di Lynk.id →
+            </a>
+          </article>
+
+          <article class="product-card featured">
+            <div class="product-step">Tahap 2B • Paket Lengkap (Paling Hemat)</div>
+            <h3>Paket Lengkap: Metode S.I.M.P.E.L. Customize AI</h3>
+            <div class="product-price">Rp59.000 <small>Rp129.000</small></div>
+            <p class="product-desc">Berhenti copy-paste prompt setiap hari. Panduan praktik linear + 5 Template Asisten Starter (.txt) langsung tempel tanpa edit di Gemini, ChatGPT, &amp; Claude.</p>
+            <ul class="product-list">
+              <li>✓ E-book Utama 18 halaman linear (menu dwibahasa terbaru)</li>
+              <li>✓ 5 Template Asisten Starter (.txt) siap tempel tanpa edit</li>
+              <li>✓ 1 Blok Aturan Umum + 1 Template Profil hemat kuota</li>
+              <li>✓ Termasuk Bonus 3 Kartu Prompt Perakit!</li>
+            </ul>
+            <a class="btn btn-primary" id="prod-ebook-btn" href="https://lynk.id/dibuatsimpel" target="_blank" rel="noopener">
+              Ambil Paket Lengkap di Lynk.id →
+            </a>
+          </article>
+
+          <article class="product-card">
+            <div class="product-step">Tahap 3 • Waitlist / Segera Hadir</div>
+            <h3>Paket AI Skills Pro per Bidang</h3>
+            <div class="product-price">Segera Rilis</div>
+            <p class="product-desc">Koleksi asisten kerja mendalam multi-langkah khusus per bidang bagi kamu yang sudah nyaman memakai 5 Asisten Starter.</p>
+            <ul class="product-list">
+              <li>✓ Klaster Operasional Kantor &amp; Admin Pro</li>
+              <li>✓ Klaster UMKM Pro (HPP, Arus Kas, QC, SOP)</li>
+              <li>✓ Klaster Akademik &amp; Riset Pelajar/Mahasiswa</li>
+              <li>✓ Format teks (.txt) siap pasang lintas platform AI</li>
+            </ul>
+            <a class="btn btn-outline-light" id="prod-skills-btn" href="https://lynk.id/dibuatsimpel" target="_blank" rel="noopener">
+              Pantau di Etalase Lynk.id →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prompt Vault Universal Terintegrasi -->
+    <section class="section section-surface" id="vault">
+      <div class="container">
+        <div class="section-head">
+          <h2>Prompt Vault Universal (1-Klik Salin)</h2>
+          <p>Praktik langsung dari HP tanpa repot nge-blok teks di PDF. Coba bagian S·I·M di sini, dan buka akses penuh 6 huruf S·I·M·P·E·L lewat E-book Gratis.</p>
+        </div>
+
+        <div class="vault-shell" id="vault-shell">
+          <div class="vault-status-badge preview" id="vault-badge">
+            🔒 Mode Preview (S·I·M Terbuka • P·E·L Terkunci — Gratis dibuka lewat E-book di Lynk.id)
+          </div>
+
+          <div class="vault-modes">
+            <button class="vault-mode-btn active" id="vmode-auto" onclick="setVaultMode('auto', this)">
+              <strong>Mode 1: Langsung Salin</strong>
+              <span>Tempel ke chat AI, isi bagian bawah seperlunya (atau kirim kosong biar AI bertanya).</span>
+            </button>
+            <button class="vault-mode-btn" id="vmode-builder" onclick="setVaultMode('builder', this)">
+              <strong>Mode 2: Rakit Prompt Sendiri (S·I·M·P·E·L)</strong>
+              <span>Isi 6 kolom singkat di bawah, lalu salin hasil jadi dalam 1 klik.</span>
+            </button>
+          </div>
+
+          <div class="vault-panel active" id="vpanel-auto">
+            <div class="vault-preview" id="vpreview-auto-top">Bertindaklah sebagai asisten ahli yang rapi, jujur, dan mudah dipahami. Saya ingin menyelesaikan satu tugas menggunakan Metode S.I.M.P.E.L.
+
+--- BAGIAN S · I · M (TERBUKA UNTUK PREVIEW) ---
+1. Situasi, Peran, &amp; Tujuan (S): [CONTOH: KONSULTAN UMKM UNTUK MERAPIKAN RENCANA BELANJA]
+2. Instruksi &amp; Alur (I): [TULIS TUGAS + "TANYAKAN DULU JIKA DATA KURANG"]
+3. Materi &amp; Referensi (M): [TEMPEL DATA ASLI ATAU LAMPIRKAN FILE/FOTO]</div>
+            <div class="vault-lock-wrap" style="margin-bottom: 14px;">
+              <div class="vault-preview vault-blurred" id="vpreview-auto-locked" style="margin-bottom: 0;">--- BAGIAN P · E · L &amp; ATURAN ANTI-NGARANG ---
+Aturan wajib untukmu selama kita bekerja:
+- Dilarang mengarang fakta, angka, atau harga di luar informasi yang saya berikan. Jika ada yang kosong atau belum pasti, tandai "[Perlu dicek]" atau "[Isi harga lokal]".
+- Gunakan Bahasa Indonesia yang natural dan langsung ke inti tanpa basa-basi panjang.
+- Jika bagian data masih kosong atau kurang jelas, tanyakan dulu maksimal 3 pertanyaan singkat sebelum menjawab.
+
+4. Pantangan &amp; Gaya (P): [CONTOH: NATURAL SOPAN, ANTI-NGARANG, TANPA BASA-BASI]
+5. Ekspektasi Hasil (E): [CONTOH: TABEL LENGKAP NAMA KOLOM / POIN / PESAN WA / DOKUMEN]
+6. Latih &amp; Simpan (L): [OPSIONAL: UJI 1X &amp; BERI 1 SARAN DATA TAMBAHAN BIAR MAKIN TAJAM]</div>
+              <div class="vault-lock-overlay">
+                <strong>Bagian P · E · L Terbuka 100% Gratis di E-book!</strong>
+                <p>Unduh E-book Gratis Panduan Prompting S.I.M.P.E.L. di Lynk.id untuk membuka link Prompt Vault Full (1-klik salin utuh semua 6 huruf).</p>
+                <a class="btn btn-primary btn-sm" href="https://lynk.id/dibuatsimpel" target="_blank" rel="noopener">Ambil E-book Gratis (Rp0) di Lynk.id →</a>
+              </div>
+            </div>
+            <div class="vault-actions">
+              <button class="btn btn-primary" id="btn-copy-auto" onclick="copyVaultAuto()">Salin Kerangka Universal (1-Klik)</button>
+              <a class="btn btn-secondary-dark" href="https://lynk.id/dibuatsimpel" target="_blank" rel="noopener">Unduh E-book Gratis di Lynk.id →</a>
+            </div>
+          </div>
+
+          <div class="vault-panel" id="vpanel-builder">
+            <div class="vault-grid">
+              <div class="v-field">
+                <label><span class="v-dot">S</span> Situasi, Peran, &amp; Tujuan</label>
+                <input id="vb-s" placeholder="Misal: Konsultan UMKM untuk rapikan rencana belanja alat" oninput="renderVault()" />
+              </div>
+              <div class="v-field">
+                <label><span class="v-dot">I</span> Instruksi &amp; Alur</label>
+                <input id="vb-i" placeholder="Misal: Urutkan prioritas kebutuhan, tanyakan dulu jika kurang" oninput="renderVault()" />
+              </div>
+              <div class="v-field">
+                <label><span class="v-dot">M</span> Materi &amp; Referensi</label>
+                <input id="vb-m" placeholder="Misal: Catatan di bawah / file PDF atau foto terlampir" oninput="renderVault()" />
+              </div>
+            </div>
+
+            <div class="vault-lock-wrap" style="margin-bottom: 14px;">
+              <div class="vault-grid vault-blurred" style="margin-bottom: 10px;">
+                <div class="v-field">
+                  <label><span class="v-dot">P</span> Pantangan &amp; Gaya</label>
+                  <input id="vb-p" placeholder="Misal: Bahasa santai sopan, jangan ngarang angka" oninput="renderVault()" />
+                </div>
+                <div class="v-field">
+                  <label><span class="v-dot">E</span> Ekspektasi Hasil</label>
+                  <input id="vb-e" placeholder="Misal: Tabel 5 kolom / pesan WA maks 4 baris" oninput="renderVault()" />
+                </div>
+                <div class="v-field">
+                  <label><span class="v-dot">L</span> Latih &amp; Simpan (Opsional)</label>
+                  <input id="vb-l" placeholder="Misal: Beri 1 saran data tambahan biar makin tajam" oninput="renderVault()" />
+                </div>
+              </div>
+              <div class="vault-preview vault-blurred" id="vpreview-builder" style="margin-bottom: 0;"></div>
+              <div class="vault-lock-overlay">
+                <strong>Kolom P · E · L &amp; Hasil Rakitan Penuh Terbuka Lewat E-book Gratis</strong>
+                <p>Di dalam E-book Gratis ada link khusus untuk membuka penuh seluruh 6 kolom S·I·M·P·E·L &amp; tombol 1-klik salin langsung dari HP.</p>
+                <a class="btn btn-primary btn-sm" href="https://lynk.id/dibuatsimpel" target="_blank" rel="noopener">Buka Gratis Lewat Lynk.id →</a>
+              </div>
+            </div>
+
+            <div class="vault-actions">
+              <button class="btn btn-primary" id="btn-copy-builder" onclick="copyVaultBuilder()">Salin Hasil Rakitan (1-Klik)</button>
+              <button class="btn btn-secondary-dark" onclick="resetVault()">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cerita Studio 3D -->
+    <section class="section section-dark" id="cerita">
+      <div class="container story-grid">
+        <img class="story-avatar" src="data:image/webp;base64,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" alt="Karakter 3D @dibuatsimpel26" width="146" height="146" />
+        <div class="story-copy">
+          <div class="eyebrow">Di Balik Studio Baru @dibuatsimpel26</div>
+          <h2>Dari Serba Manual 2D sampai Studio 3D Ini.</h2>
+          <p>
+            Jujur, studio dan karakter 3D yang kamu lihat sekarang lahir bukan karena jago animasi dari nol — melainkan bukti nyata proses belajar menaklukkan AI secara terstruktur. Lewat <strong>dibuat simpel</strong>, semua cara kerja AI yang terasa rumit kami sederhanakan agar langsung bisa diterapkan oleh pekerja, pemilik UMKM, dan pelajar di Indonesia.
+          </p>
+          <div class="social-row">
+            <a class="btn btn-primary btn-sm" id="story-cta-lynk" href="https://lynk.id/dibuatsimpel" target="_blank" rel="noopener">Toko Resmi Lynk.id →</a>
+            <a class="btn btn-secondary-dark btn-sm" href="https://www.tiktok.com/@dibuatsimpel26" target="_blank" rel="noopener">TikTok @dibuatsimpel26</a>
+            <a class="btn btn-secondary-dark btn-sm" href="https://www.instagram.com/dibuatsimpel26" target="_blank" rel="noopener">Instagram @dibuatsimpel26</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>dibuat simpel</strong> (@dibuatsimpel26) • Metode S.I.M.P.E.L. &amp; Customize AI</div>
+      <div><a href="https://lynk.id/dibuatsimpel" target="_blank" rel="noopener" style="color:#2DD4BF;">lynk.id/dibuatsimpel</a></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">✓ Prompt berhasil disalin! Langsung tempel ke AI.</div>
+
+  <script>
+    function switchDemo(mode) {
+      const out = document.getElementById("demo-output");
+      const note = document.getElementById("demo-note");
+      const tBad = document.getElementById("tab-bad");
+      const tGood = document.getElementById("tab-good");
+      if (mode === "bad") {
+        tBad.className = "demo-tab active-bad";
+        tGood.className = "demo-tab";
+        tBad.setAttribute("aria-selected", "true");
+        tGood.setAttribute("aria-selected", "false");
+        out.innerHTML = `<div class="demo-label bad">Hasil AI Polos (Prompt Pendek)</div>
+          <em>"Tentu! Berikut draf pengumuman untuk Anda:<br/><br/>
+          Kepada Yth. Seluruh Rekan Tim yang Berbahagia, Dengan hormat, bersama pemberitahuan ini kami bermaksud menyampaikan bahwa agenda rapat dialihkan pada hari Kamis pukul 10.00 WIB..."</em>`;
+        note.textContent = "Kaku seperti surat lama, kepanjangan di HP, dan tetap harus diedit manual.";
+      } else {
+        tBad.className = "demo-tab";
+        tGood.className = "demo-tab active";
+        tBad.setAttribute("aria-selected", "false");
+        tGood.setAttribute("aria-selected", "true");
+        out.innerHTML = `<div class="demo-label good">Hasil Metode S.I.M.P.E.L. (Siap Kirim)</div>
+          <strong>Info Perubahan Jadwal Rapat</strong><br/><br/>
+          Halo tim, rapat minggu depan digeser ke:<br/>
+          • <strong>Hari/Jam:</strong> Kamis, 10.00 WIB<br/>
+          • <strong>Lokasi:</strong> Ruang Meeting 2<br/>
+          • <strong>Bawaan:</strong> Laporan progres masing-masing<br/><br/>
+          Jika berhalangan, kabari Rina maksimal Rabu sore ya. Terima kasih!`;
+        note.textContent = "1× kirim langsung rapi, natural di layar HP, dan hemat limit chat.";
+      }
+    }
+
+    const SIMPEL = {
+      S: {
+        tag: "Huruf S • Langkah 1 dari 6",
+        title: "Situasi, Peran, & Tujuan",
+        desc: 'Beri tahu peran AI ("Bertindaklah sebagai..."), siapa pembacanya, dan tujuan akhirnya agar jawaban tidak melenceng jadi jawaban umum.',
+        ex: 'Contoh: "Bertindaklah sebagai konsultan UMKM untuk merapikan rencana belanja alat dengan budget Rp1,5 juta."'
+      },
+      I: {
+        tag: "Huruf I • Langkah 2 dari 6",
+        title: "Instruksi & Alur",
+        desc: 'Sebutkan tugas spesifiknya beserta urutan langkahnya. Tambahkan kalimat sakti: "Jika data kurang jelas, tanyakan dulu sebelum menjawab."',
+        ex: 'Contoh: "Pisahkan diskusi dan keputusan final dulu, baru susun daftar tugas tiap orang."'
+      },
+      M: {
+        tag: "Huruf M • Langkah 3 dari 6",
+        title: "Materi & Referensi",
+        desc: "Tempel data mentah asli (catatan WA, angka belanja, contoh tulisan) atau lampirkan file dokumen/foto agar AI bekerja berdasarkan fakta nyatamu.",
+        ex: "Contoh: Tempel catatan rapat, unggah foto papan tulis, atau file profil ringkas berformat teks (.txt)."
+      },
+      P: {
+        tag: "Huruf P • Langkah 4 dari 6",
+        title: "Pantangan & Gaya",
+        desc: "Pasang pagar pengaman: larangan mengarang angka, larangan bahasa kaku, tanpa basa-basi, dan batas panjang agar hemat limit chat.",
+        ex: 'Contoh: "Jangan mengarang harga. Jika kosong tulis [Perlu dicek] atau [Isi harga lokal]. Maksimal 4 baris pendek untuk WA."'
+      },
+      E: {
+        tag: "Huruf E • Langkah 5 dari 6",
+        title: "Ekspektasi Hasil",
+        desc: "Kunci bentuk fisik hasil akhirnya (tabel lengkap nama kolomnya, daftar poin, surat, atau pesan WA) agar langsung siap pakai tanpa merapikan ulang.",
+        ex: 'Contoh: "Susun dalam tabel 5 kolom: No | Tugas | PIC | Tenggat | Catatan."'
+      },
+      L: {
+        tag: "Huruf L • Langkah 6 dari 6",
+        title: "Latih & Simpan",
+        desc: "Uji 1 kali, poles 1 baris jika ada yang meleset, lalu simpan permanen sebagai asisten AI (Customize AI) agar tidak mengetik ulang besok.",
+        ex: "Contoh: Pasang permanen di Google Gemini (@Keahlian), ChatGPT (Proyek / Instruksi khusus), atau Claude."
+      }
+    };
+
+    function selectSimpel(letter, btn) {
+      document.querySelectorAll(".simpel-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const d = SIMPEL[letter];
+      document.getElementById("sd-tag").textContent = d.tag;
+      document.getElementById("sd-title").textContent = d.title;
+      document.getElementById("sd-desc").textContent = d.desc;
+      document.getElementById("sd-ex").textContent = d.ex;
+    }
+
+    function setVaultMode(mode, btn) {
+      document.querySelectorAll(".vault-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".vault-mode-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("vpanel-" + mode).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function renderVault() {
+      const s = document.getElementById("vb-s").value.trim() || "[PERAN AI & TUJUANNYA, MISAL: KONSULTAN UMKM UNTUK MERAPIKAN RENCANA BELANJA]";
+      const i = document.getElementById("vb-i").value.trim() || "[TULIS TUGAS UTAMA YANG INGIN DIKERJAKAN]";
+      const m = document.getElementById("vb-m").value.trim() || "[TEMPEL DATA DI SINI ATAU LAMPIRKAN FILE/FOTO]";
+      const p = document.getElementById("vb-p").value.trim() || "Bahasa natural, jangan mengarang data, langsung ke inti tanpa basa-basi";
+      const e = document.getElementById("vb-e").value.trim() || "[SEBUTKAN BENTUK HASIL: TABEL / POIN / PESAN WA / DOKUMEN]";
+      const l = document.getElementById("vb-l").value.trim() || "Di baris paling bawah, beri 1 saran singkat jika ada data yang perlu saya lengkapi agar hasilnya makin tajam.";
+
+      document.getElementById("vpreview-builder").textContent =
+`Bertindaklah sebagai ${s}.
+
+Tugas Utama: ${i}. Jika ada informasi penting yang masih kurang jelas, tanyakan dulu maksimal 3 pertanyaan singkat sebelum menjawab.
+
+Pantangan & Gaya: ${p}. Jika ada data yang kosong atau tidak pasti, jangan mengarang — tandai "[Perlu dicek]".
+
+Ekspektasi Hasil: ${e}.
+
+Evaluasi: ${l}
+
+--- DATA / LAMPIRAN ---
+${m}`;
+    }
+
+    function resetVault() {
+      ["vb-s","vb-i","vb-m","vb-p","vb-e","vb-l"].forEach(id => document.getElementById(id).value = "");
+      renderVault();
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const isVaultFull = params.get("vault") === "full";
+
+    function initVaultAccess() {
+      const shell = document.getElementById("vault-shell");
+      const badge = document.getElementById("vault-badge");
+      if (isVaultFull) {
+        shell.classList.add("is-full");
+        badge.className = "vault-status-badge full";
+        badge.textContent = "✓ Akses Prompt Vault Full Aktif — Semua 6 Huruf S·I·M·P·E·L Terbuka Penuh (1-Klik Salin)";
+      } else {
+        document.getElementById("btn-copy-auto").textContent = "Salin Bagian Preview (S·I·M)";
+        document.getElementById("btn-copy-builder").textContent = "Salin Bagian Preview (S·I·M)";
+      }
+      if (params.get("to") === "vault" || window.location.hash === "#vault") {
+        setTimeout(() => {
+          const el = document.getElementById("vault");
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        }, 120);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function copyVaultAuto() {
+      const top = document.getElementById("vpreview-auto-top").textContent;
+      const locked = document.getElementById("vpreview-auto-locked").textContent;
+      const text = isVaultFull ? (top + "\n\n" + locked) : top;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(isVaultFull ? "✓ Kerangka S·I·M·P·E·L lengkap berhasil disalin!" : "✓ Preview S·I·M disalin! Buka P·E·L gratis di E-book Lynk.id.");
+      });
+    }
+
+    function copyVaultBuilder() {
+      const s = document.getElementById("vb-s").value.trim() || "[PERAN AI & TUJUANNYA]";
+      const i = document.getElementById("vb-i").value.trim() || "[TUGAS UTAMA + TANYAKAN DULU JIKA DATA KURANG]";
+      const m = document.getElementById("vb-m").value.trim() || "[TEMPEL DATA ATAU LAMPIRKAN FILE/FOTO]";
+      const text = isVaultFull
+        ? document.getElementById("vpreview-builder").textContent
+        : `Bertindaklah sebagai ${s}.\n\nTugas Utama: ${i}.\n\n--- DATA / LAMPIRAN ---\n${m}`;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(isVaultFull ? "✓ Hasil rakitan S·I·M·P·E·L lengkap berhasil disalin!" : "✓ Preview S·I·M disalin! Buka P·E·L gratis di E-book Lynk.id.");
+      });
+    }
+
+    renderVault();
+    initVaultAccess();
+  </script>
+</body>
+</html>

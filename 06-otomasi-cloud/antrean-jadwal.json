@@ -1,0 +1,50 @@
+{
+  "brand": "@dibuatsimpel26",
+  "zonaWaktu": "Asia/Jakarta",
+  "jamTayangWIB": "12:00",
+  "aturanProduksi": {
+    "fase": "Pertumbuhan Organik FYP (~60 -> 1.000+ pengikut)",
+    "rasioKonten": "84% murni solusi masalah harian pakai AI gratis (CTA simpan/komentar) : 16% soft CTA catatan gratis SIMPEL",
+    "studioKamarBaruWajib": true,
+    "bgModeDiizinkan": [
+      "studio_corner",
+      "studio_corner_window",
+      "studio_corner_shelf"
+    ],
+    "cameraModeDiizinkan": [
+      "studio",
+      "closeup",
+      "explain",
+      "explain_halfbody",
+      "zoom_computer"
+    ],
+    "openingDioramaWajib": true,
+    "gayaBicara": "Santai, jujur, rendah hati, terasa seperti ngobrol dengan teman yang berbagi cara praktis, langsung ke isi. Dilarang lebay, dramatis, klikbait berlebihan, atau bahasa kaku ala robot AI."
+  },
+  "defaultOpening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "pose": "melambai"
+  },
+  "jadwal": {
+    "aktif": true,
+    "hari": [
+      "Sen",
+      "Sel",
+      "Rab",
+      "Kam",
+      "Jum",
+      "Sab",
+      "Min"
+    ],
+    "nomorBerikutnya": 1,
+    "platform": [
+      "instagram",
+      "tiktok"
+    ]
+  },
+  "pekerjaanAktif": null,
+  "riwayat": []
+}

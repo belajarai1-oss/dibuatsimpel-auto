@@ -1,0 +1,379 @@
+/**
+ * Global Renderer for ~/.gemini/config/skills/video-dibuatsimpel/ (@dibuatsimpel26)
+ * - Fast Preview Mode (--qa-only): renders cover.png (4:5 safe) + qa_sheet.jpg (contact sheet grid of key scenes!)
+ * - Full Production Mode: renders deterministic 60fps 1080x1920 MP4 piped to FFmpeg + VO & subtle SFX mix!
+ */
+import http from 'http';
+import fs from 'fs';
+import path from 'path';
+import os from 'os';
+import { spawn } from 'child_process';
+import { fileURLToPath } from 'url';
+import { chromium } from 'playwright-core';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const SKILL_DIR = path.resolve(__dirname, '..');
+const SFX_DIR = path.join(SKILL_DIR, 'assets', 'sfx');
+
+function parseArgs(argv) {
+  const args = {
+    debugGuides: false,
+    qaOnly: false,
+    coverOnly: false,
+    fps: null,
+    maxSeconds: null,
+    workspace: process.cwd()
+  };
+  for (let i = 2; i < argv.length; i++) {
+    const k = argv[i];
+    if (k === '--storyboard') args.storyboard = argv[++i];
+    else if (k === '--sync') args.sync = argv[++i];
+    else if (k === '--audio') args.audio = argv[++i];
+    else if (k === '--out-dir') args.outDir = argv[++i];
+    else if (k === '--workspace') args.workspace = argv[++i];
+    else if (k === '--fps') args.fps = parseInt(argv[++i], 10);
+    else if (k === '--max-seconds') args.maxSeconds = parseFloat(argv[++i]);
+    else if (k === '--qa-only') args.qaOnly = true;
+    else if (k === '--cover-only') args.coverOnly = true;
+    else if (k === '--debug-guides') args.debugGuides = true;
+  }
+  if (!args.storyboard || !args.outDir) {
+    console.error('Usage: node render_video.mjs --storyboard <json> --sync <sync.json> --out-dir <dir> [--audio <vo.wav>] [--qa-only] [--fps 60] [--debug-guides]');
+    process.exit(1);
+  }
+  return args;
+}
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.ttf': 'font/ttf',
+  '.woff2': 'font/woff2',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.json': 'application/json'
+};
+
+function startDualServer(skillDir, workspaceDir) {
+  const server = http.createServer((req, res) => {
+    const cleanPath = decodeURIComponent((req.url || '/').split('?')[0]);
+    let fullPath = null;
+    if (cleanPath.startsWith('/_skill/')) {
+      const rel = cleanPath.slice('/_skill/'.length);
+      fullPath = path.resolve(skillDir, rel);
+      if (!fullPath.startsWith(skillDir)) fullPath = null;
+      if (fullPath && !fs.existsSync(fullPath) && rel.startsWith('assets/vendor/three.')) {
+        const fname = path.basename(rel);
+        const candidates = [
+          path.resolve(skillDir, 'node_modules', 'three', 'build', fname),
+          path.resolve(workspaceDir, 'node_modules', 'three', 'build', fname)
+        ];
+        fullPath = candidates.find((p) => fs.existsSync(p)) || null;
+      }
+    } else {
+      const rel = cleanPath.replace(/^\/+/, '');
+      fullPath = path.resolve(workspaceDir, rel);
+      if (!fullPath.startsWith(workspaceDir)) fullPath = null;
+    }
+    if (!fullPath || !fs.existsSync(fullPath) || fs.statSync(fullPath).isDirectory()) {
+      res.writeHead(404);
+      res.end('Not found');
+      return;
+    }
+    const ext = path.extname(fullPath).toLowerCase();
+    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+    fs.createReadStream(fullPath).pipe(res);
+  });
+  return new Promise((resolve) => {
+    server.listen(0, '127.0.0.1', () => resolve({ server, port: server.address().port }));
+  });
+}
+
+function runCmd(cmd, args) {
+  return new Promise((resolve, reject) => {
+    const proc = spawn(cmd, args, { stdio: ['ignore', 'ignore', 'pipe'] });
+    let err = '';
+    proc.stderr.on('data', (d) => (err += d.toString()));
+    proc.on('close', (code) => {
+      if (code === 0) resolve();
+      else reject(new Error(`${cmd} failed (${code}):\n${err}`));
+    });
+  });
+}
+
+const _decodedSfxCache = new Map();
+function resolveSfxPath(name) {
+  const wav = path.join(SFX_DIR, `${name}.wav`);
+  if (fs.existsSync(wav)) return wav;
+  if (_decodedSfxCache.has(name)) return _decodedSfxCache.get(name);
+  const b64Path = path.join(SFX_DIR, `${name}.wav.b64`);
+  if (!fs.existsSync(b64Path)) return null;
+  const tmpDir = path.join(os.tmpdir(), 'dibuatsimpel-sfx-cache');
+  fs.mkdirSync(tmpDir, { recursive: true });
+  const outWav = path.join(tmpDir, `${name}.wav`);
+  if (!fs.existsSync(outWav)) {
+    const raw = fs.readFileSync(b64Path, 'utf-8').trim();
+    fs.writeFileSync(outWav, Buffer.from(raw, 'base64'));
+  }
+  _decodedSfxCache.set(name, outWav);
+  return outWav;
+}
+
+function collectSfxEvents(scenes, opening) {
+  const events = [];
+  if (opening && opening.enabled) {
+    const dur = Math.max(1.8, Number(opening.duration || 3.0));
+    const scale = dur / 3.0;
+    const openEvents = [
+      { name: 'pop', ms: Math.round(80 * scale), gain: 0.34 },
+      { name: 'pop', ms: Math.round(320 * scale), gain: 0.30 },
+      { name: 'pop', ms: Math.round(580 * scale), gain: 0.30 },
+      { name: 'pop', ms: Math.round(820 * scale), gain: 0.28 },
+      { name: 'whoosh', ms: Math.round(1460 * scale), gain: 0.45 },
+      { name: 'ding', ms: Math.round(2420 * scale), gain: 0.42 }
+    ];
+    for (const oe of openEvents) {
+      const f = resolveSfxPath(oe.name);
+      if (f) events.push({ file: f, delayMs: oe.ms, gain: oe.gain });
+    }
+  }
+  for (const sc of scenes || []) {
+    const startMs = Math.max(0, Math.round((sc.start || 0) * 1000));
+    if (sc.sfx) {
+      const f = resolveSfxPath(sc.sfx);
+      if (f) events.push({ file: f, delayMs: startMs, gain: 0.45 });
+    }
+    if (sc.transition === 'wipe') {
+      const f = resolveSfxPath('whoosh');
+      if (f) events.push({ file: f, delayMs: startMs, gain: 0.34 });
+    }
+    const card = sc.card;
+    if (card && (card.type === 'screen_gemini' || card.type === 'card_screenshot') && card.clickAtProgress != null) {
+      const dur = Math.max(0.2, (sc.end || 0) - (sc.start || 0));
+      const clickMs = Math.round(((sc.start || 0) + dur * card.clickAtProgress) * 1000);
+      const f = resolveSfxPath('click');
+      if (f) events.push({ file: f, delayMs: clickMs, gain: 0.52 });
+    }
+  }
+  return events;
+}
+
+async function runFfmpegAudioMix(voWavPath, sfxEvents, outAudioPath, durationSec) {
+  const ffArgs = ['-y', '-i', voWavPath];
+  sfxEvents.forEach((ev) => ffArgs.push('-i', ev.file));
+  if (sfxEvents.length === 0) {
+    ffArgs.push('-t', String(durationSec), '-ar', '44100', '-ac', '2', '-c:a', 'aac', '-b:a', '192k', outAudioPath);
+  } else {
+    const filters = ['[0:a]volume=1.0[vo]'];
+    const mixLabels = ['[vo]'];
+    sfxEvents.forEach((ev, idx) => {
+      const inp = idx + 1;
+      const lbl = `s${idx}`;
+      filters.push(`[${inp}:a]adelay=${ev.delayMs}|${ev.delayMs},volume=${ev.gain}[${lbl}]`);
+      mixLabels.push(`[${lbl}]`);
+    });
+    filters.push(`${mixLabels.join('')}amix=inputs=${mixLabels.length}:duration=first:dropout_transition=0:normalize=0[aout]`);
+    ffArgs.push(
+      '-filter_complex', filters.join(';'),
+      '-map', '[aout]',
+      '-t', String(durationSec),
+      '-ar', '44100', '-ac', '2',
+      '-c:a', 'aac', '-b:a', '192k',
+      outAudioPath
+    );
+  }
+  await runCmd('ffmpeg', ffArgs);
+}
+
+async function renderQaSheet(page, sync, outDir) {
+  const fps = sync.fps || 60;
+  const scenes = sync.scenes || [];
+  const opening = sync.opening;
+  const picks = [];
+
+  if (opening && opening.enabled) {
+    const openDur = Math.max(1.8, Number(opening.duration || 3.0));
+    picks.push({ frame: Math.min(sync.totalFrames - 1, Math.round(openDur * 0.45 * fps)), label: 'Opening — Kamar 3D' });
+    picks.push({ frame: Math.min(sync.totalFrames - 1, Math.round(openDur * 0.88 * fps)), label: 'Opening — Zoom Studio' });
+  }
+
+  const remainingSlots = Math.max(1, 6 - picks.length);
+  if (scenes.length <= remainingSlots) {
+    scenes.forEach((sc, i) => {
+      const midT = sc.start + (sc.end - sc.start) * 0.58;
+      picks.push({ frame: Math.min(sync.totalFrames - 1, Math.max(0, Math.round(midT * fps))), label: `${i + 1}. ${sc.id} (${sc.bgMode || 'studio'})` });
+    });
+  } else {
+    for (let k = 0; k < remainingSlots; k++) {
+      const scIdx = Math.min(scenes.length - 1, Math.round((k * (scenes.length - 1)) / Math.max(1, remainingSlots - 1)));
+      const sc = scenes[scIdx];
+      const midT = sc.start + (sc.end - sc.start) * 0.58;
+      picks.push({ frame: Math.min(sync.totalFrames - 1, Math.max(0, Math.round(midT * fps))), label: `${scIdx + 1}. ${sc.id} (${sc.bgMode || 'studio'})` });
+    }
+  }
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-sheet-'));
+  try {
+    const thumbPaths = [];
+    for (let i = 0; i < picks.length; i++) {
+      const p = picks[i];
+      await page.evaluate(({ f }) => window.renderFrame(f, true), { f: p.frame });
+      const shotPath = path.join(tmpDir, `tile_${i}.png`);
+      await page.screenshot({ path: shotPath, type: 'png' });
+      thumbPaths.push(shotPath);
+    }
+    const cols = Math.min(3, Math.max(1, thumbPaths.length));
+    const rows = Math.ceil(thumbPaths.length / cols);
+    const qaPath = path.join(outDir, 'qa_sheet.jpg');
+    // Use FFmpeg tile filter to stitch high-res 3x2 contact sheet (540x960 per tile -> 1620x1920 crisp QA sheet!)
+    await runCmd('ffmpeg', [
+      '-y',
+      '-framerate', '1',
+      '-i', path.join(tmpDir, 'tile_%d.png'),
+      '-vf', `scale=540:960,tile=${cols}x${rows}:padding=12:margin=12:color=#070d1a`,
+      '-q:v', '3',
+      qaPath
+    ]);
+    console.log(`[QA] Saved ${qaPath} (${thumbPaths.length} scenes in ${cols}x${rows} grid)`);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+async function main() {
+  const args = parseArgs(process.argv);
+  const storyboard = JSON.parse(fs.readFileSync(path.resolve(args.storyboard), 'utf-8'));
+  const sync = args.sync ? JSON.parse(fs.readFileSync(path.resolve(args.sync), 'utf-8')) : null;
+  const outDir = path.resolve(args.outDir);
+  fs.mkdirSync(outDir, { recursive: true });
+
+  const { server, port } = await startDualServer(SKILL_DIR, path.resolve(args.workspace));
+  const stageUrl = `http://127.0.0.1:${port}/_skill/resources/stage.html`;
+
+  let browser;
+  try {
+    browser = await chromium.launch({
+      channel: 'chrome',
+      headless: true,
+      args: ['--use-gl=angle', '--enable-webgl', '--ignore-gpu-blocklist']
+    });
+  } catch {
+    browser = await chromium.launch({
+      headless: true,
+      args: [
+        '--use-gl=angle',
+        '--use-angle=swiftshader',
+        '--enable-webgl',
+        '--enable-unsafe-swiftshader',
+        '--ignore-gpu-blocklist',
+        '--no-sandbox'
+      ]
+    });
+  }
+
+  try {
+    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+    page.on('pageerror', (err) => console.error('[STAGE ERROR]', err));
+
+    await page.goto(stageUrl, { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => typeof window.initProject === 'function', null, { timeout: 15000 });
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate((payload) => window.initProject(payload), { storyboard, sync });
+    await page.waitForFunction(() => window.__STAGE_READY__ === true, null, { timeout: 15000 });
+
+    // 1. Render Cover PNG (4:5 safe)
+    await page.evaluate((dbg) => window.renderCover(dbg), args.debugGuides);
+    await page.waitForTimeout(80);
+    const coverPath = path.join(outDir, 'cover.png');
+    await page.screenshot({ path: coverPath, type: 'png' });
+    console.log(`[COVER] Saved ${coverPath}`);
+
+    if (args.coverOnly) return;
+    if (!sync) throw new Error('--sync is required for --qa-only and full video render.');
+
+    // 2. Fast Preview QA Mode (--qa-only): renders qa_sheet.jpg + cover.png and exits!
+    if (args.qaOnly) {
+      await renderQaSheet(page, sync, outDir);
+      console.log('[QA-ONLY DONE] Inspect qa_sheet.jpg & cover.png before rendering full 60fps MP4!');
+      return;
+    }
+
+    if (!args.audio) throw new Error('--audio is required for full MP4 video render.');
+
+    const fps = args.fps || sync.fps || 60;
+    const totalFrames = sync.totalFrames;
+    const maxFrames = args.maxSeconds ? Math.min(totalFrames, Math.ceil(args.maxSeconds * fps)) : totalFrames;
+    const renderDuration = maxFrames / fps;
+
+    // 3. Mix VO + subtle studio SFX
+    const mixedAudioPath = path.join(outDir, '_mixed_audio.m4a');
+    const sfxEvents = collectSfxEvents(sync.scenes, sync.opening || storyboard.opening);
+    console.log(`[AUDIO] Mixing VO + ${sfxEvents.length} SFX events...`);
+    await runFfmpegAudioMix(path.resolve(args.audio), sfxEvents, mixedAudioPath, renderDuration);
+
+    // 4. Pipe 60fps frames straight into FFmpeg H.264 + AAC MP4
+    const videoPath = path.join(outDir, 'video.mp4');
+    console.log(`[VIDEO] Rendering ${maxFrames} frames (${renderDuration.toFixed(2)}s @ ${fps}fps) -> ${videoPath}`);
+
+    const ff = spawn('ffmpeg', [
+      '-y',
+      '-f', 'image2pipe',
+      '-vcodec', 'mjpeg',
+      '-framerate', String(fps),
+      '-i', '-',
+      '-i', mixedAudioPath,
+      '-map', '0:v:0',
+      '-map', '1:a:0',
+      '-c:v', 'libx264',
+      '-preset', 'fast',
+      '-crf', '18',
+      '-pix_fmt', 'yuv420p',
+      '-c:a', 'copy',
+      '-movflags', '+faststart',
+      '-shortest',
+      videoPath
+    ], { stdio: ['pipe', 'ignore', 'pipe'] });
+
+    let ffStderr = '';
+    ff.stderr.on('data', (d) => (ffStderr += d.toString()));
+
+    const t0 = Date.now();
+    for (let f = 0; f < maxFrames; f++) {
+      // Map frame index cleanly if --fps differs from sync.fps
+      const syncFrame = Math.min(sync.totalFrames - 1, Math.round((f / fps) * (sync.fps || fps)));
+      await page.evaluate((idx) => window.renderFrame(idx, false), syncFrame);
+      const buf = await page.screenshot({ type: 'jpeg', quality: 94 });
+      if (!ff.stdin.write(buf)) {
+        await new Promise((r) => ff.stdin.once('drain', r));
+      }
+      if ((f + 1) % fps === 0 || f === maxFrames - 1) {
+        const pct = Math.round(((f + 1) / maxFrames) * 100);
+        const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+        console.log(`[VIDEO] Progress: ${f + 1}/${maxFrames} (${pct}%) — ${elapsed}s`);
+      }
+    }
+
+    ff.stdin.end();
+    await new Promise((resolve, reject) => {
+      ff.on('close', (code) => {
+        if (code === 0) resolve();
+        else reject(new Error(`FFmpeg encode failed (${code}):\n${ffStderr}`));
+      });
+    });
+
+    if (fs.existsSync(mixedAudioPath)) fs.unlinkSync(mixedAudioPath);
+    console.log(`[DONE] 60fps MP4 ready: ${videoPath}`);
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

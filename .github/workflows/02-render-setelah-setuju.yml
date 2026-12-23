@@ -1,0 +1,78 @@
+name: 02 - Render Video 3D di Cloud (Setelah Disetujui HP)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Kode episode yang akan dirender (mis. DS-01)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  render-cloud:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Ambil kode proyek
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: '02-karakter-dan-video/skill-video-dibuatsimpel/package-lock.json'
+
+      - name: Siapkan Python 3.12 (VO & Lip-Sync)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Instal dependensi Python (numpy & edge-tts)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir numpy edge-tts
+
+      - name: Pastikan FFmpeg tersedia
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Instal mesin video-dibuatsimpel & Playwright Chromium
+        working-directory: 02-karakter-dan-video/skill-video-dibuatsimpel
+        run: |
+          npm ci
+          npx playwright-core install chromium --with-deps
+
+      - name: Render Video 9:16 + Cover 4:5-Safe & Kirim Pratinjau ke HP
+        env:
+          CI: 'true'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_MODEL: ${{ secrets.GEMINI_TTS_MODEL }}
+          TTS_ENGINE: ${{ secrets.TTS_ENGINE || 'gemini' }}
+          SUARA: ${{ secrets.SUARA || 'Puck' }}
+          RENDER_FPS: ${{ secrets.RENDER_FPS || '60' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TARGET: ${{ github.event.inputs.target }}
+        run: |
+          node 06-otomasi-cloud/scripts/render-video.mjs --target="${INPUT_TARGET}"
+
+      - name: Simpan status hasil render ke repo
+        run: |
+          git config user.name "DibuatSimpel Bot"
+          git config user.email "bot@dibuatsimpel.local"
+          git add 06-otomasi-cloud/antrean-jadwal.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(otomasi): hasil render & URL release [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push origin main && break
+              sleep 4
+            done
+          fi

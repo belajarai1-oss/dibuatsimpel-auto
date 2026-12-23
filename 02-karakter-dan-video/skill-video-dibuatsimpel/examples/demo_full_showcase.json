@@ -1,0 +1,120 @@
+{
+  "title": "Cara Customize Gemini Biar Makin Pintar",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+6%",
+  "highlightWords": ["Gemini", "Saved", "Info", "otomatis", "simpel", "SIMPEL"],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Cara Customize",
+    "headlineAccent": "Gemini",
+    "headlineLine2": "Biar Makin Pintar!",
+    "subtext": "Setting 1 Menit • Jawaban Lebih Pas",
+    "bgMode": "studio",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "hook_studio",
+      "text": "Capek menjelaskan ulang ke Gemini setiap kali mau tanya?",
+      "bgMode": "studio",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "stat_bokeh1",
+      "text": "Pakai satu pengaturan ini, hasilnya langsung tiga kali lebih pas!",
+      "bgMode": "bokeh_cyber_grid",
+      "cameraMode": "explain",
+      "pose": "loncat",
+      "transition": "wipe",
+      "sfx": "pop",
+      "card": {
+        "type": "card_stat",
+        "tag": "TRIK SIMPEL GEMINI",
+        "value": "3×",
+        "label": "Jawaban Lebih Cepat dan Sesuai Gayamu"
+      }
+    },
+    {
+      "id": "compare_bokeh2",
+      "text": "Bedanya jelas sekali antara tanpa aturan dan pakai Saved Info.",
+      "bgMode": "bokeh_emerald_mist",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "sfx": "pop",
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Sebelum vs Sesudah Setting",
+        "leftTitle": "Tanpa Saved Info",
+        "leftItems": ["Jawaban terlalu umum", "Harus ulang konteks"],
+        "rightTitle": "Pakai Saved Info",
+        "rightItems": ["Langsung sesuai gayamu", "Hemat waktu 3 kali lipat"]
+      }
+    },
+    {
+      "id": "zoom_gemini_1",
+      "text": "Caranya gampang, klik menu Saved Info di samping kiri layar Gemini.",
+      "bgMode": "bokeh_navy_tosca",
+      "cameraMode": "zoom_computer",
+      "pose": "menunjuk",
+      "sfx": "whoosh",
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "sidebar-saved",
+        "panelTitle": "Saved Info (Personalisasi)",
+        "panelSub": "Gemini selalu ingat preferensimu di setiap obrolan",
+        "typedText": "",
+        "callout": "Pilih menu Saved Info di sidebar kiri",
+        "cursorFrom": [68, 62],
+        "cursorTo": [15, 43],
+        "clickAtProgress": 0.45
+      }
+    },
+    {
+      "id": "zoom_gemini_2",
+      "text": "Lalu tulis gaya jawaban yang kamu mau, kemudian klik simpan!",
+      "bgMode": "bokeh_warm_studio",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "sfx": "pop",
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Tambah Instruksi Pribadi",
+        "panelSub": "Otomatis berlaku untuk semua obrolan baru",
+        "typedText": "Jawab pakai Bahasa Indonesia santai, ringkas, dan langsung ke poin utama.",
+        "chips": ["Bahasa santai", "Langsung ke poin", "Contoh nyata"],
+        "callout": "Ketik instruksimu lalu klik Simpan",
+        "cursorFrom": [48, 52],
+        "cursorTo": [82, 88],
+        "clickAtProgress": 0.78
+      }
+    },
+    {
+      "id": "cta_bokeh5",
+      "text": "Mau template teksnya? Komen SIMPEL, langsung aku kirim ya!",
+      "bgMode": "bokeh_sunset_navy",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "wipe",
+      "sfx": "ding",
+      "card": {
+        "type": "card_cta",
+        "promptLabel": "Komen kata ini sekarang:",
+        "keyword": "SIMPEL",
+        "dmTitle": "Template Customize Gemini ✨",
+        "dmBody": "Langsung meluncur ke DM-mu ya!"
+      }
+    }
+  ]
+}
