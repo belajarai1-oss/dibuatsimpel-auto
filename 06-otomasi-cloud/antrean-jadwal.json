@@ -45,48 +45,25 @@
       "tiktok"
     ]
   },
-  "pekerjaanAktif": {
-    "slug": "DS-01",
-    "nomor": 1,
-    "judul": "Lanjutan Studio Baru — 1 Pengaturan Simpel Biar AI Langsung Paham Gayamu",
-    "sumber": "bank-fyp-#1",
-    "outroMode": "community",
-    "status": "TERJADWAL_WIB",
-    "tanggalTargetWIB": "2026-12-24",
-    "jadwalLabel": "Kam, 2026-12-24 pukul 12:00 WIB",
-    "platform": [
-      "instagram",
-      "tiktok"
-    ],
-    "fileStoryboard": "06-otomasi-cloud/proyek/DS-01/storyboard.json",
-    "totalScene": 16,
-    "totalKata": 128,
-    "estimasiDetik": 52,
-    "caption": {
-      "ig": "Terima kasih banyak buat sekitar 60 teman yang sudah mampir dari video studio kemarin. Senang sekali bisa mulai belajar bareng kalian di sini.\n\nSatu trik praktis biar kamu tidak capek ketik latar belakang terus ke AI: manfaatkan fitur 'Saved Info' atau 'Custom Instructions'. Cukup isi sekali, AI bakal ingat siapa kamu dan bagaimana gaya bahasamu selamanya.\n\nKamu paling sering pakai AI buat bantu kerjaan apa? Tulis di komentar ya, nanti aku buatkan versi simpelnya. Catatan lengkapnya ada di bio!",
-      "tiktok": "Lanjutan buka studio baru: Trik biar AI langsung paham gayamu tanpa ketik ulang. Terima kasih buat 60 teman pertama! Kamu pakai AI buat apa? Komen ya! #dibuatsimpel #trikai #produktivitas #belajarai #studiovirtual",
-      "ctaKeyword": "SIMPEL",
-      "outroMode": "community"
-    },
-    "diperbaruiPada": "2026-12-24T03:12:00.488Z",
-    "fileRelatif": "06-otomasi-cloud/proyek/DS-01/output/DS-01.mp4",
-    "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-01/DS-01.mp4",
-    "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-01/cover-DS-01.jpg",
-    "releaseTag": "render-DS-01",
-    "ukuranMB": 34.5,
-    "durasiDetik": 50.7,
-    "ttsDipakai": "gemini",
-    "hasilUpload": {
-      "instagram": {
-        "status": "TERJADWAL_WIB",
-        "pesan": "Dijadwalkan tayang otomatis oleh cron cloud tepat pukul 12:00 WIB (2026-12-24)"
-      },
-      "tiktok": {
-        "status": "TERJADWAL_WIB",
-        "pesan": "Dijadwalkan tayang otomatis oleh cron cloud tepat pukul 12:00 WIB (2026-12-24)"
+  "pekerjaanAktif": null,
+  "riwayat": [
+    {
+      "slug": "DS-01",
+      "nomor": 1,
+      "judul": "Lanjutan Studio Baru — 1 Pengaturan Simpel Biar AI Langsung Paham Gayamu",
+      "selesaiPada": "2026-12-24T05:49:14.439Z",
+      "hasil": {
+        "instagram": {
+          "status": "BERHASIL",
+          "id": "18133679371847414",
+          "url": "https://www.instagram.com/reel/DhUfP5yhPup/",
+          "pesan": "IG Reels berhasil tayang + cover 4:5 terpasang"
+        },
+        "tiktok": {
+          "status": "BELUM_DIATUR",
+          "pesan": "Secret TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET / TIKTOK_REFRESH_TOKEN belum diisi."
+        }
       }
-    },
-    "antreanSudahDimajukan": true
-  },
-  "riwayat": []
+    }
+  ]
 }
