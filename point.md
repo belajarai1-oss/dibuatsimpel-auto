@@ -1,6 +1,6 @@
 # Checkpoint Ekosistem — `dibuat simpel` (`@dibuatsimpel26`)
 
-> **Terakhir diperbarui:** 8 Desember 2026
+> **Terakhir diperbarui:** 25 Desember 2026
 > **Folder Proyek Induk:** `D:\Internet\01_DIBUATSIMPEL`
 > **Tagline:** *Ubah AI Polos Jadi Asisten Kebutuhan Pribadimu ⚙️*
 
@@ -71,10 +71,12 @@ D:\Internet\01_DIBUATSIMPEL\
 
 ## 5. Checklist Aksi Publish Selanjutnya (Manual oleh Pemilik)
 
-- [ ] **Deploy Website:** Unggah folder `03-website/dibuatsimpel-web/` (`index.html` + `og-preview.png`) ke Cloudflare Workers/Pages (`dibuatsimpel26.pages.dev`), lalu tes URL `/?to=vault` (mode preview blur) dan `/?vault=full#vault` (mode terbuka penuh).
+- [x] **Deploy Website:** sudah tayang (dicek 25 Des 2026).
+- [ ] **Deploy ulang website:** `og-preview.png` belum ikut terunggah. Unggah seluruh isi folder `03-website/dibuatsimpel-web/` ke Cloudflare Workers/Pages (`dibuatsimpel26.pages.dev`), lalu tes URL `/?to=vault` (mode preview blur) dan `/?vault=full#vault` (mode terbuka penuh).
 - [ ] **Update Etalase Lynk.id (`lynk.id/dibuatsimpel`):**
   - Ganti banner toko dengan `01-branding/banner-lynkid-dibuatsimpel.png`.
-  - Perbarui Produk Gratis (Rp0) dengan PDF & cover baru dari `04-produk-digital/00-gratis-ebook-prompting-simpel/`.
+  - Betulkan tautan TikTok: `https://www.tiktok.com/@dibuatsimpel26` (sekarang tanpa `@`, jadi 404).
+  - (Sudah ada di toko, dicek 25 Des 2026) Produk Gratis (Rp0) dengan PDF & cover baru dari `04-produk-digital/00-gratis-ebook-prompting-simpel/`.
   - Tambahkan Produk #1A Jalur Kilat (Rp10.000) dengan `.zip` & cover dari `04-produk-digital/01A-kartu-prompt-10rb/`.
   - Tambahkan/perbarui Produk #1B Paket Lengkap (Rp59.000) dengan `.zip` & cover dari `04-produk-digital/01B-paket-lengkap-customize-ai-59rb/`.
   - Tempel copywriting dari `05-lynkid-dan-konten/lynkid-rebrand.md`.

@@ -91,9 +91,26 @@ async function pastikanFileVideoLokal(kerja) {
   return tujuan;
 }
 
+// Platform yang sudah berhasil pada percobaan sebelumnya, supaya coba ulang tidak mengunggah dobel
+function hasilBerhasilSebelumnya(slug) {
+  const lama = (antrean.riwayat || []).find((r) => r.slug === slug)?.hasil || {};
+  return Object.fromEntries(Object.entries(lama).filter(([, h]) => h?.status === 'BERHASIL'));
+}
+
 async function prosesPekerjaan(mode) {
   let kerja = antrean.pekerjaanAktif;
   const slugDipakai = targetArg || kerja?.slug || '';
+
+  // Pekerjaan lain yang masih aktif tidak boleh tertimpa saat episode lama dicoba ulang
+  const kerjaLain = kerja && targetArg && kerja.slug !== targetArg ? kerja : null;
+  if (kerjaLain && mode === 'jadwal') {
+    const msg = `⚠️ ${targetArg} belum dijadwalkan karena ${kerjaLain.slug} masih aktif di antrean. Pakai tombol "Tayang Sekarang", atau tunggu ${kerjaLain.slug} selesai.`;
+    console.log(msg);
+    if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
+      await kirimPesanTelegram(escHTML(msg));
+    }
+    return;
+  }
 
   // Pulihkan otomatis dari GitHub Release jika klik ulang Upload atau state kosong
   if ((!kerja || !kerja.videoUrl || (targetArg && kerja.slug !== targetArg)) && slugDipakai) {
@@ -103,9 +120,12 @@ async function prosesPekerjaan(mode) {
       kerja = {
         ...(kerja && kerja.slug === slugDipakai ? kerja : {}),
         ...pulih,
-        hasilUpload: {},
+        hasilUpload: hasilBerhasilSebelumnya(slugDipakai),
       };
-      antrean.pekerjaanAktif = kerja;
+      if (!kerjaLain) antrean.pekerjaanAktif = kerja;
+    } else if (kerjaLain) {
+      // Jangan sampai yang terunggah malah episode lain
+      kerja = null;
     }
   }
 
@@ -125,7 +145,7 @@ async function prosesPekerjaan(mode) {
   // KHUSUS Instagram Reels & TikTok saja
   const platforms = ['instagram', 'tiktok'];
   const hasil = kerja.hasilUpload || {};
-  const belumDiatur = [];
+  const tiktokSudahBeres = hasil.tiktok?.status === 'BERHASIL';
 
   if (mode === 'jadwal') {
     for (const p of platforms) {
@@ -153,7 +173,6 @@ async function prosesPekerjaan(mode) {
             caption: kerja.caption?.tiktok || kerja.judul,
           });
         }
-        if (hasil[p]?.status === 'BELUM_DIATUR') belumDiatur.push(p);
       } catch (err) {
         hasil[p] = {status: 'GAGAL', pesan: err.message};
       }
@@ -174,16 +193,22 @@ async function prosesPekerjaan(mode) {
     kerja.antreanSudahDimajukan = true;
   }
 
+  const gagal = platforms.filter((p) => hasil[p]?.status === 'GAGAL');
+  const perluManual = platforms.filter((p) => ['GAGAL', 'BELUM_DIATUR'].includes(hasil[p]?.status));
+
   if (kerja.status === 'SELESAI') {
+    // Satu episode cukup satu catatan: hasil coba ulang menggantikan catatan lama
+    antrean.riwayat = (antrean.riwayat || []).filter((r) => r.slug !== kerja.slug);
     antrean.riwayat.unshift({
       slug: kerja.slug,
       nomor: kerja.nomor,
       judul: kerja.judul,
       selesaiPada: kerja.diperbaruiPada,
+      ...(perluManual.length ? {belumTayang: perluManual} : {}),
       hasil,
     });
     antrean.riwayat = antrean.riwayat.slice(0, 80);
-    antrean.pekerjaanAktif = null;
+    antrean.pekerjaanAktif = kerjaLain;
   }
 
   fs.writeFileSync(FILE_ANTREAN, JSON.stringify(antrean, null, 2) + '\n', 'utf8');
@@ -213,6 +238,7 @@ async function prosesPekerjaan(mode) {
 
     // Kirim caption TikTok siap tempel bila TikTok sukses masuk Inbox/Draft (mode INBOX tidak ikut mengisi caption otomatis)
     const tiktokInboxSukses =
+      !tiktokSudahBeres &&
       hasil.tiktok?.status === 'BERHASIL' &&
       (process.env.TIKTOK_PUBLISH_MODE || 'INBOX').toUpperCase() !== 'DIRECT';
     if (tiktokInboxSukses) {
@@ -221,23 +247,32 @@ async function prosesPekerjaan(mode) {
       );
     }
 
-    // Jika ada platform yang secret API-nya belum diisi, kirim paket copy-paste lengkap ke HP
-    if (belumDiatur.length > 0) {
+    // Jika ada platform yang gagal atau secret API-nya belum diisi, kirim paket copy-paste + tombol coba lagi ke HP
+    if (perluManual.length > 0) {
+      const namaPlatform = {instagram: 'IG Reels', tiktok: 'TikTok'};
       const pesanManual = [
-        `📋 <b>PAKET SIAP SALIN (API belum dihubungkan: ${belumDiatur.join(', ')})</b>`,
+        `📋 <b>BELUM TAYANG DI: ${perluManual.map((p) => namaPlatform[p]).join(', ')}</b>`,
+        'Unggah manual pakai paket ini, atau ketuk Coba Lagi setelah masalahnya beres. Jangan dua-duanya, supaya tidak dobel.',
         kerja.videoUrl ? `⬇️ Video MP4: ${escHTML(kerja.videoUrl)}` : '',
         kerja.coverUrl ? `🖼️ Cover 4:5: ${escHTML(kerja.coverUrl)}` : '',
         '',
-        `<b>Caption IG Reels:</b>\n<code>${escHTML(kerja.caption?.ig || '')}</code>`,
-        '',
-        `<b>Caption TikTok:</b>\n<code>${escHTML(kerja.caption?.tiktok || '')}</code>`,
+        perluManual.includes('instagram')
+          ? `<b>Caption IG Reels:</b>\n<code>${escHTML(kerja.caption?.ig || '')}</code>\n`
+          : '',
+        perluManual.includes('tiktok')
+          ? `<b>Caption TikTok:</b>\n<code>${escHTML(kerja.caption?.tiktok || '')}</code>`
+          : '',
       ]
         .filter(Boolean)
         .join('\n');
-      await kirimPesanTelegram(pesanManual);
+      await kirimPesanTelegram(pesanManual, {
+        tombol: [[{text: '🔁 Coba Lagi yang Belum Tayang', callback_data: `upload:${kerja.slug}:sekarang`}]],
+      });
     }
   }
   console.log(pesanLaporan.replace(/<[^>]+>/g, ''));
+  // Tampil sebagai peringatan kuning di GitHub Actions; job tetap lanjut supaya status antrean tersimpan
+  if (gagal.length > 0) console.log(`::warning::${kerja.slug} gagal tayang di: ${gagal.join(', ')}`);
 }
 
 try {
