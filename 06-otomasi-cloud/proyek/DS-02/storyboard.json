@@ -1,0 +1,299 @@
+{
+  "title": "Kenapa Limit AI Cepat Habis?",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "pose": "melambai",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Limit AI Cepat Habis?"
+  },
+  "highlightWords": [
+    "gratis",
+    "hemat",
+    "kuota",
+    "simpel",
+    "revisi"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Limit AI Cepat Habis?",
+    "headlineAccent": "Ini Solusinya",
+    "headlineLine2": "Hemat Kuota Gratisan",
+    "subtext": "Cara simpel agar kuota AI awet",
+    "bgMode": "studio_corner_window",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Baru tanya tiga kali, limit AI gratis sudah habis?",
+      "tone": "tanya",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_relate",
+      "text": "Padahal rasanya kita cuma kirim pesan sangat pendek.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s03_misconception",
+      "text": "Banyak orang mengira ketik perintah pendek hemat kuota.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Mitos vs Fakta",
+        "leftTitle": "Cara Biasa",
+        "leftItems": [
+          "Harus revisi berulang kali",
+          "Kuota gratis cepat habis"
+        ],
+        "rightTitle": "Cara Simpel",
+        "rightItems": [
+          "Sekali kirim langsung mendekati pas",
+          "Kuota jauh lebih awet"
+        ]
+      }
+    },
+    {
+      "id": "s04_fact",
+      "text": "Faktanya, perintah tanpa arah bikin kita banyak revisi.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain_halfbody",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s05_system",
+      "text": "Setiap revisi, AI membaca ulang semua pesan awal.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_stat",
+        "tag": "POIN PRAKTIS",
+        "value": "4-5x",
+        "label": "Beban Sistem AI"
+      }
+    },
+    {
+      "id": "s06_impact",
+      "text": "Proses inilah yang bikin jatah gratisan cepat terkuras.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "closeup",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s07_solution",
+      "text": "Ada cara simpel agar jawaban AI langsung pas.",
+      "tone": "hook",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": null
+    },
+    {
+      "id": "s08_method",
+      "text": "Berikan tiga info singkat pada pesan paling pertama.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s09_step1",
+      "text": "Pertama, beri tahu AI harus menjadi peran siapa.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "3 Info Sakti",
+        "titleAccent": "",
+        "steps": [
+          "Tentukan Peran",
+          "Tujuan Jelas",
+          "Format Hasil"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s10_step2",
+      "text": "Kedua, jelaskan apa tujuan akhir yang ingin dicapai.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "3 Info Sakti",
+        "titleAccent": "",
+        "steps": [
+          "Tentukan Peran",
+          "Tujuan Jelas",
+          "Format Hasil"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s11_step3",
+      "text": "Ketiga, tentukan format hasil yang kamu inginkan sekarang.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "3 Info Sakti",
+        "titleAccent": "",
+        "steps": [
+          "Tentukan Peran",
+          "Tujuan Jelas",
+          "Format Hasil"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s12_demo",
+      "text": "Contoh: Kamu asisten penulis, buat draf, bentuk poin.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s13_result",
+      "text": "Jawaban pertama akan langsung mendekati hasil yang benar.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": null
+    },
+    {
+      "id": "s14_benefit",
+      "text": "Kamu tidak perlu revisi terus dan kuota awet.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s15_closing",
+      "text": "Simpan video ini agar kuota AI kamu awet.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "Hemat Kuota AI",
+        "dmTitle": "Simpan buat nanti",
+        "dmBody": "Cara ini bikin jatah AI gratisan kamu jadi jauh lebih awet."
+      }
+    },
+    {
+      "id": "s16_cta",
+      "text": "Mari mulai gunakan AI gratis dengan lebih efektif.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "🔖 SIMPAN BIAR GAMPANG DICOBA",
+        "dmTitle": "Simpan dulu video ini buat nanti",
+        "dmBody": "Biar pas lagi butuh tinggal buka dan praktik."
+      }
+    }
+  ]
+}
