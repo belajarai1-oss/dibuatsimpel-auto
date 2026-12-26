@@ -11,8 +11,33 @@ function ambilKonfig() {
   return {token, chatId};
 }
 
+const jeda = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Memanggil Telegram, dan mencoba lagi kalau jaringannya putus, sibuk, atau servernya bermasalah. */
+async function panggil(metode, buatIsi, kali = 4) {
+  const {token} = ambilKonfig();
+  let alasan = '';
+  for (let i = 1; i <= kali; i++) {
+    let tunggu = Number(process.env.JEDA_TELEGRAM_MS || 5_000) * i;
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${token}/${metode}`, {method: 'POST', signal: AbortSignal.timeout(180_000), ...buatIsi()});
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) return {ok: true, result: data.result};
+      alasan = String(data.description || res.status);
+      if (res.status !== 429 && res.status < 500) break; // isi ditolak: mengulang tidak menolong
+      if (data.parameters?.retry_after) tunggu = Math.min(60, data.parameters.retry_after) * 1000;
+    } catch (err) {
+      // Alamatnya memuat kunci bot, jadi hanya kode galat yang dicatat
+      alasan = `jaringan: ${err.cause?.code || err.name}`;
+    }
+    console.warn(`⚠️ Telegram ${metode} gagal (${alasan}), percobaan ${i} dari ${kali}.`);
+    if (i < kali) await jeda(tunggu);
+  }
+  return {ok: false, alasan};
+}
+
 export async function kirimPesanTelegram(teks, {tombol = null, parseMode = 'HTML'} = {}) {
-  const {token, chatId} = ambilKonfig();
+  const {chatId} = ambilKonfig();
   const payload = {
     chat_id: chatId,
     text: teks.slice(0, 4000),
@@ -21,20 +46,13 @@ export async function kirimPesanTelegram(teks, {tombol = null, parseMode = 'HTML
   if (parseMode) payload.parse_mode = parseMode;
   if (tombol) payload.reply_markup = {inline_keyboard: tombol};
 
-  const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(payload),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.ok) {
-    throw new Error(`Telegram sendMessage gagal: ${data.description || res.status}`);
-  }
-  return data.result;
+  const h = await panggil('sendMessage', () => ({headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)}));
+  if (!h.ok) throw new Error(`Telegram sendMessage gagal: ${h.alasan}`);
+  return h.result;
 }
 
-export async function kirimVideoTelegram(filePath, caption, {tombol = null} = {}) {
-  const {token, chatId} = ambilKonfig();
+export async function kirimVideoTelegram(filePath, caption, {tombol = null, tautan = ''} = {}) {
+  const {chatId} = ambilKonfig();
   const ukuranMB = fs.statSync(filePath).size / (1024 * 1024);
 
   // Bot Telegram gratis maksimal kirim video 50 MB langsung lewat API
@@ -54,18 +72,13 @@ export async function kirimVideoTelegram(filePath, caption, {tombol = null} = {}
   const buf = fs.readFileSync(filePath);
   form.append('video', new Blob([buf], {type: 'video/mp4'}), path.basename(filePath));
 
-  const res = await fetch(`https://api.telegram.org/bot${token}/sendVideo`, {
-    method: 'POST',
-    body: form,
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.ok) {
-    return kirimPesanTelegram(
-      `${caption}\n\n⚠️ <i>Pratinjau video gagal diunggah ke Telegram (${data.description || res.status}).</i>`,
-      {tombol},
-    );
-  }
-  return data.result;
+  const h = await panggil('sendVideo', () => ({body: form}));
+  if (h.ok) return h.result;
+  // Videonya tidak terkirim, tapi tombol persetujuan dan tautannya tetap sampai
+  return kirimPesanTelegram(
+    `${caption}\n\n⚠️ <i>Videonya sudah jadi, tapi gagal dikirim ke Telegram.</i>${tautan ? `\n🔗 Tonton di sini: ${escHTML(tautan)}` : ''}`,
+    {tombol},
+  );
 }
 
 export async function kirimFotoTelegram(filePath, caption = '') {

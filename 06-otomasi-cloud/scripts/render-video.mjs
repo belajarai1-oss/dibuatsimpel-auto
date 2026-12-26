@@ -359,7 +359,14 @@ async function main() {
   ];
 
   if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
-    await kirimVideoTelegram(fileVideoRilis, `${pesanSiap}${ukuranMB > 48 && downloadUrl ? `\n🔗 ${escHTML(downloadUrl)}` : ''}`, {tombol});
+    try {
+      await kirimVideoTelegram(fileVideoRilis, `${pesanSiap}${ukuranMB > 48 && downloadUrl ? `\n🔗 ${escHTML(downloadUrl)}` : ''}`, {tombol, tautan: downloadUrl || ''});
+    } catch (err) {
+      // Hasil render sudah tersimpan di antrean, jadi ini bukan render yang gagal
+      console.error(`⛔ ${target} sudah jadi, tapi pratinjaunya tidak sampai ke Telegram: ${err.message}`);
+      process.exitCode = 1;
+      return;
+    }
   }
 
   console.log(`✅ Render selesai & pratinjau terkirim ke Telegram HP: ${fileVideoRilis}`);
