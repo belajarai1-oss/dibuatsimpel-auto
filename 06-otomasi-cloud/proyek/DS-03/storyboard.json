@@ -1,0 +1,327 @@
+{
+  "title": "Trik Estafet AI Gratis Tanpa Limit",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "pose": "melambai",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Limit Habis? Pakai Trik Estafet"
+  },
+  "highlightWords": [
+    "estafet",
+    "AI",
+    "gratis",
+    "limit",
+    "praktis"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Limit AI Gratis",
+    "headlineAccent": "Habis?",
+    "headlineLine2": "Gunakan Trik Estafet",
+    "subtext": "Kerja lancar tanpa bayar langganan",
+    "bgMode": "studio_corner",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Lagi asyik kerja, eh AI gratisnya malah minta istirahat?",
+      "tone": "tanya",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_relate",
+      "text": "Padahal tugas kita belum selesai, rasanya bikin pusing.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s03_problem",
+      "text": "Kita biasanya pasrah menunggu beberapa jam lagi.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": null
+    },
+    {
+      "id": "s04_contrast",
+      "text": "Atau pindah aplikasi tapi harus menjelaskan ulang.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Biasanya vs Cara Simpel",
+        "leftTitle": "Cara Biasa",
+        "leftItems": [
+          "Harus revisi berulang kali",
+          "Kuota gratis cepat habis"
+        ],
+        "rightTitle": "Cara Simpel",
+        "rightItems": [
+          "Sekali kirim langsung mendekati pas",
+          "Kuota jauh lebih awet"
+        ]
+      }
+    },
+    {
+      "id": "s05_waste",
+      "text": "Cara itu membuat waktu kita terbuang percuma.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s06_solution",
+      "text": "Coba pakai trik estafet agar lebih cepat.",
+      "tone": "hook",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Trik Estafet AI",
+        "titleAccent": "",
+        "steps": [
+          "Minta Rangkuman",
+          "Salin Progres",
+          "Lanjut di AI Lain"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s07_step1",
+      "text": "Sebelum kuota habis, ketik satu kalimat ini.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Trik Estafet AI",
+        "titleAccent": "",
+        "steps": [
+          "Minta Rangkuman",
+          "Salin Progres",
+          "Lanjut di AI Lain"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s08_prompt_demo",
+      "text": "Minta AI merangkum progres dalam lima poin.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s09_step2",
+      "text": "Lalu salin rangkuman itu ke AI sebelah.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Trik Estafet AI",
+        "titleAccent": "",
+        "steps": [
+          "Minta Rangkuman",
+          "Salin Progres",
+          "Lanjut di AI Lain"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s10_step3",
+      "text": "Misalnya dari ChatGPT pindah ke Google Gemini.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s11_result",
+      "text": "Tinggal tempel rangkumannya dan lanjut kerja lagi.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Trik Estafet AI",
+        "titleAccent": "",
+        "steps": [
+          "Minta Rangkuman",
+          "Salin Progres",
+          "Lanjut di AI Lain"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s12_benefit",
+      "text": "AI baru langsung paham tanpa banyak tanya.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s13_value",
+      "text": "Kerjaan tetap lancar tanpa perlu langganan mahal.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_takeaway",
+      "text": "Trik ini menyelamatkan fokus dan waktu kamu.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s15_cta",
+      "text": "Simpan dulu video ini buat jaga-jaga nanti.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "Simpan Trik Ini",
+        "dmTitle": "Trik Estafet AI",
+        "dmBody": "Cara pindah AI tanpa jelasin dari nol saat limit habis."
+      }
+    },
+    {
+      "id": "s16_closing",
+      "text": "Semoga cara sederhana ini membantu hari kamu.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "🔖 SIMPAN BIAR GAMPANG DICOBA",
+        "dmTitle": "Simpan dulu video ini buat nanti",
+        "dmBody": "Biar pas lagi butuh tinggal buka dan praktik."
+      }
+    }
+  ]
+}

@@ -45,7 +45,31 @@
       "tiktok"
     ]
   },
-  "pekerjaanAktif": null,
+  "pekerjaanAktif": {
+    "slug": "DS-03",
+    "nomor": 3,
+    "judul": "Trik Estafet AI Gratis Tanpa Limit",
+    "sumber": "bank-fyp-#3",
+    "outroMode": "save",
+    "status": "MENUNGGU_SETUJU_RENDER",
+    "tanggalTargetWIB": "2026-12-26",
+    "jadwalLabel": "Sab, 2026-12-26 pukul 12:00 WIB",
+    "platform": [
+      "instagram",
+      "tiktok"
+    ],
+    "fileStoryboard": "06-otomasi-cloud/proyek/DS-03/storyboard.json",
+    "totalScene": 16,
+    "totalKata": 115,
+    "estimasiDetik": 46,
+    "caption": {
+      "ig": "Limit AI gratis habis pas lagi sibuk-sibuknya? Tenang, jangan panik dulu. Pakai trik estafet ini biar kerjaan kamu tetap nyambung meski pindah aplikasi.\n\nCukup minta AI pertama buat rangkum progres terakhir dalam 5 poin, lalu salin ke AI gratis lainnya. Kamu tidak perlu lagi menjelaskan semuanya dari awal. Fokus terjaga, kerjaan beres tepat waktu.\n\nSimpan video ini buat jaga-jaga kalau limit AI kamu habis mendadak nanti! #aigratis #produktivitas #trikai #dibuatsimpel #tipsbelajar",
+      "tiktok": "Limit AI habis di tengah jalan? Tenang, pakai trik estafet ini biar langsung nyambung di AI lain tanpa jelasin ulang dari nol. \n\nSimpan videonya buat jaga-jaga ya! #aigratis #tipsai #produktivitas #kerjasimpel #trikcepat",
+      "ctaKeyword": "SIMPEL",
+      "outroMode": "save"
+    },
+    "diperbaruiPada": "2026-12-26T01:48:17.443Z"
+  },
   "riwayat": [
     {
       "slug": "DS-02",
