@@ -104,6 +104,23 @@
       },
       "diperbaruiPada": "2026-12-26T07:31:42.142Z",
       "status": "MENUNGGU_RENDER"
+    },
+    {
+      "slug": "DS-06",
+      "nomor": 6,
+      "judul": "Cara Agar Jawaban AI Tidak Kaku",
+      "sumber": "bank-fyp-#6",
+      "outroMode": "keyword",
+      "totalKata": 112,
+      "estimasiDetik": 45,
+      "caption": {
+        "ig": "Suka kesal tidak kalau jawaban AI bahasanya kaku sekali dan penuh basa-basi? Orang lain pasti langsung sadar kalau itu hasil salin tempel karena gaya pembukanya klise.\n\nSolusi praktisnya cukup tambahkan dua baris aturan sederhana ini di akhir instruksi kamu. Hasilnya langsung terasa lebih luwes, manusiawi, dan nyaman dibaca di layar ponsel.\n\nMau catatan lengkap contoh aturan dan rumus S.I.M.P.E.L. lainnya secara gratis? Boleh komen SIMPEL ya nanti saya kirimkan detailnya.",
+        "tiktok": "Biar jawaban AI tidak kaku seperti robot, coba pakai cara simpel ini. Tulisan jadi lebih luwes dan enak dibaca. Mau rumus lengkapnya? Komen SIMPEL ya! #belajarai #tipsai #produktivitas #dibuatsimpel #kecerdasanbuatan",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "keyword"
+      },
+      "diperbaruiPada": "2026-12-26T07:32:28.113Z",
+      "status": "MENUNGGU_RENDER"
     }
   ],
   "riwayat": [
