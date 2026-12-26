@@ -510,13 +510,16 @@
         "outroMode": "community"
       },
       "diperbaruiPada": "2026-12-26T22:49:52.717Z",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "status": "TERJADWAL_WIB",
       "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-21/DS-21.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-21/cover-DS-21.jpg",
       "releaseTag": "render-DS-21",
       "ukuranMB": 30.4,
       "durasiDetik": 51.7,
-      "ttsDipakai": "gemini"
+      "ttsDipakai": "gemini",
+      "tayangPada": "2026-12-28T07:00:00.000Z",
+      "tanggalTargetWIB": "2026-12-28",
+      "jadwalLabel": "Sen, 2026-12-28 pukul 14:00 WIB"
     },
     {
       "slug": "DS-22",
