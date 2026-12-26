@@ -1,0 +1,219 @@
+{
+  "title": "4 Data Pribadi Terlarang untuk AI",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "pose": "melambai",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "4 Data Jangan Masuk AI"
+  },
+  "highlightWords": [
+    "privasi",
+    "aman",
+    "sensor",
+    "rahasia",
+    "data"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "4 Data Rahasia",
+    "headlineAccent": "Jangan Ketik",
+    "headlineLine2": "ke AI Sekarang",
+    "subtext": "Tips aman pakai AI terbaru",
+    "bgMode": "studio_corner_window",
+    "pose": "menunjuk"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Sebelum kirim foto ke AI, cek hal ini.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_relate",
+      "text": "Jangan sampai data pribadi tersebar tanpa sengaja.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s03_problem",
+      "text": "Banyak orang asal salin dokumen demi instan.",
+      "tone": "tanya",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s04_contrast",
+      "text": "Padahal AI merekam semua data yang masuk.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s05_transition",
+      "text": "Ini empat data yang wajib kamu sembunyikan.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s06_step1",
+      "text": "Pertama, jangan masukkan nomor KTP atau NIK.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s07_step2",
+      "text": "Kedua, rahasiakan kata sandi dan kode OTP.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s08_step3",
+      "text": "Ketiga, hindari mengetik nomor rekening atau kartu.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s09_step4",
+      "text": "Keempat, ganti nama asli dengan nama samaran.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s10_demo_intro",
+      "text": "Gunakan sebutan Klien A atau Siswa B.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s11_demo_photo",
+      "text": "Jika unggah foto, coret bagian angka sensitif.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s12_demo_screen",
+      "text": "Mari lihat contoh sensor yang benar di sini.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s13_result",
+      "text": "Sekarang kamu bisa pakai AI lebih tenang.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_benefit",
+      "text": "Privasi aman, pekerjaan tetap selesai dengan cepat.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s15_question",
+      "text": "Pernah tidak sengaja kirim data penting?",
+      "tone": "tanya",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s16_close",
+      "text": "Ceritakan pengalaman kamu di bawah untuk berbagi.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_cta",
+        "variant": "community",
+        "promptLabel": "💬 NGOBROL DI KOMENTAR",
+        "dmTitle": "Kerjaan apa yang pengen dibikin simpel?",
+        "dmBody": "Tulis di komentar ya, nanti kita bahas bareng."
+      }
+    }
+  ]
+}
