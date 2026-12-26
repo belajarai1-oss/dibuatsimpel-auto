@@ -1,7 +1,6 @@
 {
   "brand": "@dibuatsimpel26",
   "zonaWaktu": "Asia/Jakarta",
-  "jamTayangWIB": "12:00",
   "aturanProduksi": {
     "fase": "Pertumbuhan Organik FYP (~60 -> 1.000+ pengikut)",
     "rasioKonten": "84% murni solusi masalah harian pakai AI gratis (CTA simpan/komentar) : 16% soft CTA catatan gratis SIMPEL",
@@ -49,9 +48,27 @@
     "platform": [
       "instagram",
       "tiktok"
+    ],
+    "videoPerHari": 1,
+    "lonjakan": {
+      "videoPerHari": 10,
+      "sampai": "2027-01-25"
+    },
+    "jamProduksi": "05:00",
+    "jamTayang": [
+      "08:00",
+      "09:30",
+      "11:00",
+      "12:30",
+      "14:00",
+      "15:30",
+      "17:00",
+      "18:30",
+      "20:00",
+      "21:30"
     ]
   },
-  "pekerjaanAktif": null,
+  "pekerjaan": [],
   "riwayat": [
     {
       "slug": "DS-03",

@@ -1,6 +1,9 @@
 // Menayangkan video ke TikTok & Instagram Reels lewat Buffer (https://developers.buffer.com).
 // Dipakai otomatis kalau secret BUFFER_API_KEY terisi. Kalau kosong, otomasi memakai jalur lama.
 //
+// Paket gratis: 2.000 permintaan per 30 hari untuk 2 akun. Dengan 10 video per hari jatahnya hanya ~6 per video,
+// jadi data channel disimpan dan status kedua platform dicek dalam satu permintaan.
+//
 // Catatan: repo & log GitHub Actions ini publik, jadi jangan mencetak nama akun lain atau isi kunci API.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,6 +28,7 @@ async function graphql(query, variables = {}) {
   if (res.status === 401 || res.status === 403) {
     throw new Error('Buffer menolak kunci API. Buat kunci baru, lalu perbarui secret BUFFER_API_KEY.');
   }
+  if (res.status === 429) throw new Error('Jatah permintaan Buffer sedang habis. Coba lagi beberapa jam lagi.');
   if (!res.ok || data.errors?.length) {
     throw new Error(`Buffer: ${data.errors?.[0]?.message || `HTTP ${res.status}`}`);
   }
@@ -79,23 +83,15 @@ export async function unggahVideoKeBuffer(fileVideo, organizationId) {
   return data.id;
 }
 
-const ambilPost = async (id) =>
-  (
-    await graphql(
-      `query Post($id: PostId!) { post(input: {id: $id}) { id status externalLink error { message } } }`,
-      {id},
-    )
-  ).post;
-
-async function tungguTayang(id, {percobaan = 30, jedaMs = 10_000} = {}) {
-  let post = null;
-  for (let i = 0; i < percobaan; i++) {
-    // Gangguan jaringan saat mengecek bukan berarti gagal tayang
-    post = await ambilPost(id).catch(() => post);
-    if (post?.status === 'sent' || post?.status === 'error') break;
-    await jeda(jedaMs);
-  }
-  return post;
+/** Status beberapa post sekaligus dalam satu permintaan: {id: post} */
+async function ambilPost(ids) {
+  const data = await graphql(
+    `query Post(${ids.map((_, i) => `$p${i}: PostId!`).join(', ')}) {
+      ${ids.map((_, i) => `p${i}: post(input: {id: $p${i}}) { id status externalLink error { message } }`).join('\n')}
+    }`,
+    Object.fromEntries(ids.map((id, i) => [`p${i}`, id])),
+  );
+  return Object.fromEntries(ids.map((id, i) => [id, data[`p${i}`]]));
 }
 
 function jadikanHasil(id, post) {
@@ -114,19 +110,35 @@ function jadikanHasil(id, post) {
 }
 
 /**
+ * Periksa post yang masih diproses. Mengubah isi `hasil` ({instagram, tiktok}) langsung di tempat.
+ * @param {number[]} jedaMs lama menunggu sebelum tiap pengecekan
+ */
+export async function perbaruiStatusBuffer(hasil, jedaMs = [90_000, 150_000]) {
+  let galat = null;
+  for (const ms of jedaMs) {
+    const menunggu = Object.keys(hasil).filter((p) => hasil[p]?.status === 'DIPROSES' && hasil[p].id);
+    if (!menunggu.length) return null;
+    await jeda(Number(process.env.JEDA_BUFFER_MS ?? ms));
+    try {
+      const post = await ambilPost(menunggu.map((p) => hasil[p].id));
+      for (const p of menunggu) hasil[p] = jadikanHasil(hasil[p].id, post[hasil[p].id]);
+      galat = null;
+    } catch (err) {
+      // Gangguan saat mengecek bukan berarti gagal tayang
+      galat = err;
+    }
+  }
+  return galat;
+}
+
+/**
+ * Membuat post baru di Buffer. Hasilnya berstatus DIPROSES sampai perbaruiStatusBuffer() memastikan sudah tayang.
  * @param {object} o
  * @param {'instagram'|'tiktok'} o.platform
  * @param {object} o.channel hasil cariChannelBuffer()[platform]
- * @param {() => Promise<string>} o.ambilAssetId dipanggil hanya kalau memang perlu membuat post baru
- * @param {object|null} o.sebelumnya hasil percobaan sebelumnya, supaya tidak tayang dobel
+ * @param {() => Promise<string>} o.ambilAssetId
  */
-export async function uploadLewatBuffer({platform, channel, ambilAssetId, caption, labelAI = true, sebelumnya = null, opsiTunggu}) {
-  if (sebelumnya?.status === 'DIPROSES' && sebelumnya.id) {
-    const post = await ambilPost(sebelumnya.id);
-    // Kalau ternyata gagal, dilaporkan dulu; percobaan berikutnya baru membuat post baru
-    return jadikanHasil(post.id, post.status === 'error' ? post : await tungguTayang(post.id, opsiTunggu));
-  }
-
+export async function buatPostBuffer({platform, channel, ambilAssetId, caption, labelAI = true}) {
   const nama = NAMA_LAYANAN[platform];
   if (channel.isDisconnected) throw new Error(`Sambungan ${nama} di Buffer terputus. Hubungkan ulang di Buffer.`);
   if (channel.isLocked) throw new Error(`Akun ${nama} terkunci di Buffer (biasanya karena batas paket).`);
@@ -163,5 +175,5 @@ export async function uploadLewatBuffer({platform, channel, ambilAssetId, captio
     throw new Error(`${err.message} (Cek dulu di Buffer apakah videonya sudah masuk sebelum mencoba lagi.)`);
   }
   if (!createPost?.post?.id) throw new Error(`Buffer menolak ${nama}: ${createPost?.message || 'tanpa keterangan'}`);
-  return jadikanHasil(createPost.post.id, await tungguTayang(createPost.post.id, opsiTunggu));
+  return jadikanHasil(createPost.post.id, createPost.post);
 }

@@ -1,26 +1,24 @@
-name: 04 - Tayang Tepat Jam 12.00 WIB (IG Reels & TikTok)
+name: 04 - Tayangkan Video yang Jamnya Sudah Tiba
 
 on:
   schedule:
-    # Jadwal GitHub sering telat ~50 menit, jadi dimulai 11:07 WIB lalu menunggu sampai tepat 12:00 WIB
-    - cron: '7 4 * * *'
+    # Cadangan saja. Jadwal utamanya dari bot Telegram (Cloudflare) yang mengecek tiap 10 menit.
+    - cron: '37 1-15/2 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
-jobs:
-  tayang-12wib:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - name: Tunggu sampai 12.00 WIB (05:00 UTC)
-        if: github.event_name == 'schedule'
-        run: |
-          SISA=$(( $(date -u -d 'today 05:00' +%s) - $(date -u +%s) ))
-          if [ "$SISA" -gt 0 ]; then echo "Menunggu $SISA detik"; sleep "$SISA"; fi
+# Satu per satu, supaya dua jadwal tidak berjalan bersamaan
+concurrency:
+  group: tayang-terjadwal
+  cancel-in-progress: false
 
-      # Kode diambil setelah menunggu, supaya persetujuan atau pembatalan terakhir ikut terbaca
+jobs:
+  tayang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
       - name: Ambil kode proyek
         uses: actions/checkout@v4
         with:
@@ -31,7 +29,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Publish IG Reels & TikTok Tepat Jam 12.00 WIB
+      - name: Tayangkan ke IG Reels & TikTok
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -47,16 +45,3 @@ jobs:
           TIKTOK_PUBLISH_MODE: ${{ secrets.TIKTOK_PUBLISH_MODE || 'INBOX' }}
         run: |
           node 06-otomasi-cloud/scripts/upload-semua.mjs --khusus-tayang-terjadwal
-
-      - name: Simpan status selesai tayang
-        run: |
-          git config user.name "DibuatSimpel Bot"
-          git config user.email "bot@dibuatsimpel.local"
-          git add 06-otomasi-cloud/antrean-jadwal.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(otomasi): selesai tayang 12.00 WIB [skip ci]"
-            for i in 1 2 3; do
-              git pull --rebase origin main && git push origin main && break
-              sleep 3
-            done
-          fi

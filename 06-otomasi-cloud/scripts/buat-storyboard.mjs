@@ -9,19 +9,21 @@
 //   + Gaya bicara santai, jujur, rendah hati, langsung ke isi (anti-lebay & anti-bahasa-robot-AI).
 //
 // Pemakaian:
-//   node 06-otomasi-cloud/scripts/buat-storyboard.mjs
+//   node 06-otomasi-cloud/scripts/buat-storyboard.mjs            (satu episode berikutnya)
+//   node 06-otomasi-cloud/scripts/buat-storyboard.mjs --harian   (jatah satu hari, mis. 10 episode)
 //   node 06-otomasi-cloud/scripts/buat-storyboard.mjs --target=DS-01 --ulang
 //   node 06-otomasi-cloud/scripts/buat-storyboard.mjs --target=DS-01 --ulang --revisi="buat pembukaan lebih singkat"
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {sekarangWIB, hitungJadwalTayangWIB} from './lib/waktu.mjs';
+import {sekarangWIB} from './lib/waktu.mjs';
 import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
 import {rapikanCaption} from './lib/caption.mjs';
+import {bacaAntrean, ubahAntrean, targetPerHari} from './lib/antrean.mjs';
+import {buatIdeBaru} from './lib/ide.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIR_OTOMASI = path.join(ROOT, '06-otomasi-cloud');
-const FILE_ANTREAN = path.join(DIR_OTOMASI, 'antrean-jadwal.json');
 const FILE_BANK_FYP = path.join(DIR_OTOMASI, 'bank-ide-fyp.json');
 const DIR_PROYEK = path.join(DIR_OTOMASI, 'proyek');
 
@@ -43,7 +45,7 @@ const ambilArg = (kunci, def = '') => {
 
 const targetArg = ambilArg('target', '').trim();
 const paksaUlang = args.includes('--ulang') || ambilArg('ulang', 'false') === 'true';
-const paksaJalan = args.includes('--paksa') || Boolean(targetArg) || paksaUlang;
+const modeHarian = args.includes('--harian');
 const catatanRevisi = ambilArg('revisi', '').trim();
 
 // Kamus anti-singkatan (selaras 100% dengan sync_audio.py)
@@ -105,12 +107,6 @@ function muatBankFYP() {
   if (!fs.existsSync(FILE_BANK_FYP)) return [];
   const data = JSON.parse(fs.readFileSync(FILE_BANK_FYP, 'utf8'));
   return Array.isArray(data.episodes) ? data.episodes.sort((a, b) => a.nomor - b.nomor) : [];
-}
-
-function parseTargetKeNomor(target, defaultNomor) {
-  if (!target) return defaultNomor;
-  const m = String(target).match(/(\d+)/);
-  return m ? Number(m[1]) : defaultNomor;
 }
 
 function formatSlug(nomor) {
@@ -457,6 +453,9 @@ ATURAN MUTLAK KUALITAS KREATOR PRO (WAJIB PATUH 100%):
    - DILARANG menulis yg, dgn, tdk, gk, ga, gak, utk, krn, bgt, dlm, sm, klo, jd, sdh, blm, bs, tp, dr, pd, dpt, trs, lg, aja, bkn, org.
    - Jangan sebut "Markdown", ".md", atau "Context Engineering".
 
+   - Jangan mengarang angka, statistik, harga, atau janji hasil pasti. Jangan menyebut nama menu atau fitur yang tidak kamu yakini ada.
+   - Sisipkan 1 scene pengingat singkat yang alami: cek lagi hasil AI, atau hapus data pribadi sebelum dikirim ke AI (pilih yang paling cocok dengan topik).
+
 5. VISUAL HOOK OPENING & COVER 4:5-SAFE:
    - "openingHook": 3–5 kata singkat jelas (maks 32 karakter) untuk muncul 0.3 detik pertama di atas diorama kamar 3D.
    - "cover": headline jujur, rapi, jelas manfaatnya (headline maks 20 kar, headlineAccent maks 14 kar, headlineLine2 maks 24 kar, subtext maks 34 kar, bgMode salah satu dari 3 sisi Studio Kamar Baru).
@@ -500,168 +499,244 @@ KELUARKAN HANYA JSON VALID (tanpa markdown fence):
 }`;
 }
 
-async function main() {
-  const antrean = JSON.parse(fs.readFileSync(FILE_ANTREAN, 'utf8'));
-  const wib = sekarangWIB();
+const jeda = (ms) => new Promise((r) => setTimeout(r, ms));
+const JEDA_MS = Number(process.env.JEDA_EPISODE_MS || 45_000);
+const adaTelegram = Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID);
+const kabari = async (teks, opsi) => {
+  console.log(teks.replace(/<[^>]+>/g, ''));
+  if (adaTelegram) await kirimPesanTelegram(teks, opsi);
+};
+const bacaJSON = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null);
 
-  if (!paksaJalan && antrean.jadwal?.aktif && Array.isArray(antrean.jadwal.hari)) {
-    if (!antrean.jadwal.hari.includes(wib.hariKode)) {
-      console.log(`⏭️ Hari ${wib.hariKode} tidak masuk jadwal aktif (${antrean.jadwal.hari.join(', ')}).`);
-      return;
-    }
-  }
+/** Semua judul yang pernah dibuat, termasuk yang dibatalkan, supaya topiknya tidak terulang. */
+function semuaJudul(antrean, bank) {
+  const dariProyek = fs.existsSync(DIR_PROYEK)
+    ? fs.readdirSync(DIR_PROYEK).flatMap((d) => {
+        const m = bacaJSON(path.join(DIR_PROYEK, d, 'meta.json'));
+        return m ? [m.ide?.judul, m.judul] : [];
+      })
+    : [];
+  return [
+    ...new Set(
+      [...bank.map((b) => b.judul), ...dariProyek, ...antrean.riwayat.map((r) => r.judul), ...antrean.pekerjaan.map((k) => k.judul)].filter(Boolean),
+    ),
+  ];
+}
 
-  if (
-    !paksaJalan &&
-    antrean.pekerjaanAktif &&
-    ['TERJADWAL_WIB', 'MENUNGGU_SETUJU_UPLOAD'].includes(antrean.pekerjaanAktif.status)
-  ) {
-    const info = `ℹ️ Masih ada video aktif <code>${escHTML(antrean.pekerjaanAktif.slug)}</code> (${escHTML(antrean.pekerjaanAktif.status)} — ${escHTML(antrean.pekerjaanAktif.jadwalLabel || '-')}). Storyboard baru dilewati otomatis; pakai /buat jika ingin paksa buat baru.`;
-    console.log(info.replace(/<[^>]+>/g, ''));
-    if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
-      await kirimPesanTelegram(info);
-    }
-    return;
-  }
-
-  const bankFyp = muatBankFYP();
-  const nomorDefault = Number(antrean.jadwal?.nomorBerikutnya || 1);
-  const nomor = parseTargetKeNomor(targetArg || (paksaUlang ? antrean.pekerjaanAktif?.slug : ''), nomorDefault);
+async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening, revisi = ''}) {
   const slug = formatSlug(nomor);
-  const ide = bankFyp.find((x) => x.nomor === nomor) || null;
-  const sumberIde = ide ? `bank-fyp-#${ide.nomor}` : 'gemini-ai-problem-first';
-
-  // Untuk episode > 25, jaga rasio otomatis 80/20: 1 dari 5 episode soft CTA keyword SIMPEL, sisanya save/community
+  const sumber = dariBank ? `bank-fyp-#${nomor}` : 'ide-ai';
+  // Jaga rasio 80/20: 1 dari 5 episode soft CTA keyword SIMPEL, sisanya save/community
   const outroMode = ide?.outroMode || (nomor % 5 === 0 ? 'keyword' : nomor % 2 === 0 ? 'save' : 'community');
+  const storyboardLama = revisi ? bacaJSON(path.join(DIR_PROYEK, slug, 'storyboard.json')) : null;
+  console.log(`🎬 Menyusun ${slug} (${sumber}, outro=${outroMode}${ide ? `: ${ide.judul}` : ''})...`);
 
-  const folderProyek = path.join(DIR_PROYEK, slug);
-  fs.mkdirSync(folderProyek, {recursive: true});
-  const fileStoryboard = path.join(folderProyek, 'storyboard.json');
-  const fileMeta = path.join(folderProyek, 'meta.json');
-
-  const storyboardLama = fs.existsSync(fileStoryboard) ? JSON.parse(fs.readFileSync(fileStoryboard, 'utf8')) : null;
-  const riwayatJudul = (antrean.riwayat || []).map((r) => r.judul).filter(Boolean);
-
-  console.log(`🎬 Menyusun storyboard ${slug} (${sumberIde}, outro=${outroMode}${ide ? `: ${ide.judul}` : ''})...`);
-  const prompt = buatPromptGemini({
-    nomor,
-    slug,
-    ide,
-    riwayatJudul,
-    storyboardLama,
-    revisi: catatanRevisi,
-    outroMode,
-  });
-
-  const hasilAI = await panggilGeminiJSON(prompt);
+  const hasilAI = await panggilGeminiJSON(buatPromptGemini({nomor, slug, ide, riwayatJudul, storyboardLama, revisi, outroMode}));
   const ctaKeyword = ide?.ctaKeyword || hasilAI?.caption?.ctaKeyword || 'SIMPEL';
   const {storyboard, caption, totalKata} = validasiDanRapikanStoryboard(hasilAI, {
     ide: ide || {judul: hasilAI.title || `Episode ${slug}`, hook: '', ringkasan: ''},
-    defaultOpening: antrean.defaultOpening,
+    defaultOpening,
     ctaKeyword,
     outroMode,
   });
-
-  const leadOpening = Math.max(0, Number(storyboard.opening.duration || 2.1) - Number(storyboard.opening.voOverlap || 0.75));
+  const leadOpening = Math.max(0, storyboard.opening.duration - storyboard.opening.voOverlap);
   const estimasiDetik = Math.round(totalKata / 2.55 + leadOpening);
-  const jadwal = hitungJadwalTayangWIB(antrean.jamTayangWIB || '12:00');
-
-  fs.writeFileSync(fileStoryboard, JSON.stringify(storyboard, null, 2) + '\n', 'utf8');
-  fs.writeFileSync(
-    fileMeta,
-    JSON.stringify(
-      {
-        slug,
-        nomor,
-        judul: storyboard.title,
-        sumber: sumberIde,
-        outroMode,
-        openingHook: storyboard.opening.hookText,
-        totalScene: storyboard.scenes.length,
-        totalKata,
-        estimasiDetik,
-        caption,
-        diperbaruiPada: new Date().toISOString(),
-      },
-      null,
-      2,
-    ) + '\n',
-    'utf8',
-  );
-
-  antrean.pekerjaanAktif = {
-    slug,
-    nomor,
-    judul: storyboard.title,
-    sumber: sumberIde,
-    outroMode,
-    status: 'MENUNGGU_SETUJU_RENDER',
-    tanggalTargetWIB: jadwal.tanggalWIB,
-    jadwalLabel: jadwal.labelWIB,
-    platform: antrean.jadwal?.platform || ['instagram', 'tiktok'],
-    fileStoryboard: path.relative(ROOT, fileStoryboard).replace(/\\/g, '/'),
+  const diperbaruiPada = new Date().toISOString();
+  const umum = {slug, nomor, judul: storyboard.title, sumber, outroMode, totalKata, estimasiDetik, caption, diperbaruiPada};
+  const meta = {
+    ...umum,
+    openingHook: storyboard.opening.hookText,
     totalScene: storyboard.scenes.length,
-    totalKata,
-    estimasiDetik,
-    caption,
-    diperbaruiPada: new Date().toISOString(),
+    ...(ide && !dariBank ? {ide} : {}),
   };
-  fs.writeFileSync(FILE_ANTREAN, JSON.stringify(antrean, null, 2) + '\n', 'utf8');
-
-  const ringkasanAdegan = storyboard.scenes
-    .map((sc, i) => `${i + 1}. <i>[${sc.bgMode.replace('studio_corner', 'kamar')} · ${sc.cameraMode}/${sc.tone}]</i> ${escHTML(sc.text)}`)
-    .join('\n');
-
-  const renderOtomatis = antrean.otomatis?.render === true;
-
-  const labelOutro =
-    outroMode === 'keyword'
-      ? `Soft CTA Komen <code>${escHTML(caption.ctaKeyword)}</code>`
-      : outroMode === 'community'
-        ? 'Komentar Komunitas Alami (tanpa jualan)'
-        : 'Ajakan Simpan / Bookmark (tanpa jualan)';
-
-  const pesan = [
-    `🎬 <b>STORYBOARD @dibuatsimpel26 SIAP DICEK (${escHTML(slug)})</b>`,
-    `📌 <b>${escHTML(storyboard.title)}</b>`,
-    `🗂️ Sumber: <code>${escHTML(sumberIde)}</code> · Ending: ${labelOutro}`,
-    `⚡ Hook 0.3s: <b>${escHTML(storyboard.opening.hookText)}</b> (Opening 3D ${storyboard.opening.duration}s, VO masuk di ${leadOpening.toFixed(2)}s)`,
-    `⏱️ Estimasi: <b>~${estimasiDetik} detik</b> (${storyboard.scenes.length} scene · ${totalKata} kata · Studio Kamar Baru)`,
-    `🖼️ Cover 4:5: <b>${escHTML(storyboard.cover.headline)} ${escHTML(storyboard.cover.headlineAccent)} — ${escHTML(storyboard.cover.headlineLine2)}</b>`,
-    `📅 Target tayang: <b>${escHTML(jadwal.labelWIB)}</b> (IG Reels & TikTok)`,
-    catatanRevisi ? `✏️ Revisi diterapkan: <i>${escHTML(catatanRevisi)}</i>` : '',
-    '',
-    `<b>Naskah per Adegan:</b>`,
-    ringkasanAdegan,
-    '',
-    renderOtomatis ? `🤖 <b>Render dimulai otomatis.</b> Pratinjau videonya menyusul ke sini.` : '',
-    `<i>Ingin ubah isi? Ketik:</i> <code>/revisi buat pembukaannya lebih singkat dan santai</code>`,
-  ]
-    .filter(Boolean)
-    .join('\n');
-
-  const tombol = [
-    ...(renderOtomatis ? [] : [[{text: '✅ Setuju & Mulai Render Cloud', callback_data: `render:${slug}`}]]),
-    [
-      {text: '🔄 Buat Ulang AI', callback_data: `ulang:${slug}`},
-      {text: '🗑️ Batalkan', callback_data: `batal:${slug}`},
-    ],
-  ];
-
-  if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
-    await kirimPesanTelegram(pesan, {tombol});
-  }
-  // Dibaca workflow 01 untuk langsung memicu render setelah storyboard tersimpan
-  if (renderOtomatis && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `render=${slug}\n`);
-  console.log(`✅ Storyboard ${slug} selesai (${storyboard.scenes.length} scene, ~${estimasiDetik}s) & dikirim ke Telegram.`);
+  const rel = `06-otomasi-cloud/proyek/${slug}`;
+  return {
+    kerja: {...umum, status: 'MENUNGGU_RENDER'},
+    storyboard,
+    berkas: {
+      [`${rel}/storyboard.json`]: JSON.stringify(storyboard, null, 2) + '\n',
+      [`${rel}/meta.json`]: JSON.stringify(meta, null, 2) + '\n',
+    },
+  };
 }
 
-main().catch(async (err) => {
-  console.error('⛔ Error buat-storyboard:', err);
-  if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
-    await kirimPesanTelegram(
-      `❌ <b>Buat Storyboard GAGAL</b>\nPenyebab: <code>${escHTML(err.message)}</code>`,
-    ).catch(() => {});
+async function denganUlangan(fungsi, kali = 2) {
+  for (let i = 1; ; i++) {
+    try {
+      return await fungsi();
+    } catch (err) {
+      if (i >= kali) throw err;
+      console.warn(`⚠️ ${err.message}. Mencoba lagi...`);
+      await jeda(Math.min(JEDA_MS, 30_000));
+    }
   }
+}
+
+async function mulaiRender(slug) {
+  const {GH_TOKEN, GITHUB_REPOSITORY} = process.env;
+  if (!GH_TOKEN || !GITHUB_REPOSITORY) return console.log(`ℹ️ Render ${slug} tidak dipicu (bukan di GitHub Actions).`);
+  const res = await fetch(
+    `https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/02-render-setelah-setuju.yml/dispatches`,
+    {
+      method: 'POST',
+      headers: {Authorization: `Bearer ${GH_TOKEN}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json'},
+      body: JSON.stringify({ref: 'main', inputs: {target: slug}}),
+    },
+  );
+  if (!res.ok) throw new Error(`Render tidak bisa dimulai (${res.status})`);
+}
+
+const tombolRender = (slug) => [
+  [{text: '✅ Buat Videonya', callback_data: `render:${slug}`}],
+  [
+    {text: '🔄 Buat Ulang', callback_data: `ulang:${slug}`},
+    {text: '🗑️ Batalkan', callback_data: `batal:${slug}`},
+  ],
+];
+
+/** Jatah satu hari, atau satu episode saja (/buat). */
+async function buatEpisodeBaru() {
+  const hariIni = sekarangWIB();
+  const bank = muatBankFYP();
+  let alasan = '';
+  // Nomor dipesan dulu di GitHub supaya dua proses tidak memakai nomor yang sama
+  const pesanan = await ubahAntrean(modeHarian ? `mulai produksi ${hariIni.tanggalISO}` : 'pesan nomor episode', (a) => {
+    alasan = '';
+    let jumlah = 1;
+    if (modeHarian) {
+      if (a.jadwal.produksiTerakhir === hariIni.tanggalISO) return false;
+      if (a.jadwal.aktif === false) return false;
+      if (a.jadwal.hari && !a.jadwal.hari.includes(hariIni.hariKode)) {
+        a.jadwal.produksiTerakhir = hariIni.tanggalISO;
+        return {nomor: []};
+      }
+      const target = targetPerHari(a);
+      const ruang = Math.max(0, target * 2 - a.pekerjaan.length);
+      jumlah = Math.min(target, ruang);
+      a.jadwal.produksiTerakhir = hariIni.tanggalISO;
+      if (!jumlah) alasan = `⏸️ Hari ini tidak ada video baru, karena masih ada <b>${a.pekerjaan.length} video</b> yang menunggu. Setujui atau batalkan dulu yang ada ya.`;
+    }
+    const sisa = (a.jadwal.nomorSisa ||= []);
+    const nomor = [];
+    while (nomor.length < jumlah) {
+      if (sisa.length) nomor.push(sisa.shift());
+      else {
+        nomor.push(Number(a.jadwal.nomorBerikutnya || 1));
+        a.jadwal.nomorBerikutnya = nomor.at(-1) + 1;
+      }
+    }
+    return {nomor};
+  });
+  if (!pesanan || (!pesanan.nomor.length && !alasan)) return console.log('⏭️ Produksi hari ini sudah berjalan atau sedang libur.');
+  if (alasan) return kabari(alasan);
+
+  const {nomor} = pesanan;
+  const antrean = bacaAntrean();
+  const judul = semuaJudul(antrean, bank);
+  const ideBank = new Map(bank.map((b) => [b.nomor, b]));
+  const tanpaBank = nomor.filter((n) => !ideBank.has(n));
+  const ideBaru = tanpaBank.length ? await buatIdeBaru(panggilGeminiJSON, tanpaBank.length, judul) : [];
+  const renderOtomatis = antrean.otomatis?.render === true;
+
+  if (nomor.length > 1) {
+    await kabari(`🎬 <b>Mulai membuat ${nomor.length} video.</b>\nVideonya menyusul satu per satu ke sini, biasanya mulai sekitar 1 jam lagi.`);
+  }
+
+  const jadi = [];
+  const gagal = [];
+  for (const [i, n] of nomor.entries()) {
+    const mulai = Date.now();
+    const slug = formatSlug(n);
+    const dariBank = ideBank.has(n);
+    try {
+      const ide = ideBank.get(n) || ideBaru.shift() || null;
+      const ep = await denganUlangan(() =>
+        tulisEpisode({nomor: n, ide, dariBank, riwayatJudul: judul, defaultOpening: antrean.defaultOpening}),
+      );
+      await ubahAntrean(`naskah ${slug}`, (a) => {
+        a.pekerjaan = [...a.pekerjaan.filter((k) => k.slug !== slug), ep.kerja];
+        return true;
+      }, ep.berkas);
+      judul.push(ep.kerja.judul);
+      jadi.push(ep);
+    } catch (err) {
+      console.error(`⛔ ${slug}: ${err.message}`);
+      gagal.push(`${slug}: ${err.message}`);
+      await ubahAntrean(`${slug} gagal ditulis`, (a) => {
+        (a.jadwal.nomorSisa ||= []).push(n);
+        return true;
+      });
+      continue;
+    }
+    if (renderOtomatis) {
+      try {
+        await denganUlangan(() => mulaiRender(slug));
+      } catch (err) {
+        await kabari(`⚠️ Naskah <code>${slug}</code> sudah jadi, tapi videonya belum mulai dibuat: ${escHTML(err.message)}`, {tombol: tombolRender(slug)});
+      }
+    }
+    // Diberi jarak supaya batas per menit pembuat suara tidak terlampaui
+    if (i < nomor.length - 1) await jeda(Math.max(0, JEDA_MS - (Date.now() - mulai)));
+  }
+
+  if (jadi.length && (jadi.length > 1 || !renderOtomatis)) {
+    await kabari(
+      [
+        `📝 <b>${jadi.length} naskah selesai${renderOtomatis ? ', videonya sedang dibuat' : ''}:</b>`,
+        ...jadi.map((e) => `• <code>${e.kerja.slug}</code> ${escHTML(e.kerja.judul)}`),
+      ].join('\n'),
+      renderOtomatis ? {} : {tombol: jadi.flatMap((e) => [[{text: `✅ Buat Video ${e.kerja.slug}`, callback_data: `render:${e.kerja.slug}`}]])},
+    );
+  } else if (jadi.length) {
+    await kabari(`📝 Naskah <code>${jadi[0].kerja.slug}</code> selesai: <b>${escHTML(jadi[0].kerja.judul)}</b>. Videonya sedang dibuat, sekitar 45 menit.`);
+  }
+  if (gagal.length) {
+    await kabari(`⚠️ <b>${gagal.length} naskah belum berhasil dibuat</b> dan akan dicoba lagi pada produksi berikutnya.\n<code>${escHTML(gagal.slice(0, 3).join('\n'))}</code>`);
+    if (!jadi.length) process.exitCode = 1;
+  }
+}
+
+/** Tombol Buat Ulang atau perintah /revisi untuk satu episode. */
+async function tulisUlang() {
+  const antrean = bacaAntrean();
+  const calon = antrean.pekerjaan.filter((k) => k.status !== 'SEDANG_TAYANG');
+  const angka = targetArg.match(/(\d+)/)?.[1];
+  const nomor = angka ? Number(angka) : calon.length === 1 ? Number(calon[0].nomor) : 0;
+  if (!nomor) return kabari('✏️ Sebutkan kode videonya ya. Contoh: <code>/revisi DS-07 pembukaannya lebih singkat</code>');
+  const slug = formatSlug(nomor);
+  if (antrean.riwayat.some((r) => r.slug === slug)) return kabari(`⚠️ <code>${slug}</code> sudah pernah tayang, jadi tidak dibuat ulang supaya tidak dobel.`);
+  if (antrean.pekerjaan.some((k) => k.slug === slug && k.status === 'SEDANG_TAYANG')) return kabari(`⚠️ <code>${slug}</code> sedang ditayangkan, jadi sudah tidak bisa diubah.`);
+
+  const bank = muatBankFYP();
+  const dariBank = bank.find((b) => b.nomor === nomor) || null;
+  const ide = dariBank || bacaJSON(path.join(DIR_PROYEK, slug, 'meta.json'))?.ide || null;
+  const ep = await denganUlangan(() =>
+    tulisEpisode({nomor, ide, dariBank: Boolean(dariBank), riwayatJudul: semuaJudul(antrean, bank), defaultOpening: antrean.defaultOpening, revisi: catatanRevisi}),
+  );
+  const tersimpan = await ubahAntrean(`tulis ulang ${slug}`, (a) => {
+    if (a.riwayat.some((r) => r.slug === slug) || a.pekerjaan.some((k) => k.slug === slug && k.status === 'SEDANG_TAYANG')) return false;
+    a.pekerjaan = [...a.pekerjaan.filter((k) => k.slug !== slug), ep.kerja];
+    if (nomor >= Number(a.jadwal.nomorBerikutnya || 1)) a.jadwal.nomorBerikutnya = nomor + 1;
+    return true;
+  }, ep.berkas);
+  if (!tersimpan) return kabari(`⚠️ <code>${slug}</code> keburu tayang, jadi tidak diubah.`);
+  const otomatis = antrean.otomatis?.render === true;
+  if (otomatis) await denganUlangan(() => mulaiRender(slug));
+  await kabari(
+    [
+      `📝 <b>${slug} ditulis ulang:</b> ${escHTML(ep.kerja.judul)}`,
+      catatanRevisi ? `✏️ Catatanmu: <i>${escHTML(catatanRevisi)}</i>` : '',
+      '',
+      ...ep.storyboard.scenes.map((sc, i) => `${i + 1}. ${escHTML(sc.text)}`),
+      '',
+      otomatis ? 'Video barunya menyusul sekitar 45 menit lagi. Abaikan video lamanya ya.' : '',
+    ].filter((b, i) => b || i === 2).join('\n'),
+    otomatis ? {} : {tombol: tombolRender(slug)},
+  );
+}
+
+(paksaUlang || targetArg ? tulisUlang() : buatEpisodeBaru()).catch(async (err) => {
+  console.error('⛔ Error buat-storyboard:', err);
+  if (adaTelegram) await kirimPesanTelegram(`❌ <b>Naskah gagal dibuat</b>\nPenyebab: <code>${escHTML(err.message)}</code>`).catch(() => {});
   process.exit(1);
 });

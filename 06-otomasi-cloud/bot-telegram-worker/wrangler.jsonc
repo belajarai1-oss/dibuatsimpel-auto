@@ -3,6 +3,8 @@
   "name": "dibuatsimpel-bot-persetujuan",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-23",
+  // Tiap 10 menit: cek apakah waktunya membuat atau menayangkan video
+  "triggers": {"crons": ["*/10 * * * *"]},
   "observability": {
     "enabled": true,
     "traces": {

@@ -60,7 +60,30 @@ async function picuWorkflowGitHub(
   return {ok: false, pesan: `GitHub API error (${res.status}): ${err.slice(0, 200)}`};
 }
 
-async function ambilStatusAntrean(env: Env): Promise<string> {
+interface Pekerjaan {
+  slug: string;
+  judul?: string;
+  status: string;
+  jadwalLabel?: string;
+  tayangPada?: string;
+  diklaimPada?: string;
+}
+
+interface Antrean {
+  jadwal?: {
+    aktif?: boolean;
+    nomorBerikutnya?: number;
+    produksiTerakhir?: string;
+    jamProduksi?: string;
+    jamTayang?: string[];
+    videoPerHari?: number;
+    lonjakan?: {videoPerHari: number; sampai: string};
+  };
+  pekerjaan?: Pekerjaan[];
+  riwayat?: Array<{slug?: string}>;
+}
+
+async function bacaAntrean(env: Env): Promise<Antrean> {
   const ref = env.GITHUB_BRANCH || 'main';
   const url = `https://api.github.com/repos/${env.GITHUB_REPO}/contents/06-otomasi-cloud/antrean-jadwal.json?ref=${encodeURIComponent(ref)}`;
   const res = await fetch(url, {
@@ -70,38 +93,65 @@ async function ambilStatusAntrean(env: Env): Promise<string> {
       'User-Agent': 'DibuatSimpel-Bot-Worker/1.0',
     },
   });
-  if (!res.ok) return `⚠️ Tidak bisa membaca status antrean (${res.status}).`;
-  const data = (await res.json()) as {
-    jamTayangWIB?: string;
-    jadwal?: {nomorBerikutnya?: number; hari?: string[]; platform?: string[]};
-    pekerjaanAktif?: {
-      slug?: string;
-      judul?: string;
-      status?: string;
-      jadwalLabel?: string;
-    } | null;
-    riwayat?: Array<{slug?: string; judul?: string}>;
+  if (!res.ok) throw new Error(`Tidak bisa membaca antrean (${res.status}).`);
+  return (await res.json()) as Antrean;
+}
+
+// Jam WIB (UTC+7) sebagai teks: tanggal "2026-12-26" dan jam "14:30"
+function waktuWIB(ms: number) {
+  const iso = new Date(ms + 7 * 60 * 60 * 1000).toISOString();
+  return {tanggal: iso.slice(0, 10), jam: iso.slice(11, 16)};
+}
+
+/** Apa yang perlu dijalankan sekarang? Dipisah supaya mudah diuji. */
+export function tugasTerjadwal(a: Antrean, kini: number): {produksi: boolean; tayang: boolean} {
+  const w = waktuWIB(kini);
+  const j = a.jadwal || {};
+  const kerja = a.pekerjaan || [];
+  return {
+    produksi: j.aktif !== false && j.produksiTerakhir !== w.tanggal && w.jam >= (j.jamProduksi || '05:00'),
+    tayang: kerja.some(
+      (k) =>
+        (k.status === 'TERJADWAL_WIB' && Date.parse(k.tayangPada || '') <= kini) ||
+        (k.status === 'SEDANG_TAYANG' && kini - Date.parse(k.diklaimPada || '') > 30 * 60 * 1000),
+    ),
   };
+}
 
-  const aktif = data.pekerjaanAktif;
-  const totalRiwayat = Array.isArray(data.riwayat) ? data.riwayat.length : 0;
-
+async function ambilStatusAntrean(env: Env): Promise<string> {
+  let data: Antrean;
+  try {
+    data = await bacaAntrean(env);
+  } catch (err) {
+    return `⚠️ ${escHtml((err as Error).message)}`;
+  }
+  const kerja = data.pekerjaan || [];
+  const j = data.jadwal || {};
+  const target = j.lonjakan && j.lonjakan.sampai >= waktuWIB(Date.now()).tanggal ? j.lonjakan.videoPerHari : j.videoPerHari || 1;
+  const bagian = (judul: string, daftar: Pekerjaan[], jadwal = false) =>
+    daftar.length
+      ? [
+          '',
+          `<b>${judul} (${daftar.length})</b>`,
+          ...daftar
+            .slice(0, 12)
+            .map((k) => `• <code>${escHtml(k.slug)}</code> ${jadwal ? `<b>${escHtml(k.jadwalLabel || '-')}</b> ` : ''}${escHtml((k.judul || '-').slice(0, 70))}`),
+        ]
+      : [];
+  const status = (...s: string[]) => kerja.filter((k) => s.includes(k.status));
   return [
-    `📊 <b>STATUS OTOMASI @dibuatsimpel26</b>`,
-    `🕛 Jam tayang harian: <b>${data.jamTayangWIB || '12:00'} WIB</b>`,
-    `📱 Platform: <b>Instagram Reels &amp; TikTok</b>`,
-    `🎞️ Nomor ide berikutnya: <b>DS-${String(data.jadwal?.nomorBerikutnya ?? 1).padStart(2, '0')}</b> (${(data.jadwal?.hari || []).join(', ')})`,
-    `✅ Total tayang tercatat: <b>${totalRiwayat}</b>`,
-    '',
-    `<b>Sedang diproses:</b>`,
-    aktif
-      ? `• <code>${escHtml(aktif.slug || '-')}</code> — <b>${escHtml(aktif.status || '-')}</b>\n  ${escHtml(aktif.judul || '-')}\n  Jadwal: ${escHtml(aktif.jadwalLabel || '-')}`
-      : '• Tidak ada pekerjaan aktif.',
+    `📊 <b>STATUS @dibuatsimpel26</b>`,
+    `🎯 Target: <b>${target} video per hari</b> · ✅ Sudah tayang: <b>${(data.riwayat || []).length}</b>`,
+    ...bagian('👀 Menunggu kamu tonton', status('MENUNGGU_SETUJU_UPLOAD', 'PERLU_DICEK')),
+    ...bagian('🕛 Terjadwal', status('TERJADWAL_WIB').sort((x, y) => String(x.tayangPada).localeCompare(String(y.tayangPada))), true),
+    ...bagian('🎬 Videonya sedang dibuat', status('MENUNGGU_RENDER')),
+    ...bagian('🚀 Sedang dikirim', status('SEDANG_TAYANG')),
+    ...(kerja.length ? [] : ['', 'Tidak ada video di antrean.']),
   ].join('\n');
 }
 
 const MENU_UTAMA = [
-  [{text: '🎬 Buat Storyboard Baru Sekarang', callback_data: 'baru:auto'}],
+  [{text: '🎬 Tambah 1 Video Sekarang', callback_data: 'baru:auto'}],
   [{text: '📊 Cek Status Antrean', callback_data: 'status:now'}],
 ];
 
@@ -332,7 +382,10 @@ export default {
         } else if (aksi === 'upload') {
           const mode = extra || 'jadwal';
           const r = await picuWorkflowGitHub(env, '03-upload-semua.yml', {target, mode});
-          balasan = r.ok
+          // Jadwal: jam tayangnya dikabari sebentar lagi oleh cloud, jadi cukup satu pesan
+          balasan = r.ok && mode === 'jadwal'
+            ? ''
+            : r.ok
             ? `🚀 <b>Disetujui!</b> Cloud memproses upload <code>${escHtml(target)}</code> ke <b>IG Reels &amp; TikTok</b> (mode: <b>${escHtml(mode)}</b>)...`
             : `❌ Gagal memicu upload: ${escHtml(r.pesan)}`;
         } else if (aksi === 'baru') {
@@ -375,7 +428,7 @@ export default {
         if (teks === '/start' || teks === '/menu' || teks === '/mulai') {
           await panggilTelegram(env.TELEGRAM_BOT_TOKEN, 'sendMessage', {
             chat_id: allowedChatId,
-            text: `👋 <b>Halo! Asisten Cloud @dibuatsimpel26 aktif 24/7.</b>\n\nJadwal otomatis harian (Sen–Min):\n• 08:00 WIB — Storyboard dikirim, lalu video dirender\n• 12:00 WIB — Tayang otomatis ke <b>Instagram Reels &amp; TikTok</b>\n\nPerintah cepat:\n• /status — cek antrean & pekerjaan aktif\n• /buat — buat storyboard berikutnya sekarang\n• /revisi [catatan] — revisi storyboard aktif pakai Gemini AI`,
+            text: `👋 <b>Halo! Asisten Cloud @dibuatsimpel26 aktif 24/7.</b>\n\nSetiap hari:\n• Mulai 05:00 WIB — video baru dibuat dan dikirim ke sini\n• Kamu tonton, lalu ketuk <b>Setuju</b>\n• Tayang di jam kosong terdekat ke <b>Instagram Reels &amp; TikTok</b>\n\nPerintah cepat:\n• /status — lihat semua video di antrean\n• /buat — tambah 1 video sekarang\n• /revisi DS-07 catatanmu — ubah isi satu video`,
             parse_mode: 'HTML',
             reply_markup: {inline_keyboard: MENU_UTAMA},
           });
@@ -397,10 +450,19 @@ export default {
             chat_id: allowedChatId,
             text: r.ok ? '📝 Menyiapkan storyboard @dibuatsimpel26 di cloud...' : `❌ ${r.pesan}`,
           });
-        } else if (teks.startsWith('/revisi ')) {
-          const catatan = teks.replace(/^\/revisi\s+/, '').trim();
+        } else if (teks === '/revisi' || teks.startsWith('/revisi ')) {
+          const cocok = teks.match(/^\/revisi\s+(DS-?\d+)\s+([\s\S]+)$/i);
+          if (!cocok) {
+            await panggilTelegram(env.TELEGRAM_BOT_TOKEN, 'sendMessage', {
+              chat_id: allowedChatId,
+              text: '✏️ Sebutkan kode videonya dulu ya. Contoh:\n/revisi DS-07 pembukaannya lebih singkat',
+            });
+            return new Response('OK');
+          }
+          const target = `DS-${cocok[1].replace(/\D/g, '').padStart(2, '0')}`;
+          const catatan = cocok[2].trim();
           const r = await picuWorkflowGitHub(env, '01-storyboard-harian.yml', {
-            target: '',
+            target,
             ulang: 'true',
             revisi: catatan,
             paksa: 'true',
@@ -408,7 +470,7 @@ export default {
           await panggilTelegram(env.TELEGRAM_BOT_TOKEN, 'sendMessage', {
             chat_id: allowedChatId,
             text: r.ok
-              ? `✏️ Mengirim catatan revisi ke Gemini AI di cloud: "${catatan}"`
+              ? `✏️ ${target} ditulis ulang dengan catatanmu: "${catatan}"`
               : `❌ ${r.pesan}`,
           });
         }
@@ -418,5 +480,15 @@ export default {
     }
 
     return new Response('Not Found', {status: 404});
+  },
+
+  // Jam yang tepat: jadwal bawaan GitHub sering telat sampai ~50 menit
+  async scheduled(_event: ScheduledController, env: Env): Promise<void> {
+    const tugas = tugasTerjadwal(await bacaAntrean(env), Date.now());
+    const hasil = await Promise.all([
+      tugas.produksi ? picuWorkflowGitHub(env, '01-storyboard-harian.yml', {harian: 'true'}) : null,
+      tugas.tayang ? picuWorkflowGitHub(env, '04-tayang-12wib.yml', {}) : null,
+    ]);
+    for (const h of hasil) if (h && !h.ok) throw new Error(h.pesan);
   },
 };

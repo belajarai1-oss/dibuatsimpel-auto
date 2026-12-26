@@ -10,14 +10,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {hitungJadwalTayangWIB} from './lib/waktu.mjs';
-import {kirimPesanTelegram, kirimVideoTelegram, kirimFotoTelegram, escHTML} from './lib/telegram.mjs';
+import {kirimPesanTelegram, kirimVideoTelegram, escHTML} from './lib/telegram.mjs';
 import {rapikanCaption} from './lib/caption.mjs';
+import {bacaAntrean, ubahAntrean, pasangJadwal} from './lib/antrean.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIR_OTOMASI = path.join(ROOT, '06-otomasi-cloud');
 const MESIN_SKILL = path.join(ROOT, '02-karakter-dan-video', 'skill-video-dibuatsimpel');
-const FILE_ANTREAN = path.join(DIR_OTOMASI, 'antrean-jadwal.json');
 
 for (const envFile of [
   path.join(DIR_OTOMASI, '.env'),
@@ -35,23 +34,13 @@ const ambilArg = (kunci, def = '') => {
   return hit ? hit.slice(pref.length) : def;
 };
 
-const antrean = JSON.parse(fs.readFileSync(FILE_ANTREAN, 'utf8'));
-const target = (ambilArg('target', '') || antrean.pekerjaanAktif?.slug || '').trim();
+const target = ambilArg('target', '').trim();
 if (!target) {
   console.error('⛔ Argumen --target wajib diisi (mis. --target=DS-01).');
   process.exit(1);
 }
 
-const aktifSaatMulai = antrean.pekerjaanAktif?.slug === target;
-
-// Antrean terbaru di GitHub: bisa berubah selama render (~45 menit), misalnya karena tombol Batalkan
-function bacaAntreanTerbaru() {
-  if (!process.env.CI) return antrean;
-  const ambil = spawnSync('git', ['fetch', '-q', 'origin', 'main'], {cwd: ROOT});
-  const isi = spawnSync('git', ['show', 'origin/main:06-otomasi-cloud/antrean-jadwal.json'], {cwd: ROOT, encoding: 'utf8'});
-  if (ambil.status !== 0 || isi.status !== 0) throw new Error('Tidak bisa memastikan status antrean terbaru di GitHub.');
-  return JSON.parse(isi.stdout);
-}
+const kerjaAwal = bacaAntrean().pekerjaan.find((k) => k.slug === target) || null;
 
 function cariPython() {
   for (const bin of [process.env.PYTHON_BIN, 'python3', 'python'].filter(Boolean)) {
@@ -139,7 +128,7 @@ function jalankanSyncAudio({pythonBin, fileStoryboard, dirBuild, fps}) {
   const suaraUtama = process.env.SUARA || (ttsUtama === 'gemini' ? 'Puck' : 'id-ID-ArdiNeural');
 
   console.log(`🎙️ Menjalankan sync_audio.py (engine=${ttsUtama}, voice=${suaraUtama}, fps=${fps})...`);
-  const run1 = spawnSync(
+  const jalankanUtama = () => spawnSync(
     pythonBin,
     [
       scriptSync,
@@ -161,6 +150,13 @@ function jalankanSyncAudio({pythonBin, fileStoryboard, dirBuild, fps}) {
     },
   );
 
+  let run1 = jalankanUtama();
+  if (run1.status !== 0 && ttsUtama === 'gemini') {
+    // Beberapa video dibuat bersamaan, jadi batas per menit bisa penuh sebentar
+    console.warn('⚠️ Gemini TTS gagal, menunggu 100 detik lalu mencoba sekali lagi...');
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, Number(process.env.JEDA_TTS_MS || 100_000));
+    run1 = jalankanUtama();
+  }
   if (run1.status === 0) return ttsUtama;
 
   // Fallback otomatis ke Edge-TTS bila Gemini TTS gagal (mis. kena limit harian)
@@ -217,13 +213,6 @@ async function main() {
   const storyboard = JSON.parse(fs.readFileSync(fileStoryboard, 'utf8'));
   const meta = fs.existsSync(fileMeta) ? JSON.parse(fs.readFileSync(fileMeta, 'utf8')) : {};
   const fps = Number(process.env.RENDER_FPS || storyboard.fps || 60);
-  const jamTayang = antrean.jamTayangWIB || '12:00';
-
-  if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
-    await kirimPesanTelegram(
-      `⏳ <b>Render 3D @dibuatsimpel26 dimulai di cloud!</b>\nKode: <code>${escHTML(target)}</code>\nJudul: <b>${escHTML(storyboard.title || target)}</b>\nTarget FPS: <code>${fps} fps</code>\nSilakan tutup HP/laptop — begitu selesai, pratinjau video + cover 4:5 langsung dikirim ke sini.`,
-    );
-  }
 
   // 1. Sinkronisasi audio VO + lip-sync 60fps
   const pythonBin = cariPython();
@@ -300,91 +289,77 @@ async function main() {
 
   const fileCoverPng = path.join(dirOutput, 'cover.png');
   const fileCoverJpg = path.join(dirOutput, `cover-${target}.jpg`);
-  const fileQaSheet = path.join(dirOutput, 'qa_sheet.jpg');
   const coverSiap = konversiCoverKeJpeg(fileCoverPng, fileCoverJpg);
 
-  const terbaru = bacaAntreanTerbaru();
-  if (aktifSaatMulai && terbaru.pekerjaanAktif?.slug !== target) {
+  const kabariBatal = async () => {
     console.log(`🗑️ ${target} dibatalkan selama render. Hasil render tidak dipakai.`);
     if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
       await kirimPesanTelegram(`🗑️ Render <code>${escHTML(target)}</code> dihentikan karena sudah dibatalkan. Tidak ada yang tayang.`);
     }
-    return;
-  }
-  const uploadOtomatis = terbaru.otomatis?.upload === true;
+  };
+  // Dibatalkan selama render (~45 menit): hentikan sebelum mengunggah apa pun
+  if (kerjaAwal && !bacaAntrean().pekerjaan.some((k) => k.slug === target)) return kabariBatal();
 
   const tagNama = `render-${target.replace(/[^a-zA-Z0-9._-]/g, '-')}`;
   const {downloadUrl, coverUrl, releaseTag} = await unggahKeGitHubRelease(fileVideoRilis, coverSiap, tagNama);
-  const jadwal = hitungJadwalTayangWIB(jamTayang);
+  if (process.env.CI && !downloadUrl) throw new Error('Video gagal disimpan ke GitHub Release.');
   const ukuranMB = Number((fs.statSync(fileVideoRilis).size / (1024 * 1024)).toFixed(1));
   const durasiDetik = Number(syncData.duration || 0).toFixed(1);
 
-  const caption = rapikanCaption(antrean.pekerjaanAktif?.caption || meta.caption, {
+  const caption = rapikanCaption(kerjaAwal?.caption || meta.caption, {
     judul: storyboard.title || target,
     hook: storyboard.scenes?.[0]?.text || '',
     ctaKeyword: meta.caption?.ctaKeyword || 'SIMPEL',
   });
 
-  antrean.pekerjaanAktif = {
-    ...(antrean.pekerjaanAktif || {}),
-    slug: target,
-    nomor: Number(antrean.pekerjaanAktif?.nomor || meta.nomor || target.replace(/\D/g, '') || 1),
-    judul: storyboard.title || target,
-    status: uploadOtomatis ? 'TERJADWAL_WIB' : 'MENUNGGU_SETUJU_UPLOAD',
-    tanggalTargetWIB: jadwal.tanggalWIB,
-    jadwalLabel: jadwal.labelWIB,
-    fileRelatif: path.relative(ROOT, fileVideoRilis).replace(/\\/g, '/'),
-    videoUrl: downloadUrl,
-    coverUrl,
-    releaseTag,
-    ukuranMB,
-    durasiDetik: Number(durasiDetik),
-    ttsDipakai,
-    platform: antrean.jadwal?.platform || ['instagram', 'tiktok'],
-    caption,
-    diperbaruiPada: new Date().toISOString(),
-  };
-  fs.writeFileSync(FILE_ANTREAN, JSON.stringify(antrean, null, 2) + '\n', 'utf8');
+  const kerja = await ubahAntrean(`hasil render ${target}`, (a) => {
+    let k = a.pekerjaan.find((x) => x.slug === target);
+    if (!k) {
+      if (kerjaAwal) return false;
+      a.pekerjaan.push((k = {}));
+    }
+    Object.assign(k, {
+      slug: target,
+      nomor: Number(k.nomor || meta.nomor || target.replace(/\D/g, '') || 1),
+      judul: storyboard.title || target,
+      status: 'MENUNGGU_SETUJU_UPLOAD',
+      videoUrl: downloadUrl,
+      coverUrl,
+      releaseTag,
+      ukuranMB,
+      durasiDetik: Number(durasiDetik),
+      ttsDipakai,
+      caption,
+      diperbaruiPada: new Date().toISOString(),
+    });
+    if (!process.env.CI) k.fileRelatif = path.relative(ROOT, fileVideoRilis).replace(/\\/g, '/');
+    if (a.otomatis?.upload === true) pasangJadwal(a, k);
+    return k;
+  });
+  if (!kerja) return kabariBatal();
+  const uploadOtomatis = kerja.status === 'TERJADWAL_WIB';
 
   const pesanSiap = [
-    `✅ <b>VIDEO 3D + COVER 4:5 SELESAI DIRENDER!</b>`,
     `🎬 <b>${escHTML(storyboard.title || target)}</b> (<code>${escHTML(target)}</code>)`,
-    `⏱️ Durasi: <b>${durasiDetik} detik</b> · 📦 Ukuran: <b>${ukuranMB} MB</b> · 🎙️ TTS: <code>${escHTML(ttsDipakai)}</code>`,
-    `📅 Jadwal tayang: <b>${escHTML(jadwal.labelWIB)}</b> (IG Reels + TikTok)`,
-    downloadUrl ? `🔗 Video MP4: ${escHTML(downloadUrl)}` : '',
-    coverUrl ? `🖼️ Cover 4:5: ${escHTML(coverUrl)}` : '',
+    `⏱️ ${durasiDetik} detik${ttsDipakai === 'edge-fallback' ? ' · 🎙️ <b>suara cadangan</b> (jatah suara utama habis)' : ''}`,
     '',
     uploadOtomatis
-      ? `🤖 <b>Akan tayang otomatis sesuai jadwal.</b> Tonton dulu; kalau ada yang salah, ketuk Batalkan sebelum jam tayang.`
-      : `Ketuk tombol di bawah untuk menjadwalkan atau menayangkan ke <b>Instagram Reels & TikTok</b>:`,
-  ]
-    .filter(Boolean)
-    .join('\n');
+      ? `🤖 Tayang otomatis <b>${escHTML(kerja.jadwalLabel)}</b>. Kalau ada yang salah, ketuk Batalkan sebelum itu.`
+      : 'Tonton dulu. Kalau cocok, ketuk <b>Setuju</b>. Jam tayangnya dipilihkan otomatis.',
+    `<i>Ingin ubah isi? Ketik:</i> <code>/revisi ${escHTML(target)} catatanmu</code>`,
+  ].join('\n');
 
   const tombol = [
-    ...(uploadOtomatis
-      ? []
-      : [[{text: `🚀 Setuju Upload (Jadwal ${jamTayang} WIB)`, callback_data: `upload:${target}:jadwal`}]]),
+    ...(uploadOtomatis ? [] : [[{text: '✅ Setuju, Masuk Jadwal', callback_data: `upload:${target}:jadwal`}]]),
+    [{text: '⚡ Tayang Sekarang', callback_data: `upload:${target}:sekarang`}],
     [
-      {text: '⚡ Tayang Sekarang', callback_data: `upload:${target}:sekarang`},
+      {text: '🔄 Buat Ulang', callback_data: `ulang:${target}`},
       {text: '🗑️ Batalkan', callback_data: `batal:${target}`},
     ],
   ];
 
   if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
-    if (coverSiap && fs.existsSync(coverSiap)) {
-      await kirimFotoTelegram(
-        coverSiap,
-        `🖼️ <b>Pratinjau Cover 4:5-safe</b> · ${escHTML(storyboard.title || target)}`,
-      );
-    }
-    if (fs.existsSync(fileQaSheet)) {
-      await kirimFotoTelegram(
-        fileQaSheet,
-        `🧩 <b>QA Contact Sheet</b> · ${escHTML(target)} (${durasiDetik} dtk)`,
-      );
-    }
-    await kirimVideoTelegram(fileVideoRilis, pesanSiap, {tombol});
+    await kirimVideoTelegram(fileVideoRilis, `${pesanSiap}${ukuranMB > 48 && downloadUrl ? `\n🔗 ${escHTML(downloadUrl)}` : ''}`, {tombol});
   }
 
   console.log(`✅ Render selesai & pratinjau terkirim ke Telegram HP: ${fileVideoRilis}`);
@@ -395,6 +370,7 @@ main().catch(async (err) => {
   if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
     await kirimPesanTelegram(
       `❌ <b>Render GAGAL (${escHTML(target)})</b>\nPenyebab: <code>${escHTML(err.message)}</code>`,
+      {tombol: [[{text: '🔁 Coba Lagi', callback_data: `render:${target}`}, {text: '🗑️ Batalkan', callback_data: `batal:${target}`}]]},
     ).catch(() => {});
   }
   process.exit(1);

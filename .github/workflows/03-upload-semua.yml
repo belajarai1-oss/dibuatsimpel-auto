@@ -7,7 +7,7 @@ on:
         description: 'Kode episode (mis. DS-01)'
         required: true
       mode:
-        description: 'jadwal (12:00 WIB) atau sekarang'
+        description: 'jadwal (jam kosong terdekat) atau sekarang'
         required: false
         default: 'jadwal'
 
@@ -45,16 +45,3 @@ jobs:
           INPUT_MODE: ${{ github.event.inputs.mode || 'jadwal' }}
         run: |
           node 06-otomasi-cloud/scripts/upload-semua.mjs --target="${INPUT_TARGET}" --mode="${INPUT_MODE}"
-
-      - name: Simpan status & riwayat upload
-        run: |
-          git config user.name "DibuatSimpel Bot"
-          git config user.email "bot@dibuatsimpel.local"
-          git add 06-otomasi-cloud/antrean-jadwal.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(otomasi): perbarui status upload [skip ci]"
-            for i in 1 2 3; do
-              git pull --rebase origin main && git push origin main && break
-              sleep 3
-            done
-          fi

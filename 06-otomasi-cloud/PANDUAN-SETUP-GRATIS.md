@@ -1,12 +1,12 @@
 # Panduan Setup Otomasi Cloud `@dibuatsimpel26` (100% Gratis · Rp0 · 24/7)
 
-Sistem ini mengotomatiskan alur **Storyboard AI (08:00 WIB) → Persetujuan HP → Render Video 3D + Cover 4:5 di Cloud → Persetujuan HP → Tayang Harian 12:00 WIB** khusus untuk **Instagram Reels & TikTok** (tanpa YouTube dan tanpa Facebook Page posting), tetap jalan 24/7 walau laptop mati.
+Sistem ini mengotomatiskan alur **Naskah AI (mulai 05:00 WIB) → Render Video 3D di Cloud → Persetujuan HP → Tayang di jam kosong terdekat** khusus untuk **Instagram Reels & TikTok** (tanpa YouTube dan tanpa Facebook Page posting), tetap jalan 24/7 walau laptop mati.
 
 ---
 
 ## Ringkasan Arsitektur (Rp0 / Bulan)
 1. **Telegram Bot Khusus DibuatSimpel** → kendali tombol persetujuan & pratinjau langsung di HP (`TELEGRAM_CHAT_ID: 9137008849`).
-2. **GitHub Actions (Repo Public: `belajarai1-oss/dibuatsimpel-auto`)** → menit render **unlimited gratis**, cron 08:00 WIB & 12:00 WIB, dan GitHub Release URL publik MP4 + Cover 4:5 untuk dibaca Instagram Graph API v24.0.
+2. **GitHub Actions (Repo Public: `belajarai1-oss/dibuatsimpel-auto`)** → menit render **unlimited gratis**, jadwalnya dipicu bot Cloudflare tiap 10 menit, dan GitHub Release URL publik MP4 + Cover 4:5 untuk dibaca Instagram Graph API v24.0.
    *(Produk berbayar `04-produk-digital/`, arsip lama, video lokal, dan `.env` otomatis diblokir `.gitignore` sehingga 100% aman!)*
 3. **Cloudflare Worker (`dibuatsimpel-bot-persetujuan.belajarai124.workers.dev`)** → menerima klik tombol Telegram 24/7 + menyediakan endpoint HTTPS resmi:
    - Callback OAuth: `https://dibuatsimpel-bot-persetujuan.belajarai124.workers.dev/oauth/callback`
@@ -136,7 +136,8 @@ Cover lewat Buffer diambil dari detik ke-1 video, karena Buffer tidak menerima g
 ---
 
 ## Alur Harian dari HP Saja (Laptop Boleh Mati)
-- **08:00 WIB:** Bot Telegram kirim storyboard ide berikutnya (urut dari 25 episode FYP problem-first di `06-otomasi-cloud/bank-ide-fyp.json` — dimulai dari `DS-01` lanjutan studio baru, rasio 84% murni bantu masalah + 16% soft CTA gratis, wajib Studio Kamar Baru + Opening Diorama 2.1 dtk + visual hook 0.3 dtk, gaya santai & rendah hati).
+- **Mulai 05:00 WIB:** Naskah untuk satu hari ditulis, lalu videonya langsung dibuat. Ide diambil dari `bank-ide-fyp.json` dulu, setelah habis dibuat AI dan dicek supaya tidak mengulang topik lama.
 - **Render:** dimulai otomatis. Mau mengubah isi? Ketuk `🔄 Buat Ulang AI`, balas `/revisi [catatan]`, atau ketuk `🗑️ Batalkan`.
-- **Selesai Render:** Bot kirim **Cover 4:5**, **QA Contact Sheet**, dan **pratinjau Video 3D** → klik **`🚀 Setuju Upload (Jadwal 12:00 WIB)`** (atau `⚡ Tayang Sekarang`).
-- **12:00 WIB:** Tayang di **Instagram Reels** dan **TikTok** lewat Buffer. Tanpa Buffer, video TikTok masuk ke Inbox/Draft dan masih perlu di-Post manual.
+- **Selesai Render:** Bot mengirim videonya. Tonton, lalu ketuk **`✅ Setuju, Masuk Jadwal`** (atau `⚡ Tayang Sekarang`, `🔄 Buat Ulang`, `🗑️ Batalkan`).
+- **Jam tayang:** 08.00, 09.30, 11.00, 12.30, 14.00, 15.30, 17.00, 18.30, 20.00, 21.30 WIB. Setiap persetujuan mengambil jam kosong terdekat. Tayang lewat Buffer; tanpa Buffer, video TikTok masuk ke Inbox/Draft.
+- **Mengubah jumlah atau jam:** bagian `jadwal` di `antrean-jadwal.json` (`lonjakan` = jumlah sementara dan tanggal berakhirnya, `videoPerHari` = jumlah setelah itu).

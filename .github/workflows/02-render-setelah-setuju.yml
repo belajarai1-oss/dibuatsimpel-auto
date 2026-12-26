@@ -69,16 +69,3 @@ jobs:
           INPUT_TARGET: ${{ github.event.inputs.target }}
         run: |
           node 06-otomasi-cloud/scripts/render-video.mjs --target="${INPUT_TARGET}"
-
-      - name: Simpan status hasil render ke repo
-        run: |
-          git config user.name "DibuatSimpel Bot"
-          git config user.email "bot@dibuatsimpel.local"
-          git add 06-otomasi-cloud/antrean-jadwal.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(otomasi): hasil render & URL release [skip ci]"
-            for i in 1 2 3; do
-              git pull --rebase origin main && git push origin main && break
-              sleep 4
-            done
-          fi

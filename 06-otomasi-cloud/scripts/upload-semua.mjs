@@ -1,30 +1,22 @@
 // Tahap 3 & 4 Otomasi @dibuatsimpel26:
-// Mengunggah video yang disetujui KHUSUS ke Instagram Reels & TikTok
-// (tanpa YouTube dan tanpa Facebook Page posting) dengan jadwal harian 12:00 WIB.
+// Memasukkan video yang disetujui ke jadwal, lalu menayangkannya ke Instagram Reels & TikTok.
 //
 // Pemakaian:
-//   node 06-otomasi-cloud/scripts/upload-semua.mjs --target=DS-01 --mode=jadwal
-//   node 06-otomasi-cloud/scripts/upload-semua.mjs --target=DS-01 --mode=sekarang
-//   node 06-otomasi-cloud/scripts/upload-semua.mjs --khusus-tayang-terjadwal
+//   node 06-otomasi-cloud/scripts/upload-semua.mjs --target=DS-04 --mode=jadwal     (pilih jam kosong terdekat)
+//   node 06-otomasi-cloud/scripts/upload-semua.mjs --target=DS-04 --mode=sekarang
+//   node 06-otomasi-cloud/scripts/upload-semua.mjs --khusus-tayang-terjadwal        (yang jamnya sudah tiba)
 import fs from 'node:fs';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
-import {sekarangWIB, hitungJadwalTayangWIB} from './lib/waktu.mjs';
 import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
 import {rapikanCaption} from './lib/caption.mjs';
+import {ROOT, bacaAntrean, ubahAntrean, pasangJadwal} from './lib/antrean.mjs';
 import {uploadInstagram} from './upload-instagram.mjs';
 import {uploadTikTok} from './upload-tiktok.mjs';
-import {bufferAktif, cariChannelBuffer, unggahVideoKeBuffer, uploadLewatBuffer} from './upload-buffer.mjs';
+import {bufferAktif, cariChannelBuffer, unggahVideoKeBuffer, buatPostBuffer, perbaruiStatusBuffer} from './upload-buffer.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIR_OTOMASI = path.join(ROOT, '06-otomasi-cloud');
-const FILE_ANTREAN = path.join(DIR_OTOMASI, 'antrean-jadwal.json');
-
-for (const envFile of [path.join(DIR_OTOMASI, '.env')]) {
-  if (fs.existsSync(envFile) && typeof process.loadEnvFile === 'function') {
-    process.loadEnvFile(envFile);
-  }
-}
+const envFile = path.join(DIR_OTOMASI, '.env');
+if (fs.existsSync(envFile) && typeof process.loadEnvFile === 'function') process.loadEnvFile(envFile);
 
 const args = process.argv.slice(2);
 const ambilArg = (kunci, def = '') => {
@@ -32,13 +24,19 @@ const ambilArg = (kunci, def = '') => {
   const hit = args.find((a) => a.startsWith(pref));
   return hit ? hit.slice(pref.length) : def;
 };
-
 const modeCronTayang = args.includes('--khusus-tayang-terjadwal');
 const targetArg = ambilArg('target', '').trim();
 const modeArg = ambilArg('mode', 'jadwal').trim();
 
-const antrean = JSON.parse(fs.readFileSync(FILE_ANTREAN, 'utf8'));
-const JAM_TAYANG = antrean.jamTayangWIB || '12:00';
+const PLATFORM = ['instagram', 'tiktok'];
+const NAMA = {instagram: 'IG Reels', tiktok: 'TikTok'};
+const MACET_MS = 30 * 60_000;
+const adaTelegram = Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID);
+const kabari = async (teks, opsi) => {
+  console.log(teks.replace(/<[^>]+>/g, ''));
+  if (adaTelegram) await kirimPesanTelegram(teks, opsi);
+};
+const kode = (slug) => `<code>${escHTML(slug)}</code>`;
 
 async function pulihkanDariGitHubRelease(slug) {
   const repo = process.env.GITHUB_REPOSITORY || 'belajarai1-oss/dibuatsimpel-auto';
@@ -92,253 +90,263 @@ async function pastikanFileVideoLokal(kerja) {
   return tujuan;
 }
 
-// Platform yang sudah berhasil (atau masih diproses Buffer) pada percobaan sebelumnya, supaya coba ulang tidak mengunggah dobel
-function hasilBerhasilSebelumnya(slug) {
-  const lama = (antrean.riwayat || []).find((r) => r.slug === slug)?.hasil || {};
-  return Object.fromEntries(Object.entries(lama).filter(([, h]) => ['BERHASIL', 'DIPROSES'].includes(h?.status)));
+/** Cari pekerjaan di antrean; kalau episode lama dicoba ulang, pulihkan dari GitHub Release. */
+async function siapkan(slug) {
+  const a = bacaAntrean();
+  if (a.pekerjaan.some((k) => k.slug === slug)) return null;
+  const lama = a.riwayat.find((r) => r.slug === slug)?.hasil || {};
+  if (PLATFORM.every((p) => lama[p]?.status === 'BERHASIL')) return {sudahTayang: true};
+  const pulih = await pulihkanDariGitHubRelease(slug);
+  if (!pulih) return {tidakAda: true};
+  // Platform yang sudah berhasil atau masih diproses diingat, supaya coba ulang tidak tayang dobel
+  pulih.hasilUpload = Object.fromEntries(Object.entries(lama).filter(([, h]) => ['BERHASIL', 'DIPROSES'].includes(h?.status)));
+  return {pulih};
 }
 
-async function prosesPekerjaan(mode) {
-  let kerja = antrean.pekerjaanAktif;
-  const slugDipakai = targetArg || kerja?.slug || '';
+/** Alasan sebuah pekerjaan belum boleh dijadwalkan atau ditayangkan, atau '' kalau boleh. */
+function halangan(k) {
+  if (k.status === 'SEDANG_TAYANG' && Date.now() - Date.parse(k.diklaimPada) < MACET_MS) return `⏳ ${kode(k.slug)} sedang dikirim. Tunggu laporannya ya.`;
+  if (!k.videoUrl && !k.fileRelatif) return `⏳ Video ${kode(k.slug)} belum selesai dibuat. Tunggu videonya masuk ke sini dulu ya.`;
+  return '';
+}
 
-  // Pekerjaan lain yang masih aktif tidak boleh tertimpa saat episode lama dicoba ulang
-  const kerjaLain = kerja && targetArg && kerja.slug !== targetArg ? kerja : null;
-  if (kerjaLain && mode === 'jadwal') {
-    const msg = `⚠️ ${targetArg} belum dijadwalkan karena ${kerjaLain.slug} masih aktif di antrean. Pakai tombol "Tayang Sekarang", atau tunggu ${kerjaLain.slug} selesai.`;
-    console.log(msg);
-    if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
-      await kirimPesanTelegram(escHTML(msg));
+const klaim = (k) => {
+  k.status = 'SEDANG_TAYANG';
+  k.diklaimPada = new Date().toISOString();
+  return structuredClone(k);
+};
+
+async function jadwalkan(slug) {
+  const s = await siapkan(slug);
+  if (s?.sudahTayang) return kabari(`ℹ️ ${kode(slug)} sudah tayang.`);
+  if (s?.tidakAda) return kabari(`⚠️ ${kode(slug)} tidak ada di antrean, mungkin sudah dibatalkan.`);
+  let pesan = '';
+  await ubahAntrean(`jadwalkan ${slug}`, (a) => {
+    let k = a.pekerjaan.find((x) => x.slug === slug);
+    if (!k && s?.pulih) a.pekerjaan.push((k = structuredClone(s.pulih)));
+    pesan = k ? halangan(k) : `⚠️ ${kode(slug)} tidak ada di antrean, mungkin sudah dibatalkan.`;
+    if (pesan) return false;
+    if (k.status === 'TERJADWAL_WIB') {
+      pesan = `ℹ️ ${kode(slug)} memang sudah dijadwalkan: <b>${escHTML(k.jadwalLabel)}</b>.`;
+      return false;
     }
-    return;
-  }
+    pasangJadwal(a, k);
+    pesan = `✅ ${kode(slug)} tayang <b>${escHTML(k.jadwalLabel)}</b>\n${escHTML(k.judul)}`;
+    return true;
+  });
+  await kabari(pesan);
+}
 
-  // Pulihkan otomatis dari GitHub Release jika klik ulang Upload atau state kosong
-  if ((!kerja || !kerja.videoUrl || (targetArg && kerja.slug !== targetArg)) && slugDipakai) {
-    const pulih = await pulihkanDariGitHubRelease(slugDipakai);
-    if (pulih) {
-      console.log(`♻️ Memulihkan video & cover dari GitHub Release (${pulih.releaseTag})...`);
-      kerja = {
-        ...(kerja && kerja.slug === slugDipakai ? kerja : {}),
-        ...pulih,
-        hasilUpload: hasilBerhasilSebelumnya(slugDipakai),
-      };
-      if (!kerjaLain) antrean.pekerjaanAktif = kerja;
-    } else if (kerjaLain) {
-      // Jangan sampai yang terunggah malah episode lain
-      kerja = null;
-    }
-  }
+async function channelBuffer(antrean) {
+  const simpanan = antrean.bufferChannel;
+  const akun = antrean.otomatis?.akunBuffer;
+  const segar = simpanan?.akun === akun && Date.now() - Date.parse(simpanan.diperiksa) < 3 * 86_400_000;
+  if (segar && PLATFORM.every((p) => simpanan.channel[p])) return {channel: simpanan.channel};
+  const channel = await cariChannelBuffer(akun);
+  const ringkas = Object.fromEntries(
+    Object.entries(channel).map(([p, c]) => [p, {id: c.id, organizationId: c.organizationId, type: c.type}]),
+  );
+  const sehat = PLATFORM.every((p) => channel[p] && !channel[p].isDisconnected && !channel[p].isLocked);
+  return {channel, simpan: sehat ? {akun, diperiksa: new Date().toISOString(), channel: ringkas} : null};
+}
 
-  if (!kerja) {
-    const msg = `⚠️ Tidak menemukan video siap upload (${slugDipakai || '-'}).`;
-    console.log(msg);
-    if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
-      await kirimPesanTelegram(msg);
-    }
-    return;
-  }
-
-  let jadwal = hitungJadwalTayangWIB(JAM_TAYANG, kerja.tanggalTargetWIB);
-  // Disetujui setelah (atau mepet) jam tayang: geser ke jadwal berikutnya supaya tanggal di laporan benar
-  if (mode === 'jadwal' && jadwal.date.getTime() - Date.now() < 3 * 60 * 1000) {
-    jadwal = hitungJadwalTayangWIB(JAM_TAYANG);
-  }
-  kerja.tanggalTargetWIB = jadwal.tanggalWIB;
-  kerja.jadwalLabel = jadwal.labelWIB;
-
-  // KHUSUS Instagram Reels & TikTok saja
-  const platforms = ['instagram', 'tiktok'];
-  const hasil = kerja.hasilUpload || {};
+/** Tayangkan satu pekerjaan yang sudah diklaim. */
+async function tayangkan(kerja) {
+  const antrean = bacaAntrean();
+  const hasil = {...(kerja.hasilUpload || {})};
   const tiktokSudahBeres = hasil.tiktok?.status === 'BERHASIL';
+  // Post yang sudah ada di Buffer hanya dicek, tidak dibuat lagi
+  const perluKirim = PLATFORM.filter((p) => !['BERHASIL', 'DIPROSES'].includes(hasil[p]?.status));
 
-  if (mode === 'jadwal') {
-    for (const p of platforms) {
-      if (hasil[p]?.status === 'BERHASIL') continue;
-      hasil[p] = {
-        status: 'TERJADWAL_WIB',
-        pesan: `Dijadwalkan tayang otomatis oleh cron cloud tepat pukul ${JAM_TAYANG} WIB (${jadwal.tanggalWIB})`,
-      };
+  let buffer = {channel: {}};
+  let galatBuffer = null;
+  if (bufferAktif() && perluKirim.length) {
+    try {
+      buffer = await channelBuffer(antrean);
+    } catch (err) {
+      galatBuffer = err;
     }
-  } else {
-    let fileVideo = null;
-    let channelBuffer = {};
-    let galatBuffer = null;
-    if (bufferAktif()) {
-      try {
-        channelBuffer = await cariChannelBuffer(antrean.otomatis?.akunBuffer);
-      } catch (err) {
-        galatBuffer = err;
+  }
+  let fileVideo = null;
+  let assetId = null;
+  for (const p of perluKirim) {
+    try {
+      // Buffer bermasalah: jangan pindah jalur diam-diam, laporkan supaya tidak berisiko tayang dobel
+      if (galatBuffer) throw galatBuffer;
+      const channel = buffer.channel[p];
+      if (channel) {
+        hasil[p] = await buatPostBuffer({
+          platform: p,
+          channel,
+          caption: (p === 'instagram' ? kerja.caption?.ig : kerja.caption?.tiktok) || kerja.judul,
+          labelAI: antrean.otomatis?.labelAI !== false,
+          ambilAssetId: async () => {
+            fileVideo ||= await pastikanFileVideoLokal(kerja);
+            return (assetId ||= await unggahVideoKeBuffer(fileVideo, channel.organizationId));
+          },
+        });
+      } else if (p === 'instagram') {
+        hasil.instagram = await uploadInstagram({videoUrl: kerja.videoUrl, coverUrl: kerja.coverUrl || null, caption: kerja.caption?.ig || kerja.judul});
+      } else {
+        fileVideo ||= await pastikanFileVideoLokal(kerja);
+        hasil.tiktok = await uploadTikTok({fileVideo, caption: kerja.caption?.tiktok || kerja.judul});
       }
-    }
-    const assetBuffer = {};
-    for (const p of platforms) {
-      if (hasil[p]?.status === 'BERHASIL') continue;
-      try {
-        // Buffer bermasalah: jangan pindah jalur diam-diam, laporkan supaya tidak berisiko tayang dobel
-        if (galatBuffer) throw galatBuffer;
-        const channel = channelBuffer[p];
-        if (channel) {
-          hasil[p] = await uploadLewatBuffer({
-            platform: p,
-            channel,
-            caption: (p === 'instagram' ? kerja.caption?.ig : kerja.caption?.tiktok) || kerja.judul,
-            labelAI: antrean.otomatis?.labelAI !== false,
-            sebelumnya: hasil[p],
-            ambilAssetId: async () => {
-              if (!fileVideo) fileVideo = await pastikanFileVideoLokal(kerja);
-              const org = channel.organizationId;
-              assetBuffer[org] ||= await unggahVideoKeBuffer(fileVideo, org);
-              return assetBuffer[org];
-            },
-          });
-        } else if (hasil[p]?.status === 'DIPROSES') {
-          throw new Error('Akun tidak ditemukan lagi di Buffer, jadi status tayangnya belum bisa dicek.');
-        } else if (p === 'instagram') {
-          hasil.instagram = await uploadInstagram({
-            videoUrl: kerja.videoUrl,
-            coverUrl: kerja.coverUrl || null,
-            caption: kerja.caption?.ig || kerja.judul,
-          });
-        } else if (p === 'tiktok') {
-          if (!fileVideo) fileVideo = await pastikanFileVideoLokal(kerja);
-          hasil.tiktok = await uploadTikTok({
-            fileVideo,
-            caption: kerja.caption?.tiktok || kerja.judul,
-          });
-        }
-      } catch (err) {
-        // Post yang sudah diterima Buffer tetap diingat walau pengecekannya gagal
-        hasil[p] =
-          hasil[p]?.status === 'DIPROSES' ? {...hasil[p], pesan: err.message} : {status: 'GAGAL', pesan: err.message};
-      }
+    } catch (err) {
+      hasil[p] = {status: 'GAGAL', pesan: err.message};
     }
   }
 
-  kerja.hasilUpload = hasil;
-  const masihAdaTerjadwal = Object.values(hasil).some((h) => h?.status === 'TERJADWAL_WIB');
-  kerja.status = masihAdaTerjadwal ? 'TERJADWAL_WIB' : 'SELESAI';
-  kerja.diperbaruiPada = new Date().toISOString();
-
-  // Majukan nomor antrean sekali saja saat pertama kali disetujui upload
-  if (!kerja.antreanSudahDimajukan) {
-    const n = Number(kerja.nomor || kerja.slug.replace(/\D/g, '') || 0);
-    if (n >= Number(antrean.jadwal?.nomorBerikutnya || 1)) {
-      antrean.jadwal.nomorBerikutnya = n + 1;
+  if (PLATFORM.some((p) => hasil[p]?.status === 'DIPROSES')) {
+    // Nomor post dicatat dulu: kalau proses ini terputus, percobaan berikutnya tidak membuat post dobel
+    if (perluKirim.length) {
+      await ubahAntrean(`terkirim ${kerja.slug}`, (a) => {
+        const k = a.pekerjaan.find((x) => x.slug === kerja.slug);
+        if (!k) return false;
+        k.hasilUpload = hasil;
+        return true;
+      }).catch((err) => console.warn(`⚠️ ${err.message}`));
     }
-    kerja.antreanSudahDimajukan = true;
+    await perbaruiStatusBuffer(hasil, perluKirim.length ? undefined : [0, 60_000]);
   }
 
-  const gagal = platforms.filter((p) => hasil[p]?.status === 'GAGAL');
-  const diproses = platforms.filter((p) => hasil[p]?.status === 'DIPROSES');
-  const perluManual = platforms.filter((p) => ['GAGAL', 'BELUM_DIATUR'].includes(hasil[p]?.status));
-
-  if (kerja.status === 'SELESAI') {
+  const perluManual = PLATFORM.filter((p) => !['BERHASIL', 'DIPROSES'].includes(hasil[p]?.status));
+  await ubahAntrean(`selesai tayang ${kerja.slug}`, (a) => {
+    a.pekerjaan = a.pekerjaan.filter((k) => k.slug !== kerja.slug);
     // Satu episode cukup satu catatan: hasil coba ulang menggantikan catatan lama
-    antrean.riwayat = (antrean.riwayat || []).filter((r) => r.slug !== kerja.slug);
-    antrean.riwayat.unshift({
+    a.riwayat = a.riwayat.filter((r) => r.slug !== kerja.slug);
+    a.riwayat.unshift({
       slug: kerja.slug,
       nomor: kerja.nomor,
       judul: kerja.judul,
-      selesaiPada: kerja.diperbaruiPada,
+      selesaiPada: new Date().toISOString(),
       ...(perluManual.length ? {belumTayang: perluManual} : {}),
       hasil,
     });
-    antrean.riwayat = antrean.riwayat.slice(0, 80);
-    antrean.pekerjaanAktif = kerjaLain;
-  }
+    a.riwayat = a.riwayat.slice(0, 400);
+    // Ada kegagalan: periksa ulang sambungan akun pada percobaan berikutnya
+    if (perluManual.length) delete a.bufferChannel;
+    else if (buffer.simpan) a.bufferChannel = buffer.simpan;
+    return true;
+  });
+  await laporkan(kerja, hasil, perluManual, tiktokSudahBeres);
+}
 
-  fs.writeFileSync(FILE_ANTREAN, JSON.stringify(antrean, null, 2) + '\n', 'utf8');
-
-  const ikon = {BERHASIL: '✅', TERJADWAL_WIB: '🕛', BELUM_DIATUR: '⚙️', DIPROSES: '⏳', GAGAL: '❌'};
-  const barisHasil = platforms.map((p) => {
+const IKON = {BERHASIL: '✅', BELUM_DIATUR: '⚙️', DIPROSES: '⏳', GAGAL: '❌'};
+const barisHasil = (hasil) =>
+  PLATFORM.map((p) => {
     const h = hasil[p] || {status: 'GAGAL', pesan: '-'};
-    const link = h.url ? ` → ${h.url}` : '';
-    return `${ikon[h.status] || '•'} <b>${p === 'instagram' ? 'IG REELS' : 'TIKTOK'}</b>: ${escHTML(h.pesan || h.status)}${escHTML(link)}`;
+    return `${IKON[h.status] || '•'} <b>${NAMA[p]}</b>: ${escHTML(h.pesan || h.status)}${h.url ? ` → ${escHTML(h.url)}` : ''}`;
   });
 
-  const judulLaporan = modeCronTayang
-    ? `🕛 <b>LAPORAN TAYANG ${JAM_TAYANG} WIB (@dibuatsimpel26)</b>`
-    : mode === 'jadwal'
-      ? `🕛 <b>DIJADWALKAN TAYANG ${JAM_TAYANG} WIB (@dibuatsimpel26)</b>`
-      : `🚀 <b>LAPORAN UPLOAD LANGSUNG (@dibuatsimpel26)</b>`;
+async function laporkan(kerja, hasil, perluManual, tiktokSudahBeres) {
+  await kabari([`🚀 <b>${escHTML(kerja.judul)}</b> (${kode(kerja.slug)})`, '', ...barisHasil(hasil)].join('\n'));
 
-  const pesanLaporan = [
-    judulLaporan,
-    `🎬 <b>${escHTML(kerja.judul)}</b> (<code>${escHTML(kerja.slug)}</code>)`,
-    '',
-    ...barisHasil,
-  ].join('\n');
-
-  if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
-    await kirimPesanTelegram(pesanLaporan);
-
-    // Kirim caption TikTok siap tempel bila TikTok sukses masuk Inbox/Draft (mode INBOX tidak ikut mengisi caption otomatis)
-    const tiktokInboxSukses =
-      !tiktokSudahBeres &&
-      hasil.tiktok?.status === 'BERHASIL' &&
-      hasil.tiktok.via !== 'buffer' &&
-      (process.env.TIKTOK_PUBLISH_MODE || 'INBOX').toUpperCase() !== 'DIRECT';
-    if (tiktokInboxSukses) {
-      await kirimPesanTelegram(
-        `📋 <b>Caption TikTok Siap Tempel</b> (buka notifikasi TikTok di HP → tempel caption → Post):\n\n<code>${escHTML(kerja.caption?.tiktok || '')}</code>`,
-      );
-    }
-
-    if (diproses.length > 0) {
-      await kirimPesanTelegram(
-        '⏳ Buffer masih memproses videonya. Jangan unggah manual dulu, supaya tidak dobel. Ketuk tombol ini beberapa menit lagi.',
-        {tombol: [[{text: '🔎 Cek Lagi', callback_data: `upload:${kerja.slug}:sekarang`}]]},
-      );
-    }
-
-    // Jika ada platform yang gagal atau secret API-nya belum diisi, kirim paket copy-paste + tombol coba lagi ke HP
-    if (perluManual.length > 0) {
-      const namaPlatform = {instagram: 'IG Reels', tiktok: 'TikTok'};
-      const pesanManual = [
-        `📋 <b>BELUM TAYANG DI: ${perluManual.map((p) => namaPlatform[p]).join(', ')}</b>`,
-        'Unggah manual pakai paket ini, atau ketuk Coba Lagi setelah masalahnya beres. Jangan dua-duanya, supaya tidak dobel.',
+  // Mode Inbox TikTok (jalur lama) tidak ikut mengisi caption
+  if (!tiktokSudahBeres && hasil.tiktok?.status === 'BERHASIL' && hasil.tiktok.via !== 'buffer' && (process.env.TIKTOK_PUBLISH_MODE || 'INBOX').toUpperCase() !== 'DIRECT') {
+    await kabari(`📋 <b>Caption TikTok Siap Tempel</b> (buka notifikasi TikTok di HP → tempel caption → Post):\n\n<code>${escHTML(kerja.caption?.tiktok || '')}</code>`);
+  }
+  if (PLATFORM.some((p) => hasil[p]?.status === 'DIPROSES')) {
+    await kabari('⏳ Buffer masih memproses videonya. Jangan unggah manual, supaya tidak dobel. Nanti dicek lagi otomatis.', {
+      tombol: [[{text: '🔎 Cek Lagi', callback_data: `upload:${kerja.slug}:sekarang`}]],
+    });
+  }
+  if (perluManual.length) {
+    await kabari(
+      [
+        `📋 <b>BELUM TAYANG DI: ${perluManual.map((p) => NAMA[p]).join(', ')}</b>`,
+        'Ketuk Coba Lagi setelah masalahnya beres, atau unggah manual pakai paket ini. Jangan dua-duanya, supaya tidak dobel.',
         kerja.videoUrl ? `⬇️ Video MP4: ${escHTML(kerja.videoUrl)}` : '',
         kerja.coverUrl ? `🖼️ Cover 4:5: ${escHTML(kerja.coverUrl)}` : '',
-        '',
-        perluManual.includes('instagram')
-          ? `<b>Caption IG Reels:</b>\n<code>${escHTML(kerja.caption?.ig || '')}</code>\n`
-          : '',
-        perluManual.includes('tiktok')
-          ? `<b>Caption TikTok:</b>\n<code>${escHTML(kerja.caption?.tiktok || '')}</code>`
-          : '',
+        perluManual.includes('instagram') ? `\n<b>Caption IG Reels:</b>\n<code>${escHTML(kerja.caption?.ig || '')}</code>` : '',
+        perluManual.includes('tiktok') ? `\n<b>Caption TikTok:</b>\n<code>${escHTML(kerja.caption?.tiktok || '')}</code>` : '',
       ]
         .filter(Boolean)
-        .join('\n');
-      await kirimPesanTelegram(pesanManual, {
-        tombol: [[{text: '🔁 Coba Lagi yang Belum Tayang', callback_data: `upload:${kerja.slug}:sekarang`}]],
-      });
-    }
+        .join('\n'),
+      {tombol: [[{text: '🔁 Coba Lagi yang Belum Tayang', callback_data: `upload:${kerja.slug}:sekarang`}]]},
+    );
+    // Tampil sebagai peringatan kuning di GitHub Actions
+    console.log(`::warning::${kerja.slug} belum tayang di: ${perluManual.join(', ')}`);
   }
-  console.log(pesanLaporan.replace(/<[^>]+>/g, ''));
-  // Tampil sebagai peringatan kuning di GitHub Actions; job tetap lanjut supaya status antrean tersimpan
-  if (gagal.length > 0) console.log(`::warning::${kerja.slug} gagal tayang di: ${gagal.join(', ')}`);
+}
+
+async function tayangSekarang(slug) {
+  const s = await siapkan(slug);
+  if (s?.sudahTayang) return kabari(`ℹ️ ${kode(slug)} sudah tayang di Instagram dan TikTok.`);
+  if (s?.tidakAda) return kabari(`⚠️ ${kode(slug)} tidak ada di antrean, mungkin sudah dibatalkan.`);
+  let pesan = '';
+  // Klaim di GitHub dulu: ketukan ganda atau jadwal yang bersamaan tidak akan mengirim dua kali
+  const kerja = await ubahAntrean(`mulai tayang ${slug}`, (a) => {
+    let k = a.pekerjaan.find((x) => x.slug === slug);
+    if (!k && s?.pulih) {
+      // Proses lain bisa saja baru menyelesaikan episode ini
+      const lama = a.riwayat.find((r) => r.slug === slug)?.hasil || {};
+      if (PLATFORM.every((p) => ['BERHASIL', 'DIPROSES'].includes(lama[p]?.status) && lama[p]?.status !== s.pulih.hasilUpload[p]?.status)) {
+        pesan = `ℹ️ ${kode(slug)} sudah tayang.`;
+        return false;
+      }
+      a.pekerjaan.push((k = structuredClone(s.pulih)));
+    }
+    pesan = k ? halangan(k) : `⚠️ ${kode(slug)} tidak ada di antrean, mungkin sudah dibatalkan.`;
+    return pesan ? false : klaim(k);
+  });
+  return kerja ? tayangkan(kerja) : kabari(pesan);
+}
+
+/** Post yang tadinya masih diproses Buffer: cek lagi tanpa perlu ketukan. */
+async function cekYangDiproses() {
+  if (!bufferAktif()) return;
+  const batas = Date.now() - 24 * 60 * 60_000;
+  const daftar = bacaAntrean().riwayat.filter(
+    (r) => Date.parse(r.selesaiPada) > batas && Object.values(r.hasil || {}).some((h) => h?.status === 'DIPROSES' && h.id),
+  );
+  for (const r of daftar.slice(0, 3)) {
+    const hasil = structuredClone(r.hasil);
+    await perbaruiStatusBuffer(hasil, [0]);
+    if (JSON.stringify(hasil) === JSON.stringify(r.hasil)) continue;
+    const belum = PLATFORM.filter((p) => !['BERHASIL', 'DIPROSES'].includes(hasil[p]?.status));
+    const berubah = await ubahAntrean(`status ${r.slug}`, (a) => {
+      const x = a.riwayat.find((y) => y.slug === r.slug);
+      if (!x) return false;
+      x.hasil = hasil;
+      if (belum.length) x.belumTayang = belum;
+      return true;
+    });
+    if (!berubah) continue;
+    await kabari([`🔎 <b>${escHTML(r.judul)}</b> (${kode(r.slug)})`, '', ...barisHasil(hasil)].join('\n'), belum.length ? {tombol: [[{text: '🔁 Coba Lagi yang Belum Tayang', callback_data: `upload:${r.slug}:sekarang`}]]} : {});
+  }
+}
+
+async function tayangTerjadwal() {
+  let macet = [];
+  const kerja = await ubahAntrean('mulai tayang terjadwal', (a) => {
+    const kini = Date.now();
+    macet = a.pekerjaan.filter((k) => k.status === 'SEDANG_TAYANG' && kini - Date.parse(k.diklaimPada) >= MACET_MS);
+    for (const k of macet) k.status = 'PERLU_DICEK';
+    const giliran = a.pekerjaan
+      .filter((k) => k.status === 'TERJADWAL_WIB' && Date.parse(k.tayangPada) <= kini)
+      .sort((x, y) => Date.parse(x.tayangPada) - Date.parse(y.tayangPada))[0];
+    if (giliran) return klaim(giliran);
+    return macet.length ? {kosong: true} : false;
+  });
+  for (const k of macet) {
+    await kabari(`⚠️ Pengiriman ${kode(k.slug)} terputus di tengah jalan. Cek dulu di TikTok dan Instagram apakah videonya sudah ada. Kalau belum ada, ketuk tombol ini.`, {
+      tombol: [[{text: '⚡ Tayang Sekarang', callback_data: `upload:${k.slug}:sekarang`}], [{text: '🗑️ Batalkan', callback_data: `batal:${k.slug}`}]],
+    });
+  }
+  if (kerja && !kerja.kosong) await tayangkan(kerja);
+  else console.log('ℹ️ Belum ada video yang jam tayangnya tiba.');
+  await cekYangDiproses();
 }
 
 try {
-  if (modeCronTayang) {
-    const wib = sekarangWIB();
-    console.log(`🕛 Cron tayang ${JAM_TAYANG} WIB aktif (${wib.tanggalISO})`);
-    const kerja = antrean.pekerjaanAktif;
-    if (kerja && kerja.status === 'TERJADWAL_WIB' && kerja.tanggalTargetWIB <= wib.tanggalISO) {
-      await prosesPekerjaan('sekarang');
-    } else {
-      console.log('ℹ️ Tidak ada video berstatus TERJADWAL_WIB untuk hari ini.');
-    }
-  } else {
-    await prosesPekerjaan(modeArg);
-  }
+  if (modeCronTayang) await tayangTerjadwal();
+  else if (!targetArg) throw new Error('Kode episode belum disebutkan.');
+  else if (modeArg === 'sekarang') await tayangSekarang(targetArg);
+  else await jadwalkan(targetArg);
 } catch (err) {
   console.error('⛔ Error upload-semua:', err);
-  if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
-    await kirimPesanTelegram(
-      `❌ <b>Upload GAGAL (${escHTML(targetArg || 'cron-tayang')})</b>\nPenyebab: <code>${escHTML(err.message)}</code>`,
-    ).catch(() => {});
+  if (adaTelegram) {
+    await kirimPesanTelegram(`❌ <b>Gagal memproses ${escHTML(targetArg || 'jadwal tayang')}</b>\nPenyebab: <code>${escHTML(err.message)}</code>`).catch(() => {});
   }
   process.exit(1);
 }

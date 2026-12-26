@@ -1,8 +1,9 @@
-name: 01 - Storyboard Harian @dibuatsimpel26 (08.00 WIB)
+name: 01 - Tulis Naskah & Mulai Render (Harian)
 
 on:
   schedule:
-    # 01:00 UTC = 08:00 WIB setiap hari (Sen-Min)
+    # Cadangan saja. Jadwal utamanya dari bot Telegram (Cloudflare) mulai 05.00 WIB;
+    # kalau hari ini sudah jalan, skripnya langsung berhenti.
     - cron: '0 1 * * *'
   workflow_dispatch:
     inputs:
@@ -18,8 +19,12 @@ on:
         description: 'Catatan revisi dari Telegram HP (opsional)'
         required: false
         default: ''
+      harian:
+        description: 'Buat jatah satu hari penuh (true/false)'
+        required: false
+        default: 'false'
       paksa:
-        description: 'Paksa buat storyboard walau masih ada pekerjaan aktif (true/false)'
+        description: 'Tidak dipakai lagi (tombol lama di Telegram masih mengirimnya)'
         required: false
         default: 'false'
 
@@ -30,7 +35,7 @@ permissions:
 jobs:
   siapkan-storyboard:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 60
     steps:
       - name: Ambil kode proyek
         uses: actions/checkout@v4
@@ -40,9 +45,9 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Buat Storyboard & Kirim Persetujuan ke Telegram HP
-        id: storyboard
+      - name: Tulis naskah, simpan, dan mulai render
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
           SUARA: ${{ secrets.SUARA || 'Puck' }}
@@ -52,31 +57,11 @@ jobs:
           INPUT_TARGET: ${{ github.event.inputs.target || '' }}
           INPUT_ULANG: ${{ github.event.inputs.ulang || 'false' }}
           INPUT_REVISI: ${{ github.event.inputs.revisi || '' }}
-          INPUT_PAKSA: ${{ github.event.inputs.paksa || 'false' }}
+          INPUT_HARIAN: ${{ github.event_name == 'schedule' && 'true' || github.event.inputs.harian || 'false' }}
         run: |
           ARGS=()
           if [ -n "$INPUT_TARGET" ]; then ARGS+=("--target=${INPUT_TARGET}"); fi
           if [ "$INPUT_ULANG" = "true" ]; then ARGS+=("--ulang"); fi
           if [ -n "$INPUT_REVISI" ]; then ARGS+=("--revisi=${INPUT_REVISI}"); fi
-          if [ "$INPUT_PAKSA" = "true" ]; then ARGS+=("--paksa"); fi
+          if [ "$INPUT_HARIAN" = "true" ]; then ARGS+=("--harian"); fi
           node 06-otomasi-cloud/scripts/buat-storyboard.mjs "${ARGS[@]}"
-
-      - name: Simpan storyboard & status antrean ke repo
-        run: |
-          git config user.name "DibuatSimpel Bot"
-          git config user.email "bot@dibuatsimpel.local"
-          git add 06-otomasi-cloud/antrean-jadwal.json 06-otomasi-cloud/proyek/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(otomasi): perbarui storyboard & antrean [skip ci]"
-            for i in 1 2 3; do
-              git pull --rebase origin main && git push origin main && break
-              sleep 3
-            done
-          fi
-
-      - name: Mulai render otomatis
-        if: steps.storyboard.outputs.render != ''
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TARGET: ${{ steps.storyboard.outputs.render }}
-        run: gh workflow run 02-render-setelah-setuju.yml --repo "$GITHUB_REPOSITORY" --ref main -f target="$TARGET"
