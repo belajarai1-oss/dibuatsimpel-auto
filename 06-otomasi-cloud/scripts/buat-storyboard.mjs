@@ -20,7 +20,7 @@ import {sekarangWIB} from './lib/waktu.mjs';
 import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
 import {rapikanCaption} from './lib/caption.mjs';
 import {bacaAntrean, ubahAntrean, targetPerHari} from './lib/antrean.mjs';
-import {buatIdeBaru} from './lib/ide.mjs';
+import {buatIdeBaru, PENONTON} from './lib/ide.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIR_OTOMASI = path.join(ROOT, '06-otomasi-cloud');
@@ -408,7 +408,7 @@ function buatPromptGemini({nomor, slug, ide, riwayatJudul, storyboardLama, revis
 - Inti Solusi Praktis: ${ide.ringkasan}
 - Penutup Acuan: ${ide.ctaTeks || '(penutup hangat dan alami)'}${ide.instruksiTambahan ? `\n- Arahan Khusus: ${ide.instruksiTambahan}` : ''}`
     : `TOPIK BARU OTOMATIS (Episode #${nomor}):
-Buat 1 topik baru yang **berangkat dari MASALAH HARIAN NYATA** pekerja, UMKM, pelajar, atau pengguna AI gratis di Indonesia (bukan berangkat dari nama fitur teknis!), dan BELUM PERNAH ada di riwayat ini:
+Buat 1 topik baru yang **berangkat dari MASALAH KERJA HARIAN NYATA** penonton utama (bukan berangkat dari nama fitur teknis!), dan BELUM PERNAH ada di riwayat ini:
 ${riwayatJudul.length ? riwayatJudul.map((j) => `- ${j}`).join('\n') : '(belum ada)'}`;
 
   const blokRevisi = revisi
@@ -420,6 +420,8 @@ ${riwayatJudul.length ? riwayatJudul.map((j) => `- ${j}`).join('\n') : '(belum a
     : '';
 
   return `Kamu adalah sutradara & penulis naskah video pendek 3D kelas profesional (spesialis retensi TikTok & Instagram Reels) untuk akun @dibuatsimpel26 ("dibuat simpel").
+
+PENONTON UTAMA: ${PENONTON}. Pakai contoh dari kerjaan mereka, dan tunjukkan keadaan sebelum lalu sesudah. Angka contoh harus disebut sebagai contoh.
 
 ${blokTopik}
 ${blokRevisi}
@@ -633,9 +635,9 @@ async function buatEpisodeBaru() {
   const {nomor} = pesanan;
   const antrean = bacaAntrean();
   const judul = semuaJudul(antrean, bank);
-  const ideBank = new Map(bank.map((b) => [b.nomor, b]));
+  const ideBank = new Map(bank.filter((b) => !b.lewati).map((b) => [b.nomor, b]));
   const tanpaBank = nomor.filter((n) => !ideBank.has(n));
-  const ideBaru = tanpaBank.length ? await buatIdeBaru(panggilGeminiJSON, tanpaBank.length, judul) : [];
+  const ideBaru = tanpaBank.length ? await buatIdeBaru(panggilGeminiJSON, tanpaBank, judul, {promoAktif: antrean.jadwal.promoRekapGratis === true}) : new Map();
   const renderOtomatis = antrean.otomatis?.render === true;
 
   if (nomor.length > 1) {
@@ -649,7 +651,7 @@ async function buatEpisodeBaru() {
     const slug = formatSlug(n);
     const dariBank = ideBank.has(n);
     try {
-      const ide = ideBank.get(n) || ideBaru.shift() || null;
+      const ide = ideBank.get(n) || ideBaru.get(n) || null;
       const ep = await denganUlangan(() =>
         tulisEpisode({nomor: n, ide, dariBank, riwayatJudul: judul, defaultOpening: antrean.defaultOpening}),
       );
@@ -708,7 +710,7 @@ async function tulisUlang() {
   if (antrean.pekerjaan.some((k) => k.slug === slug && k.status === 'SEDANG_TAYANG')) return kabari(`⚠️ <code>${slug}</code> sedang ditayangkan, jadi sudah tidak bisa diubah.`);
 
   const bank = muatBankFYP();
-  const dariBank = bank.find((b) => b.nomor === nomor) || null;
+  const dariBank = bank.find((b) => b.nomor === nomor && !b.lewati) || null;
   const ide = dariBank || bacaJSON(path.join(DIR_PROYEK, slug, 'meta.json'))?.ide || null;
   const ep = await denganUlangan(() =>
     tulisEpisode({nomor, ide, dariBank: Boolean(dariBank), riwayatJudul: semuaJudul(antrean, bank), defaultOpening: antrean.defaultOpening, revisi: catatanRevisi}),

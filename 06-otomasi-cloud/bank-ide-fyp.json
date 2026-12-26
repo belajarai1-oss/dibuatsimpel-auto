@@ -148,6 +148,7 @@
     },
     {
       "nomor": 14,
+      "lewati": true,
       "pilar": "Masalah Buntu Ide & Menulis",
       "outroMode": "community",
       "ctaKeyword": "SIMPEL",
@@ -170,6 +171,7 @@
     },
     {
       "nomor": 16,
+      "lewati": true,
       "pilar": "Pejuang AI Gratis · Pilih Alat yang Pas",
       "outroMode": "save",
       "ctaKeyword": "SIMPEL",
@@ -181,6 +183,7 @@
     },
     {
       "nomor": 17,
+      "lewati": true,
       "pilar": "Masalah Sehari-hari · Menolak Halus",
       "outroMode": "community",
       "ctaKeyword": "SIMPEL",
@@ -192,6 +195,7 @@
     },
     {
       "nomor": 18,
+      "lewati": true,
       "pilar": "Edukasi Inti · Rumus S.I.M.P.E.L.",
       "outroMode": "keyword",
       "ctaKeyword": "SIMPEL",
@@ -203,6 +207,7 @@
     },
     {
       "nomor": 19,
+      "lewati": true,
       "pilar": "Masalah Belajar Skill Baru",
       "outroMode": "save",
       "ctaKeyword": "SIMPEL",
@@ -225,6 +230,7 @@
     },
     {
       "nomor": 21,
+      "lewati": true,
       "pilar": "Cerita Jujur · Behind The Scenes",
       "outroMode": "community",
       "ctaKeyword": "SIMPEL",
@@ -236,6 +242,7 @@
     },
     {
       "nomor": 22,
+      "lewati": true,
       "pilar": "Masalah Baca Artikel / Info Panjang",
       "outroMode": "save",
       "ctaKeyword": "SIMPEL",
@@ -258,6 +265,7 @@
     },
     {
       "nomor": 24,
+      "lewati": true,
       "pilar": "Anti-Bingung Menu AI Berubah",
       "outroMode": "keyword",
       "ctaKeyword": "SIMPEL",
