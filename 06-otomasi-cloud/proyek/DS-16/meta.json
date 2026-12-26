@@ -1,0 +1,26 @@
+{
+  "slug": "DS-16",
+  "nomor": 16,
+  "judul": "Pilih Google Sheets atau Excel untuk Catat Stok Barang",
+  "sumber": "ide-ai",
+  "outroMode": "save",
+  "totalKata": 112,
+  "estimasiDetik": 45,
+  "caption": {
+    "ig": "Bingung pilih Google Sheets atau Excel untuk catat stok barang? \n\nKuncinya ada pada kebutuhan tim kamu. Pakai Google Sheets kalau ingin edit bareng lewat handphone. Pakai Excel kalau data kamu sudah ribuan baris dan butuh rumus yang lebih kompleks.\n\nSimpan video ini agar kamu tidak bingung lagi saat memilih nanti! #stokbarang #adminindonesia #tipsadmin #umkmindonesia #catatanstok #googlesheets #microsoftexcel",
+    "tiktok": "Pilih Google Sheets atau Excel buat stok barang? Ini bedanya! Simpan biar tidak lupa ya. #stokbarang #tipsadmin #umkm #adminindonesia #belajarexcel",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "save"
+  },
+  "diperbaruiPada": "2026-12-26T22:02:53.498Z",
+  "openingHook": "Sheets atau Excel ya?",
+  "totalScene": 16,
+  "ide": {
+    "judul": "Pilih Google Sheets atau Excel untuk Catat Stok Barang",
+    "openingHook": "Sheets atau Excel ya?",
+    "hook": "Bingung mau pakai Google Sheets atau Excel buat mencatat keluar masuknya barang toko?",
+    "ringkasan": "Pakai Google Sheets kalau kamu kerja bareng tim supaya bisa edit bareng di HP. Pakai Excel kalau datamu sudah ribuan baris dan butuh rumus yang lebih kompleks tanpa butuh koneksi internet.",
+    "ctaTeks": "Pilih yang paling kamu butuh!",
+    "pilar": "Banding A atau B untuk kerjaan admin"
+  }
+}
