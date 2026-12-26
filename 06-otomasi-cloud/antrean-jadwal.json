@@ -466,6 +466,23 @@
       },
       "diperbaruiPada": "2026-12-26T22:06:43.060Z",
       "status": "MENUNGGU_RENDER"
+    },
+    {
+      "slug": "DS-22",
+      "nomor": 22,
+      "judul": "Solusi Tanya Stok Tanpa Cek Gudang",
+      "sumber": "ide-ai",
+      "outroMode": "save",
+      "totalKata": 97,
+      "estimasiDetik": 39,
+      "caption": {
+        "ig": "Sering bingung jawab chat pelanggan soal stok saat sedang di luar? Tidak perlu panik apalagi bolak-balik ke gudang cuma buat cek catatan.\n\nCukup simpan foto tabel stok terakhir anda di galeri ponsel. Saat ada yang tanya, biarkan AI yang membaca foto itu dan membuatkan kalimat jawabannya untuk anda. Kerja jadi lebih tenang dan cepat.\n\nSimpan video ini agar tidak hilang saat anda butuh nanti! #dibuatsimpel #adminonline #stokbarang #solusiadmin #bisnisumkm #kecerdasanbuatan #tipsjualan",
+        "tiktok": "Cara balas chat stok barang tanpa harus cek gudang terus. Pakai foto dan bantuan AI biar kerjaan admin jadi lebih ringan! \n\nSimpan video ini buat dipraktikkan nanti ya. #dibuatsimpel #adminolshop #tipsbisnis #stokbarang #aiindonesia",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "save"
+      },
+      "diperbaruiPada": "2026-12-26T22:07:22.606Z",
+      "status": "MENUNGGU_RENDER"
     }
   ],
   "riwayat": [

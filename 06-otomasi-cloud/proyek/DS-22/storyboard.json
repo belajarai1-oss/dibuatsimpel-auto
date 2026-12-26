@@ -1,0 +1,315 @@
+{
+  "title": "Solusi Tanya Stok Tanpa Cek Gudang",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "pose": "melambai",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Capek bolak-balik cek stok?"
+  },
+  "highlightWords": [
+    "simpel",
+    "AI",
+    "praktis",
+    "stok",
+    "hemat"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Cek Stok Barang",
+    "headlineAccent": "Pakai Foto",
+    "headlineLine2": "Tanpa Bolak-balik Gudang",
+    "subtext": "Solusi simpel buat admin toko",
+    "bgMode": "studio_corner",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Sering ditanya stok tapi lagi di luar?",
+      "tone": "tanya",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_relate",
+      "text": "Atau sedang tidak pegang buku catatan?",
+      "tone": "tanya",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s03_problem",
+      "text": "Rasanya panik kalau harus bolak-balik gudang.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_stat",
+        "tag": "POIN PRAKTIS",
+        "value": "80%",
+        "label": "Waktu Terbuang"
+      }
+    },
+    {
+      "id": "s04_impact",
+      "text": "Padahal pelanggan ingin jawaban yang cepat.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain_halfbody",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s05_solution_intro",
+      "text": "Tenang, ada cara yang lebih simpel.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "ding",
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Cara Balas Chat",
+        "leftTitle": "Cara Biasa",
+        "leftItems": [
+          "Harus revisi berulang kali",
+          "Kuota gratis cepat habis"
+        ],
+        "rightTitle": "Cara Simpel",
+        "rightItems": [
+          "Sekali kirim langsung mendekati pas",
+          "Kuota jauh lebih awet"
+        ]
+      }
+    },
+    {
+      "id": "s06_step1",
+      "text": "Pertama, foto tabel stok terakhir anda.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Simpel",
+        "titleAccent": "",
+        "steps": [
+          "Foto tabel stok",
+          "Buka aplikasi AI",
+          "Tanya stok barang"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s07_step1_detail",
+      "text": "Simpan foto itu di galeri ponsel.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s08_step2",
+      "text": "Kedua, buka aplikasi Gemini di ponsel.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Simpel",
+        "titleAccent": "",
+        "steps": [
+          "Foto tabel stok",
+          "Buka aplikasi AI",
+          "Tanya stok barang"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s09_demo_1",
+      "text": "Masukkan fotonya dan tanya stok barang.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s10_demo_2",
+      "text": "Misal, apakah baju merah masih ada?",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s11_step3",
+      "text": "AI akan membaca data dari foto.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Simpel",
+        "titleAccent": "",
+        "steps": [
+          "Foto tabel stok",
+          "Buka aplikasi AI",
+          "Tanya stok barang"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s12_benefit",
+      "text": "Lalu membuatkan kalimat jawaban yang sopan.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s13_reminder",
+      "text": "Jangan lupa cek lagi jawaban AI.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_result",
+      "text": "Balas chat jadi cepat tanpa pusing.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s15_closing",
+      "text": "Cara ini sangat membantu admin sibuk.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s16_cta",
+      "text": "Simpan video ini untuk dicoba nanti.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "Coba cara ini",
+        "dmTitle": "Simpan Video Ini",
+        "dmBody": "Cara cepat cek stok pakai foto dan AI agar tidak bolak-balik gudang."
+      }
+    }
+  ]
+}
