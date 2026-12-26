@@ -1,0 +1,26 @@
+{
+  "slug": "DS-19",
+  "nomor": 19,
+  "judul": "Bahaya Hidden Sheet Excel",
+  "sumber": "ide-ai",
+  "outroMode": "community",
+  "totalKata": 113,
+  "estimasiDetik": 46,
+  "caption": {
+    "ig": "Sering kirim file Excel ke pelanggan atau rekan kerja? Hati-hati, sekadar menyembunyikan sheet (hide) itu tidak aman karena orang lain bisa membukanya kembali dengan mudah. Jangan sampai data modal atau daftar supplier bocor ke pihak yang salah.\n\nCara paling aman adalah dengan mengecek ulang lewat menu 'Unhide' atau lebih baik lagi, salin tabel yang dibutuhkan ke file Excel baru yang masih bersih. Bisnis jadi tenang, data tetap aman.\n\nPernah punya pengalaman hampir salah kirim data penting? Cerita di kolom komentar yuk!",
+    "tiktok": "Bahaya kirim Excel tanpa cek hidden sheet! Data modal bisa bocor. 😱 Selalu cek ulang atau copy ke file baru sebelum kirim ya. Pernah hampir salah kirim data? Share di komentar! #excel #tipsadmin #bisnisonline #dibuatsimpel #kerjapraktis",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "community"
+  },
+  "diperbaruiPada": "2026-12-26T22:05:07.966Z",
+  "openingHook": "Awas data rahasia bocor!",
+  "totalScene": 16,
+  "ide": {
+    "judul": "Bahaya Kirim File Excel Tanpa Cek Sheet yang Tersembunyi",
+    "openingHook": "Awas data rahasia bocor!",
+    "hook": "Hati-hati saat kirim file Excel ke pelanggan, jangan sampai data modal atau supplier ikut terbaca.",
+    "ringkasan": "Kesalahan admin adalah lupa ada sheet yang disembunyikan. Sebelum kirim, klik kanan di tab bawah, pilih Tampilkan, dan hapus data sensitif atau cukup copy tabel yang mau dikirim ke file baru yang bersih.",
+    "ctaTeks": "Cek lagi sebelum kirim ya!",
+    "pilar": "Kesalahan umum admin dan cara benarnya, termasuk salah memakai AI atau Excel dan membocorkan data pelanggan"
+  }
+}
