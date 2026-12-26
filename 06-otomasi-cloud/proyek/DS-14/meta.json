@@ -1,0 +1,26 @@
+{
+  "slug": "DS-14",
+  "nomor": 14,
+  "judul": "Salin Data Web ke Excel Rapi",
+  "sumber": "ide-ai",
+  "outroMode": "save",
+  "totalKata": 110,
+  "estimasiDetik": 44,
+  "caption": {
+    "ig": "Sering emosi karena data dari website jadi berantakan pas masuk ke Excel? 😤\n\nTenang, ada cara simpel biar tabel kamu tetap rapi tanpa harus edit satu per satu. Cukup pakai fitur Tempel Spesial atau shortcut rahasia ini.\n\nSimpan video ini ya supaya tidak bingung saat harus urus laporan nanti! ✨",
+    "tiktok": "Cara copy data dari web ke Excel biar tidak berantakan. Admin toko online wajib tahu cara simpel ini! 💻✨ #admin #excel #tipsadmin #dibuatsimpel #tutorialexcel",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "save"
+  },
+  "diperbaruiPada": "2026-12-26T22:01:23.924Z",
+  "openingHook": "Data Excel kok berantakan?",
+  "totalScene": 16,
+  "ide": {
+    "judul": "Cara Copy Data dari Web ke Excel Biar Tidak Berantakan",
+    "openingHook": "Data Excel kok berantakan?",
+    "hook": "Sering copy data dari website atau chat ke Excel tapi malah jadi warna-warni dan garisnya hilang?",
+    "ringkasan": "Banyak admin langsung tempel data saja. Solusinya, klik kanan lalu pilih Tempel Spesial dan klik Nilai saja atau pakai pintasan Ctrl Shift V supaya format aslinya tidak ikut mengacak-acak tabelmu.",
+    "ctaTeks": "Coba cara ini biar rapi!",
+    "pilar": "Kesalahan umum admin dan cara benarnya, termasuk salah memakai AI atau Excel dan membocorkan data pelanggan"
+  }
+}

@@ -330,6 +330,23 @@
       "tayangPada": "2026-12-27T08:30:00.000Z",
       "tanggalTargetWIB": "2026-12-27",
       "jadwalLabel": "Min, 2026-12-27 pukul 15:30 WIB"
+    },
+    {
+      "slug": "DS-14",
+      "nomor": 14,
+      "judul": "Salin Data Web ke Excel Rapi",
+      "sumber": "ide-ai",
+      "outroMode": "save",
+      "totalKata": 110,
+      "estimasiDetik": 44,
+      "caption": {
+        "ig": "Sering emosi karena data dari website jadi berantakan pas masuk ke Excel? 😤\n\nTenang, ada cara simpel biar tabel kamu tetap rapi tanpa harus edit satu per satu. Cukup pakai fitur Tempel Spesial atau shortcut rahasia ini.\n\nSimpan video ini ya supaya tidak bingung saat harus urus laporan nanti! ✨",
+        "tiktok": "Cara copy data dari web ke Excel biar tidak berantakan. Admin toko online wajib tahu cara simpel ini! 💻✨ #admin #excel #tipsadmin #dibuatsimpel #tutorialexcel",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "save"
+      },
+      "diperbaruiPada": "2026-12-26T22:01:23.924Z",
+      "status": "MENUNGGU_RENDER"
     }
   ],
   "riwayat": [
