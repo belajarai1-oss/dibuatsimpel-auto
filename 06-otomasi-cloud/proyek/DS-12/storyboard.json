@@ -1,0 +1,264 @@
+{
+  "title": "Trik AI Gratis: Cek Mandiri Sebelum Menjawab",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "pose": "melambai",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Suruh AI Cek Kesalahannya"
+  },
+  "highlightWords": [
+    "AI",
+    "gratis",
+    "periksa",
+    "rapi",
+    "simpel"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Trik AI Gratis",
+    "headlineAccent": "Cek Mandiri",
+    "headlineLine2": "Jawaban Rapi Sekali Jadi",
+    "subtext": "Tanpa revisi berulang kali",
+    "bgMode": "studio_corner",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Tahu tidak, AI gratis bisa disuruh mengecek kesalahannya sendiri?",
+      "tone": "tanya",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_relate",
+      "text": "Sebelum jawabannya tampil ke layar obrolan kita.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": null
+    },
+    {
+      "id": "s03_pain",
+      "text": "Biasanya kita sering lelah mengulang koreksi berkali-kali.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s04_problem",
+      "text": "Hasil pertama sering bertele-tele dan mengarang kalimat.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s05_bridge",
+      "text": "Padahal kuncinya ada pada satu baris tambahan.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "closeup",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "click",
+      "card": null
+    },
+    {
+      "id": "s06_step1",
+      "text": "Pertama, tulis perintah tugas kamu seperti biasa.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s07_step2",
+      "text": "Kedua, selipkan kalimat instruksi untuk memeriksa diri.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s08_step3",
+      "text": "Ketiga, minta AI langsung menyajikan versi terbaik.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s09_demo_intro",
+      "text": "Contoh kalimatnya cukup sederhana seperti ini.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": null
+    },
+    {
+      "id": "s10_demo_screen1",
+      "text": "Periksa dulu apakah ada data yang mengarang bebas.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "click",
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s11_demo_screen2",
+      "text": "Rapikan bagian bertele-tele sebelum tampil di layar.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s12_result",
+      "text": "Jawaban langsung terasa rapi dan nyaman dibaca.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s13_safety",
+      "text": "Tetap luangkan waktu untuk membaca fakta pentingnya ya.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_takeaway",
+      "text": "Kualitas jawaban meningkat tanpa perlu langganan berbayar.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s15_closing_bridge",
+      "text": "Semua panduan dasarnya sudah kami rangkum rapi.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": null
+    },
+    {
+      "id": "s16_cta",
+      "text": "Kalau mau catatannya, boleh tulis komentar SIMPEL ya.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_cta",
+        "variant": "keyword",
+        "promptLabel": "Kalau mau catatannya, boleh komen:",
+        "keyword": "SIMPEL",
+        "dmTitle": "Catatan Gratis Dibuat Simpel",
+        "dmBody": "Nanti aku kirimkan ke DM ya."
+      }
+    }
+  ]
+}

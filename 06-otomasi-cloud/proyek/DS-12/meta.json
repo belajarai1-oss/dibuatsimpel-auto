@@ -1,0 +1,18 @@
+{
+  "slug": "DS-12",
+  "nomor": 12,
+  "judul": "Trik AI Gratis: Cek Mandiri Sebelum Menjawab",
+  "sumber": "bank-fyp-#12",
+  "outroMode": "keyword",
+  "totalKata": 116,
+  "estimasiDetik": 47,
+  "caption": {
+    "ig": "Sering dapat jawaban AI yang bertele-tele atau mengarang bebas padahal baru pertama tanya?\n\nCoba tambahkan satu kalimat evaluasi di akhir perintah: minta AI mengecek sendiri kesalahannya sebelum jawabannya ditampilkan. Cara sederhana ini ampuh memangkas waktu revisi di akun gratisan.\n\nKalau butuh contoh kalimat siap salin dan panduan prompting S.I.M.P.E.L. lainnya, tulis SIMPEL di kolom komentar ya.\n\n#dibuatsimpel #tipstrikai #belajarai #kecerdasanbuatan #produktivitas #prompting",
+    "tiktok": "Trik sederhana biar AI gratisan menyaring jawabannya sendiri sebelum tampil. Boleh komen SIMPEL kalau mau contoh teks siap pakainya ya!\n\n#dibuatsimpel #trikai #aigratis #belajarai #produktivitas",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "keyword"
+  },
+  "diperbaruiPada": "2026-12-26T07:40:38.153Z",
+  "openingHook": "Suruh AI Cek Kesalahannya",
+  "totalScene": 16
+}
