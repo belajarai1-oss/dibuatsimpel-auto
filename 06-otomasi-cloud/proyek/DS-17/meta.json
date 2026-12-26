@@ -1,0 +1,26 @@
+{
+  "slug": "DS-17",
+  "nomor": 17,
+  "judul": "Cara Cepat Rekap Penjualan Per Produk Pakai SUMIF",
+  "sumber": "ide-ai",
+  "outroMode": "community",
+  "totalKata": 123,
+  "estimasiDetik": 50,
+  "caption": {
+    "ig": "Masih hitung rekap penjualan satu-satu secara manual? Duh, jangan sampai waktu istirahat anda habis cuma buat memelototi barisan angka di Excel.\n\nPakai rumus SUMIF ini biar pekerjaan admin jadi lebih ringan dan hasilnya akurat. Cukup sekali tulis, semua total penjualan produk langsung muncul otomatis. Hemat waktu, tenaga, dan pikiran.\n\nBiasanya berapa jam waktu yang anda habiskan cuma buat rekap jualan? Cerita di kolom komentar ya!",
+    "tiktok": "Cara cepat rekap jualan per produk pakai SUMIF di Excel. Berhenti hitung manual yang bikin mata lelah! 🚀\n\nBiasanya berapa lama anda habiskan waktu buat rekap jualan? Tulis di komentar ya!\n\n#excelindonesia #belajarexcel #admintoko #tipsbisnis #dibuatsimpel",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "community"
+  },
+  "diperbaruiPada": "2026-12-26T22:03:42.509Z",
+  "openingHook": "Rekap jualan jadi instan!",
+  "totalScene": 16,
+  "ide": {
+    "judul": "Cara Cepat Rekap Penjualan Per Produk Pakai SUMIF",
+    "openingHook": "Rekap jualan jadi instan!",
+    "hook": "Punya ratusan baris penjualan tapi bingung berapa total laku buat satu jenis barang saja?",
+    "ringkasan": "Jangan dihitung manual satu-satu. Gunakan rumus SUMIF, pilih kolom nama produk, masukkan nama barangnya, lalu pilih kolom harga. Excel akan menjumlahkan total uang dari barang itu saja secara otomatis.",
+    "ctaTeks": "Hemat waktu rekapmu sekarang!",
+    "pilar": "Kerjaan admin beres"
+  }
+}
