@@ -1,0 +1,321 @@
+{
+  "title": "Jangan Langsung Suruh AI Nulis Panjang! Pakai Trik Minta Rencana Dulu",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "pose": "melambai",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Suruh AI Setor Rencana Dulu"
+  },
+  "highlightWords": [
+    "simpel",
+    "AI",
+    "rencana",
+    "praktis",
+    "hemat"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Trik Pakai AI",
+    "headlineAccent": "Hemat Kuota",
+    "headlineLine2": "Minta Rencana Dulu",
+    "subtext": "Kerja cepat di akun gratis",
+    "bgMode": "studio_corner",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Pernah minta AI bikin laporan panjang tapi melenceng?",
+      "tone": "tanya",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_relate",
+      "text": "Akhirnya harus mengulang dari awal dan buang waktu.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": null
+    },
+    {
+      "id": "s03_contrast",
+      "text": "Ini terjadi kalau kita langsung minta hasil jadi.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "ding",
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Masalah Utama",
+        "leftTitle": "Cara Biasa",
+        "leftItems": [
+          "Harus revisi berulang kali",
+          "Kuota gratis cepat habis"
+        ],
+        "rightTitle": "Cara Simpel",
+        "rightItems": [
+          "Sekali kirim langsung mendekati pas",
+          "Kuota jauh lebih awet"
+        ]
+      }
+    },
+    {
+      "id": "s04_stat",
+      "text": "Padahal di akun gratis kuota kita itu terbatas.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_stat",
+        "tag": "POIN PRAKTIS",
+        "value": "2x",
+        "label": "Lebih Cepat"
+      }
+    },
+    {
+      "id": "s05_solution",
+      "text": "Ada kebiasaan sederhana yang bikin kerjaan lebih cepat.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": null
+    },
+    {
+      "id": "s06_step1",
+      "text": "Mintalah AI membuat kerangka poin-poin terlebih dahulu.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "ding",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Trik Minta Rencana",
+        "titleAccent": "",
+        "steps": [
+          "Minta Kerangka",
+          "Koreksi Poin",
+          "Tulis Lengkap"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s07_step2",
+      "text": "Tambahkan kalimat suruh tunggu persetujuan sebelum menulis.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Trik Minta Rencana",
+        "titleAccent": "",
+        "steps": [
+          "Minta Kerangka",
+          "Koreksi Poin",
+          "Tulis Lengkap"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s08_demo1",
+      "text": "Lihat contoh ini saat saya minta bikin SOP.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s09_demo2",
+      "text": "Kita cukup koreksi satu kalimat pada kerangka tadi.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "ding",
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s10_step3",
+      "text": "Baru setelah itu AI menulis versi lengkapnya.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Trik Minta Rencana",
+        "titleAccent": "",
+        "steps": [
+          "Minta Kerangka",
+          "Koreksi Poin",
+          "Tulis Lengkap"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s11_result",
+      "text": "Hasilnya pasti jauh lebih tepat sasaran dan rapi.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": null
+    },
+    {
+      "id": "s12_reminder",
+      "text": "Jangan lupa hapus data pribadi sebelum kirim teks.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s13_takeaway",
+      "text": "Cara ini sangat membantu menghemat kuota harian kita.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "ding",
+      "card": null
+    },
+    {
+      "id": "s14_closing",
+      "text": "Kerja jadi lebih tenang tanpa perlu banyak revisi.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s15_cta",
+      "text": "Simpan dulu trik ini untuk dokumen panjang berikutnya.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "ding",
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "Coba trik ini?",
+        "dmTitle": "Simpan untuk nanti",
+        "dmBody": "Minta kerangka dulu baru versi lengkap."
+      }
+    },
+    {
+      "id": "s16_end",
+      "text": "Semoga tips sederhana ini bermanfaat untuk pekerjaan kamu.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "🔖 SIMPAN BIAR GAMPANG DICOBA",
+        "dmTitle": "Simpan dulu video ini buat nanti",
+        "dmBody": "Biar pas lagi butuh tinggal buka dan praktik."
+      }
+    }
+  ]
+}
