@@ -448,8 +448,14 @@
         "ctaKeyword": "SIMPEL",
         "outroMode": "community"
       },
-      "diperbaruiPada": "2026-12-26T22:05:07.966Z",
-      "status": "MENUNGGU_RENDER"
+      "diperbaruiPada": "2026-12-26T22:47:53.579Z",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-19/DS-19.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-19/cover-DS-19.jpg",
+      "releaseTag": "render-DS-19",
+      "ukuranMB": 30.9,
+      "durasiDetik": 49.6,
+      "ttsDipakai": "gemini"
     },
     {
       "slug": "DS-20",
