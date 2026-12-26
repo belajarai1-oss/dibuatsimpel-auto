@@ -1,0 +1,26 @@
+{
+  "slug": "DS-21",
+  "nomor": 21,
+  "judul": "Trik Pantau Tagihan Pelanggan yang Belum Bayar",
+  "sumber": "ide-ai",
+  "outroMode": "community",
+  "totalKata": 113,
+  "estimasiDetik": 46,
+  "caption": {
+    "ig": "Tagihan pelanggan sering terlewat karena catatan berantakan? 📋\n\nTenang, tidak perlu cek satu per satu secara manual lagi. Cukup gunakan fitur Filter di Excel untuk memisahkan siapa yang sudah transfer dan siapa yang belum dalam satu detik saja.\n\nCara ini sangat membantu admin toko online atau kantor kecil supaya lebih teliti dan cepat saat menagih. Sudah coba pakai fitur ini di catatan Anda?\n\n#DibuatSimpel #TipsAdmin #BelajarExcel #AdminToko #CatatanKeuangan #Produktif",
+    "tiktok": "Trik pantau tagihan pelanggan biar tidak ada yang lolos! 💸 Cukup pakai fitur Filter di Excel, semua jadi rapi dalam sekejap. Biasanya Anda catat tagihan di mana? Tulis di komentar ya! #DibuatSimpel #TipsAdmin #ExcelPemula #TokoOnline",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "community"
+  },
+  "diperbaruiPada": "2026-12-26T22:06:43.060Z",
+  "openingHook": "Tagihan jangan sampai lolos!",
+  "totalScene": 16,
+  "ide": {
+    "judul": "Trik Pantau Tagihan Pelanggan yang Belum Bayar",
+    "openingHook": "Tagihan jangan sampai lolos!",
+    "hook": "Sering lupa siapa saja pelanggan yang belum transfer karena catatannya tercampur?",
+    "ringkasan": "Buat satu kolom Status di Excel. Isi dengan Lunas atau Belum. Gunakan fitur Filter di bagian atas tabel, lalu klik panahnya untuk memunculkan nama-nama yang statusnya masih Belum saja dalam satu detik.",
+    "ctaTeks": "Tagih jadi lebih mudah!",
+    "pilar": "Kerjaan admin beres"
+  }
+}
