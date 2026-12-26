@@ -223,6 +223,23 @@
       },
       "diperbaruiPada": "2026-12-26T07:40:38.153Z",
       "status": "MENUNGGU_RENDER"
+    },
+    {
+      "slug": "DS-13",
+      "nomor": 13,
+      "judul": "Atur Budget Terbatas Pakai AI",
+      "sumber": "bank-fyp-#13",
+      "outroMode": "save",
+      "totalKata": 110,
+      "estimasiDetik": 44,
+      "caption": {
+        "ig": "Punya daftar belanja panjang tapi dana terbatas? Jangan pusing sendiri. \n\nKamu bisa minta bantuan AI gratis buat urutkan mana yang harus dibeli sekarang dan mana yang bisa ditunda. Kuncinya, tuliskan harga lokal biar AI tidak asal menebak harga pasar.\n\nSimpan video ini buat bantu atur belanja bulanan atau kebutuhan usaha kecilmu nanti!",
+        "tiktok": "Budget terbatas tapi kebutuhan nanyak? Coba minta AI urutkan prioritasnya. Cara simpel biar belanja tetap terukur dan tenang. Simpan buat nanti ya! #umkm #tipsbisnis #aturuang #belanja #dibuatsimpel",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "save"
+      },
+      "diperbaruiPada": "2026-12-26T07:40:52.969Z",
+      "status": "MENUNGGU_RENDER"
     }
   ],
   "riwayat": [

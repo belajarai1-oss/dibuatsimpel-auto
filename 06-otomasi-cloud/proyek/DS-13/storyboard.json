@@ -1,0 +1,283 @@
+{
+  "title": "Atur Budget Terbatas Pakai AI",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "pose": "melambai",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Bagi Budget Terbatas Bareng AI"
+  },
+  "highlightWords": [
+    "budget",
+    "AI",
+    "simpel",
+    "hemat",
+    "prioritas"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Budget Belanja",
+    "headlineAccent": "Terbatas?",
+    "headlineLine2": "AI Bantu Urutkan",
+    "subtext": "Solusi praktis buat kebutuhan menumpuk",
+    "bgMode": "studio_corner",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Punya satu setengah juta tapi kebutuhan banyak?",
+      "tone": "tanya",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_relate",
+      "text": "Rasanya pusing kalau harus hitung sendiri.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s03_problem",
+      "text": "Daftar belanja panjang bikin bingung pilih mana.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Biasanya vs Cara Simpel",
+        "leftTitle": "Keinginan",
+        "leftItems": [
+          "Harus revisi berulang kali",
+          "Kuota gratis cepat habis"
+        ],
+        "rightTitle": "Kebutuhan",
+        "rightItems": [
+          "Sekali kirim langsung mendekati pas",
+          "Kuota jauh lebih awet"
+        ]
+      }
+    },
+    {
+      "id": "s04_bad_habit",
+      "text": "Biasanya kita asal beli yang terlihat butuh.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s05_consequence",
+      "text": "Akhirnya uang habis sebelum semua terbeli.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "closeup",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s06_intro_solution",
+      "text": "Coba pakai cara simpel ini bareng AI.",
+      "tone": "hook",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s07_step_1",
+      "text": "Ketik semua daftar kebutuhan dan total anggarannya.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Cara Atur Budget",
+        "titleAccent": "",
+        "steps": [
+          "Daftar Barang",
+          "Kelompokkan",
+          "Cek Harga"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s08_step_2",
+      "text": "Minta AI bagi jadi tiga kelompok utama.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Cara Atur Budget",
+        "titleAccent": "",
+        "steps": [
+          "Daftar Barang",
+          "Kelompokkan",
+          "Cek Harga"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s09_detail_1",
+      "text": "Kelompok wajib beli sekarang dan bisa ditunda.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s10_detail_2",
+      "text": "Tambahkan juga pilihan alternatif yang lebih hemat.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s11_pro_tip",
+      "text": "Ingat sertakan harga lokal agar hasilnya akurat.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s12_visual_proof",
+      "text": "Lihat bagaimana AI mengatur semua secara rapi.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s13_benefit_1",
+      "text": "Sekarang belanja jadi lebih tenang dan terukur.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s14_benefit_2",
+      "text": "Tidak ada lagi uang habis secara sia-sia.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s15_closing_1",
+      "text": "Simpan video ini untuk belanja bulan depan.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "Atur Budget",
+        "dmTitle": "Simpan buat nanti",
+        "dmBody": "Cara simpel urutkan prioritas belanja pakai AI."
+      }
+    },
+    {
+      "id": "s16_closing_2",
+      "text": "Semoga cara sederhana ini membantu usaha kecilmu.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "🔖 SIMPAN BIAR GAMPANG DICOBA",
+        "dmTitle": "Simpan dulu video ini buat nanti",
+        "dmBody": "Biar pas lagi butuh tinggal buka dan praktik."
+      }
+    }
+  ]
+}
