@@ -119,8 +119,24 @@ Buka `https://github.com/belajarai1-oss/dibuatsimpel-auto/settings/secrets/actio
 
 ---
 
+### C. Lewat Buffer (Disarankan: TikTok & Instagram Tayang Sendiri)
+Kalau secret `BUFFER_API_KEY` terisi, Buffer dipakai untuk akun yang terhubung. Kalau kosong, otomasi memakai jalur A dan B.
+1. Buat akun di [buffer.com](https://buffer.com), lalu hubungkan TikTok `@dibuatsimpel26` dan Instagram `@dibuatsimpel26` (Instagram harus Kreator atau Bisnis).
+2. Buka [Settings → API](https://publish.buffer.com/settings/api), lalu buat kunci dengan izin `account:read`, `posts:read`, `posts:write`, `assets:read`, `assets:write`.
+3. Simpan kuncinya di **GitHub Secrets** dengan nama `BUFFER_API_KEY`. Jangan kirim lewat chat.
+4. Di tab **Actions**, jalankan **06 - Cek Sambungan Buffer**. Hasilnya masuk ke Telegram dan tidak ada yang ditayangkan.
+
+**Saklar otomatis** ada di `06-otomasi-cloud/antrean-jadwal.json` bagian `otomatis`:
+- `render`: `true` = video dirender tanpa menunggu persetujuan storyboard.
+- `upload`: `false` = upload tetap menunggu persetujuanmu. Ubah ke `true` setelah hasilnya terbukti aman.
+- `labelAI`: `true` = video diberi label "dibuat dengan AI" di TikTok dan Instagram.
+
+Cover lewat Buffer diambil dari detik ke-1 video, karena Buffer tidak menerima gambar cover terpisah.
+
+---
+
 ## Alur Harian dari HP Saja (Laptop Boleh Mati)
 - **08:00 WIB:** Bot Telegram kirim storyboard ide berikutnya (urut dari 25 episode FYP problem-first di `06-otomasi-cloud/bank-ide-fyp.json` — dimulai dari `DS-01` lanjutan studio baru, rasio 84% murni bantu masalah + 16% soft CTA gratis, wajib Studio Kamar Baru + Opening Diorama 2.1 dtk + visual hook 0.3 dtk, gaya santai & rendah hati).
-- **Di HP:** Klik **`✅ Setuju & Mulai Render Cloud`** (atau `🔄 Buat Ulang AI`, atau balas `/revisi [catatan]`).
+- **Render:** dimulai otomatis. Mau mengubah isi? Ketuk `🔄 Buat Ulang AI`, balas `/revisi [catatan]`, atau ketuk `🗑️ Batalkan`.
 - **Selesai Render:** Bot kirim **Cover 4:5**, **QA Contact Sheet**, dan **pratinjau Video 3D** → klik **`🚀 Setuju Upload (Jadwal 12:00 WIB)`** (atau `⚡ Tayang Sekarang`).
-- **12:00 WIB:** Cloud otomatis publish ke **Instagram Reels** (langsung tayang + cover 4:5) & mengirim video ke **Inbox/Draft TikTok HP** lengkap dengan caption siap tempel!
+- **12:00 WIB:** Tayang di **Instagram Reels** dan **TikTok** lewat Buffer. Tanpa Buffer, video TikTok masuk ke Inbox/Draft dan masih perlu di-Post manual.

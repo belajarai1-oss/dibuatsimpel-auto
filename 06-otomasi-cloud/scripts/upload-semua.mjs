@@ -14,6 +14,7 @@ import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
 import {rapikanCaption} from './lib/caption.mjs';
 import {uploadInstagram} from './upload-instagram.mjs';
 import {uploadTikTok} from './upload-tiktok.mjs';
+import {bufferAktif, cariChannelBuffer, unggahVideoKeBuffer, uploadLewatBuffer} from './upload-buffer.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIR_OTOMASI = path.join(ROOT, '06-otomasi-cloud');
@@ -91,10 +92,10 @@ async function pastikanFileVideoLokal(kerja) {
   return tujuan;
 }
 
-// Platform yang sudah berhasil pada percobaan sebelumnya, supaya coba ulang tidak mengunggah dobel
+// Platform yang sudah berhasil (atau masih diproses Buffer) pada percobaan sebelumnya, supaya coba ulang tidak mengunggah dobel
 function hasilBerhasilSebelumnya(slug) {
   const lama = (antrean.riwayat || []).find((r) => r.slug === slug)?.hasil || {};
-  return Object.fromEntries(Object.entries(lama).filter(([, h]) => h?.status === 'BERHASIL'));
+  return Object.fromEntries(Object.entries(lama).filter(([, h]) => ['BERHASIL', 'DIPROSES'].includes(h?.status)));
 }
 
 async function prosesPekerjaan(mode) {
@@ -138,7 +139,11 @@ async function prosesPekerjaan(mode) {
     return;
   }
 
-  const jadwal = hitungJadwalTayangWIB(JAM_TAYANG, kerja.tanggalTargetWIB);
+  let jadwal = hitungJadwalTayangWIB(JAM_TAYANG, kerja.tanggalTargetWIB);
+  // Disetujui setelah (atau mepet) jam tayang: geser ke jadwal berikutnya supaya tanggal di laporan benar
+  if (mode === 'jadwal' && jadwal.date.getTime() - Date.now() < 3 * 60 * 1000) {
+    jadwal = hitungJadwalTayangWIB(JAM_TAYANG);
+  }
   kerja.tanggalTargetWIB = jadwal.tanggalWIB;
   kerja.jadwalLabel = jadwal.labelWIB;
 
@@ -157,10 +162,39 @@ async function prosesPekerjaan(mode) {
     }
   } else {
     let fileVideo = null;
+    let channelBuffer = {};
+    let galatBuffer = null;
+    if (bufferAktif()) {
+      try {
+        channelBuffer = await cariChannelBuffer(antrean.otomatis?.akunBuffer);
+      } catch (err) {
+        galatBuffer = err;
+      }
+    }
+    const assetBuffer = {};
     for (const p of platforms) {
       if (hasil[p]?.status === 'BERHASIL') continue;
       try {
-        if (p === 'instagram') {
+        // Buffer bermasalah: jangan pindah jalur diam-diam, laporkan supaya tidak berisiko tayang dobel
+        if (galatBuffer) throw galatBuffer;
+        const channel = channelBuffer[p];
+        if (channel) {
+          hasil[p] = await uploadLewatBuffer({
+            platform: p,
+            channel,
+            caption: (p === 'instagram' ? kerja.caption?.ig : kerja.caption?.tiktok) || kerja.judul,
+            labelAI: antrean.otomatis?.labelAI !== false,
+            sebelumnya: hasil[p],
+            ambilAssetId: async () => {
+              if (!fileVideo) fileVideo = await pastikanFileVideoLokal(kerja);
+              const org = channel.organizationId;
+              assetBuffer[org] ||= await unggahVideoKeBuffer(fileVideo, org);
+              return assetBuffer[org];
+            },
+          });
+        } else if (hasil[p]?.status === 'DIPROSES') {
+          throw new Error('Akun tidak ditemukan lagi di Buffer, jadi status tayangnya belum bisa dicek.');
+        } else if (p === 'instagram') {
           hasil.instagram = await uploadInstagram({
             videoUrl: kerja.videoUrl,
             coverUrl: kerja.coverUrl || null,
@@ -174,7 +208,9 @@ async function prosesPekerjaan(mode) {
           });
         }
       } catch (err) {
-        hasil[p] = {status: 'GAGAL', pesan: err.message};
+        // Post yang sudah diterima Buffer tetap diingat walau pengecekannya gagal
+        hasil[p] =
+          hasil[p]?.status === 'DIPROSES' ? {...hasil[p], pesan: err.message} : {status: 'GAGAL', pesan: err.message};
       }
     }
   }
@@ -194,6 +230,7 @@ async function prosesPekerjaan(mode) {
   }
 
   const gagal = platforms.filter((p) => hasil[p]?.status === 'GAGAL');
+  const diproses = platforms.filter((p) => hasil[p]?.status === 'DIPROSES');
   const perluManual = platforms.filter((p) => ['GAGAL', 'BELUM_DIATUR'].includes(hasil[p]?.status));
 
   if (kerja.status === 'SELESAI') {
@@ -213,7 +250,7 @@ async function prosesPekerjaan(mode) {
 
   fs.writeFileSync(FILE_ANTREAN, JSON.stringify(antrean, null, 2) + '\n', 'utf8');
 
-  const ikon = {BERHASIL: '✅', TERJADWAL_WIB: '🕛', BELUM_DIATUR: '⚙️', GAGAL: '❌'};
+  const ikon = {BERHASIL: '✅', TERJADWAL_WIB: '🕛', BELUM_DIATUR: '⚙️', DIPROSES: '⏳', GAGAL: '❌'};
   const barisHasil = platforms.map((p) => {
     const h = hasil[p] || {status: 'GAGAL', pesan: '-'};
     const link = h.url ? ` → ${h.url}` : '';
@@ -240,10 +277,18 @@ async function prosesPekerjaan(mode) {
     const tiktokInboxSukses =
       !tiktokSudahBeres &&
       hasil.tiktok?.status === 'BERHASIL' &&
+      hasil.tiktok.via !== 'buffer' &&
       (process.env.TIKTOK_PUBLISH_MODE || 'INBOX').toUpperCase() !== 'DIRECT';
     if (tiktokInboxSukses) {
       await kirimPesanTelegram(
         `📋 <b>Caption TikTok Siap Tempel</b> (buka notifikasi TikTok di HP → tempel caption → Post):\n\n<code>${escHTML(kerja.caption?.tiktok || '')}</code>`,
+      );
+    }
+
+    if (diproses.length > 0) {
+      await kirimPesanTelegram(
+        '⏳ Buffer masih memproses videonya. Jangan unggah manual dulu, supaya tidak dobel. Ketuk tombol ini beberapa menit lagi.',
+        {tombol: [[{text: '🔎 Cek Lagi', callback_data: `upload:${kerja.slug}:sekarang`}]]},
       );
     }
 

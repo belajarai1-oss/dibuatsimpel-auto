@@ -1,0 +1,36 @@
+name: 05 - Batalkan Episode (Tombol Telegram)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Kode episode yang dibatalkan (mis. DS-04)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  batalkan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ambil kode proyek
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Siapkan Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Batalkan dan kirim konfirmasi
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          INPUT_TARGET: ${{ github.event.inputs.target }}
+        run: |
+          git config user.name "DibuatSimpel Bot"
+          git config user.email "bot@dibuatsimpel.local"
+          node 06-otomasi-cloud/scripts/batalkan.mjs --target="${INPUT_TARGET}"

@@ -612,6 +612,8 @@ async function main() {
     .map((sc, i) => `${i + 1}. <i>[${sc.bgMode.replace('studio_corner', 'kamar')} · ${sc.cameraMode}/${sc.tone}]</i> ${escHTML(sc.text)}`)
     .join('\n');
 
+  const renderOtomatis = antrean.otomatis?.render === true;
+
   const labelOutro =
     outroMode === 'keyword'
       ? `Soft CTA Komen <code>${escHTML(caption.ctaKeyword)}</code>`
@@ -632,13 +634,14 @@ async function main() {
     `<b>Naskah per Adegan:</b>`,
     ringkasanAdegan,
     '',
+    renderOtomatis ? `🤖 <b>Render dimulai otomatis.</b> Pratinjau videonya menyusul ke sini.` : '',
     `<i>Ingin ubah isi? Ketik:</i> <code>/revisi buat pembukaannya lebih singkat dan santai</code>`,
   ]
     .filter(Boolean)
     .join('\n');
 
   const tombol = [
-    [{text: '✅ Setuju & Mulai Render Cloud', callback_data: `render:${slug}`}],
+    ...(renderOtomatis ? [] : [[{text: '✅ Setuju & Mulai Render Cloud', callback_data: `render:${slug}`}]]),
     [
       {text: '🔄 Buat Ulang AI', callback_data: `ulang:${slug}`},
       {text: '🗑️ Batalkan', callback_data: `batal:${slug}`},
@@ -648,6 +651,8 @@ async function main() {
   if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
     await kirimPesanTelegram(pesan, {tombol});
   }
+  // Dibaca workflow 01 untuk langsung memicu render setelah storyboard tersimpan
+  if (renderOtomatis && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `render=${slug}\n`);
   console.log(`✅ Storyboard ${slug} selesai (${storyboard.scenes.length} scene, ~${estimasiDetik}s) & dikirim ke Telegram.`);
 }
 

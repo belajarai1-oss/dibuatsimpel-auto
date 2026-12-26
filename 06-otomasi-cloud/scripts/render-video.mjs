@@ -42,6 +42,17 @@ if (!target) {
   process.exit(1);
 }
 
+const aktifSaatMulai = antrean.pekerjaanAktif?.slug === target;
+
+// Antrean terbaru di GitHub: bisa berubah selama render (~45 menit), misalnya karena tombol Batalkan
+function bacaAntreanTerbaru() {
+  if (!process.env.CI) return antrean;
+  const ambil = spawnSync('git', ['fetch', '-q', 'origin', 'main'], {cwd: ROOT});
+  const isi = spawnSync('git', ['show', 'origin/main:06-otomasi-cloud/antrean-jadwal.json'], {cwd: ROOT, encoding: 'utf8'});
+  if (ambil.status !== 0 || isi.status !== 0) throw new Error('Tidak bisa memastikan status antrean terbaru di GitHub.');
+  return JSON.parse(isi.stdout);
+}
+
 function cariPython() {
   for (const bin of [process.env.PYTHON_BIN, 'python3', 'python'].filter(Boolean)) {
     const cek = spawnSync(bin, ['--version'], {stdio: 'ignore'});
@@ -292,6 +303,16 @@ async function main() {
   const fileQaSheet = path.join(dirOutput, 'qa_sheet.jpg');
   const coverSiap = konversiCoverKeJpeg(fileCoverPng, fileCoverJpg);
 
+  const terbaru = bacaAntreanTerbaru();
+  if (aktifSaatMulai && terbaru.pekerjaanAktif?.slug !== target) {
+    console.log(`🗑️ ${target} dibatalkan selama render. Hasil render tidak dipakai.`);
+    if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
+      await kirimPesanTelegram(`🗑️ Render <code>${escHTML(target)}</code> dihentikan karena sudah dibatalkan. Tidak ada yang tayang.`);
+    }
+    return;
+  }
+  const uploadOtomatis = terbaru.otomatis?.upload === true;
+
   const tagNama = `render-${target.replace(/[^a-zA-Z0-9._-]/g, '-')}`;
   const {downloadUrl, coverUrl, releaseTag} = await unggahKeGitHubRelease(fileVideoRilis, coverSiap, tagNama);
   const jadwal = hitungJadwalTayangWIB(jamTayang);
@@ -309,7 +330,7 @@ async function main() {
     slug: target,
     nomor: Number(antrean.pekerjaanAktif?.nomor || meta.nomor || target.replace(/\D/g, '') || 1),
     judul: storyboard.title || target,
-    status: 'MENUNGGU_SETUJU_UPLOAD',
+    status: uploadOtomatis ? 'TERJADWAL_WIB' : 'MENUNGGU_SETUJU_UPLOAD',
     tanggalTargetWIB: jadwal.tanggalWIB,
     jadwalLabel: jadwal.labelWIB,
     fileRelatif: path.relative(ROOT, fileVideoRilis).replace(/\\/g, '/'),
@@ -333,13 +354,17 @@ async function main() {
     downloadUrl ? `🔗 Video MP4: ${escHTML(downloadUrl)}` : '',
     coverUrl ? `🖼️ Cover 4:5: ${escHTML(coverUrl)}` : '',
     '',
-    `Ketuk tombol di bawah untuk menjadwalkan atau menayangkan ke <b>Instagram Reels & TikTok</b>:`,
+    uploadOtomatis
+      ? `🤖 <b>Akan tayang otomatis sesuai jadwal.</b> Tonton dulu; kalau ada yang salah, ketuk Batalkan sebelum jam tayang.`
+      : `Ketuk tombol di bawah untuk menjadwalkan atau menayangkan ke <b>Instagram Reels & TikTok</b>:`,
   ]
     .filter(Boolean)
     .join('\n');
 
   const tombol = [
-    [{text: `🚀 Setuju Upload (Jadwal ${jamTayang} WIB)`, callback_data: `upload:${target}:jadwal`}],
+    ...(uploadOtomatis
+      ? []
+      : [[{text: `🚀 Setuju Upload (Jadwal ${jamTayang} WIB)`, callback_data: `upload:${target}:jadwal`}]]),
     [
       {text: '⚡ Tayang Sekarang', callback_data: `upload:${target}:sekarang`},
       {text: '🗑️ Batalkan', callback_data: `batal:${target}`},

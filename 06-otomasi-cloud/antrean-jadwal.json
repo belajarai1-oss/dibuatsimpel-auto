@@ -28,6 +28,12 @@
     "voOverlap": 0.75,
     "pose": "melambai"
   },
+  "otomatis": {
+    "render": true,
+    "upload": false,
+    "akunBuffer": "dibuatsimpel26",
+    "labelAI": true
+  },
   "jadwal": {
     "aktif": true,
     "hari": [

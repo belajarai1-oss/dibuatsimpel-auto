@@ -348,7 +348,10 @@ export default {
         } else if (aksi === 'status') {
           balasan = await ambilStatusAntrean(env);
         } else if (aksi === 'batal') {
-          balasan = `🗑️ Dibatalkan untuk <code>${escHtml(target)}</code>. Tidak ada yang dirender atau diupload.`;
+          const r = await picuWorkflowGitHub(env, '05-batalkan.yml', {target});
+          balasan = r.ok
+            ? `⏳ Membatalkan <code>${escHtml(target)}</code>... Tunggu pesan konfirmasinya, biasanya sekitar 1 menit.`
+            : `❌ <b>BELUM dibatalkan.</b> ${escHtml(r.pesan)}`;
         }
 
         if (balasan) {
@@ -372,7 +375,7 @@ export default {
         if (teks === '/start' || teks === '/menu' || teks === '/mulai') {
           await panggilTelegram(env.TELEGRAM_BOT_TOKEN, 'sendMessage', {
             chat_id: allowedChatId,
-            text: `👋 <b>Halo! Asisten Cloud @dibuatsimpel26 aktif 24/7.</b>\n\nJadwal otomatis harian (Sen–Min):\n• 08:00 WIB — Kirim storyboard + tombol persetujuan\n• 12:00 WIB — Tayang otomatis ke <b>Instagram Reels &amp; TikTok</b>\n\nPerintah cepat:\n• /status — cek antrean & pekerjaan aktif\n• /buat — buat storyboard berikutnya sekarang\n• /revisi [catatan] — revisi storyboard aktif pakai Gemini AI`,
+            text: `👋 <b>Halo! Asisten Cloud @dibuatsimpel26 aktif 24/7.</b>\n\nJadwal otomatis harian (Sen–Min):\n• 08:00 WIB — Storyboard dikirim, lalu video dirender\n• 12:00 WIB — Tayang otomatis ke <b>Instagram Reels &amp; TikTok</b>\n\nPerintah cepat:\n• /status — cek antrean & pekerjaan aktif\n• /buat — buat storyboard berikutnya sekarang\n• /revisi [catatan] — revisi storyboard aktif pakai Gemini AI`,
             parse_mode: 'HTML',
             reply_markup: {inline_keyboard: MENU_UTAMA},
           });

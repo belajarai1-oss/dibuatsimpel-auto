@@ -25,6 +25,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   siapkan-storyboard:
@@ -40,6 +41,7 @@ jobs:
           node-version: '22'
 
       - name: Buat Storyboard & Kirim Persetujuan ke Telegram HP
+        id: storyboard
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
@@ -71,3 +73,10 @@ jobs:
               sleep 3
             done
           fi
+
+      - name: Mulai render otomatis
+        if: steps.storyboard.outputs.render != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET: ${{ steps.storyboard.outputs.render }}
+        run: gh workflow run 02-render-setelah-setuju.yml --repo "$GITHUB_REPOSITORY" --ref main -f target="$TARGET"
