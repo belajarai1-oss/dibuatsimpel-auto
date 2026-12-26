@@ -1,0 +1,315 @@
+{
+  "title": "Foto Papan Tulis Rapat Acak-Acakan Jadi Notulen Rapi dalam 1 Menit",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "pose": "melambai",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Foto Catatan Jadi Notulen"
+  },
+  "highlightWords": [
+    "notulen",
+    "rapat",
+    "praktis",
+    "AI",
+    "gratis"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Foto Catatan Rapat",
+    "headlineAccent": "Jadi Notulen",
+    "headlineLine2": "Rapi Dalam 1 Menit",
+    "subtext": "Cara praktis pakai AI gratis",
+    "bgMode": "studio_corner",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Sering pusing lihat catatan rapat di papan tulis?",
+      "tone": "tanya",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "closeup",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_relate",
+      "text": "Malas mengetik ulang semua hasil diskusi ke laptop?",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": null
+    },
+    {
+      "id": "s03_problem",
+      "text": "Biasanya merapikan notulen itu butuh waktu sangat lama.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_stat",
+        "tag": "POIN PRAKTIS",
+        "value": "30-60 Menit",
+        "label": "Hanya untuk mengetik ulang"
+      }
+    },
+    {
+      "id": "s04_contrast",
+      "text": "Apalagi kalau tulisan tangan kita sulit sekali dibaca.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s05_intro_solusi",
+      "text": "Tenang, ada cara praktis pakai kecerdasan buatan gratis.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Biasanya vs Cara Simpel",
+        "leftTitle": "Cara Lama",
+        "leftItems": [
+          "Harus revisi berulang kali",
+          "Kuota gratis cepat habis"
+        ],
+        "rightTitle": "Cara Simpel",
+        "rightItems": [
+          "Sekali kirim langsung mendekati pas",
+          "Kuota jauh lebih awet"
+        ]
+      }
+    },
+    {
+      "id": "s06_step1",
+      "text": "Pertama, foto saja papan tulis atau kertas itu.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Simpel",
+        "titleAccent": "",
+        "steps": [
+          "Ambil foto catatan",
+          "Unggah ke Gemini",
+          "Kirim ke WhatsApp"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s07_step2",
+      "text": "Unggah fotonya ke aplikasi Gemini di ponsel kamu.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s08_step3",
+      "text": "Minta ringkasan keputusan dan tabel pembagian tugas tim.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Simpel",
+        "titleAccent": "",
+        "steps": [
+          "Ambil foto catatan",
+          "Unggah ke Gemini",
+          "Kirim ke WhatsApp"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s09_step4",
+      "text": "Jangan lupa minta versi singkat untuk grup WhatsApp.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s10_safety1",
+      "text": "Pastikan hapus data pribadi sebelum mengirim ke aplikasi.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "ding",
+      "card": null
+    },
+    {
+      "id": "s11_safety2",
+      "text": "Tulis perlu dicek jika tanggal belum ada di foto.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s12_result",
+      "text": "Hasilnya rapi dan siap kirim dalam sekejap saja.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Simpel",
+        "titleAccent": "",
+        "steps": [
+          "Ambil foto catatan",
+          "Unggah ke Gemini",
+          "Kirim ke WhatsApp"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s13_benefit1",
+      "text": "Sekarang kamu tidak perlu lagi lembur membuat notulen.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_benefit2",
+      "text": "Rapat jadi lebih produktif dan tidak melelahkan lagi.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s15_closing1",
+      "text": "Cara sederhana ini akan sangat membantu pekerjaan kamu.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "ding",
+      "card": null
+    },
+    {
+      "id": "s16_closing2",
+      "text": "Simpan video ini buat persiapan rapat kamu besok.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "Biar tidak lupa",
+        "dmTitle": "Simpan Video Ini",
+        "dmBody": "Biar rapat berikutnya kamu tidak perlu lembur mengetik notulen lagi."
+      }
+    }
+  ]
+}

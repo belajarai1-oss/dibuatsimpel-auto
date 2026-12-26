@@ -70,7 +70,25 @@
     "produksiTerakhir": "2026-12-26",
     "nomorSisa": []
   },
-  "pekerjaan": [],
+  "pekerjaan": [
+    {
+      "slug": "DS-04",
+      "nomor": 4,
+      "judul": "Foto Papan Tulis Rapat Acak-Acakan Jadi Notulen Rapi dalam 1 Menit",
+      "sumber": "bank-fyp-#4",
+      "outroMode": "save",
+      "totalKata": 129,
+      "estimasiDetik": 52,
+      "caption": {
+        "ig": "Habis rapat tapi catatan di papan tulis masih berantakan? Jangan habiskan waktu satu jam hanya untuk mengetik ulang ke laptop.\n\nCukup foto catatan kamu dan biarkan AI merapikannya dalam satu menit. Kamu bisa langsung dapat ringkasan, tabel tugas, sampai versi singkat buat dikirim ke grup WhatsApp. Praktis dan hemat tenaga!\n\nSimpan dulu video ini biar rapat kamu berikutnya jadi jauh lebih produktif. #dibuatsimpel #produktivitas #tipsrapat #notulenrapat #kecerdasanbuatan #tipsai",
+        "tiktok": "Ubah foto catatan rapat berantakan jadi notulen rapi dalam 1 menit saja. Tidak perlu lembur mengetik ulang lagi!\n\nSimpan video ini buat bekal rapat kamu besok pagi ya. #dibuatsimpel #tipsrapat #produktivitas #notulen #kerjapraktis",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "save"
+      },
+      "diperbaruiPada": "2026-12-26T07:30:56.578Z",
+      "status": "MENUNGGU_RENDER"
+    }
+  ],
   "riwayat": [
     {
       "slug": "DS-03",
