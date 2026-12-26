@@ -553,13 +553,16 @@
         "outroMode": "community"
       },
       "diperbaruiPada": "2026-12-26T22:55:33.841Z",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "status": "TERJADWAL_WIB",
       "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-23/DS-23.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-23/cover-DS-23.jpg",
       "releaseTag": "render-DS-23",
       "ukuranMB": 30,
       "durasiDetik": 42.9,
-      "ttsDipakai": "gemini"
+      "ttsDipakai": "gemini",
+      "tayangPada": "2026-12-28T04:00:00.000Z",
+      "tanggalTargetWIB": "2026-12-28",
+      "jadwalLabel": "Sen, 2026-12-28 pukul 11:00 WIB"
     }
   ],
   "riwayat": [
