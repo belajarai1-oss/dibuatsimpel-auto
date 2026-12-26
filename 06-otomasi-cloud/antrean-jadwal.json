@@ -467,13 +467,16 @@
         "outroMode": "community"
       },
       "diperbaruiPada": "2026-12-26T22:47:53.579Z",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "status": "TERJADWAL_WIB",
       "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-19/DS-19.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-19/cover-DS-19.jpg",
       "releaseTag": "render-DS-19",
       "ukuranMB": 30.9,
       "durasiDetik": 49.6,
-      "ttsDipakai": "gemini"
+      "ttsDipakai": "gemini",
+      "tayangPada": "2026-12-28T13:00:00.000Z",
+      "tanggalTargetWIB": "2026-12-28",
+      "jadwalLabel": "Sen, 2026-12-28 pukul 20:00 WIB"
     },
     {
       "slug": "DS-20",
