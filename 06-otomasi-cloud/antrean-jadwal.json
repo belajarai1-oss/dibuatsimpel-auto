@@ -85,8 +85,14 @@
         "ctaKeyword": "SIMPEL",
         "outroMode": "save"
       },
-      "diperbaruiPada": "2026-12-26T07:30:56.578Z",
-      "status": "MENUNGGU_RENDER"
+      "diperbaruiPada": "2026-12-26T08:05:22.118Z",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-04/DS-04.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-04/cover-DS-04.jpg",
+      "releaseTag": "render-DS-04",
+      "ukuranMB": 32.6,
+      "durasiDetik": 53.2,
+      "ttsDipakai": "gemini"
     },
     {
       "slug": "DS-05",
