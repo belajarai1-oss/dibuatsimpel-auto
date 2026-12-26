@@ -268,8 +268,14 @@
         "ctaKeyword": "SIMPEL",
         "outroMode": "save"
       },
-      "diperbaruiPada": "2026-12-26T07:40:52.969Z",
-      "status": "MENUNGGU_RENDER"
+      "diperbaruiPada": "2026-12-26T08:24:16.098Z",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-13/DS-13.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-13/cover-DS-13.jpg",
+      "releaseTag": "render-DS-13",
+      "ukuranMB": 33.9,
+      "durasiDetik": 49.5,
+      "ttsDipakai": "gemini"
     }
   ],
   "riwayat": [
