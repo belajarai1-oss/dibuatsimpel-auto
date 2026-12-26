@@ -108,8 +108,14 @@
         "ctaKeyword": "AMAN",
         "outroMode": "community"
       },
-      "diperbaruiPada": "2026-12-26T07:31:42.142Z",
-      "status": "MENUNGGU_RENDER"
+      "diperbaruiPada": "2026-12-26T08:18:51.312Z",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-05/DS-05.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-05/cover-DS-05.jpg",
+      "releaseTag": "render-DS-05",
+      "ukuranMB": 37.6,
+      "durasiDetik": 53.6,
+      "ttsDipakai": "gemini"
     },
     {
       "slug": "DS-06",
