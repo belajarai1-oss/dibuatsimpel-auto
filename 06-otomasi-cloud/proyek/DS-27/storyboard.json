@@ -1,0 +1,327 @@
+{
+  "title": "Hitung Kas Kecil Tanpa Kalkulator",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "pose": "melambai",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Hitung Kas Sisa Berapa?"
+  },
+  "highlightWords": [
+    "simpel",
+    "otomatis",
+    "praktis",
+    "rapi",
+    "admin"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Hitung Kas Kecil",
+    "headlineAccent": "Tanpa",
+    "headlineLine2": "Kalkulator Manual",
+    "subtext": "Saldo akurat setiap hari",
+    "bgMode": "studio_corner",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Halo teman-teman admin semua. Sering pusing hitung kas?",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_relate",
+      "text": "Catatan pengeluaran berceceran bikin saldo jadi tidak jelas.",
+      "tone": "tanya",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": null
+    },
+    {
+      "id": "s03_pain",
+      "text": "Hitung manual pakai kalkulator sering kali bikin salah.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain_halfbody",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Masalah Admin",
+        "leftTitle": "Manual",
+        "leftItems": [
+          "Harus revisi berulang kali",
+          "Kuota gratis cepat habis"
+        ],
+        "rightTitle": "Otomatis",
+        "rightItems": [
+          "Sekali kirim langsung mendekati pas",
+          "Kuota jauh lebih awet"
+        ]
+      }
+    },
+    {
+      "id": "s04_solution_intro",
+      "text": "Mari kita buat cara yang lebih rapi otomatis.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "ding",
+      "card": null
+    },
+    {
+      "id": "s05_step1_prepare",
+      "text": "Buka aplikasi catatan atau tabel di komputer kalian.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Simpel",
+        "titleAccent": "",
+        "steps": [
+          "Siapkan Tabel",
+          "Catat Keluar Masuk",
+          "Gunakan Rumus"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s06_step1_columns",
+      "text": "Pertama buat kolom uang masuk dan uang keluar.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Simpel",
+        "titleAccent": "",
+        "steps": [
+          "Siapkan Tabel",
+          "Catat Keluar Masuk",
+          "Gunakan Rumus"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s07_demo_masuk",
+      "text": "Isi contoh uang masuk lima ratus ribu rupiah.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s08_step2_keluar",
+      "text": "Catat semua pengeluaran harian pada kolom uang keluar.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Simpel",
+        "titleAccent": "",
+        "steps": [
+          "Siapkan Tabel",
+          "Catat Keluar Masuk",
+          "Gunakan Rumus"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s09_demo_keluar",
+      "text": "Tulis rumus sama dengan jumlah kolom uang masuk.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s10_step3_rumus",
+      "text": "Kurangi total masuk dengan total uang keluar tadi.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "ding",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Simpel",
+        "titleAccent": "",
+        "steps": [
+          "Siapkan Tabel",
+          "Catat Keluar Masuk",
+          "Gunakan Rumus"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s11_result_auto",
+      "text": "Hasilnya saldo sisa akan muncul secara otomatis terus.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s12_safety_check",
+      "text": "Ingat hapus informasi pribadi sebelum memakai bantuan komputer.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s13_benefit_rapi",
+      "text": "Kini laporan kas kecil jadi lebih rapi terkendali.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_benefit_boss",
+      "text": "Bos pasti tenang melihat saldo yang selalu akurat.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s15_ask_community",
+      "text": "Bagaimana cara kalian mencatat uang kas di kantor?",
+      "tone": "tanya",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_cta",
+        "variant": "community",
+        "promptLabel": "Tanya Admin",
+        "dmTitle": "Pakai cara apa?",
+        "dmBody": "Tulis pengalaman kalian di kolom komentar ya!"
+      }
+    },
+    {
+      "id": "s16_closing",
+      "text": "Bagikan cerita kalian pada kolom komentar di bawah.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_cta",
+        "variant": "community",
+        "promptLabel": "💬 NGOBROL DI KOMENTAR",
+        "dmTitle": "Kerjaan apa yang pengen dibikin simpel?",
+        "dmBody": "Tulis di komentar ya, nanti kita bahas bareng."
+      }
+    }
+  ]
+}
