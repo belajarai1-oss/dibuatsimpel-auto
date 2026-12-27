@@ -176,47 +176,6 @@
       "jadwalLabel": "Min, 2026-12-27 pukul 20:00 WIB"
     },
     {
-      "slug": "DS-13",
-      "nomor": 13,
-      "judul": "Atur Budget Terbatas Pakai AI",
-      "sumber": "bank-fyp-#13",
-      "outroMode": "save",
-      "totalKata": 110,
-      "estimasiDetik": 44,
-      "caption": {
-        "ig": "Punya daftar belanja panjang tapi dana terbatas? Jangan pusing sendiri. \n\nKamu bisa minta bantuan AI gratis buat urutkan mana yang harus dibeli sekarang dan mana yang bisa ditunda. Kuncinya, tuliskan harga lokal biar AI tidak asal menebak harga pasar.\n\nSimpan video ini buat bantu atur belanja bulanan atau kebutuhan usaha kecilmu nanti!",
-        "tiktok": "Budget terbatas tapi kebutuhan nanyak? Coba minta AI urutkan prioritasnya. Cara simpel biar belanja tetap terukur dan tenang. Simpan buat nanti ya! #umkm #tipsbisnis #aturuang #belanja #dibuatsimpel",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-26T08:24:16.098Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-13/DS-13.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-13/cover-DS-13.jpg",
-      "releaseTag": "render-DS-13",
-      "ukuranMB": 33.9,
-      "durasiDetik": 49.5,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-27T08:30:00.000Z",
-      "tanggalTargetWIB": "2026-12-27",
-      "jadwalLabel": "Min, 2026-12-27 pukul 15:30 WIB",
-      "diklaimPada": "2026-12-27T08:30:46.175Z",
-      "hasilUpload": {
-        "instagram": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b30ccbbb240e18b87526c21",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        },
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b30ccc67c55a0d3258978a9",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-14",
       "nomor": 14,
       "judul": "Salin Data Web ke Excel Rapi",
@@ -469,6 +428,28 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-13",
+      "nomor": 13,
+      "judul": "Atur Budget Terbatas Pakai AI",
+      "selesaiPada": "2026-12-27T08:35:15.240Z",
+      "hasil": {
+        "instagram": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b30ccbbb240e18b87526c21",
+          "url": "https://www.instagram.com/reel/DhcgTZ1JgqT/",
+          "pesan": "Tayang otomatis lewat Buffer"
+        },
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b30ccc67c55a0d3258978a9",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7723898511741193492",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-09",
       "nomor": 9,
