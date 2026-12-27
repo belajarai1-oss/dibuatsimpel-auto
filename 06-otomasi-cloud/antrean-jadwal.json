@@ -338,6 +338,23 @@
       },
       "diperbaruiPada": "2026-12-27T22:01:21.324Z",
       "status": "MENUNGGU_RENDER"
+    },
+    {
+      "slug": "DS-25",
+      "nomor": 25,
+      "judul": "Foto Struk Belanja Jadi Tabel Rapi",
+      "sumber": "bank-fyp-#25",
+      "outroMode": "save",
+      "totalKata": 123,
+      "estimasiDetik": 50,
+      "caption": {
+        "ig": "Capek ngetik satu-satu angka dari tumpukan struk belanja atau nota warung? Coba ubah foto struk jadi tabel rapi pakai bantuan AI gratis.\n\nTinggal foto struknya, minta AI buatkan tabel berisi tanggal, nama barang, jumlah, dan harga. Langsung salin ke Excel atau Google Sheets.\n\nSimpan dulu video ini biar rekap nota akhir bulan jadi jauh lebih cepat.\n\n#PencatatanUsaha #AdminTokoOnline #TipsExcel #UMKMBisa #KelolaKeuangan",
+        "tiktok": "Ubah tumpukan struk belanja jadi tabel rapi siap tempel ke Excel.\n\nSimpan dulu trik ini biar rekap nota akhir bulan jadi jauh lebih cepat.\n\n#AdminToko #TipsKeuangan #BelajarExcel #UMKMIndonesia",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "save"
+      },
+      "diperbaruiPada": "2026-12-27T22:01:59.660Z",
+      "status": "MENUNGGU_RENDER"
     }
   ],
   "riwayat": [
