@@ -72,47 +72,6 @@
   },
   "pekerjaan": [
     {
-      "slug": "DS-04",
-      "nomor": 4,
-      "judul": "Foto Papan Tulis Rapat Acak-Acakan Jadi Notulen Rapi dalam 1 Menit",
-      "sumber": "bank-fyp-#4",
-      "outroMode": "save",
-      "totalKata": 129,
-      "estimasiDetik": 52,
-      "caption": {
-        "ig": "Habis rapat tapi catatan di papan tulis masih berantakan? Jangan habiskan waktu satu jam hanya untuk mengetik ulang ke laptop.\n\nCukup foto catatan kamu dan biarkan AI merapikannya dalam satu menit. Kamu bisa langsung dapat ringkasan, tabel tugas, sampai versi singkat buat dikirim ke grup WhatsApp. Praktis dan hemat tenaga!\n\nSimpan dulu video ini biar rapat kamu berikutnya jadi jauh lebih produktif. #dibuatsimpel #produktivitas #tipsrapat #notulenrapat #kecerdasanbuatan #tipsai",
-        "tiktok": "Ubah foto catatan rapat berantakan jadi notulen rapi dalam 1 menit saja. Tidak perlu lembur mengetik ulang lagi!\n\nSimpan video ini buat bekal rapat kamu besok pagi ya. #dibuatsimpel #tipsrapat #produktivitas #notulen #kerjapraktis",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-26T13:28:14.463Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-04/DS-04.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-04/cover-DS-04.jpg",
-      "releaseTag": "render-DS-04",
-      "ukuranMB": 35,
-      "durasiDetik": 59.6,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-27T10:00:00.000Z",
-      "tanggalTargetWIB": "2026-12-27",
-      "jadwalLabel": "Min, 2026-12-27 pukul 17:00 WIB",
-      "diklaimPada": "2026-12-27T10:00:41.571Z",
-      "hasilUpload": {
-        "instagram": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b30e1cdbdeb193644a39b6f",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        },
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b30e1d77b4f623d925d2fd7",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-08",
       "nomor": 8,
       "judul": "Cara Bikin Draf Balasan Chat Pembeli Pakai AI yang Luwes",
@@ -443,6 +402,28 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-04",
+      "nomor": 4,
+      "judul": "Foto Papan Tulis Rapat Acak-Acakan Jadi Notulen Rapi dalam 1 Menit",
+      "selesaiPada": "2026-12-27T10:05:08.399Z",
+      "hasil": {
+        "instagram": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b30e1cdbdeb193644a39b6f",
+          "url": "https://www.instagram.com/reel/Dhcqli8BLzb/",
+          "pesan": "Tayang otomatis lewat Buffer"
+        },
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b30e1d77b4f623d925d2fd7",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7723921706758262068",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-13",
       "nomor": 13,
