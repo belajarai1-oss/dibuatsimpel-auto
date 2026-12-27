@@ -164,7 +164,7 @@
         "outroMode": "save"
       },
       "diperbaruiPada": "2026-12-26T08:03:42.506Z",
-      "status": "TERJADWAL_WIB",
+      "status": "SEDANG_TAYANG",
       "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-07/DS-07.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-07/cover-DS-07.jpg",
       "releaseTag": "render-DS-07",
@@ -173,7 +173,8 @@
       "ttsDipakai": "gemini",
       "tayangPada": "2026-12-27T01:00:00.000Z",
       "tanggalTargetWIB": "2026-12-27",
-      "jadwalLabel": "Min, 2026-12-27 pukul 08:00 WIB"
+      "jadwalLabel": "Min, 2026-12-27 pukul 08:00 WIB",
+      "diklaimPada": "2026-12-27T01:00:52.238Z"
     },
     {
       "slug": "DS-08",
