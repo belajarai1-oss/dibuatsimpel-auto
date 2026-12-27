@@ -1,0 +1,26 @@
+{
+  "slug": "DS-24",
+  "nomor": 24,
+  "judul": "Rumus Excel Error Saat Ditarik ke Bawah? Ini Solusinya",
+  "sumber": "ide-ai",
+  "outroMode": "save",
+  "totalKata": 125,
+  "estimasiDetik": 50,
+  "caption": {
+    "ig": "Sering tarik rumus Excel ke bawah tapi hasilnya malah nol atau error? 😅\n\nIni masalah klasik admin toko karena lupa mengunci sel referensi. Cukup tambahkan lambang dollar ($) atau tekan F4 di keyboard kamu.\n\nSimpan video ini ya supaya tidak bingung pas lagi rekap laporan nanti! ✨",
+    "tiktok": "Rumus Excel error pas ditarik ke bawah? Ini solusinya! Cukup pakai lambang dollar atau tekan F4. Simpan buat nanti ya admin! 💻✨ #excel #tutorialexcel #admin #dibuatsimpel #tipsadmin",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "save"
+  },
+  "diperbaruiPada": "2026-12-27T22:01:21.324Z",
+  "openingHook": "Rumus Excel Error?",
+  "totalScene": 15,
+  "ide": {
+    "judul": "Rumus Excel Error Saat Ditarik ke Bawah? Ini Solusinya",
+    "openingHook": "Rumus Excel Error?",
+    "hook": "Pernah tarik rumus Excel ke bawah tapi hasilnya malah kacau atau nol?",
+    "ringkasan": "Ini karena posisi sel referensi ikut bergeser saat ditarik. Cukup tambahkan lambang dollar di depan angka rumus agar posisi sel terkunci dan tidak berubah.",
+    "ctaTeks": "Coba tekan F4 di keyboardmu!",
+    "pilar": "Kesalahan umum admin dan cara benarnya, termasuk salah memakai AI atau Excel dan membocorkan data pelanggan"
+  }
+}
