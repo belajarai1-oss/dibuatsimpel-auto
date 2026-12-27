@@ -112,7 +112,7 @@
         "outroMode": "keyword"
       },
       "diperbaruiPada": "2026-12-26T08:39:38.941Z",
-      "status": "TERJADWAL_WIB",
+      "status": "SEDANG_TAYANG",
       "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-12/DS-12.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-12/cover-DS-12.jpg",
       "releaseTag": "render-DS-12",
@@ -121,7 +121,8 @@
       "ttsDipakai": "gemini",
       "tayangPada": "2026-12-27T13:00:00.000Z",
       "tanggalTargetWIB": "2026-12-27",
-      "jadwalLabel": "Min, 2026-12-27 pukul 20:00 WIB"
+      "jadwalLabel": "Min, 2026-12-27 pukul 20:00 WIB",
+      "diklaimPada": "2026-12-27T13:00:41.473Z"
     },
     {
       "slug": "DS-14",
