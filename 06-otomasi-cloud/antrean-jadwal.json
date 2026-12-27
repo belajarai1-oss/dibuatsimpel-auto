@@ -98,47 +98,6 @@
       "jadwalLabel": "Min, 2026-12-27 pukul 21:30 WIB"
     },
     {
-      "slug": "DS-12",
-      "nomor": 12,
-      "judul": "Trik AI Gratis: Cek Mandiri Sebelum Menjawab",
-      "sumber": "bank-fyp-#12",
-      "outroMode": "keyword",
-      "totalKata": 116,
-      "estimasiDetik": 47,
-      "caption": {
-        "ig": "Sering dapat jawaban AI yang bertele-tele atau mengarang bebas padahal baru pertama tanya?\n\nCoba tambahkan satu kalimat evaluasi di akhir perintah: minta AI mengecek sendiri kesalahannya sebelum jawabannya ditampilkan. Cara sederhana ini ampuh memangkas waktu revisi di akun gratisan.\n\nKalau butuh contoh kalimat siap salin dan panduan prompting S.I.M.P.E.L. lainnya, tulis SIMPEL di kolom komentar ya.\n\n#dibuatsimpel #tipstrikai #belajarai #kecerdasanbuatan #produktivitas #prompting",
-        "tiktok": "Trik sederhana biar AI gratisan menyaring jawabannya sendiri sebelum tampil. Boleh komen SIMPEL kalau mau contoh teks siap pakainya ya!\n\n#dibuatsimpel #trikai #aigratis #belajarai #produktivitas",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "keyword"
-      },
-      "diperbaruiPada": "2026-12-26T08:39:38.941Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-12/DS-12.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-12/cover-DS-12.jpg",
-      "releaseTag": "render-DS-12",
-      "ukuranMB": 35.8,
-      "durasiDetik": 53.2,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-27T13:00:00.000Z",
-      "tanggalTargetWIB": "2026-12-27",
-      "jadwalLabel": "Min, 2026-12-27 pukul 20:00 WIB",
-      "diklaimPada": "2026-12-27T13:00:41.473Z",
-      "hasilUpload": {
-        "instagram": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b310bffcd21efd2628e391f",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        },
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b310c0a099bea9d03042386",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-14",
       "nomor": 14,
       "judul": "Salin Data Web ke Excel Rapi",
@@ -391,6 +350,28 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-12",
+      "nomor": 12,
+      "judul": "Trik AI Gratis: Cek Mandiri Sebelum Menjawab",
+      "selesaiPada": "2026-12-27T13:05:12.188Z",
+      "hasil": {
+        "instagram": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b310bffcd21efd2628e391f",
+          "url": "https://www.instagram.com/reel/Dhc_I63zjT-/",
+          "pesan": "Tayang otomatis lewat Buffer"
+        },
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b310c0a099bea9d03042386",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7723968164496805121",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-10",
       "nomor": 10,
