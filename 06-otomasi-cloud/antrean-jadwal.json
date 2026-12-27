@@ -98,47 +98,6 @@
       "jadwalLabel": "Min, 2026-12-27 pukul 17:00 WIB"
     },
     {
-      "slug": "DS-05",
-      "nomor": 5,
-      "judul": "4 Data Pribadi Terlarang untuk AI",
-      "sumber": "bank-fyp-#5",
-      "outroMode": "community",
-      "totalKata": 113,
-      "estimasiDetik": 46,
-      "caption": {
-        "ig": "Jangan sampai niatnya ingin cepat kerja, malah data pribadi jadi bahaya. 🛡️\n\nSelalu ingat untuk sensor atau ganti nama asli sebelum kirim apa pun ke AI. Server mereka merekam setiap kata yang kita ketik.\n\nSimpan video ini buat pengingat, dan bagikan ke keluarga yang baru belajar pakai AI ya!",
-        "tiktok": "4 Data yang HARAM masuk ke AI! 🚫 Cek dulu sebelum menyesal. Share ke teman kamu biar sama-sama aman ya! #tipsai #privasi #dibuatsimpel #amanberinternet",
-        "ctaKeyword": "AMAN",
-        "outroMode": "community"
-      },
-      "diperbaruiPada": "2026-12-26T08:18:51.312Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-05/DS-05.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-05/cover-DS-05.jpg",
-      "releaseTag": "render-DS-05",
-      "ukuranMB": 37.6,
-      "durasiDetik": 53.6,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-27T05:30:00.000Z",
-      "tanggalTargetWIB": "2026-12-27",
-      "jadwalLabel": "Min, 2026-12-27 pukul 12:30 WIB",
-      "diklaimPada": "2026-12-27T05:30:44.027Z",
-      "hasilUpload": {
-        "instagram": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b30a288eecc05c0d3d2f678",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        },
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b30a292eecc05c0d3d2fa62",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-08",
       "nomor": 8,
       "judul": "Cara Bikin Draf Balasan Chat Pembeli Pakai AI yang Luwes",
@@ -521,6 +480,28 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-05",
+      "nomor": 5,
+      "judul": "4 Data Pribadi Terlarang untuk AI",
+      "selesaiPada": "2026-12-27T05:35:11.453Z",
+      "hasil": {
+        "instagram": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b30a288eecc05c0d3d2f678",
+          "url": "https://www.instagram.com/reel/DhcLoG4P6-y/",
+          "pesan": "Tayang otomatis lewat Buffer"
+        },
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b30a292eecc05c0d3d2fa62",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7723852136664042772",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-11",
       "nomor": 11,
