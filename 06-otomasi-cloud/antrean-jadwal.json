@@ -387,8 +387,14 @@
         "ctaKeyword": "SIMPEL",
         "outroMode": "community"
       },
-      "diperbaruiPada": "2026-12-27T22:03:36.495Z",
-      "status": "MENUNGGU_RENDER"
+      "diperbaruiPada": "2026-12-27T22:34:07.958Z",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-27/DS-27.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-27/cover-DS-27.jpg",
+      "releaseTag": "render-DS-27",
+      "ukuranMB": 35.8,
+      "durasiDetik": 53,
+      "ttsDipakai": "gemini"
     },
     {
       "slug": "DS-28",
