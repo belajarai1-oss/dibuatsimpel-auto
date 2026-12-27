@@ -96,7 +96,21 @@
       "tayangPada": "2026-12-27T14:30:00.000Z",
       "tanggalTargetWIB": "2026-12-27",
       "jadwalLabel": "Min, 2026-12-27 pukul 21:30 WIB",
-      "diklaimPada": "2026-12-27T14:30:40.990Z"
+      "diklaimPada": "2026-12-27T14:30:40.990Z",
+      "hasilUpload": {
+        "instagram": {
+          "status": "DIPROSES",
+          "via": "buffer",
+          "id": "6b312115becfa982017c1955",
+          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
+        },
+        "tiktok": {
+          "status": "DIPROSES",
+          "via": "buffer",
+          "id": "6b31211f3e18cd5004b70afc",
+          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
+        }
+      }
     },
     {
       "slug": "DS-14",
