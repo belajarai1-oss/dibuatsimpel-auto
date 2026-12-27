@@ -1,0 +1,26 @@
+{
+  "slug": "DS-30",
+  "nomor": 30,
+  "judul": "Tanda Otomatis untuk Barang yang Stoknya Hampir Habis",
+  "sumber": "ide-ai",
+  "outroMode": "keyword",
+  "totalKata": 95,
+  "estimasiDetik": 39,
+  "caption": {
+    "ig": "Sering kebobolan stok barang habis karena lupa cek catatan? 😱\n\nTenang, ada cara otomatis di Excel supaya kamu gak perlu pusing lagi. Cukup pakai fitur Conditional Formatting, sel akan berubah warna merah kalau stok sudah sedikit. Mata langsung tahu mana yang harus segera diisi ulang!\n\nKalau mau panduan catatannya biar tinggal salin, boleh komen SIMPEL ya. Semoga membantu kerjaan kamu hari ini! ✨\n\n#adminonline #tipsexcel #bisnisrumahan #catatanstok #umkmindonesia #kerjasimpel #stokbarang",
+    "tiktok": "Cara otomatis pantau stok barang di Excel biar gak kebobolan! 📦✨\nKomentar SIMPEL untuk dapatkan panduan catatannya secara gratis ya!\n\n#admin #online shop #stokbarang #excel #tipsbisnis #umkm",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "keyword"
+  },
+  "diperbaruiPada": "2026-12-27T22:05:49.741Z",
+  "openingHook": "Stok Mau Habis?",
+  "totalScene": 16,
+  "ide": {
+    "judul": "Tanda Otomatis untuk Barang yang Stoknya Hampir Habis",
+    "openingHook": "Stok Mau Habis?",
+    "hook": "Sering kebobolan stok barang kosong karena lupa mengecek catatan satu per satu?",
+    "ringkasan": "Gunakan fitur Conditional Formatting di Excel untuk memberi warna merah otomatis pada sel jika angka stok sudah di bawah lima. Mata langsung tahu mana yang harus diisi.",
+    "ctaTeks": "Gak ada lagi drama stok kosong!",
+    "pilar": "Kerjaan admin beres"
+  }
+}
