@@ -406,6 +406,23 @@
       },
       "diperbaruiPada": "2026-12-27T22:04:19.748Z",
       "status": "MENUNGGU_RENDER"
+    },
+    {
+      "slug": "DS-29",
+      "nomor": 29,
+      "judul": "Cara Agar Nomor Urut Excel Tidak Berantakan",
+      "sumber": "ide-ai",
+      "outroMode": "community",
+      "totalKata": 98,
+      "estimasiDetik": 40,
+      "caption": {
+        "ig": "Capek tidak sih kalau harus ketik ulang nomor urut di Excel gara-gara ada data yang dihapus? 😅\n\nSebenarnya ada cara yang lebih simpel agar nomor urut kamu tetap rapi dan otomatis menyesuaikan sendiri. Cukup gunakan rumus ROW atau BARIS saja. Jadi, meskipun ada baris yang dibuang, urutannya tidak akan loncat.\n\nKamu sering mengalami masalah Excel apa lagi saat mengurus catatan toko? Tulis di kolom komentar yuk!",
+        "tiktok": "Tips Excel simpel buat admin toko online! Biar nomor urut tidak berantakan saat ada data dihapus. ✨\n\nKamu sering kendala apa lagi di Excel? Cerita di komentar ya! #excel #tipsadmin #bisnisaman #dibuatsimpel #tutorialexcel",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "community"
+      },
+      "diperbaruiPada": "2026-12-27T22:05:07.542Z",
+      "status": "MENUNGGU_RENDER"
     }
   ],
   "riwayat": [
