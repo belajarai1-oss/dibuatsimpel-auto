@@ -72,47 +72,6 @@
   },
   "pekerjaan": [
     {
-      "slug": "DS-08",
-      "nomor": 8,
-      "judul": "Cara Bikin Draf Balasan Chat Pembeli Pakai AI yang Luwes",
-      "sumber": "bank-fyp-#8",
-      "outroMode": "community",
-      "totalKata": 126,
-      "estimasiDetik": 51,
-      "caption": {
-        "ig": "Sering merasa lelah balas chat pembeli yang itu-itu saja? Pakai AI boleh, tapi jangan sampai terasa seperti robot ya.\n\nCukup kasih AI situasi singkat dan minta balasan pendek yang ramah. Cara ini bikin admin tetap hemat tenaga tapi pelayanan tetap terasa personal.\n\nKalau kamu jualan atau jadi admin, pertanyaan pelanggan apa yang paling sering bikin capek balas? Tulis di komentar ya.\n\n#umkmindonesia #adminwhatsapp #tipsjualanonline #kecerdasanbuatan #dibuatsimpel",
-        "tiktok": "Cara balas chat pembeli pakai AI biar tidak kaku dan tetap ramah. Cocok buat admin UMKM yang kewalahan! Cerita di komen yuk, pertanyaan apa yang paling sering bikin capek balas? #tipsadmin #jualanonline #umkm #aiindonesia #dibuatsimpel",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "community"
-      },
-      "diperbaruiPada": "2026-12-26T13:38:22.354Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-08/DS-08.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-08/cover-DS-08.jpg",
-      "releaseTag": "render-DS-08",
-      "ukuranMB": 33.5,
-      "durasiDetik": 52.8,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-27T14:30:00.000Z",
-      "tanggalTargetWIB": "2026-12-27",
-      "jadwalLabel": "Min, 2026-12-27 pukul 21:30 WIB",
-      "diklaimPada": "2026-12-27T14:30:40.990Z",
-      "hasilUpload": {
-        "instagram": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b312115becfa982017c1955",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        },
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b31211f3e18cd5004b70afc",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-14",
       "nomor": 14,
       "judul": "Salin Data Web ke Excel Rapi",
@@ -365,6 +324,28 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-08",
+      "nomor": 8,
+      "judul": "Cara Bikin Draf Balasan Chat Pembeli Pakai AI yang Luwes",
+      "selesaiPada": "2026-12-27T14:35:08.439Z",
+      "hasil": {
+        "instagram": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b312115becfa982017c1955",
+          "url": "https://www.instagram.com/reel/DhdJhK4uHje/",
+          "pesan": "Tayang otomatis lewat Buffer"
+        },
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b31211f3e18cd5004b70afc",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7723991262491168006",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-12",
       "nomor": 12,
