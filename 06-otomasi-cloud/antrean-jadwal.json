@@ -148,7 +148,21 @@
       "tayangPada": "2026-12-27T07:00:00.000Z",
       "tanggalTargetWIB": "2026-12-27",
       "jadwalLabel": "Min, 2026-12-27 pukul 14:00 WIB",
-      "diklaimPada": "2026-12-27T07:00:44.654Z"
+      "diklaimPada": "2026-12-27T07:00:44.654Z",
+      "hasilUpload": {
+        "instagram": {
+          "status": "DIPROSES",
+          "via": "buffer",
+          "id": "6b30b7a23b7750b7ea583d02",
+          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
+        },
+        "tiktok": {
+          "status": "DIPROSES",
+          "via": "buffer",
+          "id": "6b30b7b0b240e18b874a86ee",
+          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
+        }
+      }
     },
     {
       "slug": "DS-10",
