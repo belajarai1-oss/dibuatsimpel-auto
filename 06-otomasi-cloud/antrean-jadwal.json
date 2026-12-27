@@ -355,6 +355,23 @@
       },
       "diperbaruiPada": "2026-12-27T22:01:59.660Z",
       "status": "MENUNGGU_RENDER"
+    },
+    {
+      "slug": "DS-26",
+      "nomor": 26,
+      "judul": "Catat Uang Kas: Buku vs Sheets",
+      "sumber": "ide-ai",
+      "outroMode": "save",
+      "totalKata": 128,
+      "estimasiDetik": 52,
+      "caption": {
+        "ig": "Masih pakai buku tulis buat catat uang kas? Hati-hati rawan terselip atau salah hitung manual.\n\nCoba pindah ke Google Sheets. Selain bisa dibuka lewat handphone, saldonya bisa terhitung otomatis pakai rumus sederhana. Kerja admin jadi lebih tenang dan rapi.\n\nSimpan video ini biar tidak bingung saat mau mencoba nanti!",
+        "tiktok": "Tips admin toko: Ganti buku tulis ke Google Sheets buat catat uang kas. Lebih aman, otomatis, dan bisa cek dari handphone kapan saja. Simpan panduan ini ya!",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "save"
+      },
+      "diperbaruiPada": "2026-12-27T22:02:52.017Z",
+      "status": "MENUNGGU_RENDER"
     }
   ],
   "riwayat": [
