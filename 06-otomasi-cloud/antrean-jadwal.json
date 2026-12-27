@@ -474,6 +474,23 @@
       },
       "diperbaruiPada": "2026-12-27T22:07:20.645Z",
       "status": "MENUNGGU_RENDER"
+    },
+    {
+      "slug": "DS-33",
+      "nomor": 33,
+      "judul": "Atur Jadwal Posting Sosmed Biar Tidak Ada yang Terlewat",
+      "sumber": "ide-ai",
+      "outroMode": "community",
+      "totalKata": 142,
+      "estimasiDetik": 57,
+      "caption": {
+        "ig": "Sering lupa posting jualan di jam ramai karena catatan berantakan? Coba buat tabel sederhana di Google Sheets berisi tanggal, jam, dan ide konten.\n\nBeri tanda centang jika sudah diposting supaya kamu tahu sisa hutang konten setiap hari. Pekerjaan admin toko online jadi jauh lebih tenang.\n\nBagaimana cara kamu mengatur jadwal posting jualan selama ini? Ceritakan di kolom komentar ya.",
+        "tiktok": "Sering lupa posting jualan karena catatan berantakan? Yuk pakai tabel Google Sheets untuk atur jadwal postingan kamu.\n\nBagaimana cara kamu mengatur jadwal posting selama ini? Ceritakan di komentar ya.\n\n#adminolshop #jadwalposting #tipsbisnis #kelolausaha #dibuatsimpel",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "community"
+      },
+      "diperbaruiPada": "2026-12-27T22:07:56.999Z",
+      "status": "MENUNGGU_RENDER"
     }
   ],
   "riwayat": [
