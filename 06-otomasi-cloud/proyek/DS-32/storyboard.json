@@ -1,0 +1,310 @@
+{
+  "title": "Cara Balas Komplain Barang Rusak Biar Pembeli Tidak Marah",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "pose": "melambai",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Pembeli Marah Barang Rusak?"
+  },
+  "highlightWords": [
+    "simpel",
+    "AI",
+    "template",
+    "praktis",
+    "retur"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Balas Komplain Rusak",
+    "headlineAccent": "Tanpa Marah",
+    "headlineLine2": "Pembeli Tetap Senang",
+    "subtext": "Cara tenang hadapi pembeli kecewa",
+    "bgMode": "studio_corner",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Panik saat pembeli kirim foto barang pecah?",
+      "tone": "tanya",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_relate",
+      "text": "Takut mereka marah dan kasih bintang satu?",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s03_problem",
+      "text": "Balas pakai emosi malah bikin suasana panas.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s04_comparison",
+      "text": "Cara lama biasanya admin langsung membela diri.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain_halfbody",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Respon Komplain",
+        "leftTitle": "Cara Biasa",
+        "leftItems": [
+          "Harus revisi berulang kali",
+          "Kuota gratis cepat habis"
+        ],
+        "rightTitle": "Cara Simpel",
+        "rightItems": [
+          "Sekali kirim langsung mendekati pas",
+          "Kuota jauh lebih awet"
+        ]
+      }
+    },
+    {
+      "id": "s05_insight",
+      "text": "Pembeli hanya ingin merasa didengar dan dihargai.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s06_solution",
+      "text": "Kita buat template balasan yang sangat simpel.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s07_step1",
+      "text": "Pertama sampaikan permohonan maaf yang tulus dulu.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Balas Chat",
+        "titleAccent": "",
+        "steps": [
+          "Minta Maaf",
+          "Validasi Masalah",
+          "Beri Solusi"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s08_step2",
+      "text": "Kedua validasi bahwa barang memang rusak contohnya.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Balas Chat",
+        "titleAccent": "",
+        "steps": [
+          "Minta Maaf",
+          "Validasi Masalah",
+          "Beri Solusi"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s09_step3",
+      "text": "Ketiga berikan solusi jelas seperti kirim ulang.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Balas Chat",
+        "titleAccent": "",
+        "steps": [
+          "Minta Maaf",
+          "Validasi Masalah",
+          "Beri Solusi"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s10_demo",
+      "text": "Kita bisa minta bantuan AI buat merangkai.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s11_demo2",
+      "text": "Contohnya maaf kak kami kirim barang pengganti.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/saved-info",
+        "sidebarActive": "saved-info",
+        "highlightTarget": "input-box",
+        "panelTitle": "Pengaturan AI Pribadi",
+        "panelSub": "Otomatis aktif di setiap obrolan baru",
+        "typedText": "",
+        "chips": [
+          "Bahasa santai",
+          "Langsung ke inti"
+        ],
+        "callout": "Pasang sekali, pakai setiap hari",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          28,
+          44
+        ],
+        "clickAtProgress": 0.55
+      }
+    },
+    {
+      "id": "s12_reminder",
+      "text": "Selalu periksa nama pembeli sebelum kirim pesan.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s13_benefit",
+      "text": "Pembeli jadi tenang karena ada solusi pasti.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_result",
+      "text": "Toko tetap dipercaya dan komplain selesai cepat.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s15_conclusion",
+      "text": "Cara ini menjaga reputasi toko jangka panjang.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s16_cta",
+      "text": "Simpan video ini agar tidak panik nanti.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "Simpan Template Ini",
+        "dmTitle": "Simpan buat nanti",
+        "dmBody": "Cara tenang hadapi barang rusak biar toko tetap dipercaya pelanggan."
+      }
+    }
+  ]
+}
