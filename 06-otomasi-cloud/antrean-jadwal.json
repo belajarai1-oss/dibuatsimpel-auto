@@ -497,8 +497,14 @@
         "ctaKeyword": "LAPORAN",
         "outroMode": "community"
       },
-      "diperbaruiPada": "2026-12-27T22:06:34.915Z",
-      "status": "MENUNGGU_RENDER"
+      "diperbaruiPada": "2026-12-27T23:09:42.433Z",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-31/DS-31.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-31/cover-DS-31.jpg",
+      "releaseTag": "render-DS-31",
+      "ukuranMB": 33.2,
+      "durasiDetik": 51,
+      "ttsDipakai": "gemini"
     },
     {
       "slug": "DS-32",
