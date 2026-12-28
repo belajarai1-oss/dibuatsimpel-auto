@@ -328,8 +328,14 @@
         "ctaKeyword": "SIMPEL",
         "outroMode": "keyword"
       },
-      "diperbaruiPada": "2026-12-28T22:02:07.448Z",
-      "status": "MENUNGGU_RENDER"
+      "diperbaruiPada": "2026-12-28T22:33:27.076Z",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-35/DS-35.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-35/cover-DS-35.jpg",
+      "releaseTag": "render-DS-35",
+      "ukuranMB": 30.6,
+      "durasiDetik": 50.4,
+      "ttsDipakai": "gemini"
     },
     {
       "slug": "DS-36",
