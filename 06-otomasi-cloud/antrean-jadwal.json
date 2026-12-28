@@ -391,8 +391,14 @@
         "ctaKeyword": "SIMPAN",
         "outroMode": "save"
       },
-      "diperbaruiPada": "2026-12-28T22:07:10.170Z",
-      "status": "MENUNGGU_RENDER"
+      "diperbaruiPada": "2026-12-28T22:44:51.400Z",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-38/DS-38.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-38/cover-DS-38.jpg",
+      "releaseTag": "render-DS-38",
+      "ukuranMB": 30,
+      "durasiDetik": 45,
+      "ttsDipakai": "gemini"
     },
     {
       "slug": "DS-39",
