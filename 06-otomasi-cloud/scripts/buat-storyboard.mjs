@@ -85,6 +85,7 @@ const VALID_CAMERAS = new Set(['studio', 'closeup', 'explain', 'explain_halfbody
 const VALID_POSES = new Set(['melambai', 'loncat', 'menunjuk', 'mengangguk', 'jalan', 'sedih', 'berkedip']);
 const VALID_SFX = new Set(['pop', 'whoosh', 'click', 'ding']);
 const VALID_CARD_TYPES = new Set(['card_stat', 'card_steps', 'card_comparison', 'screen_gemini', 'screen_sheet', 'card_cta']);
+const ANGKA_KARANGAN = /%|persen|\d\s*(detik|menit|jam|hari|minggu|bulan|kali|x)\b/i;
 const KARTU_LAYAR = new Set(['screen_gemini', 'screen_sheet']);
 
 function bersihkanSingkatan(teks = '') {
@@ -192,8 +193,8 @@ function sanitasiCard(card, {fallbackKeyword = 'SIMPEL', outroMode = 'save'} = {
 
   if (card.type === 'card_stat') {
     if (!card.value || !card.label) return null;
-    // Persentase tanpa keterangan contoh hampir selalu statistik karangan ("100% penyebab rumus salah")
-    if (/%|persen/i.test(String(card.value)) && !/contoh/i.test(card.label)) return null;
+    // Persentase atau lama waktu tanpa keterangan contoh hampir selalu statistik karangan ("100% penyebab rumus salah")
+    if (ANGKA_KARANGAN.test(String(card.value)) && !/contoh/i.test(card.label)) return null;
     return {
       type: 'card_stat',
       tag: potong(card.tag || 'POIN PRAKTIS', 32),
