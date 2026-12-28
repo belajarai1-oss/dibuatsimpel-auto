@@ -233,7 +233,7 @@
         "outroMode": "save"
       },
       "diperbaruiPada": "2026-12-26T23:02:42.292Z",
-      "status": "TERJADWAL_WIB",
+      "status": "SEDANG_TAYANG",
       "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-20/DS-20.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-20/cover-DS-20.jpg",
       "releaseTag": "render-DS-20",
@@ -242,7 +242,8 @@
       "ttsDipakai": "gemini",
       "tayangPada": "2026-12-28T01:00:00.000Z",
       "tanggalTargetWIB": "2026-12-28",
-      "jadwalLabel": "Sen, 2026-12-28 pukul 08:00 WIB"
+      "jadwalLabel": "Sen, 2026-12-28 pukul 08:00 WIB",
+      "diklaimPada": "2026-12-28T01:01:00.771Z"
     },
     {
       "slug": "DS-21",
