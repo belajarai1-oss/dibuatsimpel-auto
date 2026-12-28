@@ -470,8 +470,14 @@
         "ctaKeyword": "SIMPEL",
         "outroMode": "community"
       },
-      "diperbaruiPada": "2026-12-28T22:11:54.150Z",
-      "status": "MENUNGGU_RENDER"
+      "diperbaruiPada": "2026-12-28T22:39:01.761Z",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-43/DS-43.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-43/cover-DS-43.jpg",
+      "releaseTag": "render-DS-43",
+      "ukuranMB": 32.6,
+      "durasiDetik": 48.3,
+      "ttsDipakai": "gemini"
     }
   ],
   "riwayat": [
