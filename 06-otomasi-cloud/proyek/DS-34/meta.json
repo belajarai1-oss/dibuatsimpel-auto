@@ -1,0 +1,26 @@
+{
+  "slug": "DS-34",
+  "nomor": 34,
+  "judul": "Cara Benar Tulis Tanggal di Excel Biar Bisa Diurutkan Otomatis",
+  "sumber": "ide-ai",
+  "outroMode": "save",
+  "totalKata": 112,
+  "estimasiDetik": 45,
+  "caption": {
+    "ig": "Halo teman-teman admin! Sering pusing gara-gara tanggal di Excel tidak bisa diurutkan? Ternyata masalahnya simpel, cuma salah format ketik saja.\n\nDi video ini saya bagikan cara benar tulis tanggal dan trik tombol cepat biar kerjaan makin ringan. Simpan video ini ya buat contekan nanti kalau lagi rekap data!\n\n#belajarexcel #adminindonesia #tipsexcel #catatanonline #dibuatsimpel #kerjapraktis #umkmindonesia",
+    "tiktok": "Tanggal Excel berantakan? Ini cara benar tulisnya biar bisa otomatis urut. Simpel dan cepat buat admin toko online! 📁✨\n\n#excel #admin #umkmindonesia #tipskerja #dibuatsimpel",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "save"
+  },
+  "diperbaruiPada": "2026-12-28T22:01:22.310Z",
+  "openingHook": "Tanggal Excel Berantakan?",
+  "totalScene": 16,
+  "ide": {
+    "judul": "Cara Benar Tulis Tanggal di Excel Biar Bisa Diurutkan Otomatis",
+    "openingHook": "Tanggal Excel Berantakan?",
+    "hook": "Sering ketik tanggal pakai titik atau strip tapi tidak bisa diurutkan?",
+    "ringkasan": "Admin sering mengetik tanggal sebagai teks biasa sehingga fitur filter tidak jalan. Solusinya, gunakan format tanggal standar dan tekan tombol Ctrl plus titik koma untuk tanggal hari ini secara instan.",
+    "ctaTeks": "Coba cek format tanggalmu sekarang.",
+    "pilar": "Kesalahan umum admin dan cara benarnya, termasuk salah memakai AI atau Excel dan membocorkan data pelanggan"
+  }
+}

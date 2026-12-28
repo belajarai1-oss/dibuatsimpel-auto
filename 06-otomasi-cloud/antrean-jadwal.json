@@ -296,6 +296,23 @@
       "ukuranMB": 33.5,
       "durasiDetik": 53.9,
       "ttsDipakai": "gemini"
+    },
+    {
+      "slug": "DS-34",
+      "nomor": 34,
+      "judul": "Cara Benar Tulis Tanggal di Excel Biar Bisa Diurutkan Otomatis",
+      "sumber": "ide-ai",
+      "outroMode": "save",
+      "totalKata": 112,
+      "estimasiDetik": 45,
+      "caption": {
+        "ig": "Halo teman-teman admin! Sering pusing gara-gara tanggal di Excel tidak bisa diurutkan? Ternyata masalahnya simpel, cuma salah format ketik saja.\n\nDi video ini saya bagikan cara benar tulis tanggal dan trik tombol cepat biar kerjaan makin ringan. Simpan video ini ya buat contekan nanti kalau lagi rekap data!\n\n#belajarexcel #adminindonesia #tipsexcel #catatanonline #dibuatsimpel #kerjapraktis #umkmindonesia",
+        "tiktok": "Tanggal Excel berantakan? Ini cara benar tulisnya biar bisa otomatis urut. Simpel dan cepat buat admin toko online! 📁✨\n\n#excel #admin #umkmindonesia #tipskerja #dibuatsimpel",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "save"
+      },
+      "diperbaruiPada": "2026-12-28T22:01:22.310Z",
+      "status": "MENUNGGU_RENDER"
     }
   ],
   "riwayat": [
