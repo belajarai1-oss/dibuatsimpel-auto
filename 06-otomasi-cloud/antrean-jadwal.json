@@ -89,47 +89,6 @@
       "status": "MENUNGGU_RENDER"
     },
     {
-      "slug": "DS-19",
-      "nomor": 19,
-      "judul": "Bahaya Hidden Sheet Excel",
-      "sumber": "ide-ai",
-      "outroMode": "community",
-      "totalKata": 113,
-      "estimasiDetik": 46,
-      "caption": {
-        "ig": "Sering kirim file Excel ke pelanggan atau rekan kerja? Hati-hati, sekadar menyembunyikan sheet (hide) itu tidak aman karena orang lain bisa membukanya kembali dengan mudah. Jangan sampai data modal atau daftar supplier bocor ke pihak yang salah.\n\nCara paling aman adalah dengan mengecek ulang lewat menu 'Unhide' atau lebih baik lagi, salin tabel yang dibutuhkan ke file Excel baru yang masih bersih. Bisnis jadi tenang, data tetap aman.\n\nPernah punya pengalaman hampir salah kirim data penting? Cerita di kolom komentar yuk!",
-        "tiktok": "Bahaya kirim Excel tanpa cek hidden sheet! Data modal bisa bocor. 😱 Selalu cek ulang atau copy ke file baru sebelum kirim ya. Pernah hampir salah kirim data? Share di komentar! #excel #tipsadmin #bisnisonline #dibuatsimpel #kerjapraktis",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "community"
-      },
-      "diperbaruiPada": "2026-12-26T22:47:53.579Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-19/DS-19.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-19/cover-DS-19.jpg",
-      "releaseTag": "render-DS-19",
-      "ukuranMB": 30.9,
-      "durasiDetik": 49.6,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-28T13:00:00.000Z",
-      "tanggalTargetWIB": "2026-12-28",
-      "jadwalLabel": "Sen, 2026-12-28 pukul 20:00 WIB",
-      "diklaimPada": "2026-12-28T13:00:40.485Z",
-      "hasilUpload": {
-        "instagram": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b325d7ed281bb90e8609fba",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        },
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b325d8b08cb2b40c1139f68",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-25",
       "nomor": 25,
       "judul": "Foto Struk Belanja Jadi Tabel Rapi",
@@ -355,6 +314,28 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-19",
+      "nomor": 19,
+      "judul": "Bahaya Hidden Sheet Excel",
+      "selesaiPada": "2026-12-28T13:05:22.966Z",
+      "hasil": {
+        "instagram": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b325d7ed281bb90e8609fba",
+          "url": "https://www.instagram.com/reel/Dhfj6QXhGva/",
+          "pesan": "Tayang otomatis lewat Buffer"
+        },
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b325d8b08cb2b40c1139f68",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7724339203923905812",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-15",
       "nomor": 15,
