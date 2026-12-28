@@ -88,38 +88,6 @@
       "status": "MENUNGGU_RENDER"
     },
     {
-      "slug": "DS-25",
-      "nomor": 25,
-      "judul": "Foto Struk Belanja Jadi Tabel Rapi",
-      "sumber": "bank-fyp-#25",
-      "outroMode": "save",
-      "totalKata": 123,
-      "estimasiDetik": 50,
-      "caption": {
-        "ig": "Capek ngetik satu-satu angka dari tumpukan struk belanja atau nota warung? Coba ubah foto struk jadi tabel rapi pakai bantuan AI gratis.\n\nTinggal foto struknya, minta AI buatkan tabel berisi tanggal, nama barang, jumlah, dan harga. Langsung salin ke Excel atau Google Sheets.\n\nSimpan dulu video ini biar rekap nota akhir bulan jadi jauh lebih cepat.\n\n#PencatatanUsaha #AdminTokoOnline #TipsExcel #UMKMBisa #KelolaKeuangan",
-        "tiktok": "Ubah tumpukan struk belanja jadi tabel rapi siap tempel ke Excel.\n\nSimpan dulu trik ini biar rekap nota akhir bulan jadi jauh lebih cepat.\n\n#AdminToko #TipsKeuangan #BelajarExcel #UMKMIndonesia",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-27T22:39:51.982Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-25/DS-25.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-25/cover-DS-25.jpg",
-      "releaseTag": "render-DS-25",
-      "ukuranMB": 36,
-      "durasiDetik": 57,
-      "ttsDipakai": "gemini",
-      "diklaimPada": "2026-12-28T17:28:50.236Z",
-      "hasilUpload": {
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b329c57342c77b8813e5230",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-24",
       "nomor": 24,
       "judul": "Rumus Excel Error Saat Ditarik ke Bawah? Ini Solusinya",
@@ -283,6 +251,21 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-25",
+      "nomor": 25,
+      "judul": "Foto Struk Belanja Jadi Tabel Rapi",
+      "selesaiPada": "2026-12-28T17:33:09.634Z",
+      "hasil": {
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b329c57342c77b8813e5230",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7724408213206174996",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-19",
       "nomor": 19,
