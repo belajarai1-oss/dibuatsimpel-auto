@@ -167,47 +167,6 @@
       "jadwalLabel": "Sen, 2026-12-28 pukul 20:00 WIB"
     },
     {
-      "slug": "DS-21",
-      "nomor": 21,
-      "judul": "Trik Pantau Tagihan Pelanggan yang Belum Bayar",
-      "sumber": "ide-ai",
-      "outroMode": "community",
-      "totalKata": 113,
-      "estimasiDetik": 46,
-      "caption": {
-        "ig": "Tagihan pelanggan sering terlewat karena catatan berantakan? 📋\n\nTenang, tidak perlu cek satu per satu secara manual lagi. Cukup gunakan fitur Filter di Excel untuk memisahkan siapa yang sudah transfer dan siapa yang belum dalam satu detik saja.\n\nCara ini sangat membantu admin toko online atau kantor kecil supaya lebih teliti dan cepat saat menagih. Sudah coba pakai fitur ini di catatan Anda?\n\n#DibuatSimpel #TipsAdmin #BelajarExcel #AdminToko #CatatanKeuangan #Produktif",
-        "tiktok": "Trik pantau tagihan pelanggan biar tidak ada yang lolos! 💸 Cukup pakai fitur Filter di Excel, semua jadi rapi dalam sekejap. Biasanya Anda catat tagihan di mana? Tulis di komentar ya! #DibuatSimpel #TipsAdmin #ExcelPemula #TokoOnline",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "community"
-      },
-      "diperbaruiPada": "2026-12-26T22:49:52.717Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-21/DS-21.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-21/cover-DS-21.jpg",
-      "releaseTag": "render-DS-21",
-      "ukuranMB": 30.4,
-      "durasiDetik": 51.7,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-28T07:00:00.000Z",
-      "tanggalTargetWIB": "2026-12-28",
-      "jadwalLabel": "Sen, 2026-12-28 pukul 14:00 WIB",
-      "diklaimPada": "2026-12-28T07:00:53.561Z",
-      "hasilUpload": {
-        "instagram": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b32092a31208f43e1e4d7cd",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        },
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b320936d04507edc8d084b4",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-22",
       "nomor": 22,
       "judul": "Solusi Tanya Stok Tanpa Cek Gudang",
@@ -465,6 +424,28 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-21",
+      "nomor": 21,
+      "judul": "Trik Pantau Tagihan Pelanggan yang Belum Bayar",
+      "selesaiPada": "2026-12-28T07:05:22.898Z",
+      "hasil": {
+        "instagram": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b32092a31208f43e1e4d7cd",
+          "url": "https://www.instagram.com/reel/Dhe6y75C908/",
+          "pesan": "Tayang otomatis lewat Buffer"
+        },
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b320936d04507edc8d084b4",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7724246469175233793",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-14",
       "nomor": 14,
