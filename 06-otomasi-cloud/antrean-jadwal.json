@@ -115,29 +115,6 @@
       "jadwalLabel": "Sen, 2026-12-28 pukul 20:00 WIB"
     },
     {
-      "slug": "DS-24",
-      "nomor": 24,
-      "judul": "Rumus Excel Error Saat Ditarik ke Bawah? Ini Solusinya",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 125,
-      "estimasiDetik": 50,
-      "caption": {
-        "ig": "Sering tarik rumus Excel ke bawah tapi hasilnya malah nol atau error? 😅\n\nIni masalah klasik admin toko karena lupa mengunci sel referensi. Cukup tambahkan lambang dollar ($) atau tekan F4 di keyboard kamu.\n\nSimpan video ini ya supaya tidak bingung pas lagi rekap laporan nanti! ✨",
-        "tiktok": "Rumus Excel error pas ditarik ke bawah? Ini solusinya! Cukup pakai lambang dollar atau tekan F4. Simpan buat nanti ya admin! 💻✨ #excel #tutorialexcel #admin #dibuatsimpel #tipsadmin",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-27T23:00:12.589Z",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-24/DS-24.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-24/cover-DS-24.jpg",
-      "releaseTag": "render-DS-24",
-      "ukuranMB": 34.6,
-      "durasiDetik": 53.4,
-      "ttsDipakai": "gemini"
-    },
-    {
       "slug": "DS-25",
       "nomor": 25,
       "judul": "Foto Struk Belanja Jadi Tabel Rapi",
@@ -343,6 +320,23 @@
       "ukuranMB": 40.1,
       "durasiDetik": 62.3,
       "ttsDipakai": "gemini"
+    },
+    {
+      "slug": "DS-24",
+      "nomor": 24,
+      "judul": "Rumus Excel Error Saat Ditarik ke Bawah? Ini Solusinya",
+      "sumber": "ide-ai",
+      "outroMode": "save",
+      "totalKata": 98,
+      "estimasiDetik": 40,
+      "caption": {
+        "ig": "Pernah mengalami rumus Excel yang berantakan saat ditarik ke bawah? Masalah ini terjadi karena posisi sel referensi ikut bergeser.\n\nCukup tekan tombol F4 di keyboardmu atau tambahkan lambang dollar agar posisi sel terkunci dengan aman.\n\nSimpan video ini supaya tidak lupa saat mencatat laporan toko nanti.",
+        "tiktok": "Rumus Excel error saat ditarik ke bawah? Tekan tombol F4 di keyboard untuk mengunci sel referensi.\n\nSimpan video ini untuk panduan kerja nanti.",
+        "ctaKeyword": "SIMPAN",
+        "outroMode": "save"
+      },
+      "diperbaruiPada": "2026-12-28T12:54:18.172Z",
+      "status": "MENUNGGU_RENDER"
     }
   ],
   "riwayat": [
