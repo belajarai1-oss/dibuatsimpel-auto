@@ -1,0 +1,292 @@
+{
+  "title": "Pantau Absen Karyawan Pakai Google Form",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "gaya": "sampul",
+    "tema": "terang",
+    "pose": "menunjuk",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Absen Manual Bikin Pusing?"
+  },
+  "highlightWords": [
+    "otomatis",
+    "gratis",
+    "akurat",
+    "praktis",
+    "rapi"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Absen Karyawan",
+    "headlineAccent": "Otomatis",
+    "headlineLine2": "Pakai Google Form",
+    "subtext": "Cara gratis pantau kehadiran toko",
+    "bgMode": "studio_corner",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Sering pusing urus absen karyawan di toko?",
+      "tone": "tanya",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_relate",
+      "text": "Apalagi kalau masih pakai buku tulis manual.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": null
+    },
+    {
+      "id": "s03_problem",
+      "text": "Buku absen manual itu rawan sekali hilang.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Masalah Absen Manual",
+        "leftTitle": "Buku Tulis",
+        "leftItems": [
+          "Rawan hilang",
+          "Bisa titip teman"
+        ],
+        "rightTitle": "Google Form",
+        "rightItems": [
+          "Aman di cloud",
+          "Waktu otomatis"
+        ]
+      }
+    },
+    {
+      "id": "s04_problem_2",
+      "text": "Rekap datanya juga memakan waktu sangat lama.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s05_solution",
+      "text": "Tenang, kita buat yang otomatis dan gratis.",
+      "tone": "hook",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s06_step1",
+      "text": "Pertama, buka Google Form dan buat formulir.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Buat Absen",
+        "titleAccent": "",
+        "steps": [
+          "Buat formulir baru",
+          "Bagikan link grup WA",
+          "Cek hasil di Sheets"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s07_step1_detail",
+      "text": "Isi pertanyaan dengan nama dan jam masuk.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s08_step2",
+      "text": "Kedua, bagikan link formulir ke grup WhatsApp.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Buat Absen",
+        "titleAccent": "",
+        "steps": [
+          "Buat formulir baru",
+          "Bagikan link grup WA",
+          "Cek hasil di Sheets"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s09_step3",
+      "text": "Ketiga, lihat hasilnya di bagian menu jawaban.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Buat Absen",
+        "titleAccent": "",
+        "steps": [
+          "Buat formulir baru",
+          "Bagikan link grup WA",
+          "Cek hasil di Sheets"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s10_demo",
+      "text": "Klik ikon hijau untuk melihat data lengkap.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": {
+        "type": "screen_sheet",
+        "judul": "Absen Karyawan Toko",
+        "kolom": [
+          "Waktu",
+          "Nama",
+          "Status"
+        ],
+        "baris": [
+          [
+            "12/05 08:01",
+            "Budi",
+            "Hadir"
+          ],
+          [
+            "12/05 08:05",
+            "Siti",
+            "Hadir"
+          ]
+        ],
+        "sel": "A2",
+        "rumus": "",
+        "callout": "Waktu masuk tercatat otomatis di sini"
+      }
+    },
+    {
+      "id": "s11_result",
+      "text": "Jam pengisian tercatat otomatis dan sangat akurat.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s12_reminder",
+      "text": "Jangan lupa hapus data percobaan sebelum mulai.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s13_benefit",
+      "text": "Sekarang memantau absen jadi jauh lebih mudah.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_benefit_2",
+      "text": "Pemilik toko bisa melihat data dari mana saja.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s15_cta_soft",
+      "text": "Ayo mulai buat link absen pertama kamu.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s16_cta_keyword",
+      "text": "Mau panduan lengkapnya? Cukup tulis komen SIMPEL.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_cta",
+        "variant": "keyword",
+        "promptLabel": "Kalau mau catatannya, boleh komen:",
+        "keyword": "SIMPEL",
+        "dmTitle": "Catatan Gratis Dibuat Simpel",
+        "dmBody": "Nanti aku kirimkan ke DM ya."
+      }
+    }
+  ]
+}

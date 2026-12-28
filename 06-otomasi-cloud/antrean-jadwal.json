@@ -313,6 +313,23 @@
       },
       "diperbaruiPada": "2026-12-28T22:01:22.310Z",
       "status": "MENUNGGU_RENDER"
+    },
+    {
+      "slug": "DS-35",
+      "nomor": 35,
+      "judul": "Pantau Absen Karyawan Pakai Google Form",
+      "sumber": "ide-ai",
+      "outroMode": "keyword",
+      "totalKata": 113,
+      "estimasiDetik": 46,
+      "caption": {
+        "ig": "Masih pakai buku tulis buat absen karyawan? Selain rawan hilang, rekapnya juga bikin pusing setiap akhir bulan.\n\nPakai Google Form saja, gratis dan datanya otomatis masuk ke Google Sheets. Jam pengisiannya jujur karena tercatat otomatis oleh sistem. Pemilik toko bisa pantau dari mana saja lewat HP.\n\nMau panduan cara buatnya biar tinggal tiru? Boleh komen SIMPEL ya, nanti saya bagikan catatannya.",
+        "tiktok": "Cara pantau absen karyawan toko otomatis pakai Google Form. Gratis, rapi, dan tidak bisa dimanipulasi jamnya. Mau panduan lengkapnya? Komen SIMPEL ya!",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "keyword"
+      },
+      "diperbaruiPada": "2026-12-28T22:02:07.448Z",
+      "status": "MENUNGGU_RENDER"
     }
   ],
   "riwayat": [
