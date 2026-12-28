@@ -1,5 +1,5 @@
 {
-  "title": "Susun Laporan Mingguan Singkat",
+  "title": "Susun Laporan Mingguan Cepat",
   "handle": "@dibuatsimpel26",
   "brandName": "dibuat simpel",
   "fps": 60,
@@ -12,30 +12,32 @@
     "duration": 2.1,
     "targetBgMode": "studio_corner",
     "voOverlap": 0.75,
-    "pose": "melambai",
+    "gaya": "sampul",
+    "tema": "navy",
+    "pose": "loncat",
     "hookBadge": "@dibuatsimpel26",
     "hookText": "Laporan Mingguan Kilat!"
   },
   "highlightWords": [
+    "simpel",
+    "AI",
     "laporan",
     "praktis",
-    "admin",
-    "cepat",
-    "profesional"
+    "admin"
   ],
   "cover": {
     "badge": "@dibuatsimpel26",
     "headline": "Laporan Mingguan",
-    "headlineAccent": "Kilat",
-    "headlineLine2": "Cuma Dua Menit",
-    "subtext": "Cara praktis admin kantor rapi",
+    "headlineAccent": "Kilat!",
+    "headlineLine2": "Dari Catatan Harian",
+    "subtext": "Beres cuma dalam dua menit",
     "bgMode": "studio_corner",
     "pose": "melambai"
   },
   "scenes": [
     {
       "id": "s01_hook",
-      "text": "Bingung mau tulis apa di laporan mingguan?",
+      "text": "Bingung tulis laporan mingguan padahal kerjaan banyak?",
       "tone": "tanya",
       "bgMode": "studio_corner_window",
       "cameraMode": "closeup",
@@ -46,7 +48,7 @@
     },
     {
       "id": "s02_relate",
-      "text": "Padahal kerjaan kamu sudah banyak sekali seminggu.",
+      "text": "Kadang kita bingung merangkai kata buat atasan.",
       "tone": "santai",
       "bgMode": "studio_corner_window",
       "cameraMode": "studio",
@@ -56,10 +58,10 @@
       "card": null
     },
     {
-      "id": "s03_problem",
-      "text": "Menyusun kata-kata memang sering bikin kepala pusing.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
+      "id": "s03_contrast",
+      "text": "Cara lama biasanya bikin pusing dan lama.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
       "cameraMode": "explain",
       "pose": "sedih",
       "transition": "none",
@@ -67,69 +69,74 @@
       "card": {
         "type": "card_comparison",
         "tag": "PERBANDINGAN",
-        "title": "Masalah Admin",
-        "leftTitle": "Cara Biasa",
+        "title": "Cara Buat Laporan Mingguan",
+        "leftTitle": "Manual",
         "leftItems": [
-          "Harus revisi berulang kali",
-          "Kuota gratis cepat habis"
+          "Pusing rangkai kata",
+          "Lama mengetiknya"
         ],
-        "rightTitle": "Cara Simpel",
+        "rightTitle": "Pakai AI",
         "rightItems": [
-          "Sekali kirim langsung mendekati pas",
-          "Kuota jauh lebih awet"
+          "Tinggal salin tempel",
+          "Langsung jadi rapi"
         ]
       }
     },
     {
-      "id": "s04_stuck",
-      "text": "Biasanya kita habis waktu lama cuma melamun.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
-      "cameraMode": "explain_halfbody",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s05_solution_intro",
-      "text": "Sekarang coba pakai cara yang lebih praktis.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
+      "id": "s04_stat",
+      "text": "Cara manual bisa makan waktu satu jam.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
       "cameraMode": "explain",
       "pose": "menunjuk",
       "transition": "none",
-      "sfx": "ding",
+      "sfx": null,
+      "card": {
+        "type": "card_stat",
+        "tag": "POIN PRAKTIS",
+        "value": "60 Menit",
+        "label": "Waktu rata-rata susun laporan secara manual"
+      }
+    },
+    {
+      "id": "s05_transition",
+      "text": "Padahal ada cara simpel biar cepat beres.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
       "card": null
     },
     {
       "id": "s06_step1",
-      "text": "Pertama, kumpulkan catatan kerja harian kamu dulu.",
+      "text": "Pertama kumpulkan semua catatan harian kamu saja.",
       "tone": "jelaskan",
       "bgMode": "studio_corner",
-      "cameraMode": "studio",
+      "cameraMode": "explain",
       "pose": "menunjuk",
       "transition": "none",
-      "sfx": "pop",
+      "sfx": null,
       "card": {
         "type": "card_steps",
         "tag": "LANGKAH PRAKTIS",
-        "title": "Langkah Cepat",
+        "title": "Langkah Laporan Cepat",
         "titleAccent": "",
         "steps": [
-          "Kumpulkan Catatan",
-          "Buka AI",
-          "Salin Hasil"
+          "Kumpul catatan harian",
+          "Salin ke aplikasi AI",
+          "Cek dan kirim laporan"
         ],
         "activeIndex": 0
       }
     },
     {
-      "id": "s07_step1_detail",
-      "text": "Tulis saja poin-poin sederhana yang sudah selesai.",
-      "tone": "jelaskan",
+      "id": "s07_detail1",
+      "text": "Tulis saja poin sederhana apa yang dikerjakan.",
+      "tone": "santai",
       "bgMode": "studio_corner",
-      "cameraMode": "explain",
+      "cameraMode": "studio",
       "pose": "mengangguk",
       "transition": "none",
       "sfx": null,
@@ -137,7 +144,29 @@
     },
     {
       "id": "s08_step2",
-      "text": "Kedua, buka Gemini di komputer atau ponsel.",
+      "text": "Kedua salin catatan itu ke aplikasi AI.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Langkah Laporan Cepat",
+        "titleAccent": "",
+        "steps": [
+          "Kumpul catatan harian",
+          "Salin ke aplikasi AI",
+          "Cek dan kirim laporan"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s09_demo",
+      "text": "Minta AI buatkan laporan yang rapi sekali.",
       "tone": "jelaskan",
       "bgMode": "studio_corner",
       "cameraMode": "zoom_computer",
@@ -146,75 +175,61 @@
       "sfx": "pop",
       "card": {
         "type": "screen_gemini",
-        "url": "gemini.google.com/saved-info",
-        "sidebarActive": "saved-info",
+        "url": "gemini.google.com/app",
+        "sidebarActive": "chat",
         "highlightTarget": "input-box",
-        "panelTitle": "Pengaturan AI Pribadi",
-        "panelSub": "Otomatis aktif di setiap obrolan baru",
-        "typedText": "",
-        "chips": [
-          "Bahasa santai",
-          "Langsung ke inti"
-        ],
-        "callout": "Pasang sekali, pakai setiap hari",
+        "panelTitle": "Obrolan Baru",
+        "panelSub": "Contoh pesan yang bisa kamu tiru",
+        "typedText": "Tolong buatkan laporan mingguan profesional dari catatan ini: Senin kirim 20 paket, Selasa stok opname, Rabu input nota tagihan.",
+        "chips": [],
+        "callout": "Contoh pesan ke AI",
         "cursorFrom": [
           64,
           58
         ],
         "cursorTo": [
-          28,
-          44
+          84,
+          88
         ],
-        "clickAtProgress": 0.55
+        "clickAtProgress": 0.8
       }
     },
     {
-      "id": "s09_step2_detail",
-      "text": "Tempel catatan tadi dan minta buatkan laporan.",
+      "id": "s10_demo2",
+      "text": "Gunakan perintah yang sopan dan jelas juga.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s11_step3",
+      "text": "Cek lagi hasilnya sebelum dikirim ke atasan.",
       "tone": "jelaskan",
       "bgMode": "studio_corner",
-      "cameraMode": "explain_halfbody",
+      "cameraMode": "explain",
       "pose": "menunjuk",
       "transition": "none",
       "sfx": null,
       "card": {
         "type": "card_steps",
         "tag": "LANGKAH PRAKTIS",
-        "title": "Langkah Cepat",
+        "title": "Langkah Laporan Cepat",
         "titleAccent": "",
         "steps": [
-          "Kumpulkan Catatan",
-          "Buka AI",
-          "Salin Hasil"
+          "Kumpul catatan harian",
+          "Salin ke aplikasi AI",
+          "Cek dan kirim laporan"
         ],
-        "activeIndex": 1
+        "activeIndex": 2
       }
     },
     {
-      "id": "s10_example",
-      "text": "Misalnya, sebutkan kamu sudah kirim lima puluh paket.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner",
-      "cameraMode": "explain",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s11_result_ai",
-      "text": "AI akan merapikan bahasanya jadi lebih profesional.",
-      "tone": "santai",
-      "bgMode": "studio_corner",
-      "cameraMode": "explain_halfbody",
-      "pose": "menunjuk",
-      "transition": "none",
-      "sfx": "ding",
-      "card": null
-    },
-    {
-      "id": "s12_safety",
-      "text": "Pastikan kamu periksa kembali isinya sebelum kirim.",
+      "id": "s12_privacy",
+      "text": "Jangan lupa hapus data pribadi yang rahasia.",
       "tone": "santai",
       "bgMode": "studio_corner",
       "cameraMode": "studio",
@@ -224,53 +239,53 @@
       "card": null
     },
     {
-      "id": "s13_benefit",
-      "text": "Laporan mingguan beres dalam waktu dua menit.",
+      "id": "s13_result",
+      "text": "Sekarang laporan mingguan jadi lebih profesional kan?",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s14_benefit",
+      "text": "Atasan senang dan kerjaan kamu cepat selesai.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s15_ending1",
+      "text": "Laporan beres dalam waktu dua menit saja.",
       "tone": "santai",
       "bgMode": "studio_corner_shelf",
       "cameraMode": "closeup",
       "pose": "melambai",
       "transition": "none",
-      "sfx": "pop",
+      "sfx": null,
       "card": null
     },
     {
-      "id": "s14_boss_happy",
-      "text": "Atasan jadi mudah mengerti hasil kerja kerasmu.",
-      "tone": "santai",
+      "id": "s16_ending2",
+      "text": "Biasanya kamu butuh berapa lama buat laporan?",
+      "tone": "tanya",
       "bgMode": "studio_corner_shelf",
       "cameraMode": "explain",
       "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s15_closing",
-      "text": "Sekarang buat laporan tidak perlu stres lagi kan?",
-      "tone": "santai",
-      "bgMode": "studio_corner_window",
-      "cameraMode": "studio",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s16_community",
-      "text": "Biasanya kamu tulis laporan hari apa di kantor?",
-      "tone": "tanya",
-      "bgMode": "studio_corner_window",
-      "cameraMode": "explain_halfbody",
-      "pose": "melambai",
       "transition": "none",
       "sfx": "pop",
       "card": {
         "type": "card_cta",
         "variant": "community",
-        "promptLabel": "Tulis di kolom komentar ya!",
-        "dmTitle": "Jadwal Laporan",
-        "dmBody": "Sering buat laporan hari Jumat atau Senin?"
+        "promptLabel": "Ayo cerita",
+        "dmTitle": "Berapa lama buat laporan?",
+        "dmBody": "Tulis di kolom komentar ya!"
       }
     }
   ]

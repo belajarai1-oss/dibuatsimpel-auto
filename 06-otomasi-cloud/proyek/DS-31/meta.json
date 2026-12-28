@@ -1,18 +1,18 @@
 {
   "slug": "DS-31",
   "nomor": 31,
-  "judul": "Susun Laporan Mingguan Singkat",
+  "judul": "Susun Laporan Mingguan Cepat",
   "sumber": "ide-ai",
   "outroMode": "community",
-  "totalKata": 115,
-  "estimasiDetik": 46,
+  "totalKata": 112,
+  "estimasiDetik": 45,
   "caption": {
-    "ig": "Sering pusing menyusun kata-kata untuk laporan mingguan ke atasan? 🤯\n\nPadahal catatan harian kamu sudah lengkap, tapi bingung merangkainya jadi paragraf yang rapi. Coba pakai bantuan AI untuk merapikan bahasa laporan kamu. Cukup masukkan poin-poin kerjaan, dan biarkan AI yang menyusunnya secara profesional.\n\nLaporan beres dalam dua menit, kerjaan jadi lebih ringan! Biasanya kamu tulis laporan di hari apa nih?",
-    "tiktok": "Cara cepat susun laporan mingguan buat admin kantor. Gak perlu pusing rangkai kata lagi! 📝✨ #admin #kerjakantor #laporanmingguan #tipsadmin #produktivitas",
-    "ctaKeyword": "LAPORAN",
+    "ig": "Sering bingung mau tulis apa di laporan mingguan? Padahal kerjaan sudah banyak dilakukan tiap hari. Coba pakai cara simpel ini biar laporan kamu terlihat profesional tanpa perlu pusing merangkai kata berjam-jam. Cukup kumpulkan catatan harian dan biarkan AI yang menyusunnya. Semoga membantu ya!",
+    "tiktok": "Laporan mingguan beres cuma dua menit! Gak perlu pusing rangkai kata lagi. Coba cara ini yuk. #admin #laporanmingguan #kerjasimpel #tipskantor",
+    "ctaKeyword": "SIMPEL",
     "outroMode": "community"
   },
-  "diperbaruiPada": "2026-12-27T22:06:34.915Z",
+  "diperbaruiPada": "2026-12-28T17:29:32.417Z",
   "openingHook": "Laporan Mingguan Kilat!",
   "totalScene": 16,
   "ide": {

@@ -143,29 +143,6 @@
       "ttsDipakai": "gemini"
     },
     {
-      "slug": "DS-31",
-      "nomor": 31,
-      "judul": "Susun Laporan Mingguan Singkat",
-      "sumber": "ide-ai",
-      "outroMode": "community",
-      "totalKata": 115,
-      "estimasiDetik": 46,
-      "caption": {
-        "ig": "Sering pusing menyusun kata-kata untuk laporan mingguan ke atasan? 🤯\n\nPadahal catatan harian kamu sudah lengkap, tapi bingung merangkainya jadi paragraf yang rapi. Coba pakai bantuan AI untuk merapikan bahasa laporan kamu. Cukup masukkan poin-poin kerjaan, dan biarkan AI yang menyusunnya secara profesional.\n\nLaporan beres dalam dua menit, kerjaan jadi lebih ringan! Biasanya kamu tulis laporan di hari apa nih?",
-        "tiktok": "Cara cepat susun laporan mingguan buat admin kantor. Gak perlu pusing rangkai kata lagi! 📝✨ #admin #kerjakantor #laporanmingguan #tipsadmin #produktivitas",
-        "ctaKeyword": "LAPORAN",
-        "outroMode": "community"
-      },
-      "diperbaruiPada": "2026-12-27T23:09:42.433Z",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-31/DS-31.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-31/cover-DS-31.jpg",
-      "releaseTag": "render-DS-31",
-      "ukuranMB": 33.2,
-      "durasiDetik": 51,
-      "ttsDipakai": "gemini"
-    },
-    {
       "slug": "DS-24",
       "nomor": 24,
       "judul": "Rumus Excel Error Saat Ditarik ke Bawah? Ini Solusinya",
@@ -291,6 +268,23 @@
         "outroMode": "community"
       },
       "diperbaruiPada": "2026-12-28T17:29:31.053Z",
+      "status": "MENUNGGU_RENDER"
+    },
+    {
+      "slug": "DS-31",
+      "nomor": 31,
+      "judul": "Susun Laporan Mingguan Cepat",
+      "sumber": "ide-ai",
+      "outroMode": "community",
+      "totalKata": 112,
+      "estimasiDetik": 45,
+      "caption": {
+        "ig": "Sering bingung mau tulis apa di laporan mingguan? Padahal kerjaan sudah banyak dilakukan tiap hari. Coba pakai cara simpel ini biar laporan kamu terlihat profesional tanpa perlu pusing merangkai kata berjam-jam. Cukup kumpulkan catatan harian dan biarkan AI yang menyusunnya. Semoga membantu ya!",
+        "tiktok": "Laporan mingguan beres cuma dua menit! Gak perlu pusing rangkai kata lagi. Coba cara ini yuk. #admin #laporanmingguan #kerjasimpel #tipskantor",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "community"
+      },
+      "diperbaruiPada": "2026-12-28T17:29:32.417Z",
       "status": "MENUNGGU_RENDER"
     }
   ],
