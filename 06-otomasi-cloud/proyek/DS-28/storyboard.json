@@ -1,5 +1,5 @@
 {
-  "title": "Tolak Halus Pembeli yang Minta Diskon di Luar Nalar",
+  "title": "Tolak Halus Pembeli Minta Diskon",
   "handle": "@dibuatsimpel26",
   "brandName": "dibuat simpel",
   "fps": 60,
@@ -12,30 +12,32 @@
     "duration": 2.1,
     "targetBgMode": "studio_corner",
     "voOverlap": 0.75,
-    "pose": "melambai",
+    "gaya": "sampul",
+    "tema": "terang",
+    "pose": "menunjuk",
     "hookBadge": "@dibuatsimpel26",
     "hookText": "Dikejar Diskon Terus?"
   },
   "highlightWords": [
-    "sopan",
+    "pembeli",
+    "diskon",
+    "halus",
     "untung",
-    "AI",
-    "praktis",
-    "olshop"
+    "AI"
   ],
   "cover": {
     "badge": "@dibuatsimpel26",
-    "headline": "Tolak Diskon Halus",
-    "headlineAccent": "Pakai AI",
-    "headlineLine2": "Tetap Sopan & Cuan",
-    "subtext": "Solusi buat admin olshop sibuk",
+    "headline": "Tolak Pembeli",
+    "headlineAccent": "Minta Diskon",
+    "headlineLine2": "Tetap Sopan & Untung",
+    "subtext": "Cara halus pakai bantuan AI",
     "bgMode": "studio_corner",
     "pose": "melambai"
   },
   "scenes": [
     {
       "id": "s01_hook",
-      "text": "Pernah bingung balas chat pembeli yang nawar sadis?",
+      "text": "Pernah pusing menghadapi pembeli yang minta diskon?",
       "tone": "tanya",
       "bgMode": "studio_corner",
       "cameraMode": "closeup",
@@ -46,7 +48,7 @@
     },
     {
       "id": "s02_relate",
-      "text": "Harga ditawar sampai di bawah modal kita sendiri.",
+      "text": "Padahal harganya sudah mepet sekali dengan modal.",
       "tone": "santai",
       "bgMode": "studio_corner",
       "cameraMode": "studio",
@@ -57,75 +59,34 @@
     },
     {
       "id": "s03_problem",
-      "text": "Kalau langsung bilang tidak biasanya pembeli kabur.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner_window",
-      "cameraMode": "studio",
-      "pose": "menunjuk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s04_impact",
-      "text": "Tapi kalau dikasih kita malah jadi rugi.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner_window",
-      "cameraMode": "closeup",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s05_bridge",
-      "text": "Ada cara halus supaya tetap terlihat profesional.",
+      "text": "Kalau ditolak kasar, kita takut mereka tersinggung.",
       "tone": "santai",
       "bgMode": "studio_corner_window",
       "cameraMode": "explain",
       "pose": "mengangguk",
       "transition": "none",
-      "sfx": null,
-      "card": null
+      "sfx": "whoosh",
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Dilema Balas Chat",
+        "leftTitle": "Tolak Kasar",
+        "leftItems": [
+          "Pembeli tersinggung",
+          "Rating toko turun"
+        ],
+        "rightTitle": "Tolak Halus",
+        "rightItems": [
+          "Hubungan terjaga",
+          "Tetap profesional"
+        ]
+      }
     },
     {
-      "id": "s06_solusi_1",
-      "text": "Coba gunakan bantuan kecerdasan buatan atau AI.",
+      "id": "s04_consequence",
+      "text": "Tapi kalau dikasih, jualan kita malah rugi.",
       "tone": "santai",
-      "bgMode": "studio_corner",
-      "cameraMode": "studio",
-      "pose": "menunjuk",
-      "transition": "none",
-      "sfx": "pop",
-      "card": null
-    },
-    {
-      "id": "s07_solusi_2",
-      "text": "Buka aplikasi AI gratis di ponsel kamu.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner",
-      "cameraMode": "explain",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s08_demo_1",
-      "text": "Tuliskan kondisi barang dan harga yang diminta.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner",
-      "cameraMode": "closeup",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s09_demo_2",
-      "text": "Contohnya minta buatkan kalimat penolakan yang sopan.",
-      "tone": "santai",
-      "bgMode": "studio_corner",
+      "bgMode": "studio_corner_window",
       "cameraMode": "studio",
       "pose": "mengangguk",
       "transition": "none",
@@ -133,43 +94,10 @@
       "card": null
     },
     {
-      "id": "s10_solusi_3",
-      "text": "AI akan jelaskan kualitas barang dengan ramah.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner",
-      "cameraMode": "explain",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s11_tips_tambahan",
-      "text": "Tawarkan bonus kecil atau promo paket saja.",
+      "id": "s05_transition",
+      "text": "Ada cara tenang untuk menolak secara halus.",
       "tone": "santai",
-      "bgMode": "studio_corner",
-      "cameraMode": "studio",
-      "pose": "menunjuk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s12_warning",
-      "text": "Ingat untuk baca ulang sebelum kamu kirim.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner",
-      "cameraMode": "closeup",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s13_hasil",
-      "text": "Sekarang membalas chat jadi lebih tenang sekali.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
+      "bgMode": "studio_corner_window",
       "cameraMode": "explain_halfbody",
       "pose": "mengangguk",
       "transition": "none",
@@ -177,8 +105,164 @@
       "card": null
     },
     {
-      "id": "s14_manfaat",
-      "text": "Hubungan dengan pelanggan tetap terjaga dengan baik.",
+      "id": "s06_solution_step1",
+      "text": "Coba pakai bantuan AI untuk menyusun kalimatnya.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Cara Balas Chat AI",
+        "titleAccent": "",
+        "steps": [
+          "Buka aplikasi Gemini",
+          "Tulis perintah sopan",
+          "Berikan bonus kecil"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s07_solution_step2",
+      "text": "Caranya mudah, buka aplikasi Gemini di ponsel.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Cara Balas Chat AI",
+        "titleAccent": "",
+        "steps": [
+          "Buka aplikasi Gemini",
+          "Tulis perintah sopan",
+          "Berikan bonus kecil"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s08_demo_ai",
+      "text": "Tulis pesan seperti ini pada kolom chat.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/app",
+        "sidebarActive": "chat",
+        "highlightTarget": "input-box",
+        "panelTitle": "Obrolan Baru",
+        "panelSub": "Contoh pesan yang bisa kamu tiru",
+        "typedText": "Buatkan pesan penolakan diskon yang sangat sopan. Jelaskan kualitas bahan kami premium dan tawarkan gratis stiker sebagai gantinya.",
+        "chips": [],
+        "callout": "Gunakan bahasa yang hangat",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          84,
+          88
+        ],
+        "clickAtProgress": 0.8
+      }
+    },
+    {
+      "id": "s09_solution_step3",
+      "text": "Minta AI buatkan penolakan sopan dan jujur.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Cara Balas Chat AI",
+        "titleAccent": "",
+        "steps": [
+          "Buka aplikasi Gemini",
+          "Tulis perintah sopan",
+          "Berikan bonus kecil"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s10_explanation",
+      "text": "Jelaskan bahwa kualitas produk kita sangat terjaga.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s11_bonus_tip",
+      "text": "Tawarkan bonus kecil sebagai pengganti potongan harga.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "jalan",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s12_example_bonus",
+      "text": "Misalnya gratis stiker atau kupon belanja depan.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s13_reminder",
+      "text": "Ingat, hapus dulu nama pembeli sebelum kirim.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_stat",
+        "tag": "POIN PRAKTIS",
+        "value": "Keamanan Data",
+        "label": "Selalu hapus identitas pribadi sebelum menggunakan AI"
+      }
+    },
+    {
+      "id": "s14_result",
+      "text": "Cara ini menjaga hubungan baik tanpa rugi.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s15_conclusion",
+      "text": "Jualan jadi lebih tenang dan tetap profesional.",
       "tone": "santai",
       "bgMode": "studio_corner_shelf",
       "cameraMode": "closeup",
@@ -188,31 +272,20 @@
       "card": null
     },
     {
-      "id": "s15_cta_1",
-      "text": "Simpan video ini agar tidak bingung nanti.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
-      "cameraMode": "studio",
-      "pose": "menunjuk",
-      "transition": "none",
-      "sfx": "pop",
-      "card": null
-    },
-    {
-      "id": "s16_closing",
-      "text": "Semoga jualan kamu semakin lancar dan berkah.",
+      "id": "s16_outro",
+      "text": "Simpan video ini untuk dicontek nanti ya.",
       "tone": "santai",
       "bgMode": "studio_corner_shelf",
       "cameraMode": "studio",
       "pose": "melambai",
       "transition": "none",
-      "sfx": null,
+      "sfx": "pop",
       "card": {
         "type": "card_cta",
         "variant": "save",
-        "promptLabel": "🔖 SIMPAN BIAR GAMPANG DICOBA",
-        "dmTitle": "Simpan dulu video ini buat nanti",
-        "dmBody": "Biar pas lagi butuh tinggal buka dan praktik."
+        "promptLabel": "Butuh bantuan balas chat?",
+        "dmTitle": "Simpan Video Ini",
+        "dmBody": "Cara tolak diskon tanpa bikin pembeli kabur."
       }
     }
   ]
