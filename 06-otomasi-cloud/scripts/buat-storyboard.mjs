@@ -21,6 +21,7 @@ import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
 import {rapikanCaption} from './lib/caption.mjs';
 import {bacaAntrean, ubahAntrean, targetPerHari} from './lib/antrean.mjs';
 import {buatIdeBaru, PENONTON} from './lib/ide.mjs';
+import {betulkanTabel} from './lib/hitung-rumus.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIR_OTOMASI = path.join(ROOT, '06-otomasi-cloud');
@@ -191,6 +192,8 @@ function sanitasiCard(card, {fallbackKeyword = 'SIMPEL', outroMode = 'save'} = {
 
   if (card.type === 'card_stat') {
     if (!card.value || !card.label) return null;
+    // Persentase tanpa keterangan contoh hampir selalu statistik karangan ("100% penyebab rumus salah")
+    if (/%|persen/i.test(String(card.value)) && !/contoh/i.test(card.label)) return null;
     return {
       type: 'card_stat',
       tag: potong(card.tag || 'POIN PRAKTIS', 32),
@@ -235,13 +238,22 @@ function sanitasiCard(card, {fallbackKeyword = 'SIMPEL', outroMode = 'save'} = {
     const [, huruf, angka] = /^([A-D])([2-6])$/.exec(sel) || [];
     const selAda = Boolean(huruf) && huruf.charCodeAt(0) - 65 < kolom.length && Number(angka) - 2 < baris.length;
     const rumus = String(card.rumus || '').trim();
+    let isi = baris;
+    if (rumus) {
+      if (!selAda || !rumus.startsWith('=') || rumus.length > 46) return null;
+      isi = betulkanTabel({kolom, baris, sel, rumus});
+      if (!isi || isi.flat().some((s) => s.length > 16)) {
+        console.warn(`⚠️ Kartu tabel dibuang, rumusnya tidak bisa dipastikan benar: ${sel} ${rumus}`);
+        return null;
+      }
+    }
     return {
       type: 'screen_sheet',
       judul: potong(card.judul || 'Contoh tabel', 40),
       kolom,
-      baris,
+      baris: isi,
       sel: selAda ? sel : '',
-      rumus: selAda && rumus.startsWith('=') && rumus.length <= 46 ? rumus : '',
+      rumus,
       callout: potong(card.callout || '', 48),
     };
   }
@@ -373,6 +385,13 @@ function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeywo
   const kartuIsi = scenes.slice(0, -1).filter((s) => s.card && s.card.type !== 'card_cta');
   if (kartuIsi.length < 4) throw new Error(`Kartu penjelasan yang terisi hanya ${kartuIsi.length}, minimal 4`);
 
+  // Video tentang mengunci sel harus memperlihatkan tanda $ di rumusnya
+  const rumusTampil = scenes.map((s) => s.card?.rumus).filter(Boolean);
+  const bahasKunci = /\$|\b(lambang|tanda|simbol) dol+ar\b|\bF4\b|kunci\w*\s+(\w+\s+)?sel\b|\bsel\b[^.]*kunci/i.test(scenes.map((s) => s.text).join(' '));
+  if (bahasKunci && rumusTampil.length && !rumusTampil.some((f) => f.includes('$'))) {
+    throw new Error('Naskah membahas kunci sel, tetapi rumus di tabel tidak memakai tanda $');
+  }
+
   const coverRaw = raw.cover || {};
   const cover = {
     badge: '@dibuatsimpel26',
@@ -433,7 +452,7 @@ function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeywo
   return {storyboard, caption, totalKata};
 }
 
-function buatPromptGemini({nomor, slug, ide, riwayatJudul, storyboardLama, revisi, outroMode}) {
+function buatPromptGemini({nomor, slug, ide, riwayatJudul, storyboardLama, revisi, outroMode, salah = ''}) {
   const panduanOutro =
     outroMode === 'keyword'
       ? `ENDING TIPE "keyword" (Soft CTA catatan gratis, JANGAN jualan agresif):
@@ -468,7 +487,7 @@ ${riwayatJudul.length ? riwayatJudul.map((j) => `- ${j}`).join('\n') : '(belum a
 PENONTON UTAMA: ${PENONTON}. Pakai contoh dari kerjaan mereka, dan tunjukkan keadaan sebelum lalu sesudah. Angka contoh harus disebut sebagai contoh.
 
 ${blokTopik}
-${blokRevisi}
+${blokRevisi}${salah ? `\nNASKAH SEBELUMNYA DITOLAK KARENA: ${salah}. Perbaiki hal itu.\n` : ''}
 
 ATURAN MUTLAK KUALITAS KREATOR PRO (WAJIB PATUH 100%):
 
@@ -499,8 +518,8 @@ ATURAN MUTLAK KUALITAS KREATOR PRO (WAJIB PATUH 100%):
      • {"type":"card_comparison","title":"maks 38 huruf","leftTitle":"maks 24 huruf","leftItems":["2-3 poin, maks 42 huruf"],"rightTitle":"...","rightItems":["2-3 poin"]}
      • {"type":"card_steps","title":"maks 34 huruf","steps":["3 langkah, maks 56 huruf"],"activeIndex":0}
      • {"type":"card_stat","value":"maks 14 huruf","label":"maks 72 huruf"}
-     • {"type":"screen_sheet","judul":"nama berkas contoh","kolom":["2-4 judul kolom, maks 14 huruf"],"baris":[["isi sesuai jumlah kolom, maks 16 huruf"]],"sel":"D2","rumus":"=IF(B2<C2;\\"Beli\\";\\"Aman\\")","callout":"maks 48 huruf"}
-       Judul kolom ada di baris 1 dan "baris" dimulai dari baris 2 (2-5 baris). "sel" adalah kotak yang disorot. "rumus" boleh "" kalau tidak memakai rumus, paling panjang 46 huruf, pemisahnya titik koma. Isi "sel" di dalam "baris" harus sama dengan HASIL HITUNG rumusnya. Hitung dengan teliti.
+     • {"type":"screen_sheet","judul":"nama berkas contoh","kolom":["2-4 judul kolom, maks 14 huruf"],"baris":[["isi sesuai jumlah kolom, maks 16 huruf"]],"sel":"kotak yang disorot, contoh D2","rumus":"rumus yang sedang diajarkan","callout":"maks 48 huruf"}
+       Judul kolom ada di baris 1 dan "baris" dimulai dari baris 2 (2-5 baris). "rumus" adalah rumus di kotak "sel" dan HARUS memperagakan cara yang diajarkan di video ini, bukan rumus lain. Kalau videonya tentang mengunci sel, rumusnya wajib memakai tanda $ dan tabelnya punya satu kotak acuan bersama (misalnya kolom diskon atau ongkir yang isinya hanya di baris 2). Isi "" kalau tidak memakai rumus. Paling panjang 46 huruf, pemisahnya titik koma, tidak boleh menunjuk ke kotaknya sendiri atau ke kotak di luar tabel. Isi "sel" di dalam "baris" harus sama dengan HASIL HITUNG rumusnya. Hitung dengan teliti.
      • {"type":"screen_gemini","typedText":"contoh pesan lengkap ke AI, 40-160 huruf","callout":"maks 48 huruf"}
 
 4. 0 SINGKATAN CHAT & 0 JARGON:
@@ -577,7 +596,7 @@ function semuaJudul(antrean, bank) {
   ];
 }
 
-async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening, revisi = ''}) {
+async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening, revisi = '', salah = ''}) {
   const slug = formatSlug(nomor);
   const sumber = dariBank ? `bank-fyp-#${nomor}` : 'ide-ai';
   // Jaga rasio 80/20: 1 dari 5 episode soft CTA keyword SIMPEL, sisanya save/community
@@ -585,7 +604,7 @@ async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening,
   const storyboardLama = revisi ? bacaJSON(path.join(DIR_PROYEK, slug, 'storyboard.json')) : null;
   console.log(`🎬 Menyusun ${slug} (${sumber}, outro=${outroMode}${ide ? `: ${ide.judul}` : ''})...`);
 
-  const hasilAI = await panggilGeminiJSON(buatPromptGemini({nomor, slug, ide, riwayatJudul, storyboardLama, revisi, outroMode}));
+  const hasilAI = await panggilGeminiJSON(buatPromptGemini({nomor, slug, ide, riwayatJudul, storyboardLama, revisi, outroMode, salah}));
   const ctaKeyword = ide?.ctaKeyword || hasilAI?.caption?.ctaKeyword || 'SIMPEL';
   const {storyboard, caption, totalKata} = validasiDanRapikanStoryboard(hasilAI, {
     nomor,
@@ -616,11 +635,13 @@ async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening,
 }
 
 async function denganUlangan(fungsi, kali = 3) {
+  let salah = '';
   for (let i = 1; ; i++) {
     try {
-      return await fungsi();
+      return await fungsi(salah);
     } catch (err) {
       if (i >= kali) throw err;
+      salah = err.message;
       console.warn(`⚠️ ${err.message}. Mencoba lagi...`);
       await jeda(Math.min(JEDA_MS, 30_000));
     }
@@ -705,8 +726,8 @@ async function buatEpisodeBaru() {
     const dariBank = ideBank.has(n);
     try {
       const ide = ideBank.get(n) || ideBaru.get(n) || null;
-      const ep = await denganUlangan(() =>
-        tulisEpisode({nomor: n, ide, dariBank, riwayatJudul: judul, defaultOpening: antrean.defaultOpening}),
+      const ep = await denganUlangan((salah) =>
+        tulisEpisode({salah, nomor: n, ide, dariBank, riwayatJudul: judul, defaultOpening: antrean.defaultOpening}),
       );
       await ubahAntrean(`naskah ${slug}`, (a) => {
         a.pekerjaan = [...a.pekerjaan.filter((k) => k.slug !== slug), ep.kerja];
@@ -765,8 +786,8 @@ async function tulisUlang() {
   const bank = muatBankFYP();
   const dariBank = bank.find((b) => b.nomor === nomor && !b.lewati) || null;
   const ide = dariBank || bacaJSON(path.join(DIR_PROYEK, slug, 'meta.json'))?.ide || null;
-  const ep = await denganUlangan(() =>
-    tulisEpisode({nomor, ide, dariBank: Boolean(dariBank), riwayatJudul: semuaJudul(antrean, bank), defaultOpening: antrean.defaultOpening, revisi: catatanRevisi}),
+  const ep = await denganUlangan((salah) =>
+    tulisEpisode({salah, nomor, ide, dariBank: Boolean(dariBank), riwayatJudul: semuaJudul(antrean, bank), defaultOpening: antrean.defaultOpening, revisi: catatanRevisi}),
   );
   const tersimpan = await ubahAntrean(`tulis ulang ${slug}`, (a) => {
     if (a.riwayat.some((r) => r.slug === slug) || a.pekerjaan.some((k) => k.slug === slug && k.status === 'SEDANG_TAYANG')) return false;
