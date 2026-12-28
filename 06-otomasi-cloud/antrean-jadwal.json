@@ -398,6 +398,23 @@
       },
       "diperbaruiPada": "2026-12-28T22:08:03.970Z",
       "status": "MENUNGGU_RENDER"
+    },
+    {
+      "slug": "DS-40",
+      "nomor": 40,
+      "judul": "Cara Cepat Cari Harga Barang Tanpa Scroll Tabel Panjang",
+      "sumber": "ide-ai",
+      "outroMode": "keyword",
+      "totalKata": 113,
+      "estimasiDetik": 46,
+      "caption": {
+        "ig": "Capek scroll ratusan baris data cuma buat cari satu harga barang? 😮‍💨\n\nAdmin toko online pasti paham rasanya. Padahal ada cara yang jauh lebih simpel pakai rumus VLOOKUP. Kita tinggal buat satu kotak pencarian, ketik nama barangnya, dan harganya langsung muncul otomatis.\n\nKerja jadi lebih cepat, pelanggan juga tidak perlu menunggu lama. Semoga bermanfaat ya!\n\nKalau mau catatannya biar tinggal salin rumusnya, boleh komen SIMPEL ya. Nanti saya bagikan ke kamu. 🙌\n\n#vlookup #belajarexcel #adminlife #tokoonline #tipsadmin #excelpemula #dibuatsimpel",
+        "tiktok": "Cara cepat cari harga barang tanpa scroll tabel panjang! Cukup pakai VLOOKUP. 📈\n\nKerja admin jadi lebih tenang dan tidak pusing. Mau catatannya? Komen SIMPEL ya! 🙌\n\n#admin #toko #tipsandtricks #excel #vlookup #tutorialexcel #bisnisanakmuda",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "keyword"
+      },
+      "diperbaruiPada": "2026-12-28T22:08:53.188Z",
+      "status": "MENUNGGU_RENDER"
     }
   ],
   "riwayat": [
