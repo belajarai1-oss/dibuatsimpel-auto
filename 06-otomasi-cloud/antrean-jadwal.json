@@ -98,47 +98,6 @@
       "jadwalLabel": "Sen, 2026-12-28 pukul 18:30 WIB"
     },
     {
-      "slug": "DS-16",
-      "nomor": 16,
-      "judul": "Pilih Google Sheets atau Excel untuk Catat Stok Barang",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 112,
-      "estimasiDetik": 45,
-      "caption": {
-        "ig": "Bingung pilih Google Sheets atau Excel untuk catat stok barang? \n\nKuncinya ada pada kebutuhan tim kamu. Pakai Google Sheets kalau ingin edit bareng lewat handphone. Pakai Excel kalau data kamu sudah ribuan baris dan butuh rumus yang lebih kompleks.\n\nSimpan video ini agar kamu tidak bingung lagi saat memilih nanti! #stokbarang #adminindonesia #tipsadmin #umkmindonesia #catatanstok #googlesheets #microsoftexcel",
-        "tiktok": "Pilih Google Sheets atau Excel buat stok barang? Ini bedanya! Simpan biar tidak lupa ya. #stokbarang #tipsadmin #umkm #adminindonesia #belajarexcel",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-26T22:45:31.558Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-16/DS-16.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-16/cover-DS-16.jpg",
-      "releaseTag": "render-DS-16",
-      "ukuranMB": 33,
-      "durasiDetik": 48.4,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-28T08:30:00.000Z",
-      "tanggalTargetWIB": "2026-12-28",
-      "jadwalLabel": "Sen, 2026-12-28 pukul 15:30 WIB",
-      "diklaimPada": "2026-12-28T08:30:41.356Z",
-      "hasilUpload": {
-        "instagram": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b321e36566862e1b5b5fff4",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        },
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b321e4171989f3988075168",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-18",
       "nomor": 18,
       "judul": "Cara Balas Pelanggan yang Nawar Harga Terlalu Rendah",
@@ -439,6 +398,28 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-16",
+      "nomor": 16,
+      "judul": "Pilih Google Sheets atau Excel untuk Catat Stok Barang",
+      "selesaiPada": "2026-12-28T08:35:10.833Z",
+      "hasil": {
+        "instagram": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b321e36566862e1b5b5fff4",
+          "url": "https://www.instagram.com/reel/DhfFBVvC60X/",
+          "pesan": "Tayang otomatis lewat Buffer"
+        },
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b321e4171989f3988075168",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7724269529928305928",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-21",
       "nomor": 21,
