@@ -19,165 +19,208 @@
     "hookText": "Rumus Excel Error?"
   },
   "highlightWords": [
+    "simpel",
     "Excel",
-    "rumus",
-    "error",
     "praktis",
-    "kunci"
+    "admin",
+    "tanda dollar"
   ],
   "cover": {
     "badge": "@dibuatsimpel26",
     "headline": "Rumus Excel",
-    "headlineAccent": "Error",
-    "headlineLine2": "Saat Ditarik ke Bawah?",
-    "subtext": "Begini cara mudah mengatasinya",
+    "headlineAccent": "Error?",
+    "headlineLine2": "Ini Solusi Simpelnya",
+    "subtext": "Cara kunci sel agar tidak geser",
     "bgMode": "studio_corner",
-    "pose": "menunjuk"
+    "pose": "melambai"
   },
   "scenes": [
     {
       "id": "s01_hook",
-      "text": "Rumus Excel error saat ditarik ke bawah?",
-      "tone": "hook",
-      "bgMode": "studio_corner",
+      "text": "Pernah tarik rumus Excel tapi hasilnya malah kacau?",
+      "tone": "tanya",
+      "bgMode": "studio_corner_window",
       "cameraMode": "closeup",
-      "pose": "menunjuk",
+      "pose": "melambai",
       "transition": "none",
       "sfx": "pop",
       "card": null
     },
     {
       "id": "s02_relate",
-      "text": "Pernah tarik rumus Excel tapi hasilnya kacau?",
-      "tone": "tanya",
+      "text": "Atau angka di bawahnya malah jadi nol semua?",
+      "tone": "santai",
       "bgMode": "studio_corner_window",
-      "cameraMode": "studio",
+      "cameraMode": "explain",
       "pose": "mengangguk",
       "transition": "none",
       "sfx": null,
       "card": null
     },
     {
-      "id": "s03_contrast",
-      "text": "Cara biasa membuat catatan toko jadi berantakan.",
-      "tone": "santai",
+      "id": "s03_problem",
+      "text": "Ini sering terjadi saat kita sedang menghitung laporan.",
+      "tone": "jelaskan",
       "bgMode": "studio_corner_window",
       "cameraMode": "explain",
       "pose": "menunjuk",
       "transition": "none",
-      "sfx": "click",
+      "sfx": null,
       "card": {
         "type": "card_comparison",
         "tag": "PERBANDINGAN",
-        "title": "Hasil Rumus Excel",
+        "title": "Masalah Rumus Excel",
         "leftTitle": "Cara Biasa",
         "leftItems": [
-          "Hasil jadi nol atau kacau",
-          "Harus ketik satu per satu"
+          "Hasil jadi nol",
+          "Data berantakan"
         ],
-        "rightTitle": "Cara Tepat",
+        "rightTitle": "Pakai Dollar",
         "rightItems": [
-          "Posisi sel terkunci",
-          "Tarik ke bawah langsung pas"
+          "Hasil akurat",
+          "Hemat waktu"
         ]
       }
     },
     {
-      "id": "s04_reason",
-      "text": "Posisi sel referensi ikut bergeser saat ditarik.",
+      "id": "s04_cause",
+      "text": "Karena posisi kotak acuan ikut bergeser ke bawah.",
       "tone": "jelaskan",
-      "bgMode": "studio_corner_window",
-      "cameraMode": "explain_halfbody",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": "pop",
-      "card": {
-        "type": "card_stat",
-        "tag": "POIN PRAKTIS",
-        "value": "100%",
-        "label": "Penyebab rumus salah adalah sel tidak dikunci"
-      }
-    },
-    {
-      "id": "s05_prepare",
-      "text": "Mari perbaiki catatan laporan toko secara cepat.",
-      "tone": "santai",
       "bgMode": "studio_corner",
-      "cameraMode": "studio",
-      "pose": "melambai",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
       "transition": "none",
       "sfx": null,
       "card": null
     },
     {
-      "id": "s06_step1",
-      "text": "Langkah pertama, buka lembar kerja Excel kamu.",
-      "tone": "jelaskan",
+      "id": "s05_logic",
+      "text": "Padahal angka pengalinya hanya ada di satu kotak.",
+      "tone": "santai",
       "bgMode": "studio_corner",
-      "cameraMode": "explain",
+      "cameraMode": "closeup",
       "pose": "menunjuk",
       "transition": "none",
-      "sfx": "click",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s06_solution_intro",
+      "text": "Tenang, cara memperbaikinya sebenarnya sangat simpel sekali.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
       "card": {
         "type": "card_steps",
         "tag": "LANGKAH PRAKTIS",
-        "title": "Kunci Rumus Excel",
+        "title": "Cara Kunci Rumus Excel",
         "titleAccent": "",
         "steps": [
-          "Buka lembar kerja Excel",
-          "Pilih sel rumus yang ingin dikunci",
-          "Tekan tombol F4 di keyboard"
+          "Klik di rumus",
+          "Tambah tanda dollar",
+          "Tarik ke bawah"
         ],
         "activeIndex": 0
       }
     },
     {
-      "id": "s07_step2",
-      "text": "Langkah kedua, pilih sel rumus yang bergeser.",
+      "id": "s07_step1",
+      "text": "Kita perlu mengunci posisi kotak yang tetap.",
       "tone": "jelaskan",
       "bgMode": "studio_corner",
       "cameraMode": "explain",
       "pose": "mengangguk",
       "transition": "none",
-      "sfx": "pop",
+      "sfx": null,
       "card": {
         "type": "card_steps",
         "tag": "LANGKAH PRAKTIS",
-        "title": "Kunci Rumus Excel",
+        "title": "Cara Kunci Rumus Excel",
         "titleAccent": "",
         "steps": [
-          "Buka lembar kerja Excel",
-          "Pilih sel rumus yang ingin dikunci",
-          "Tekan tombol F4 di keyboard"
+          "Klik di rumus",
+          "Tambah tanda dollar",
+          "Tarik ke bawah"
         ],
         "activeIndex": 1
       }
     },
     {
-      "id": "s08_step3",
-      "text": "Cukup tambahkan lambang dollar di depan angka.",
+      "id": "s08_step2",
+      "text": "Caranya tambahkan lambang dollar di dalam rumus.",
       "tone": "jelaskan",
       "bgMode": "studio_corner",
       "cameraMode": "explain",
       "pose": "menunjuk",
       "transition": "none",
-      "sfx": "click",
+      "sfx": null,
       "card": {
         "type": "card_steps",
         "tag": "LANGKAH PRAKTIS",
-        "title": "Kunci Rumus Excel",
+        "title": "Cara Kunci Rumus Excel",
         "titleAccent": "",
         "steps": [
-          "Buka lembar kerja Excel",
-          "Pilih sel rumus yang ingin dikunci",
-          "Tekan tombol F4 di keyboard"
+          "Klik di rumus",
+          "Tambah tanda dollar",
+          "Tarik ke bawah"
         ],
         "activeIndex": 2
       }
     },
     {
-      "id": "s09_demo1",
-      "text": "Perhatikan contoh rumus pada tabel laporan ini.",
+      "id": "s09_demo_intro",
+      "text": "Mari lihat contoh pada tabel penjualan ini.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "jalan",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s10_demo_screen",
+      "text": "Perhatikan kotak harga barang dan kolom diskon.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_sheet",
+        "judul": "Daftar Diskon Toko",
+        "kolom": [
+          "Barang",
+          "Harga",
+          "Diskon",
+          "Total"
+        ],
+        "baris": [
+          [
+            "Baju",
+            "100000",
+            "10%",
+            "90000"
+          ],
+          [
+            "Sarung",
+            "80000",
+            "10%",
+            "72000"
+          ]
+        ],
+        "sel": "D2",
+        "rumus": "=B2*(1-$C$2)",
+        "callout": "Kunci sel C2 pakai tanda dollar"
+      }
+    },
+    {
+      "id": "s11_demo_lock",
+      "text": "Masukkan tanda dollar di depan angka kotak diskon.",
       "tone": "jelaskan",
       "bgMode": "studio_corner",
       "cameraMode": "zoom_computer",
@@ -186,88 +229,47 @@
       "sfx": "pop",
       "card": {
         "type": "screen_sheet",
-        "judul": "Laporan Toko",
+        "judul": "Daftar Diskon Toko",
         "kolom": [
           "Barang",
-          "Stok",
-          "Status"
+          "Harga",
+          "Diskon",
+          "Total"
         ],
         "baris": [
           [
-            "Buku",
-            "10",
-            "Beli"
+            "Baju",
+            "100000",
+            "10%",
+            "90000"
           ],
           [
-            "Pensil",
-            "5",
-            "Beli"
-          ],
-          [
-            "Kertas",
-            "50",
-            "Aman"
+            "Sarung",
+            "80000",
+            "10%",
+            "72000"
           ]
         ],
-        "sel": "C2",
-        "rumus": "=IF(B2<10;\"Beli\";\"Aman\")",
-        "callout": "Tambahkan lambang dollar"
+        "sel": "D3",
+        "rumus": "=B3*(1-$C$2)",
+        "callout": "Sel C2 tidak bergeser saat ditarik"
       }
     },
     {
-      "id": "s10_demo2",
-      "text": "Posisi sel jadi terkunci dan tidak berubah.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner",
-      "cameraMode": "zoom_computer",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": "click",
-      "card": {
-        "type": "screen_sheet",
-        "judul": "Laporan Toko",
-        "kolom": [
-          "Barang",
-          "Stok",
-          "Status"
-        ],
-        "baris": [
-          [
-            "Buku",
-            "10",
-            "Beli"
-          ],
-          [
-            "Pensil",
-            "5",
-            "Beli"
-          ],
-          [
-            "Kertas",
-            "50",
-            "Aman"
-          ]
-        ],
-        "sel": "C3",
-        "rumus": "=IF(B3<10;\"Beli\";\"Aman\")",
-        "callout": "Sel sudah terkunci aman"
-      }
-    },
-    {
-      "id": "s11_ai_reminder",
-      "text": "Ingat untuk selalu periksa kembali hasil kerjaanmu.",
+      "id": "s12_result",
+      "text": "Saat ditarik ke bawah, hasilnya sekarang tetap benar.",
       "tone": "santai",
       "bgMode": "studio_corner",
       "cameraMode": "explain",
       "pose": "mengangguk",
       "transition": "none",
-      "sfx": "pop",
+      "sfx": null,
       "card": null
     },
     {
-      "id": "s12_result",
-      "text": "Sekarang rumus aman saat ditarik ke bawah.",
-      "tone": "santai",
+      "id": "s13_safety",
+      "text": "Jangan lupa hapus data pribadi sebelum kirim berkas.",
+      "tone": "jelaskan",
       "bgMode": "studio_corner_shelf",
       "cameraMode": "explain_halfbody",
       "pose": "mengangguk",
@@ -276,31 +278,42 @@
       "card": null
     },
     {
-      "id": "s13_takeaway",
-      "text": "Pekerjaan kantor jadi selesai jauh lebih cepat.",
+      "id": "s14_benefit",
+      "text": "Cara ini membuat laporan kantor jadi lebih rapi.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s15_shortcut",
+      "text": "Coba tekan tombol F4 untuk cara lebih cepat.",
       "tone": "santai",
       "bgMode": "studio_corner_shelf",
       "cameraMode": "closeup",
-      "pose": "melambai",
+      "pose": "mengangguk",
       "transition": "none",
       "sfx": "pop",
       "card": null
     },
     {
-      "id": "s14_cta",
-      "text": "Simpan video ini agar mudah dicari nanti.",
+      "id": "s16_outro",
+      "text": "Simpan video ini agar tidak bingung saat kerja.",
       "tone": "santai",
       "bgMode": "studio_corner_shelf",
       "cameraMode": "explain",
-      "pose": "menunjuk",
+      "pose": "melambai",
       "transition": "none",
-      "sfx": "click",
+      "sfx": "pop",
       "card": {
         "type": "card_cta",
         "variant": "save",
-        "promptLabel": "🔖 SIMPAN BIAR GAMPANG DICOBA",
-        "dmTitle": "Simpan dulu video ini buat nanti",
-        "dmBody": "Biar pas lagi butuh tinggal buka dan praktik."
+        "promptLabel": "Klik Simpan",
+        "dmTitle": "Simpan Buat Besok",
+        "dmBody": "Biar tidak panik kalau rumus Excel error lagi."
       }
     }
   ]
