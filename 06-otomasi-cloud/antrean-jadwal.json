@@ -141,47 +141,6 @@
       "jadwalLabel": "Sen, 2026-12-28 pukul 20:00 WIB"
     },
     {
-      "slug": "DS-22",
-      "nomor": 22,
-      "judul": "Solusi Tanya Stok Tanpa Cek Gudang",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 97,
-      "estimasiDetik": 39,
-      "caption": {
-        "ig": "Sering bingung jawab chat pelanggan soal stok saat sedang di luar? Tidak perlu panik apalagi bolak-balik ke gudang cuma buat cek catatan.\n\nCukup simpan foto tabel stok terakhir anda di galeri ponsel. Saat ada yang tanya, biarkan AI yang membaca foto itu dan membuatkan kalimat jawabannya untuk anda. Kerja jadi lebih tenang dan cepat.\n\nSimpan video ini agar tidak hilang saat anda butuh nanti! #dibuatsimpel #adminonline #stokbarang #solusiadmin #bisnisumkm #kecerdasanbuatan #tipsjualan",
-        "tiktok": "Cara balas chat stok barang tanpa harus cek gudang terus. Pakai foto dan bantuan AI biar kerjaan admin jadi lebih ringan! \n\nSimpan video ini buat dipraktikkan nanti ya. #dibuatsimpel #adminolshop #tipsbisnis #stokbarang #aiindonesia",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-26T22:31:59.582Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-22/DS-22.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-22/cover-DS-22.jpg",
-      "releaseTag": "render-DS-22",
-      "ukuranMB": 29.8,
-      "durasiDetik": 39.7,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-28T10:00:00.000Z",
-      "tanggalTargetWIB": "2026-12-28",
-      "jadwalLabel": "Sen, 2026-12-28 pukul 17:00 WIB",
-      "diklaimPada": "2026-12-28T10:01:03.263Z",
-      "hasilUpload": {
-        "instagram": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b32336571989f3988101b42",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        },
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b3233735e47106afe5e8406",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-24",
       "nomor": 24,
       "judul": "Rumus Excel Error Saat Ditarik ke Bawah? Ini Solusinya",
@@ -413,6 +372,28 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-22",
+      "nomor": 22,
+      "judul": "Solusi Tanya Stok Tanpa Cek Gudang",
+      "selesaiPada": "2026-12-28T10:05:37.107Z",
+      "hasil": {
+        "instagram": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b32336571989f3988101b42",
+          "url": "https://www.instagram.com/reel/DhfPglIgW2O/",
+          "pesan": "Tayang otomatis lewat Buffer"
+        },
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b3233735e47106afe5e8406",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7724292849243540788",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-16",
       "nomor": 16,
