@@ -1,0 +1,26 @@
+{
+  "slug": "DS-43",
+  "nomor": 43,
+  "judul": "Cara Ambil Data Nama dan Alamat dari Chat Berantakan",
+  "sumber": "ide-ai",
+  "outroMode": "community",
+  "totalKata": 111,
+  "estimasiDetik": 45,
+  "caption": {
+    "ig": "Pusing lihat chat pesanan yang formatnya berantakan? Jangan disalin manual satu-satu lagi ya. Cukup pakai bantuan AI gratis, semua data pembeli langsung jadi tabel rapi. Pekerjaan admin jadi lebih ringan dan minim salah ketik.\n\nKamu biasanya paling sering dapat format chat yang seperti apa? Yuk, cerita di kolom komentar!",
+    "tiktok": "Cara simpel rapihkan alamat dari chat berantakan. Pakai AI gratis saja biar cepat dan akurat! Kamu sering dapat chat berantakan juga? Share di komentar ya. #adminonline #tokoonline #tipsexcel #bisnisanakmuda #dibuatsimpel",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "community"
+  },
+  "diperbaruiPada": "2026-12-28T22:11:54.150Z",
+  "openingHook": "Capek Salin Alamat?",
+  "totalScene": 16,
+  "ide": {
+    "judul": "Cara Ambil Data Nama dan Alamat dari Chat Berantakan",
+    "openingHook": "Capek Salin Alamat Satu-Satu?",
+    "hook": "Dapat format pesanan dari pembeli yang berantakan dan susah disalin?",
+    "ringkasan": "Copy saja seluruh chat tersebut lalu tempel ke AI gratis. Minta AI untuk mengubah teks berantakan itu menjadi tabel rapi berisi Nama, Alamat, dan Nomor HP yang siap kamu cetak.",
+    "ctaTeks": "Hemat waktu salin alamat sekarang.",
+    "pilar": "Kerjaan admin beres"
+  }
+}

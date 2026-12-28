@@ -1,0 +1,318 @@
+{
+  "title": "Cara Ambil Data Nama dan Alamat dari Chat Berantakan",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "gaya": "sampul",
+    "tema": "tosca",
+    "pose": "menunjuk",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Capek Salin Alamat?"
+  },
+  "highlightWords": [
+    "simpel",
+    "AI",
+    "gratis",
+    "praktis",
+    "tabel"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Rapikan Chat",
+    "headlineAccent": "Pakai AI",
+    "headlineLine2": "Jadi Tabel Otomatis",
+    "subtext": "Admin Toko Online Wajib Tahu",
+    "bgMode": "studio_corner",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Halo teman-teman, sering dapat pesanan yang berantakan?",
+      "tone": "hook",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_relate",
+      "text": "Format chat pembeli ini acak-acakan sekali ya.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s03_stat",
+      "text": "Pasti capek kalau harus salin satu-satu.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s04_comparison",
+      "text": "Manual begini juga rawan salah ketik alamat.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Salin Alamat Manual vs AI",
+        "leftTitle": "Cara Manual",
+        "leftItems": [
+          "Lama sekali",
+          "Rawan salah"
+        ],
+        "rightTitle": "Pakai AI",
+        "rightItems": [
+          "Sangat cepat",
+          "Pasti rapi"
+        ]
+      }
+    },
+    {
+      "id": "s05_transition",
+      "text": "Padahal ada cara yang jauh lebih simpel.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s06_step1",
+      "text": "Pertama, salin saja semua isi chat pembeli.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Cara Rapikan Chat Alamat",
+        "titleAccent": "",
+        "steps": [
+          "Salin semua isi chat",
+          "Tempel ke AI Gemini",
+          "Cek hasil tabelnya"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s07_step2",
+      "text": "Lalu buka AI gratis seperti Google Gemini.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Cara Rapikan Chat Alamat",
+        "titleAccent": "",
+        "steps": [
+          "Salin semua isi chat",
+          "Tempel ke AI Gemini",
+          "Cek hasil tabelnya"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s08_demo1",
+      "text": "Tempel chat tadi ke dalam kolom pesan.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/app",
+        "sidebarActive": "chat",
+        "highlightTarget": "input-box",
+        "panelTitle": "Obrolan Baru",
+        "panelSub": "Contoh pesan yang bisa kamu tiru",
+        "typedText": "Tolong buatkan tabel dari chat berantakan ini dengan kolom Nama, Alamat, dan No HP: Budi di Jl. Melati 10 hp 0812345. Siti alamat Blok A No 3 telp 0856789.",
+        "chips": [],
+        "callout": "Minta AI buatkan tabel otomatis",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          84,
+          88
+        ],
+        "clickAtProgress": 0.8
+      }
+    },
+    {
+      "id": "s09_demo2",
+      "text": "Minta AI buatkan tabel data yang rapi.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/app",
+        "sidebarActive": "chat",
+        "highlightTarget": "input-box",
+        "panelTitle": "Obrolan Baru",
+        "panelSub": "Contoh pesan yang bisa kamu tiru",
+        "typedText": "Tolong buatkan tabel dari chat berantakan ini dengan kolom Nama, Alamat, dan No HP: Budi di Jl. Melati 10 hp 0812345. Siti alamat Blok A No 3 telp 0856789.",
+        "chips": [],
+        "callout": "Cukup sekali klik saja",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          84,
+          88
+        ],
+        "clickAtProgress": 0.8
+      }
+    },
+    {
+      "id": "s10_demo3",
+      "text": "Berikan perintah untuk buat kolom yang jelas.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s11_demo4",
+      "text": "Masukkan kolom nama, alamat, dan nomor handphone.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s12_step3",
+      "text": "Tunggu sebentar dan lihat hasilnya muncul otomatis.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "ding",
+      "card": {
+        "type": "screen_sheet",
+        "judul": "Daftar Pengiriman",
+        "kolom": [
+          "Nama",
+          "Alamat",
+          "No HP"
+        ],
+        "baris": [
+          [
+            "Budi Santoso",
+            "Jl. Melati 10",
+            "0812345"
+          ],
+          [
+            "Siti Aminah",
+            "Blok A No 3",
+            "0856789"
+          ]
+        ],
+        "sel": "A2",
+        "rumus": "",
+        "callout": "Data jadi rapi dalam sekejap"
+      }
+    },
+    {
+      "id": "s13_result",
+      "text": "Sekarang data sudah rapi dan siap cetak.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_reminder",
+      "text": "Tapi jangan lupa periksa lagi hasilnya ya.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s15_question",
+      "text": "Kamu biasanya dapat format chat seperti apa?",
+      "tone": "tanya",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s16_closing",
+      "text": "Ayo cerita di kolom komentar yuk teman-teman.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_cta",
+        "variant": "community",
+        "promptLabel": "Tanya Admin",
+        "dmTitle": "Chat Berantakan?",
+        "dmBody": "Tulis di komentar kalau kamu mau tanya cara pakainya!"
+      }
+    }
+  ]
+}
