@@ -1,0 +1,26 @@
+{
+  "slug": "DS-37",
+  "nomor": 37,
+  "judul": "Trik Kelompokkan Kas Kecil Pakai Menu Pilihan",
+  "sumber": "ide-ai",
+  "outroMode": "community",
+  "totalKata": 121,
+  "estimasiDetik": 49,
+  "caption": {
+    "ig": "Sering kelelahan merapikan catatan kas kecil cuma gara-gara nama biaya ditulis beda-beda?\n\nPakai menu pilihan atau dropdown lewat fitur Validasi Data di Excel. Cukup sekali atur, ke depannya kamu tinggal klik panah untuk memilih kategori seperti bensin, konsumsi, atau alat tulis tanpa perlu mengetik ulang.\n\nBagaimana cara kamu mengurus laporan kas kecil kantor atau tokomu saat ini? Cerita di kolom komentar ya!",
+    "tiktok": "Trik bikin menu dropdown kategori kas kecil di Excel biar tidak salah ketik lagi. Kamu biasanya catat kas kecil pakai cara apa?",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "community"
+  },
+  "diperbaruiPada": "2026-12-28T22:07:01.717Z",
+  "openingHook": "Kas Kecil Campur Aduk?",
+  "totalScene": 15,
+  "ide": {
+    "judul": "Trik Kelompokkan Pengeluaran Kas Kecil Pakai Menu Pilihan",
+    "openingHook": "Catatan Kas Kecil Campur Aduk?",
+    "hook": "Bingung rekap karena nama kategori pengeluaran sering diketik beda-beda?",
+    "ringkasan": "Gunakan fitur Data Validation di Excel untuk membuat menu pilihan atau dropdown. Jadi kamu tinggal klik kategori seperti Parkir atau Makan tanpa perlu mengetik ulang setiap saat.",
+    "ctaTeks": "Rapikan kategori kas kecilmu sekarang.",
+    "pilar": "Kerjaan admin beres"
+  }
+}
