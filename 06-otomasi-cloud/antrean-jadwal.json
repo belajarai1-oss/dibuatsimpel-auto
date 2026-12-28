@@ -309,8 +309,14 @@
         "ctaKeyword": "SIMPAN",
         "outroMode": "save"
       },
-      "diperbaruiPada": "2026-12-28T12:54:18.172Z",
-      "status": "MENUNGGU_RENDER"
+      "diperbaruiPada": "2026-12-28T13:16:05.191Z",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-24/DS-24.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-24/cover-DS-24.jpg",
+      "releaseTag": "render-DS-24",
+      "ukuranMB": 26.9,
+      "durasiDetik": 41.5,
+      "ttsDipakai": "gemini"
     }
   ],
   "riwayat": [
