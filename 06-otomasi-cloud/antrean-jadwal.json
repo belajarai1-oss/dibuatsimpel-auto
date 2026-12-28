@@ -102,13 +102,14 @@
         "outroMode": "save"
       },
       "diperbaruiPada": "2026-12-27T22:39:51.982Z",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "status": "SEDANG_TAYANG",
       "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-25/DS-25.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-25/cover-DS-25.jpg",
       "releaseTag": "render-DS-25",
       "ukuranMB": 36,
       "durasiDetik": 57,
-      "ttsDipakai": "gemini"
+      "ttsDipakai": "gemini",
+      "diklaimPada": "2026-12-28T17:28:50.236Z"
     },
     {
       "slug": "DS-26",
