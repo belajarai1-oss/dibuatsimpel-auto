@@ -72,47 +72,6 @@
   },
   "pekerjaan": [
     {
-      "slug": "DS-14",
-      "nomor": 14,
-      "judul": "Salin Data Web ke Excel Rapi",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 110,
-      "estimasiDetik": 44,
-      "caption": {
-        "ig": "Sering emosi karena data dari website jadi berantakan pas masuk ke Excel? 😤\n\nTenang, ada cara simpel biar tabel kamu tetap rapi tanpa harus edit satu per satu. Cukup pakai fitur Tempel Spesial atau shortcut rahasia ini.\n\nSimpan video ini ya supaya tidak bingung saat harus urus laporan nanti! ✨",
-        "tiktok": "Cara copy data dari web ke Excel biar tidak berantakan. Admin toko online wajib tahu cara simpel ini! 💻✨ #admin #excel #tipsadmin #dibuatsimpel #tutorialexcel",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-26T22:42:26.772Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-14/DS-14.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-14/cover-DS-14.jpg",
-      "releaseTag": "render-DS-14",
-      "ukuranMB": 32.6,
-      "durasiDetik": 47,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-28T05:30:00.000Z",
-      "tanggalTargetWIB": "2026-12-28",
-      "jadwalLabel": "Sen, 2026-12-28 pukul 12:30 WIB",
-      "diklaimPada": "2026-12-28T05:30:57.179Z",
-      "hasilUpload": {
-        "instagram": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b31f414d04507edc8c8b49a",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        },
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b31f41f7b4f623d92c743f4",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-15",
       "nomor": 15,
       "judul": "Cara Cepat Susun Pesan Sopan",
@@ -491,6 +450,28 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-14",
+      "nomor": 14,
+      "judul": "Salin Data Web ke Excel Rapi",
+      "selesaiPada": "2026-12-28T05:35:23.492Z",
+      "hasil": {
+        "instagram": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b31f414d04507edc8c8b49a",
+          "url": "https://www.instagram.com/reel/DhewdZnTx7F/",
+          "pesan": "Tayang otomatis lewat Buffer"
+        },
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b31f41f7b4f623d92c743f4",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7724223236149497109",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-23",
       "nomor": 23,
