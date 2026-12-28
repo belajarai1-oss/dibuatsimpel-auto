@@ -1,0 +1,291 @@
+{
+  "title": "Cara Rapi Simpan Foto Bukti Transfer Biar Mudah Dicari",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "gaya": "sampul",
+    "tema": "tosca",
+    "pose": "menunjuk",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Bukti Transfer Menumpuk?"
+  },
+  "highlightWords": [
+    "rapi",
+    "pencarian",
+    "format",
+    "cepat",
+    "simpel"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Bukti Transfer",
+    "headlineAccent": "Menumpuk?",
+    "headlineLine2": "Rapikan Pakai Cara Ini",
+    "subtext": "Cari bukti transfer lebih cepat",
+    "bgMode": "studio_corner",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Pernah pusing mencari bukti transfer lama pelanggan?",
+      "tone": "tanya",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_relate",
+      "text": "Biasanya nama filenya cuma angka acak bawaan.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s03_masalah",
+      "text": "Semua foto menumpuk bercampur di galeri HP.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Kondisi File Bukti Transfer",
+        "leftTitle": "Cara Lama",
+        "leftItems": [
+          "Nama file angka acak",
+          "Campur aduk di galeri",
+          "Susah dicari lagi"
+        ],
+        "rightTitle": "Cara Rapi",
+        "rightItems": [
+          "Format nama seragam",
+          "Pindah ke folder laptop",
+          "Ketik nama langsung temu"
+        ]
+      }
+    },
+    {
+      "id": "s04_dampak",
+      "text": "Saat pelanggan komplain, kita panik membongkar galeri.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s05_solusi",
+      "text": "Kita rapikan dengan satu rumus nama file.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s06_langkah1",
+      "text": "Langkah pertama, pindahkan bukti transfer ke komputer.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "3 Langkah Bereskan Bukti Bayar",
+        "titleAccent": "",
+        "steps": [
+          "Pindahkan foto ke folder per bulan",
+          "Ubah nama jadi Tanggal_Nama_Nominal",
+          "Gunakan kolom pencarian saat butuh"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s07_langkah2",
+      "text": "Buat satu folder khusus untuk setiap bulan.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "3 Langkah Bereskan Bukti Bayar",
+        "titleAccent": "",
+        "steps": [
+          "Pindahkan foto ke folder per bulan",
+          "Ubah nama jadi Tanggal_Nama_Nominal",
+          "Gunakan kolom pencarian saat butuh"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s08_langkah3",
+      "text": "Ganti nama file memakai pola yang konsisten.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "3 Langkah Bereskan Bukti Bayar",
+        "titleAccent": "",
+        "steps": [
+          "Pindahkan foto ke folder per bulan",
+          "Ubah nama jadi Tanggal_Nama_Nominal",
+          "Gunakan kolom pencarian saat butuh"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s09_demo_format",
+      "text": "Gunakan format tanggal, lalu nama, lalu nominal.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_sheet",
+        "judul": "Daftar_File_Bukti_Transfer",
+        "kolom": [
+          "Nama File Baru",
+          "Tanggal",
+          "Nama Pembeli",
+          "Nominal"
+        ],
+        "baris": [
+          [
+            "20241025_Budi_15",
+            "25/10/2024",
+            "Budi Santoso",
+            "150000"
+          ],
+          [
+            "20241025_Siti_75",
+            "25/10/2024",
+            "Siti Aminah",
+            "75000"
+          ],
+          [
+            "20241026_Doni_20",
+            "26/10/2024",
+            "Doni Putra",
+            "200000"
+          ]
+        ],
+        "sel": "A2",
+        "rumus": "",
+        "callout": "Format nama rapi: Tanggal_Nama_Nominal"
+      }
+    },
+    {
+      "id": "s10_demo_cari",
+      "text": "Misalnya ketik nama Budi di kolom pencarian.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s11_peringatan",
+      "text": "Ingat, jangan simpan nomor rekening pribadi pelanggan.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s12_kebiasaan",
+      "text": "Luangkan lima menit setiap sore merapikan file.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s13_hasil_nyata",
+      "text": "Sekarang membalas komplain transfer jadi jauh lebih tenang.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_kesimpulan",
+      "text": "Folder komputer rapi, kerjaan admin jadi ringan.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s15_penutup",
+      "text": "Bagaimana caramu menyimpan bukti transfer selama ini?",
+      "tone": "tanya",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_cta",
+        "variant": "community",
+        "promptLabel": "Diskusi Admin",
+        "dmTitle": "Bagaimana caramu simpan bukti bayar?",
+        "dmBody": "Tulis caramu di kolom komentar ya!"
+      }
+    }
+  ]
+}

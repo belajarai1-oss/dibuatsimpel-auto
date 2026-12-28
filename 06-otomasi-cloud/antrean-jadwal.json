@@ -415,6 +415,23 @@
       },
       "diperbaruiPada": "2026-12-28T22:08:53.188Z",
       "status": "MENUNGGU_RENDER"
+    },
+    {
+      "slug": "DS-41",
+      "nomor": 41,
+      "judul": "Cara Rapi Simpan Foto Bukti Transfer Biar Mudah Dicari",
+      "sumber": "ide-ai",
+      "outroMode": "community",
+      "totalKata": 106,
+      "estimasiDetik": 43,
+      "caption": {
+        "ig": "Sering bingung mencari bukti transfer lama saat ada pelanggan bertanya?\n\nKuncinya ada di nama file. Ubah nama acak bawaan HP menjadi format Tanggal_Nama_Nominal (contohnya: 20241025_Budi_150rb). Saat perlu dicari, cukup ketik nama pelanggan di kolom pencarian folder.\n\nBagaimana caramu menyimpan bukti transfer selama ini? Tulis pengalamanmu di kolom komentar ya!\n\n#adminolshop #tipsadmin #tokoonline #kerjapraktis #dibuatsimpel #catatankeuangan",
+        "tiktok": "Cara rapi simpan bukti transfer biar tidak hilang saat dicari. Cukup ganti nama filenya!\n\nBagaimana caramu simpan bukti transfer selama ini? Tulis di komentar ya.\n\n#tipsadmin #adminolshop #tokoonline #dibuatsimpel #kerjacerdas",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "community"
+      },
+      "diperbaruiPada": "2026-12-28T22:10:42.294Z",
+      "status": "MENUNGGU_RENDER"
     }
   ],
   "riwayat": [
