@@ -86,7 +86,7 @@
         "outroMode": "save"
       },
       "diperbaruiPada": "2026-12-26T22:35:12.982Z",
-      "status": "TERJADWAL_WIB",
+      "status": "SEDANG_TAYANG",
       "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-15/DS-15.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-15/cover-DS-15.jpg",
       "releaseTag": "render-DS-15",
@@ -95,7 +95,8 @@
       "ttsDipakai": "gemini",
       "tayangPada": "2026-12-28T11:30:00.000Z",
       "tanggalTargetWIB": "2026-12-28",
-      "jadwalLabel": "Sen, 2026-12-28 pukul 18:30 WIB"
+      "jadwalLabel": "Sen, 2026-12-28 pukul 18:30 WIB",
+      "diklaimPada": "2026-12-28T11:30:42.355Z"
     },
     {
       "slug": "DS-18",
