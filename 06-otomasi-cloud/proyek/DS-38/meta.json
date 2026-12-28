@@ -1,0 +1,26 @@
+{
+  "slug": "DS-38",
+  "nomor": 38,
+  "judul": "Cara Balas Chat Pembeli yang Tanya Stok Padahal Jelas",
+  "sumber": "ide-ai",
+  "outroMode": "save",
+  "totalKata": 112,
+  "estimasiDetik": 45,
+  "caption": {
+    "ig": "Sering kesal karena pembeli tetap tanya stok padahal sudah ditulis jelas? Tenang, jangan balas dengan jutek agar pelanggan tidak lari.\n\nGunakan draf pesan yang sopan untuk mengonfirmasi stok dan tawarkan bantuan proses pengiriman hari ini.\n\nSimpan video ini agar mudah dicari saat butuh panduan membalas chat pembeli.\n\n#AdminToko #TipsOnline #KelolaToko #JualanLaris #PesanPelanggan",
+    "tiktok": "Cara sabar membalas chat pembeli yang tanya stok padahal sudah jelas di keterangan.\n\nSimpan video ini agar tidak lupa cara membalas chat dengan sopan.\n\n#AdminToko #TipsOnline #KelolaToko #JualanLaris",
+    "ctaKeyword": "SIMPAN",
+    "outroMode": "save"
+  },
+  "diperbaruiPada": "2026-12-28T22:07:10.170Z",
+  "openingHook": "Kesal Pembeli Tanya Stok?",
+  "totalScene": 16,
+  "ide": {
+    "judul": "Cara Balas Chat Pembeli yang Tanya Stok Padahal Jelas",
+    "openingHook": "Kesal Pembeli Tanya Stok?",
+    "hook": "Sudah tulis stok di keterangan tapi pembeli masih saja tanya Ready atau tidak?",
+    "ringkasan": "Jangan membalas dengan jutek agar pelanggan tidak lari. Gunakan draf pesan sopan yang mengonfirmasi stok masih ada dan tawarkan bantuan untuk langsung proses pengiriman hari ini.",
+    "ctaTeks": "Sabar adalah kunci jualan laris.",
+    "pilar": "Balas chat pelanggan"
+  }
+}
