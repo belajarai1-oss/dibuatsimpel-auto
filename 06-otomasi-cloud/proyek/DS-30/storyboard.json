@@ -12,129 +12,90 @@
     "duration": 2.1,
     "targetBgMode": "studio_corner",
     "voOverlap": 0.75,
-    "pose": "melambai",
+    "gaya": "sampul",
+    "tema": "terang",
+    "pose": "menunjuk",
     "hookBadge": "@dibuatsimpel26",
     "hookText": "Stok Mau Habis?"
   },
   "highlightWords": [
+    "simpel",
     "otomatis",
     "stok",
-    "merah",
-    "simpel",
-    "admin"
+    "admin",
+    "toko"
   ],
   "cover": {
     "badge": "@dibuatsimpel26",
-    "headline": "Stok Habis",
-    "headlineAccent": "Enggak Ketahuan?",
-    "headlineLine2": "Pakai Warna Otomatis",
-    "subtext": "Cara simpel pantau stok barang",
+    "headline": "Tanda Stok Habis",
+    "headlineAccent": "Otomatis",
+    "headlineLine2": "Di Excel Tanpa Ribet",
+    "subtext": "Admin toko online wajib coba",
     "bgMode": "studio_corner",
-    "pose": "menunjuk"
+    "pose": "melambai"
   },
   "scenes": [
     {
       "id": "s01_hook",
-      "text": "Pernah bingung stok barang tiba-tiba habis?",
+      "text": "Sering kebobolan stok barang kosong karena lupa mengecek?",
       "tone": "tanya",
-      "bgMode": "studio_corner",
+      "bgMode": "studio_corner_window",
       "cameraMode": "closeup",
-      "pose": "melambai",
+      "pose": "sedih",
       "transition": "none",
       "sfx": "pop",
       "card": null
     },
     {
       "id": "s02_relate",
-      "text": "Padahal kemarin rasanya masih ada banyak.",
+      "text": "Rasanya lelah kalau harus melihat catatan satu per satu.",
       "tone": "santai",
       "bgMode": "studio_corner_window",
       "cameraMode": "explain",
-      "pose": "sedih",
+      "pose": "mengangguk",
       "transition": "none",
       "sfx": null,
       "card": null
     },
     {
       "id": "s03_problem",
-      "text": "Capek kalau harus cek satu-satu.",
+      "text": "Apalagi kalau barang laku ternyata sudah habis total.",
       "tone": "santai",
       "bgMode": "studio_corner_window",
       "cameraMode": "explain_halfbody",
       "pose": "sedih",
       "transition": "none",
       "sfx": null,
-      "card": null
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Masalah Stok Barang",
+        "leftTitle": "Cara Manual",
+        "leftItems": [
+          "Lupa cek stok",
+          "Barang habis total"
+        ],
+        "rightTitle": "Solusi Simpel",
+        "rightItems": [
+          "Warna otomatis",
+          "Langsung kelihatan"
+        ]
+      }
     },
     {
-      "id": "s04_impact",
-      "text": "Apalagi kalau catatan barang sangat banyak.",
+      "id": "s04_manual",
+      "text": "Cara manual sering membuat kita telat memesan ulang.",
       "tone": "santai",
       "bgMode": "studio_corner_window",
       "cameraMode": "explain",
-      "pose": "sedih",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s05_stat",
-      "text": "Bisa-bisa pembeli kecewa karena barang kosong.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
-      "cameraMode": "explain",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s06_solution",
-      "text": "Ada cara simpel di aplikasi Excel.",
-      "tone": "santai",
-      "bgMode": "studio_corner",
-      "cameraMode": "explain",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": "ding",
-      "card": null
-    },
-    {
-      "id": "s07_step1",
-      "text": "Namanya fitur aturan pemberian warna otomatis.",
-      "tone": "santai",
-      "bgMode": "studio_corner",
-      "cameraMode": "explain_halfbody",
       "pose": "menunjuk",
       "transition": "none",
       "sfx": null,
       "card": null
     },
     {
-      "id": "s08_step2",
-      "text": "Pilih kolom jumlah stok barang kalian.",
-      "tone": "santai",
-      "bgMode": "studio_corner",
-      "cameraMode": "explain",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s09_demo1",
-      "text": "Klik menu aturan sel lebih kecil.",
-      "tone": "santai",
-      "bgMode": "studio_corner",
-      "cameraMode": "closeup",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s10_demo2",
-      "text": "Isi angka lima sebagai batas minimal.",
+      "id": "s05_transition",
+      "text": "Sebenarnya ada cara simpel agar Excel membantu kita.",
       "tone": "santai",
       "bgMode": "studio_corner",
       "cameraMode": "studio",
@@ -144,21 +105,170 @@
       "card": null
     },
     {
-      "id": "s11_result",
-      "text": "Sekarang kotak otomatis berubah warna merah.",
-      "tone": "santai",
+      "id": "s06_intro_solusi",
+      "text": "Gunakan fitur warna otomatis untuk stok yang sedikit.",
+      "tone": "jelaskan",
       "bgMode": "studio_corner",
       "cameraMode": "explain_halfbody",
       "pose": "menunjuk",
       "transition": "none",
-      "sfx": "ding",
+      "sfx": "pop",
+      "card": {
+        "type": "card_stat",
+        "tag": "POIN PRAKTIS",
+        "value": "< 5",
+        "label": "Batas stok otomatis berubah warna merah"
+      }
+    },
+    {
+      "id": "s07_step1",
+      "text": "Pertama, pilih semua angka pada kolom stok Anda.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Cara Pasang Warna",
+        "titleAccent": "",
+        "steps": [
+          "Blok kolom angka stok",
+          "Pilih Conditional Formatting",
+          "Atur batas angka lima"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s08_step2",
+      "text": "Klik menu Conditional Formatting lalu pilih Less Than.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Cara Pasang Warna",
+        "titleAccent": "",
+        "steps": [
+          "Blok kolom angka stok",
+          "Pilih Conditional Formatting",
+          "Atur batas angka lima"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s09_step3",
+      "text": "Masukkan angka lima dan pilih warna merah menyala.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Cara Pasang Warna",
+        "titleAccent": "",
+        "steps": [
+          "Blok kolom angka stok",
+          "Pilih Conditional Formatting",
+          "Atur batas angka lima"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s10_demo1",
+      "text": "Sekarang, kotak otomatis berwarna jika stok menipis.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "screen_sheet",
+        "judul": "Stok Toko Simpel",
+        "kolom": [
+          "Barang",
+          "Stok",
+          "Status"
+        ],
+        "baris": [
+          [
+            "Kemeja",
+            "12",
+            "AMAN"
+          ],
+          [
+            "Kaos",
+            "3",
+            "BELI"
+          ]
+        ],
+        "sel": "C3",
+        "rumus": "=IF(B3<5;\"BELI\";\"AMAN\")",
+        "callout": "Status otomatis berubah jika stok sedikit"
+      }
+    },
+    {
+      "id": "s11_demo2",
+      "text": "Mata langsung tahu mana barang yang harus dibeli.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
       "card": null
     },
     {
-      "id": "s12_benefit",
-      "text": "Mata langsung tahu mana harus dipesan.",
+      "id": "s12_safety",
+      "text": "Pastikan angka stok selalu diperbarui setelah barang keluar.",
       "tone": "santai",
       "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s13_benefit",
+      "text": "Tidak ada lagi drama stok kosong saat pembeli memesan.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_takeaway",
+      "text": "Admin jadi tenang dan kerjaan terasa lebih ringan.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s15_soft_cta",
+      "text": "Cara ini sangat membantu mengelola toko online kecil.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
       "cameraMode": "closeup",
       "pose": "mengangguk",
       "transition": "none",
@@ -166,47 +276,14 @@
       "card": null
     },
     {
-      "id": "s13_reminder",
-      "text": "Ingat untuk selalu teliti masukkan data.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
-      "cameraMode": "explain",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s14_summary",
-      "text": "Cara ini sangat membantu admin toko.",
+      "id": "s16_closing",
+      "text": "Kalau mau catatannya tinggal salin, boleh komentar SIMPEL.",
       "tone": "santai",
       "bgMode": "studio_corner_shelf",
       "cameraMode": "explain_halfbody",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s15_closing",
-      "text": "Tidak ada lagi drama stok kosong.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
-      "cameraMode": "explain",
       "pose": "melambai",
       "transition": "none",
       "sfx": "pop",
-      "card": null
-    },
-    {
-      "id": "s16_cta",
-      "text": "Kalau mau catatannya, komentar SIMPEL ya.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
-      "cameraMode": "explain",
-      "pose": "menunjuk",
-      "transition": "none",
-      "sfx": null,
       "card": {
         "type": "card_cta",
         "variant": "keyword",

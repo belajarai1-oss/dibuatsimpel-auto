@@ -166,29 +166,6 @@
       "ttsDipakai": "gemini"
     },
     {
-      "slug": "DS-30",
-      "nomor": 30,
-      "judul": "Tanda Otomatis untuk Barang yang Stoknya Hampir Habis",
-      "sumber": "ide-ai",
-      "outroMode": "keyword",
-      "totalKata": 95,
-      "estimasiDetik": 39,
-      "caption": {
-        "ig": "Sering kebobolan stok barang habis karena lupa cek catatan? 😱\n\nTenang, ada cara otomatis di Excel supaya kamu gak perlu pusing lagi. Cukup pakai fitur Conditional Formatting, sel akan berubah warna merah kalau stok sudah sedikit. Mata langsung tahu mana yang harus segera diisi ulang!\n\nKalau mau panduan catatannya biar tinggal salin, boleh komen SIMPEL ya. Semoga membantu kerjaan kamu hari ini! ✨\n\n#adminonline #tipsexcel #bisnisrumahan #catatanstok #umkmindonesia #kerjasimpel #stokbarang",
-        "tiktok": "Cara otomatis pantau stok barang di Excel biar gak kebobolan! 📦✨\nKomentar SIMPEL untuk dapatkan panduan catatannya secara gratis ya!\n\n#admin #online shop #stokbarang #excel #tipsbisnis #umkm",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "keyword"
-      },
-      "diperbaruiPada": "2026-12-27T22:54:54.204Z",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-30/DS-30.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-30/cover-DS-30.jpg",
-      "releaseTag": "render-DS-30",
-      "ukuranMB": 32.6,
-      "durasiDetik": 45.3,
-      "ttsDipakai": "gemini"
-    },
-    {
       "slug": "DS-31",
       "nomor": 31,
       "judul": "Susun Laporan Mingguan Singkat",
@@ -303,6 +280,23 @@
         "outroMode": "save"
       },
       "diperbaruiPada": "2026-12-28T17:29:21.386Z",
+      "status": "MENUNGGU_RENDER"
+    },
+    {
+      "slug": "DS-30",
+      "nomor": 30,
+      "judul": "Tanda Otomatis untuk Barang yang Stoknya Hampir Habis",
+      "sumber": "ide-ai",
+      "outroMode": "keyword",
+      "totalKata": 129,
+      "estimasiDetik": 52,
+      "caption": {
+        "ig": "Pernah merasa pusing karena stok barang tiba-tiba habis tanpa sadar? Memang melelahkan kalau harus mengecek catatan satu per satu setiap hari.\n\nGunakan fitur warna otomatis di Excel agar mata langsung tahu mana barang yang menipis. Cukup atur batas angka, dan biarkan sistem bekerja untuk Anda.\n\nKalau mau contoh catatannya biar tinggal salin, boleh komentar SIMPEL ya.",
+        "tiktok": "Capek cek stok satu per satu? Pakai cara ini agar otomatis muncul warna merah kalau barang mau habis. Komen SIMPEL kalau mau filenya!",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "keyword"
+      },
+      "diperbaruiPada": "2026-12-28T17:29:27.012Z",
       "status": "MENUNGGU_RENDER"
     }
   ],
