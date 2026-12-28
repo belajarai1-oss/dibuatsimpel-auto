@@ -174,7 +174,21 @@
       "tayangPada": "2026-12-28T02:30:00.000Z",
       "tanggalTargetWIB": "2026-12-28",
       "jadwalLabel": "Sen, 2026-12-28 pukul 09:30 WIB",
-      "diklaimPada": "2026-12-28T02:30:42.286Z"
+      "diklaimPada": "2026-12-28T02:30:42.286Z",
+      "hasilUpload": {
+        "instagram": {
+          "status": "DIPROSES",
+          "via": "buffer",
+          "id": "6b31c9d631208f43e1cec25c",
+          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
+        },
+        "tiktok": {
+          "status": "DIPROSES",
+          "via": "buffer",
+          "id": "6b31c9e1d04507edc8b9f766",
+          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
+        }
+      }
     },
     {
       "slug": "DS-18",
