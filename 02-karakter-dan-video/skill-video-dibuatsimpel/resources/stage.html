@@ -358,6 +358,16 @@
     box-shadow: 0 0 26px rgba(45, 212, 191, 0.65);
     pointer-events: none;
   }
+  /* Layar tabel (Excel / Google Sheets) */
+  .sheet-rumus { display: flex; align-items: center; gap: 14px; background: #ffffff; border-bottom: 2px solid #cbd5e1; padding: 10px 18px; min-height: 60px; color: #0f172a; font-size: 27px; font-weight: 800; }
+  .sheet-rumus b { color: #15803d; font-size: 28px; font-style: italic; }
+  .sheet-tabel { width: 100%; border-collapse: collapse; table-layout: fixed; background: #ffffff; color: #0f172a; font-size: 28px; font-weight: 700; }
+  .sheet-tabel th, .sheet-tabel td { border: 2px solid #cbd5e1; padding: 10px 12px; height: 58px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sheet-tabel th { background: #e2e8f0; color: #475569; font-size: 21px; font-weight: 800; text-align: center; padding: 4px; height: 34px; }
+  .sheet-tabel th.no { width: 52px; }
+  .sheet-tabel tr.kepala td { background: #dcfce7; font-weight: 900; }
+  .sheet-tabel td.sorot { background: #fef9c3; outline: 5px solid #15803d; outline-offset: -4px; font-weight: 900; }
+
   .screen-callout {
     margin-top: 13px;
     display: inline-flex;
@@ -516,6 +526,19 @@
     border-radius: 26px;
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
   }
+
+  /* Pembuka bergaya sampul: judul raksasa + tokoh + benda sesuai topik. Dipakai sebagai gambar awal di TikTok/Reels.
+     Kotak profil hanya menampilkan Y 240..1680, jadi semua isi penting ada di dalamnya. */
+  #hook-sampul { position: absolute; inset: 0; z-index: 30; pointer-events: none; display: none; }
+  #hook-sampul .hs-judul {
+    position: absolute; top: 300px; left: 56px; right: 56px; height: 560px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; font-weight: 900; line-height: 1.0; letter-spacing: -2px;
+  }
+  #hook-sampul .hs-baris { display: block; white-space: nowrap; padding: 0 22px; border-radius: 22px; }
+  #hook-sampul .hs-benda { position: absolute; top: 960px; width: 340px; height: 340px; filter: drop-shadow(0 22px 26px rgba(6, 12, 26, 0.35)); }
+  #hook-sampul .hs-benda.kiri { left: 48px; }
+  #hook-sampul .hs-benda svg { width: 100%; height: 100%; }
 
   /* Non-spam Community & Save Outro Cards (85% organic FYP endings) */
   .card-outro {
@@ -684,6 +707,8 @@
     <div class="opening-hook-badge" id="opening-hook-badge">@dibuatsimpel26</div><br/>
     <div class="opening-hook-title" id="opening-hook-title"></div>
   </div>
+
+  <div id="hook-sampul"><div class="hs-judul" id="hs-judul"></div><div class="hs-benda kiri" id="hs-benda"></div></div>
 
   <div id="card-stage"></div>
   <div id="subtitle-zone"></div>
@@ -1775,7 +1800,7 @@
         return;
       }
       const progress = Math.max(0, Math.min(1, sceneElapsed / Math.max(0.2, sceneDur)));
-      const needsDynamicDom = (card.type === 'screen_gemini' || card.type === 'card_screenshot');
+      const needsDynamicDom = (card.type === 'screen_gemini' || card.type === 'screen_sheet' || card.type === 'card_screenshot');
 
       if (lastCardSceneKey !== sceneId || needsDynamicDom) {
         if (card.type === 'card_stat') {
@@ -1822,10 +1847,37 @@
                     <div class="gemini-input-box ${hl==='input-box'?'hl-target':''}">${esc(shownText)}${fullText ? `<span class="typing-caret" style="opacity:${caret}"></span>` : ''}</div>
                     ${chipsHtml ? `<div class="gemini-chips">${chipsHtml}</div>` : ''}
                   </div>
-                  <div class="gemini-actions"><div class="gemini-save-btn ${hl==='save-button'?'hl-target':''}">Simpan Pengaturan</div></div>
+                  <div class="gemini-actions"><div class="gemini-save-btn ${hl==='save-button'?'hl-target':''}">${active === 'chat' ? 'Kirim' : 'Simpan Pengaturan'}</div></div>
                 </div>
                 ${renderCursorOverlay(card, progress)}
               </div>
+            </div>
+            ${card.callout ? `<div style="text-align:center"><div class="screen-callout">👉 ${esc(card.callout)}</div></div>` : ''}`;
+        } else if (card.type === 'screen_sheet') {
+          const rumus = card.rumus || '';
+          const [, selHuruf, selBaris] = /^([A-E])(\d)$/.exec(card.sel || '') || [];
+          const kolomSel = selHuruf ? selHuruf.charCodeAt(0) - 65 : -1;
+          const barisSel = selBaris ? Number(selBaris) - 2 : -1;
+          const ketik = clamp01((progress - 0.12) / 0.48);
+          const hasilTampil = !rumus || ketik >= 1;
+          const baris = card.baris || [];
+          const sel = (isi, k, b) => {
+            const sorot = k === kolomSel && b === barisSel;
+            const tunggu = rumus && !hasilTampil && k === kolomSel && b >= barisSel;
+            return `<td class="${sorot ? 'sorot' : ''}">${tunggu ? '' : esc(isi)}</td>`;
+          };
+          cardStage.innerHTML = `
+            <div class="monitor-frame">
+              <div class="browser-topbar" style="background:#15803d">
+                <div class="win-dots"><span class="win-dot" style="background:#f43f5e"></span><span class="win-dot" style="background:#fbbf24"></span><span class="win-dot" style="background:#ffffff"></span></div>
+                <div class="win-url" style="color:#ffffff">${esc(card.judul || 'Contoh tabel')}</div>
+              </div>
+              ${rumus ? `<div class="sheet-rumus"><b>fx</b>${esc(rumus.slice(0, Math.floor(rumus.length * ketik)))}<span class="typing-caret" style="background:#15803d;opacity:${Math.floor(sceneElapsed * 5) % 2 === 0 ? 1 : 0}"></span></div>` : ''}
+              <table class="sheet-tabel">
+                <tr><th class="no"></th>${(card.kolom || []).map((_, i) => `<th>${String.fromCharCode(65 + i)}</th>`).join('')}</tr>
+                <tr class="kepala"><th>1</th>${(card.kolom || []).map((k) => `<td>${esc(k)}</td>`).join('')}</tr>
+                ${baris.map((r, b) => `<tr><th>${b + 2}</th>${r.map((isi, k) => sel(isi, k, b)).join('')}</tr>`).join('')}
+              </table>
             </div>
             ${card.callout ? `<div style="text-align:center"><div class="screen-callout">👉 ${esc(card.callout)}</div></div>` : ''}`;
         } else if (card.type === 'card_screenshot') {
@@ -1892,6 +1944,123 @@
     }
 
     // =========================================================================
+    // 5b. PEMBUKA BERGAYA SAMPUL (opening.gaya === 'sampul')
+    // =========================================================================
+    const hookSampulEl = document.getElementById('hook-sampul');
+    const hsJudulEl = document.getElementById('hs-judul');
+    const hsBendaEl = document.getElementById('hs-benda');
+    const TEMA_SAMPUL = {
+      tosca: { bg: '#14b8a6', teks: '#0a1326', sorotBg: '#0a1326', sorotTeks: '#ffffff' },
+      navy: { bg: '#0f1f3d', teks: '#ffffff', sorotBg: '#2dd4bf', sorotTeks: '#0a1326' },
+      terang: { bg: '#f3f5f8', teks: '#0a1326', sorotBg: '#14b8a6', sorotTeks: '#0a1326' },
+      merah: { bg: '#f43f5e', teks: '#ffffff', sorotBg: '#0a1326', sorotTeks: '#ffffff' }
+    };
+    const kotak = (x, y, w, h, f, r = 10) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+    const BENDA_SAMPUL = {
+      tabel: kotak(12, 40, 276, 220, '#ffffff', 18) + kotak(12, 40, 276, 48, '#15803d', 18) + kotak(12, 66, 276, 22, '#15803d', 0) + kotak(12, 88, 44, 160, '#dcfce7', 0)
+        + kotak(140, 131, 76, 43, '#fde047', 0) + [131, 174, 217].map((y) => kotak(12, y - 2, 276, 4, '#94a3b8', 0)).join('') + [56, 138, 216].map((x) => kotak(x - 2, 88, 4, 172, '#94a3b8', 0)).join('')
+        + [[97, 'A'], [177, 'B'], [252, 'C']].map(([x, h]) => `<text x="${x}" y="76" text-anchor="middle" font-size="32" font-weight="900" fill="#ffffff" font-family="Nunito">${h}</text>`).join(''),
+      chat: '<path d="M46 40h208a30 30 0 0 1 30 30v110a30 30 0 0 1-30 30H140l-58 54v-54H46a30 30 0 0 1-30-30V70a30 30 0 0 1 30-30z" fill="#ffffff"/>'
+        + [90, 150, 210].map((x) => `<circle cx="${x}" cy="125" r="17" fill="#14b8a6"/>`).join(''),
+      stok: '<path d="M150 22 278 84v136l-128 62L22 220V84z" fill="#d99a4e"/><path d="M150 22 278 84l-128 62L22 84z" fill="#f2bf7c"/><path d="M150 146v136l128-62V84z" fill="#b97a34"/><path d="M86 53l128 62v44l-28-14v-16L58 67z" fill="#ffffff"/>',
+      uang: kotak(14, 74, 272, 160, '#22c55e', 24) + kotak(30, 90, 240, 128, '#bbf7d0', 16) + '<circle cx="150" cy="154" r="46" fill="#22c55e"/><text x="150" y="172" text-anchor="middle" font-size="50" font-weight="900" fill="#ffffff" font-family="Nunito">Rp</text>',
+      dokumen: '<path d="M62 18h126l58 58v188a18 18 0 0 1-18 18H62a18 18 0 0 1-18-18V36a18 18 0 0 1 18-18z" fill="#ffffff"/><path d="M188 18l58 58h-58z" fill="#94a3b8"/>'
+        + [104, 142, 180, 218].map((y, i) => kotak(74, y, i === 3 ? 90 : 142, 18, i === 1 ? '#14b8a6' : '#cbd5e1', 9)).join(''),
+      jadwal: kotak(22, 42, 256, 236, '#ffffff', 26) + kotak(22, 42, 256, 66, '#f43f5e', 26) + kotak(22, 80, 256, 28, '#f43f5e', 0) + kotak(82, 20, 18, 48, '#0f172a', 9) + kotak(200, 20, 18, 48, '#0f172a', 9)
+        + [0, 1, 2].map((b) => [0, 1, 2, 3].map((k) => kotak(44 + k * 56, 126 + b * 48, 42, 34, b === 1 && k === 2 ? '#14b8a6' : '#cbd5e1', 8)).join('')).join('')
+    };
+    const POLA_BENDA = [
+      ['chat', /chat|balas|pesan|nawar|diskon|komplain|pembeli|pelanggan|marah|maaf/i],
+      ['stok', /stok|gudang|barang/i],
+      ['jadwal', /jadwal|posting|tugas|rapat/i],
+      ['uang', /kas|tagihan|bayar|uang|untung|laba|budget|harga|struk/i],
+      ['tabel', /excel|sheet|rumus|tabel|sumif|rekap|jualan|data|kolom/i]
+    ];
+    const pilihBenda = (...sumber) => {
+      for (const teks of sumber) for (const [nama, pola] of POLA_BENDA) if (pola.test(teks || '')) return nama;
+      return 'dokumen';
+    };
+
+    // Bagi judul jadi 2-3 baris yang panjangnya seimbang, supaya hurufnya bisa sebesar mungkin
+    function bagiBaris(teks) {
+      const kata = teks.split(/\s+/).filter(Boolean);
+      const lebar = (b) => { const c = bagiBaris.c ||= document.createElement('canvas').getContext('2d'); c.font = '900 100px Nunito'; return c.measureText(b).width; };
+      let terbaik = null;
+      const coba = (sisa, baris) => {
+        if (!sisa.length) {
+          const ukuran = Math.min(190, 88000 / Math.max(...baris.map(lebar)), 560 / (baris.length * 1.1));
+          if (!terbaik || ukuran > terbaik.ukuran + 1) terbaik = { baris, ukuran };
+          return;
+        }
+        if (baris.length === 4) return;
+        for (let i = 1; i <= sisa.length; i++) coba(sisa.slice(i), [...baris, sisa.slice(0, i).join(' ')]);
+      };
+      coba(kata, []);
+      return terbaik;
+    }
+
+    let hsKunci = null;
+    function isiHookSampul(sb, opening) {
+      const teks = (opening.hookText || sb.opening?.hookText || sb.title || '').trim();
+      const temaNama = opening.tema || sb.opening?.tema;
+      const tema = TEMA_SAMPUL[temaNama] || TEMA_SAMPUL.tosca;
+      const benda = opening.benda || sb.opening?.benda || pilihBenda(teks, sb.title);
+      const kunci = [teks, temaNama, benda].join('|');
+      if (hsKunci !== kunci) {
+        hsKunci = kunci;
+        const { baris, ukuran } = bagiBaris(teks);
+        const sorot = baris.length - 1;
+        hsJudulEl.style.color = tema.teks;
+        hsJudulEl.style.fontSize = `${Math.floor(ukuran)}px`;
+        hsJudulEl.innerHTML = baris.map((b, i) => `<span class="hs-baris"${i === sorot ? ` style="background:${tema.sorotBg};color:${tema.sorotTeks};padding-top:.06em;padding-bottom:.1em;margin-top:.08em"` : ''}>${esc(b)}</span>`).join('');
+        hsBendaEl.innerHTML = `<svg viewBox="0 0 300 300">${BENDA_SAMPUL[benda] || BENDA_SAMPUL.dokumen}</svg>`;
+      }
+      return tema;
+    }
+
+    // Mengembalikan true selama layar sampul tampil. Setelah itu kamar studio muncul lewat sapuan tosca.
+    function renderHookSampul(t, opening, sb, mouthOpen) {
+      const openDur = Math.max(1.8, Number(opening.duration || 2.1));
+      const sapuMulai = openDur - 0.62, sapuLama = 0.52;
+      const wp = clamp01((t - sapuMulai) / sapuLama);
+      const tutup = wp > 0 && wp < 1;
+      wipeEl.style.display = tutup ? 'block' : 'none';
+      if (tutup) window.gsap.set(wipeEl, { xPercent: lerp(-140, 140, easeInOut(wp)), skewX: -16 });
+      if (wp >= 0.5) { hookSampulEl.style.display = 'none'; return false; }
+
+      const tema = isiHookSampul(sb, opening);
+      studio.visible = false; cornerRoom.visible = false;
+      animateBokeh('', t);
+      scene.background.set(tema.bg);
+      scene.fog.near = 40; scene.fog.far = 80;
+      camera.fov = 30; camera.updateProjectionMatrix();
+      const dorong = clamp01(t / openDur) * 0.35;
+      camera.position.set(0, 2.55, 8.4 - dorong);
+      camera.lookAt(0, 2.55, 0);
+      rig.root.visible = true;
+      rig.root.position.set(0.44, 0.12, 0);
+      rig.root.rotation.y = -0.20;
+      rig.root.scale.setScalar(0.76);
+      applyPoseAndLipSync(opening.pose || 'melambai', t + 0.35, mouthOpen);
+
+      // Judul sudah utuh sejak gambar pertama, geraknya hanya "membal" kecil
+      const membal = 1 + 0.07 * Math.exp(-t * 9) * Math.cos(t * 26);
+      hookSampulEl.style.display = 'block';
+      hsJudulEl.style.transform = `scale(${membal})`;
+      hsBendaEl.style.transform = `translateY(${Math.sin(t * 3.2) * 12}px) rotate(${-8 + Math.sin(t * 2.6) * 3}deg)`;
+      openingHookEl.style.display = 'none';
+      headerBar.style.display = 'none';
+      progressTrackEl.style.opacity = '0';
+      veilEl.style.opacity = '0';
+      lowerFadeEl.style.opacity = '0';
+      cardStage.innerHTML = '';
+      subZone.innerHTML = '';
+      lastCardSceneKey = null;
+      renderer.render(scene, camera);
+      return true;
+    }
+
+    // =========================================================================
     // 6. DETERMINISTIC ENGINE API (Called by render_video.mjs for --qa-only & 60fps MP4)
     // =========================================================================
     window.initProject = async function(payload) {
@@ -1918,6 +2087,16 @@
       const cov = sb.cover || {};
       const bgMode = cov.bgMode || sb.defaultBgMode || 'studio';
 
+      // Sampul terpisah dibuat sama persis dengan pembuka videonya
+      if (sb.opening?.enabled && sb.opening.gaya === 'sampul') {
+        coverOverlay.style.display = 'none';
+        coverScrimEl.style.display = 'none';
+        qaGuides.style.display = 'none';
+        cropGuide.style.display = debugGuides ? 'block' : 'none';
+        renderHookSampul(1.0, sb.opening, sb, 0.0);
+        return;
+      }
+
       headerBar.style.display = 'none';
       progressTrackEl.style.opacity = '0';
       openingHookEl.style.display = 'none';
@@ -1925,6 +2104,7 @@
       subZone.innerHTML = '';
       wipeEl.style.display = 'none';
       qaGuides.style.display = 'none';
+      hookSampulEl.style.display = 'none';
       coverScrimEl.style.display = 'block';
       coverOverlay.style.display = 'block';
       cropGuide.style.display = debugGuides ? 'block' : 'none';
@@ -1995,6 +2175,9 @@
         if (t < openDur) {
           const targetBg = opening.targetBgMode || (isCornerBg(defaultBg) ? defaultBg : 'studio_corner');
           const firstScene = scenes[0] || {};
+          const sampul = (opening.gaya || sb.opening?.gaya) === 'sampul';
+          const mulutBuka = sync.lipSync?.[frameIndex] || 0.0;
+          if (sampul && renderHookSampul(t, opening, sb, mulutBuka)) return;
           const dstBg = isCornerBg(firstScene.bgMode || targetBg) ? (firstScene.bgMode || targetBg) : 'studio_corner';
           const firstCam = ['explain_halfbody', 'explain', 'closeup'].includes(firstScene.cameraMode) ? firstScene.cameraMode : 'studio';
           const dst = getPresetFor(dstBg, firstCam);
@@ -2007,11 +2190,11 @@
 
           // Normalize pop-in to scale smoothly with openDur
           const timeScale = 3.0 / openDur;
-          applyCornerAssembly(t * timeScale);
+          applyCornerAssembly(sampul ? 5.0 : t * timeScale);
 
           const swoopStart = openDur * 0.46;
           const swoopLen = openDur * 0.42;
-          const swoopP = easeInOut(clamp01((t - swoopStart) / swoopLen));
+          const swoopP = sampul ? 1 : easeInOut(clamp01((t - swoopStart) / swoopLen));
 
           const orbitAngle = lerp(-0.07, 0.05, clamp01(t / swoopStart));
           const cosA = Math.cos(orbitAngle), sinA = Math.sin(orbitAngle);
@@ -2034,7 +2217,7 @@
           camera.updateProjectionMatrix();
 
           const charStart = openDur * 0.62;
-          const charP = clamp01((t - charStart) / (openDur * 0.18));
+          const charP = sampul ? 1 : clamp01((t - charStart) / (openDur * 0.18));
           if (charP <= 0.001) {
             rig.root.visible = false;
           } else {
@@ -2047,7 +2230,7 @@
           }
 
           // Instant visual hook text during diorama build (0.12s .. swoop mid) so scroll-stop works at 0.3s!
-          const hookText = (opening.hookText || sb.opening?.hookText || '').trim();
+          const hookText = sampul ? '' : (opening.hookText || sb.opening?.hookText || '').trim();
           if (hookText) {
             const fadeIn = easeInOut(clamp01((t - 0.10) / 0.22));
             const fadeOut = 1 - easeInOut(clamp01((t - openDur * 0.56) / (openDur * 0.22)));
@@ -2066,14 +2249,14 @@
           }
 
           headerBar.style.display = 'flex';
-          const hdrA = easeInOut(clamp01((t - openDur * 0.70) / (openDur * 0.16)));
+          const hdrA = sampul ? 1 : easeInOut(clamp01((t - openDur * 0.70) / (openDur * 0.16)));
           headerBar.style.opacity = String(hdrA);
           progressTrackEl.style.opacity = String(hdrA);
           veilEl.style.opacity = String(lerp(0.18, dst.veilOpacity ?? 0.34, swoopP));
           lowerFadeEl.style.opacity = String(lerp(0.0, dst.lowerFade ?? 0.22, swoopP));
           cardStage.innerHTML = '';
           lastCardSceneKey = null;
-          wipeEl.style.display = 'none';
+          if (!sampul) wipeEl.style.display = 'none';
           subZone.style.top = '1485px';
           renderSubtitle(t);
           renderer.render(scene, camera);
@@ -2082,6 +2265,7 @@
       }
 
       openingHookEl.style.display = 'none';
+      hookSampulEl.style.display = 'none';
       headerBar.style.display = 'flex';
       headerBar.style.opacity = '1';
       progressTrackEl.style.opacity = '1';

@@ -842,6 +842,8 @@ def main() -> None:
             "pose": opening_cfg.get("pose") or "melambai",
             "hookText": opening_cfg.get("hookText") or "",
             "hookBadge": opening_cfg.get("hookBadge") or "",
+            "gaya": opening_cfg.get("gaya") or "",
+            "tema": opening_cfg.get("tema") or "",
         }
         print(f"[OPENING] Aktif: Diorama Kamar 3D ({open_dur:.2f}s -> {opening_meta['targetBgMode']}, lead VO +{lead_sec:.2f}s)")
 

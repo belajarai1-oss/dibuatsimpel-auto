@@ -3,7 +3,7 @@
 //   84% murni value + CTA simpan/komentar alami, 16% soft CTA catatan gratis SIMPEL),
 //   lalu otomatis meneruskan ide segar berbasis masalah harian nyata tanpa duplikat.
 // - Mengunci Studio Kamar Baru (studio_corner, studio_corner_window, studio_corner_shelf)
-//   + Opening Diorama Kamar 3D cepat (2.1 detik, voOverlap 0.75s, visual hook 0.3s)
+//   + Pembuka bergaya sampul (2.1 detik: judul raksasa + tokoh, voOverlap 0.75s)
 //   + Variasi 5 sudut kamera (studio, closeup, explain, explain_halfbody, zoom_computer)
 //   + Anti-monoton (pattern interrupt otomatis tiap 2-3 detik)
 //   + Gaya bicara santai, jujur, rendah hati, langsung ke isi (anti-lebay & anti-bahasa-robot-AI).
@@ -83,7 +83,8 @@ const VALID_BG_MODES = new Set(STUDIO_KAMAR_BARU);
 const VALID_CAMERAS = new Set(['studio', 'closeup', 'explain', 'explain_halfbody', 'zoom_computer']);
 const VALID_POSES = new Set(['melambai', 'loncat', 'menunjuk', 'mengangguk', 'jalan', 'sedih', 'berkedip']);
 const VALID_SFX = new Set(['pop', 'whoosh', 'click', 'ding']);
-const VALID_CARD_TYPES = new Set(['card_stat', 'card_steps', 'card_comparison', 'screen_gemini', 'card_cta']);
+const VALID_CARD_TYPES = new Set(['card_stat', 'card_steps', 'card_comparison', 'screen_gemini', 'screen_sheet', 'card_cta']);
+const KARTU_LAYAR = new Set(['screen_gemini', 'screen_sheet']);
 
 function bersihkanSingkatan(teks = '') {
   return String(teks)
@@ -102,6 +103,20 @@ function bersihkanSingkatan(teks = '') {
     .replace(/\s+/g, ' ')
     .trim();
 }
+
+/** Potong teks di batas kata, supaya tidak ada kata yang terpenggal di layar. */
+function potong(teks, maks) {
+  const t = bersihkanSingkatan(teks);
+  if (t.length <= maks) return t;
+  const p = t.slice(0, maks + 1);
+  return (p.includes(' ') ? p.slice(0, p.lastIndexOf(' ')) : p.slice(0, maks)).replace(/[\s,;:·-]+$/, '');
+}
+
+const daftarTeks = (arr, jumlah, maks) =>
+  (Array.isArray(arr) ? arr : [])
+    .map((s) => (typeof s === 'string' || typeof s === 'number' ? potong(String(s), maks) : ''))
+    .filter(Boolean)
+    .slice(0, jumlah);
 
 function muatBankFYP() {
   if (!fs.existsSync(FILE_BANK_FYP)) return [];
@@ -170,65 +185,82 @@ async function panggilGeminiJSON(prompt) {
   throw new Error(`Semua model Gemini gagal: ${ringkasanErr.slice(0, 3).join(' | ')}`);
 }
 
+/** Kartu yang isinya kurang dibuang (null). Jangan diganti teks bawaan, karena hasilnya tidak nyambung dengan topik. */
 function sanitasiCard(card, {fallbackKeyword = 'SIMPEL', outroMode = 'save'} = {}) {
   if (!card || typeof card !== 'object' || !VALID_CARD_TYPES.has(card.type)) return null;
 
   if (card.type === 'card_stat') {
+    if (!card.value || !card.label) return null;
     return {
       type: 'card_stat',
-      tag: bersihkanSingkatan(card.tag || 'POIN PRAKTIS').slice(0, 32),
-      value: String(card.value || '3 Hal').slice(0, 14),
-      label: bersihkanSingkatan(card.label || 'Cukup Sekali Pasang, Lebih Hemat Waktu').slice(0, 72),
+      tag: potong(card.tag || 'POIN PRAKTIS', 32),
+      value: potong(String(card.value), 14),
+      label: potong(card.label, 72),
     };
   }
   if (card.type === 'card_steps') {
-    const steps = Array.isArray(card.steps)
-      ? card.steps.slice(0, 4).map((s) => bersihkanSingkatan(s).slice(0, 56)).filter(Boolean)
-      : ['Tulis peran dan kebutuhanmu', 'Pilih gaya bahasa santai', 'Minta AI tanya dulu jika kurang'];
+    const steps = daftarTeks(card.steps, 4, 56);
+    if (steps.length < 2 || !card.title) return null;
     return {
       type: 'card_steps',
-      tag: bersihkanSingkatan(card.tag || 'LANGKAH PRAKTIS').slice(0, 32),
-      title: bersihkanSingkatan(card.title || 'Langkah Simpel').slice(0, 34),
-      titleAccent: bersihkanSingkatan(card.titleAccent || '').slice(0, 22),
-      steps: steps.length ? steps : ['Tulis peran dan kebutuhanmu', 'Pilih gaya bahasa santai', 'Minta AI tanya dulu jika kurang'],
-      activeIndex: Math.max(0, Math.min(Math.max(0, steps.length - 1), Number(card.activeIndex || 0))),
+      tag: potong(card.tag || 'LANGKAH PRAKTIS', 32),
+      title: potong(card.title, 34),
+      titleAccent: potong(card.titleAccent || '', 22),
+      steps,
+      activeIndex: Math.max(0, Math.min(steps.length - 1, Math.floor(Number(card.activeIndex)) || 0)),
     };
   }
   if (card.type === 'card_comparison') {
-    const leftItems = Array.isArray(card.leftItems)
-      ? card.leftItems.slice(0, 3).map((s) => bersihkanSingkatan(s).slice(0, 42)).filter(Boolean)
-      : ['Harus revisi berulang kali', 'Kuota gratis cepat habis'];
-    const rightItems = Array.isArray(card.rightItems)
-      ? card.rightItems.slice(0, 3).map((s) => bersihkanSingkatan(s).slice(0, 42)).filter(Boolean)
-      : ['Sekali kirim langsung mendekati pas', 'Kuota jauh lebih awet'];
+    const leftItems = daftarTeks(card.leftItems, 3, 42);
+    const rightItems = daftarTeks(card.rightItems, 3, 42);
+    if (!leftItems.length || !rightItems.length || !card.leftTitle || !card.rightTitle) return null;
     return {
       type: 'card_comparison',
-      tag: bersihkanSingkatan(card.tag || 'PERBANDINGAN').slice(0, 28),
-      title: bersihkanSingkatan(card.title || 'Biasanya vs Cara Simpel').slice(0, 38),
-      leftTitle: bersihkanSingkatan(card.leftTitle || 'Cara Biasa').slice(0, 24),
+      tag: potong(card.tag || 'PERBANDINGAN', 28),
+      title: potong(card.title || `${card.leftTitle} atau ${card.rightTitle}`, 38),
+      leftTitle: potong(card.leftTitle, 24),
       leftItems,
-      rightTitle: bersihkanSingkatan(card.rightTitle || 'Cara Simpel').slice(0, 24),
+      rightTitle: potong(card.rightTitle, 24),
       rightItems,
     };
   }
+  if (card.type === 'screen_sheet') {
+    const kolom = daftarTeks(card.kolom, 4, 14);
+    const baris = (Array.isArray(card.baris) ? card.baris : [])
+      .filter((r) => Array.isArray(r) && r.length >= kolom.length)
+      .slice(0, 5)
+      .map((r) => kolom.map((_, i) => String(r[i] ?? '').trim().slice(0, 16)));
+    if (kolom.length < 2 || baris.length < 2) return null;
+    const sel = String(card.sel || '').toUpperCase().trim();
+    const [, huruf, angka] = /^([A-D])([2-6])$/.exec(sel) || [];
+    const selAda = Boolean(huruf) && huruf.charCodeAt(0) - 65 < kolom.length && Number(angka) - 2 < baris.length;
+    const rumus = String(card.rumus || '').trim();
+    return {
+      type: 'screen_sheet',
+      judul: potong(card.judul || 'Contoh tabel', 40),
+      kolom,
+      baris,
+      sel: selAda ? sel : '',
+      rumus: selAda && rumus.startsWith('=') && rumus.length <= 46 ? rumus : '',
+      callout: potong(card.callout || '', 48),
+    };
+  }
   if (card.type === 'screen_gemini') {
-    const toPair = (arr, def) =>
-      Array.isArray(arr) && arr.length === 2 ? [Number(arr[0]) || def[0], Number(arr[1]) || def[1]] : def;
+    const typedText = potong(card.typedText || '', 170);
+    if (typedText.length < 12) return null;
     return {
       type: 'screen_gemini',
-      url: String(card.url || 'gemini.google.com/saved-info').slice(0, 56),
-      sidebarActive: String(card.sidebarActive || 'saved-info').slice(0, 24),
-      highlightTarget: String(card.highlightTarget || 'input-box').slice(0, 24),
-      panelTitle: bersihkanSingkatan(card.panelTitle || 'Pengaturan AI Pribadi').slice(0, 42),
-      panelSub: bersihkanSingkatan(card.panelSub || 'Otomatis aktif di setiap obrolan baru').slice(0, 64),
-      typedText: bersihkanSingkatan(card.typedText || '').slice(0, 120),
-      chips: Array.isArray(card.chips)
-        ? card.chips.slice(0, 3).map((c) => bersihkanSingkatan(c).slice(0, 24)).filter(Boolean)
-        : ['Bahasa santai', 'Langsung ke inti'],
-      callout: bersihkanSingkatan(card.callout || 'Pasang sekali, pakai setiap hari').slice(0, 56),
-      cursorFrom: toPair(card.cursorFrom, [64, 58]),
-      cursorTo: toPair(card.cursorTo, [28, 44]),
-      clickAtProgress: Math.max(0.15, Math.min(0.85, Number(card.clickAtProgress ?? 0.55))),
+      url: 'gemini.google.com/app',
+      sidebarActive: 'chat',
+      highlightTarget: 'input-box',
+      panelTitle: potong(card.panelTitle || 'Obrolan Baru', 32),
+      panelSub: potong(card.panelSub || 'Contoh pesan yang bisa kamu tiru', 52),
+      typedText,
+      chips: daftarTeks(card.chips, 2, 24),
+      callout: potong(card.callout || '', 48),
+      cursorFrom: [64, 58],
+      cursorTo: [84, 88],
+      clickAtProgress: 0.8,
     };
   }
 
@@ -268,7 +300,14 @@ function sanitasiCard(card, {fallbackKeyword = 'SIMPEL', outroMode = 'save'} = {
   };
 }
 
-function validasiDanRapikanStoryboard(raw, {ide, defaultOpening, ctaKeyword, outroMode}) {
+/** Warna dan ekspresi pembuka: merah untuk topik peringatan, sisanya bergilir supaya profil tidak seragam. */
+function gayaSampul(nomor, hook) {
+  if (/\b(awas|bahaya|salah|jangan|error|bocor|hilang|marah|rusak|rugi)/i.test(hook)) return {tema: 'merah', pose: 'sedih'};
+  const urut = nomor + Math.floor(nomor / 3);
+  return {tema: ['tosca', 'terang', 'navy'][urut % 3], pose: hook.includes('?') ? 'menunjuk' : ['melambai', 'loncat'][nomor % 2]};
+}
+
+function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeyword, outroMode}) {
   const scenesMentah = Array.isArray(raw.scenes) ? raw.scenes : [];
   if (scenesMentah.length < 8) {
     throw new Error(`Scene terlalu sedikit (${scenesMentah.length}), minimal 8 scene agar durasi >= 40 detik.`);
@@ -293,8 +332,8 @@ function validasiDanRapikanStoryboard(raw, {ide, defaultOpening, ctaKeyword, out
       const sfx = VALID_SFX.has(sc.sfx) ? sc.sfx : idx === 0 ? 'pop' : null;
       let card = sanitasiCard(sc.card, {fallbackKeyword: ctaKeyword, outroMode});
 
-      // Pastikan zoom_computer selalu punya screen_gemini
-      if (cameraMode === 'zoom_computer' && (!card || card.type !== 'screen_gemini')) {
+      // Pastikan zoom_computer selalu punya layar komputer
+      if (cameraMode === 'zoom_computer' && !KARTU_LAYAR.has(card?.type)) {
         cameraMode = card ? 'explain_halfbody' : 'closeup';
       }
       // Saat closeup tanpa card, biarkan karakter bercerita penuh; jika ada card pada closeup, pakai explain_halfbody agar tidak nabrak
@@ -330,6 +369,10 @@ function validasiDanRapikanStoryboard(raw, {ide, defaultOpening, ctaKeyword, out
     })
     .filter((sc) => sc.text.length > 0);
 
+  // Kartu penutup tidak dihitung: isinya memang ajakan, bukan penjelasan
+  const kartuIsi = scenes.slice(0, -1).filter((s) => s.card && s.card.type !== 'card_cta');
+  if (kartuIsi.length < 4) throw new Error(`Kartu penjelasan yang terisi hanya ${kartuIsi.length}, minimal 4`);
+
   const coverRaw = raw.cover || {};
   const cover = {
     badge: '@dibuatsimpel26',
@@ -341,18 +384,19 @@ function validasiDanRapikanStoryboard(raw, {ide, defaultOpening, ctaKeyword, out
     pose: VALID_POSES.has(coverRaw.pose) ? coverRaw.pose : 'melambai',
   };
 
-  // Opening diorama kamar 3D isometrik WAJIB aktif — cepat (2.1s), VO masuk di 1.35s (voOverlap 0.75s),
-  // lengkap dengan instant visual hookText 0.3s untuk scroll-stop rate tinggi!
-  const openingHookText = bersihkanSingkatan(
-    raw.openingHook || ide.openingHook || `${cover.headline} ${cover.headlineAccent}`,
-  ).slice(0, 34);
+  // Pembuka 2.1 detik bergaya sampul: judul raksasa + tokoh sejak gambar pertama, VO masuk di 1.35 detik.
+  // Buffer mengambil gambar awal dari detik ke-1, jadi layar inilah yang tampil di profil.
+  const openingHookText = potong(raw.openingHook || ide.openingHook || `${cover.headline} ${cover.headlineAccent}`, 34);
+  const {tema, pose} = gayaSampul(nomor, openingHookText);
 
   const opening = {
     enabled: true,
     duration: Number(defaultOpening?.duration || 2.1),
     targetBgMode: VALID_BG_MODES.has(defaultOpening?.targetBgMode) ? defaultOpening.targetBgMode : 'studio_corner',
     voOverlap: Number(defaultOpening?.voOverlap ?? 0.75),
-    pose: VALID_POSES.has(defaultOpening?.pose) ? defaultOpening.pose : 'melambai',
+    gaya: 'sampul',
+    tema,
+    pose,
     hookBadge: '@dibuatsimpel26',
     hookText: openingHookText,
   };
@@ -437,7 +481,7 @@ ATURAN MUTLAK KUALITAS KREATOR PRO (WAJIB PATUH 100%):
 2. STRUKTUR RETENSI FYP (15–16 SCENE · TOTAL 112–136 KATA · ~45–54 DETIK):
    - Scene 1–2 (Hook + Relate, 0–8 dtk): Langsung sentuh masalah nyata atau sapaan jujur singkat (pakai "closeup" atau "studio" dengan "card": null biar karakter & kamar baru tampil personal!).
    - Scene 3–5 (Kontras / Kenapa Cara Biasa Capek): Pindah sudut ke "studio_corner_window" + tampilkan "card_comparison" atau "card_stat" yang bikin penonton merasa "iya banget!".
-   - Scene 6–12 (Inti Praktik Langkah 1–2–3 + Demo Layar): Pindah ke "studio_corner", pakai "card_steps" (activeIndex 0 → 1 → 2 bertahap!) lalu 1–2 scene "zoom_computer" + "screen_gemini" dengan contoh teks nyata yang langsung bisa ditiru penonton!
+   - Scene 6–12 (Inti Praktik Langkah 1–2–3 + Demo Layar): Pindah ke "studio_corner", pakai "card_steps" (activeIndex 0 → 1 → 2 bertahap!) lalu 1–2 scene "zoom_computer" + layar contoh yang langsung bisa ditiru penonton ("screen_sheet" kalau caranya di Excel atau Google Sheets, "screen_gemini" hanya kalau caranya mengetik pesan ke AI)!
    - Scene 13–14 (Hasil Nyata & Takeaway): Pindah ke "studio_corner_shelf" dengan "closeup" atau "explain_halfbody" untuk menekankan 1 hasil paling terasa.
    - Scene 15–16 (Penutup Hangat): ${panduanOutro}
 
@@ -447,9 +491,17 @@ ATURAN MUTLAK KUALITAS KREATOR PRO (WAJIB PATUH 100%):
      • "studio_corner_window" (jendela tirai hangat & kabinet — cerita santai, bahas masalah)
      • "studio_corner_shelf" (rak buku & lampu kubus hangat — kesimpulan & penutup hangat)
    - DILARANG pakai "studio" lama atau "bokeh_*".
-   - Variasikan "cameraMode" secara aktif: "studio", "closeup" (tanpa card, sangat bagus untuk sapaan/momen jujur!), "explain", "explain_halfbody", "zoom_computer" (wajib dengan card "screen_gemini").
+   - Variasikan "cameraMode" secara aktif: "studio", "closeup" (tanpa card, sangat bagus untuk sapaan/momen jujur!), "explain", "explain_halfbody", "zoom_computer" (wajib dengan card "screen_sheet" atau "screen_gemini").
    - Variasikan "pose": "melambai", "menunjuk", "mengangguk", "jalan" (pakai "loncat" / "sedih" secukupnya saja agar tetap kalem & tulus).
    - Isi "tone" tiap scene: utamakan "santai", "jelaskan", "tanya", dan "hook" yang tenang (tidak teriak).
+
+   - ISI KARTU ("card") harus membahas TOPIK INI dan cocok dengan kalimat di scene yang sama. Pakai nama kolom persis seperti contoh, semua wajib diisi. Kartu yang isinya kosong akan dibuang:
+     • {"type":"card_comparison","title":"maks 38 huruf","leftTitle":"maks 24 huruf","leftItems":["2-3 poin, maks 42 huruf"],"rightTitle":"...","rightItems":["2-3 poin"]}
+     • {"type":"card_steps","title":"maks 34 huruf","steps":["3 langkah, maks 56 huruf"],"activeIndex":0}
+     • {"type":"card_stat","value":"maks 14 huruf","label":"maks 72 huruf"}
+     • {"type":"screen_sheet","judul":"nama berkas contoh","kolom":["2-4 judul kolom, maks 14 huruf"],"baris":[["isi sesuai jumlah kolom, maks 16 huruf"]],"sel":"D2","rumus":"=IF(B2<C2;\\"Beli\\";\\"Aman\\")","callout":"maks 48 huruf"}
+       Judul kolom ada di baris 1 dan "baris" dimulai dari baris 2 (2-5 baris). "sel" adalah kotak yang disorot. "rumus" boleh "" kalau tidak memakai rumus, paling panjang 46 huruf, pemisahnya titik koma. Isi "sel" di dalam "baris" harus sama dengan HASIL HITUNG rumusnya. Hitung dengan teliti.
+     • {"type":"screen_gemini","typedText":"contoh pesan lengkap ke AI, 40-160 huruf","callout":"maks 48 huruf"}
 
 4. 0 SINGKATAN CHAT & 0 JARGON:
    - DILARANG menulis yg, dgn, tdk, gk, ga, gak, utk, krn, bgt, dlm, sm, klo, jd, sdh, blm, bs, tp, dr, pd, dpt, trs, lg, aja, bkn, org.
@@ -459,7 +511,7 @@ ATURAN MUTLAK KUALITAS KREATOR PRO (WAJIB PATUH 100%):
    - Sisipkan 1 scene pengingat singkat yang alami: cek lagi hasil AI, atau hapus data pribadi sebelum dikirim ke AI (pilih yang paling cocok dengan topik).
 
 5. VISUAL HOOK OPENING & COVER 4:5-SAFE:
-   - "openingHook": 3–5 kata singkat jelas (maks 32 karakter) untuk muncul 0.3 detik pertama di atas diorama kamar 3D.
+   - "openingHook": 2–4 kata (maks 26 karakter) yang menjadi JUDUL RAKSASA di sampul dan detik pertama. Sebut masalah yang langsung dikenali penonton, dan harus paham tanpa membaca judul lain. Contoh bagus: "Stok Mau Habis?", "Rumus Excel Error?". Taruh kata terkuat di akhir. Tetap jujur dan sesuai isi video.
    - "cover": headline jujur, rapi, jelas manfaatnya (headline maks 20 kar, headlineAccent maks 14 kar, headlineLine2 maks 24 kar, subtext maks 34 kar, bgMode salah satu dari 3 sisi Studio Kamar Baru).
 
 6. CAPTION INSTAGRAM REELS & TIKTOK:
@@ -536,6 +588,7 @@ async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening,
   const hasilAI = await panggilGeminiJSON(buatPromptGemini({nomor, slug, ide, riwayatJudul, storyboardLama, revisi, outroMode}));
   const ctaKeyword = ide?.ctaKeyword || hasilAI?.caption?.ctaKeyword || 'SIMPEL';
   const {storyboard, caption, totalKata} = validasiDanRapikanStoryboard(hasilAI, {
+    nomor,
     ide: ide || {judul: hasilAI.title || `Episode ${slug}`, hook: '', ringkasan: ''},
     defaultOpening,
     ctaKeyword,
@@ -562,7 +615,7 @@ async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening,
   };
 }
 
-async function denganUlangan(fungsi, kali = 2) {
+async function denganUlangan(fungsi, kali = 3) {
   for (let i = 1; ; i++) {
     try {
       return await fungsi();

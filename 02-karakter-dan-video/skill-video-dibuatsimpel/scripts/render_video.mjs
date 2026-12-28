@@ -128,7 +128,10 @@ function collectSfxEvents(scenes, opening) {
   if (opening && opening.enabled) {
     const dur = Math.max(1.8, Number(opening.duration || 3.0));
     const scale = dur / 3.0;
-    const openEvents = [
+    const openEvents = opening.gaya === 'sampul' ? [
+      { name: 'pop', ms: 40, gain: 0.40 },
+      { name: 'whoosh', ms: Math.round((dur - 0.62) * 1000), gain: 0.45 }
+    ] : [
       { name: 'pop', ms: Math.round(80 * scale), gain: 0.34 },
       { name: 'pop', ms: Math.round(320 * scale), gain: 0.30 },
       { name: 'pop', ms: Math.round(580 * scale), gain: 0.30 },

@@ -57,6 +57,7 @@ Skill permanen global di `~/.gemini/config/skills/video-dibuatsimpel/` yang mand
 - **Opening Diorama Kamar 3D Isometrik (Opsional — `opening`)**:
   - Bisa dinyalakan/dimatikan lewat field top-level `opening` di `storyboard.json`:
     - **Pakai Opening**: `"opening": { "enabled": true, "duration": 3.0, "targetBgMode": "studio_corner", "voOverlap": 0.0 }` → 3 detik awal menampilkan diorama seluruh kamar pop-in isometrik + SFX (`pop`/`whoosh`/`ding`) lalu zoom mulus ke sisi studio pilihan; `sync_audio.py` otomatis menggeser VO, subtitle, dan lip-sync!
+    - **Gaya Sampul**: tambahkan `"gaya": "sampul"`, `"tema": "tosca|navy|terang|merah"`, dan `"hookText"` (3-5 kata) → judul raksasa + karakter + benda sesuai topik sejak frame pertama, lalu sapuan tosca ke studio. Dipakai otomasi harian, dan `cover.png` dibuat sama persis.
     - **Tanpa Opening**: `"opening": { "enabled": false }` (atau hapus field `opening`) → langsung mulai di dalam studio pilihan pada detik `0.0s`.
   - Bila user tidak menyebut preferensi studio/opening saat meminta konten baru, gunakan **`studio_corner`** sebagai default kamar baru atau tanyakan singkat bila relevan.
 
