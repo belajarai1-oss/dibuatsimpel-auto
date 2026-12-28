@@ -212,29 +212,6 @@
       "ttsDipakai": "gemini"
     },
     {
-      "slug": "DS-32",
-      "nomor": 32,
-      "judul": "Cara Balas Komplain Barang Rusak Biar Pembeli Tidak Marah",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 112,
-      "estimasiDetik": 45,
-      "caption": {
-        "ig": "Panik saat pembeli kirim foto barang pecah? Jangan langsung membela diri ya. Pembeli yang komplain sebenarnya hanya ingin didengar dan dapat solusi.\n\nCukup ikuti tiga langkah simpel ini: minta maaf, validasi masalahnya, dan berikan solusi jelas seperti kirim ulang barang. Toko kamu bakal tetap dipercaya dan pembeli pun merasa dihargai.\n\nSimpan video ini biar kamu punya panduan saat menghadapi komplain nanti! 🙌\n\n#adminolshop #tipsbisnis #pelayananpelanggan #tokoonlineindonesia #jualanonline #bisnisrumahan",
-        "tiktok": "Cara balas komplain barang rusak biar pembeli tidak marah. Pakai template simpel ini biar toko kamu tetap dipercaya! ✨\n\nSimpan video ini buat jaga-jaga kalau ada komplain nanti.\n\n#adminolshop #tipsbisnis #jualanonline #pelayanantoko #bisnisanakmuda",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-27T23:02:55.440Z",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-32/DS-32.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-32/cover-DS-32.jpg",
-      "releaseTag": "render-DS-32",
-      "ukuranMB": 33.6,
-      "durasiDetik": 50.9,
-      "ttsDipakai": "gemini"
-    },
-    {
       "slug": "DS-24",
       "nomor": 24,
       "judul": "Rumus Excel Error Saat Ditarik ke Bawah? Ini Solusinya",
@@ -309,6 +286,23 @@
         "outroMode": "community"
       },
       "diperbaruiPada": "2026-12-28T17:29:19.105Z",
+      "status": "MENUNGGU_RENDER"
+    },
+    {
+      "slug": "DS-32",
+      "nomor": 32,
+      "judul": "Cara Balas Komplain Barang Rusak",
+      "sumber": "ide-ai",
+      "outroMode": "save",
+      "totalKata": 127,
+      "estimasiDetik": 51,
+      "caption": {
+        "ig": "Panik saat pembeli kirim foto barang pecah? 😱 Jangan cuma minta maaf, mereka butuh solusi nyata!\n\nGunakan rumus: Minta Maaf + Validasi Masalah + Solusi Jelas. Pembeli jadi merasa dihargai dan toko kamu tetap terlihat profesional. \n\nSimpan video ini buat contekan kalau suatu saat ada kendala pengiriman ya! ✨\n\n#DibuatSimpel #AdminTokoOnline #TipsBisnis #PelayananPelanggan #TemplateChat #JualanOnline",
+        "tiktok": "Cara balas komplain barang rusak biar pembeli tidak marah! 📦✨ Pakai rumus Maaf + Validasi + Solusi. Simpan buat contekan nanti ya! #DibuatSimpel #TipsAdmin #JualanOnline #TokoOnline #CustomerService",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "save"
+      },
+      "diperbaruiPada": "2026-12-28T17:29:21.386Z",
       "status": "MENUNGGU_RENDER"
     }
   ],
