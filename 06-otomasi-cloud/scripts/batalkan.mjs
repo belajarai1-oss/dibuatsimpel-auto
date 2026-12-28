@@ -2,9 +2,10 @@
 // Konfirmasi baru dikirim setelah perubahan benar-benar tersimpan di GitHub.
 //   node 06-otomasi-cloud/scripts/batalkan.mjs --target=DS-04
 import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
-import {ubahAntrean} from './lib/antrean.mjs';
+import {NAMA_PLATFORM, platformAktif, ubahAntrean} from './lib/antrean.mjs';
 
 const target = (process.argv.find((a) => a.startsWith('--target=')) || '').slice(9).trim();
+const tujuan = platformAktif().map((p) => NAMA_PLATFORM[p]);
 const kode = `<code>${escHTML(target)}</code>`;
 const kabari = async (t) => {
   console.log(t.replace(/<[^>]+>/g, ''));
@@ -17,12 +18,12 @@ try {
     const kerja = a.pekerjaan.find((k) => k.slug === target);
     if (!kerja) {
       sebab = a.riwayat.some((r) => r.slug === target)
-        ? `⚠️ ${kode} sudah diproses tayang, jadi tidak bisa dibatalkan dari sini. Kalau perlu, hapus langsung di TikTok atau Instagram.`
+        ? `⚠️ ${kode} sudah diproses tayang, jadi tidak bisa dibatalkan dari sini. Kalau perlu, hapus langsung di ${tujuan.join(' atau ')}.`
         : `ℹ️ ${kode} memang sudah tidak ada di antrean.`;
       return false;
     }
     if (kerja.status === 'SEDANG_TAYANG') {
-      sebab = `⚠️ ${kode} sedang dikirim ke TikTok dan Instagram, jadi sudah tidak bisa dibatalkan. Kalau perlu, hapus langsung di aplikasinya.`;
+      sebab = `⚠️ ${kode} sedang dikirim ke ${tujuan.join(' dan ')}, jadi sudah tidak bisa dibatalkan. Kalau perlu, hapus langsung di aplikasinya.`;
       return false;
     }
     a.pekerjaan = a.pekerjaan.filter((k) => k !== kerja);

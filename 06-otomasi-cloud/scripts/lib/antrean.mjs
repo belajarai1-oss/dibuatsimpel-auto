@@ -35,6 +35,15 @@ export function bacaAntrean() {
   return rapikan(JSON.parse(git(ROOT, 'show', `origin/main:${RELATIF}`)));
 }
 
+export const NAMA_PLATFORM = {instagram: 'Instagram', tiktok: 'TikTok'};
+
+/** Tujuan tayang sesuai jadwal.platform. Menghapus satu nama di sana mematikan platform itu di semua tahap. */
+export function platformAktif(antrean = JSON.parse(fs.readFileSync(FILE, 'utf8'))) {
+  const dipilih = Object.keys(NAMA_PLATFORM).filter((p) => (antrean.jadwal?.platform || Object.keys(NAMA_PLATFORM)).includes(p));
+  if (!dipilih.length) throw new Error('jadwal.platform di antrean-jadwal.json kosong. Isi dengan "tiktok" dan/atau "instagram".');
+  return dipilih;
+}
+
 /**
  * @param {string} pesan judul commit
  * @param {(antrean: object) => any} ubah fungsi biasa (bukan async), bisa dipanggil lebih dari sekali. Kembalikan false = jangan simpan.

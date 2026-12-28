@@ -1,6 +1,6 @@
 # Panduan Setup Otomasi Cloud `@dibuatsimpel26` (100% Gratis · Rp0 · 24/7)
 
-Sistem ini mengotomatiskan alur **Naskah AI (mulai 05:00 WIB) → Render Video 3D di Cloud → Persetujuan HP → Tayang di jam kosong terdekat** khusus untuk **Instagram Reels & TikTok** (tanpa YouTube dan tanpa Facebook Page posting), tetap jalan 24/7 walau laptop mati.
+Sistem ini mengotomatiskan alur **Naskah AI (mulai 05:00 WIB) → Render Video 3D di Cloud → Persetujuan HP → Tayang di jam kosong terdekat** khusus untuk **TikTok** sejak 29 Des 2026 (Instagram dimatikan, lihat bagian C; tanpa YouTube dan tanpa Facebook Page posting), tetap jalan 24/7 walau laptop mati.
 
 ---
 
@@ -119,12 +119,14 @@ Buka `https://github.com/belajarai1-oss/dibuatsimpel-auto/settings/secrets/actio
 
 ---
 
-### C. Lewat Buffer (Disarankan: TikTok & Instagram Tayang Sendiri)
+### C. Lewat Buffer (Disarankan: Tayang Sendiri)
 Kalau secret `BUFFER_API_KEY` terisi, Buffer dipakai untuk akun yang terhubung. Kalau kosong, otomasi memakai jalur A dan B.
-1. Buat akun di [buffer.com](https://buffer.com), lalu hubungkan TikTok `@dibuatsimpel26` dan Instagram `@dibuatsimpel26` (Instagram harus Kreator atau Bisnis).
+1. Buat akun di [buffer.com](https://buffer.com), lalu hubungkan TikTok `@dibuatsimpel26`.
 2. Buka [Settings → API](https://publish.buffer.com/settings/api), lalu buat kunci dengan izin `account:read`, `posts:read`, `posts:write`, `assets:read`, `assets:write`.
 3. Simpan kuncinya di **GitHub Secrets** dengan nama `BUFFER_API_KEY`. Jangan kirim lewat chat.
 4. Di tab **Actions**, jalankan **06 - Cek Sambungan Buffer**. Hasilnya masuk ke Telegram dan tidak ada yang ditayangkan.
+
+**Tujuan tayang** ada di `jadwal.platform` pada `06-otomasi-cloud/antrean-jadwal.json`, sekarang hanya `tiktok`. Slot Buffer gratis (3 akun) dipakai Instagram Meja Guru, Facebook Meja Guru, dan TikTok DibuatSimpel. Untuk menyalakan Instagram lagi: hubungkan akunnya di Buffer (harus Kreator atau Bisnis), lalu tambahkan `"instagram"` ke daftar itu.
 
 **Saklar otomatis** ada di `06-otomasi-cloud/antrean-jadwal.json` bagian `otomatis`:
 - `render`: `true` = video dirender tanpa menunggu persetujuan storyboard.

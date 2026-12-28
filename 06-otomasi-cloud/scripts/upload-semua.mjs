@@ -1,5 +1,5 @@
 // Tahap 3 & 4 Otomasi @dibuatsimpel26:
-// Memasukkan video yang disetujui ke jadwal, lalu menayangkannya ke Instagram Reels & TikTok.
+// Memasukkan video yang disetujui ke jadwal, lalu menayangkannya ke platform di jadwal.platform (antrean-jadwal.json).
 //
 // Pemakaian:
 //   node 06-otomasi-cloud/scripts/upload-semua.mjs --target=DS-04 --mode=jadwal     (pilih jam kosong terdekat)
@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
 import {rapikanCaption} from './lib/caption.mjs';
-import {ROOT, bacaAntrean, ubahAntrean, pasangJadwal} from './lib/antrean.mjs';
+import {ROOT, NAMA_PLATFORM, bacaAntrean, ubahAntrean, pasangJadwal, platformAktif} from './lib/antrean.mjs';
 import {uploadInstagram} from './upload-instagram.mjs';
 import {uploadTikTok} from './upload-tiktok.mjs';
 import {bufferAktif, cariChannelBuffer, unggahVideoKeBuffer, buatPostBuffer, perbaruiStatusBuffer} from './upload-buffer.mjs';
@@ -28,7 +28,8 @@ const modeCronTayang = args.includes('--khusus-tayang-terjadwal');
 const targetArg = ambilArg('target', '').trim();
 const modeArg = ambilArg('mode', 'jadwal').trim();
 
-const PLATFORM = ['instagram', 'tiktok'];
+const PLATFORM = platformAktif();
+const TUJUAN = PLATFORM.map((p) => NAMA_PLATFORM[p]).join(' dan ');
 const NAMA = {instagram: 'IG Reels', tiktok: 'TikTok'};
 const MACET_MS = 30 * 60_000;
 const adaTelegram = Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID);
@@ -65,7 +66,7 @@ async function pulihkanDariGitHubRelease(slug) {
     videoUrl: mp4.browser_download_url,
     coverUrl: cover?.browser_download_url || null,
     releaseTag: tagNama,
-    platform: ['instagram', 'tiktok'],
+    platform: PLATFORM,
     caption,
   };
 }
@@ -271,7 +272,7 @@ async function laporkan(kerja, hasil, perluManual, tiktokSudahBeres) {
 
 async function tayangSekarang(slug) {
   const s = await siapkan(slug);
-  if (s?.sudahTayang) return kabari(`ℹ️ ${kode(slug)} sudah tayang di Instagram dan TikTok.`);
+  if (s?.sudahTayang) return kabari(`ℹ️ ${kode(slug)} sudah tayang di ${TUJUAN}.`);
   if (s?.tidakAda) return kabari(`⚠️ ${kode(slug)} tidak ada di antrean, mungkin sudah dibatalkan.`);
   let pesan = '';
   // Klaim di GitHub dulu: ketukan ganda atau jadwal yang bersamaan tidak akan mengirim dua kali
@@ -329,7 +330,7 @@ async function tayangTerjadwal() {
     return macet.length ? {kosong: true} : false;
   });
   for (const k of macet) {
-    await kabari(`⚠️ Pengiriman ${kode(k.slug)} terputus di tengah jalan. Cek dulu di TikTok dan Instagram apakah videonya sudah ada. Kalau belum ada, ketuk tombol ini.`, {
+    await kabari(`⚠️ Pengiriman ${kode(k.slug)} terputus di tengah jalan. Cek dulu di ${TUJUAN} apakah videonya sudah ada. Kalau belum ada, ketuk tombol ini.`, {
       tombol: [[{text: '⚡ Tayang Sekarang', callback_data: `upload:${k.slug}:sekarang`}], [{text: '🗑️ Batalkan', callback_data: `batal:${k.slug}`}]],
     });
   }
