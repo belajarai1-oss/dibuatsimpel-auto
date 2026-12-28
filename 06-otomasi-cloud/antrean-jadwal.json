@@ -155,7 +155,7 @@
         "outroMode": "save"
       },
       "diperbaruiPada": "2026-12-26T22:31:59.582Z",
-      "status": "TERJADWAL_WIB",
+      "status": "SEDANG_TAYANG",
       "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-22/DS-22.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-22/cover-DS-22.jpg",
       "releaseTag": "render-DS-22",
@@ -164,7 +164,8 @@
       "ttsDipakai": "gemini",
       "tayangPada": "2026-12-28T10:00:00.000Z",
       "tanggalTargetWIB": "2026-12-28",
-      "jadwalLabel": "Sen, 2026-12-28 pukul 17:00 WIB"
+      "jadwalLabel": "Sen, 2026-12-28 pukul 17:00 WIB",
+      "diklaimPada": "2026-12-28T10:01:03.263Z"
     },
     {
       "slug": "DS-24",
