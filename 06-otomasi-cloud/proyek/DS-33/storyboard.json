@@ -12,30 +12,32 @@
     "duration": 2.1,
     "targetBgMode": "studio_corner",
     "voOverlap": 0.75,
-    "pose": "melambai",
+    "gaya": "sampul",
+    "tema": "navy",
+    "pose": "menunjuk",
     "hookBadge": "@dibuatsimpel26",
     "hookText": "Lupa Jadwal Posting?"
   },
   "highlightWords": [
+    "simpel",
     "jadwal",
-    "posting",
-    "tabel",
-    "Google Sheets",
-    "centang"
+    "gratis",
+    "praktis",
+    "laris"
   ],
   "cover": {
     "badge": "@dibuatsimpel26",
-    "headline": "Atur Jadwal",
-    "headlineAccent": "Posting",
-    "headlineLine2": "Biar Tidak Terlewat",
-    "subtext": "Catat rapi, jualan jadi tenang",
+    "headline": "Lupa Jadwal",
+    "headlineAccent": "Posting?",
+    "headlineLine2": "Pakai Tabel Simpel Ini",
+    "subtext": "Cara atur konten biar rutin",
     "bgMode": "studio_corner",
     "pose": "melambai"
   },
   "scenes": [
     {
       "id": "s01_hook",
-      "text": "Lupa jadwal posting jualan padahal konten sudah siap?",
+      "text": "Sering lupa posting jualan di jam ramai?",
       "tone": "hook",
       "bgMode": "studio_corner",
       "cameraMode": "closeup",
@@ -46,239 +48,246 @@
     },
     {
       "id": "s02_relate",
-      "text": "Sering terlewat jam ramai karena catatan berantakan di kepala.",
+      "text": "Padahal semua konten fotonya sudah siap.",
       "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s03_problem",
+      "text": "Kalau cuma diingat seringnya malah terlewat.",
+      "tone": "tanya",
       "bgMode": "studio_corner_window",
       "cameraMode": "explain",
       "pose": "mengangguk",
       "transition": "none",
-      "sfx": "whoosh",
-      "card": null
+      "sfx": null,
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Masalah Admin Sosmed",
+        "leftTitle": "Hanya Diingat",
+        "leftItems": [
+          "Sering terlewat",
+          "Jam posting berantakan"
+        ],
+        "rightTitle": "Pakai Tabel",
+        "rightItems": [
+          "Semua teratur",
+          "Hati jadi tenang"
+        ]
+      }
     },
     {
-      "id": "s03_contrast",
-      "text": "Mengingat semua jam posting secara manual itu sangat melelahkan.",
+      "id": "s04_consequence",
+      "text": "Apalagi kalau toko lagi ramai pembeli.",
       "tone": "santai",
       "bgMode": "studio_corner_window",
       "cameraMode": "explain_halfbody",
-      "pose": "sedih",
+      "pose": "mengangguk",
       "transition": "none",
-      "sfx": "pop",
+      "sfx": null,
       "card": null
     },
     {
-      "id": "s04_stat",
-      "text": "Sebagai contoh, toko baju bisa terlewat lima posting dalam seminggu.",
-      "tone": "santai",
+      "id": "s05_solution_intro",
+      "text": "Kita buat pengingat simpel pakai tabel.",
+      "tone": "jelaskan",
       "bgMode": "studio_corner_window",
       "cameraMode": "explain",
       "pose": "menunjuk",
       "transition": "none",
       "sfx": "pop",
-      "card": null
-    },
-    {
-      "id": "s05_turn",
-      "text": "Mari rapikan jadwal posting agar bisnis lebih teratur.",
-      "tone": "santai",
-      "bgMode": "studio_corner",
-      "cameraMode": "studio",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": "whoosh",
       "card": null
     },
     {
       "id": "s06_step1",
-      "text": "Langkah pertama, buka Google Sheets di komputer kamu.",
+      "text": "Buka Google Sheets dan buat kolom.",
       "tone": "jelaskan",
       "bgMode": "studio_corner",
       "cameraMode": "explain",
       "pose": "menunjuk",
       "transition": "none",
       "sfx": "pop",
-      "card": null
-    },
-    {
-      "id": "s07_demo1",
-      "text": "Buat kolom sederhana berisi tanggal, jam, dan ide konten.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner",
-      "cameraMode": "zoom_computer",
-      "pose": "menunjuk",
-      "transition": "none",
-      "sfx": "click",
       "card": {
-        "type": "screen_gemini",
-        "url": "gemini.google.com/saved-info",
-        "sidebarActive": "saved-info",
-        "highlightTarget": "input-box",
-        "panelTitle": "Pengaturan AI Pribadi",
-        "panelSub": "Otomatis aktif di setiap obrolan baru",
-        "typedText": "",
-        "chips": [
-          "Bahasa santai",
-          "Langsung ke inti"
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Cara Buat Jadwal",
+        "titleAccent": "",
+        "steps": [
+          "Buka Google Sheets gratis",
+          "Buat kolom tanggal dan jam",
+          "Beri tanda centang selesai"
         ],
-        "callout": "Pasang sekali, pakai setiap hari",
-        "cursorFrom": [
-          64,
-          58
-        ],
-        "cursorTo": [
-          28,
-          44
-        ],
-        "clickAtProgress": 0.55
+        "activeIndex": 0
       }
     },
     {
-      "id": "s08_step2",
-      "text": "Langkah kedua, masukkan jadwal posting untuk satu minggu ke depan.",
+      "id": "s07_step2",
+      "text": "Isi tanggal jam dan ide kontennya.",
       "tone": "jelaskan",
       "bgMode": "studio_corner",
       "cameraMode": "explain",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": "pop",
-      "card": null
-    },
-    {
-      "id": "s09_demo2",
-      "text": "Contohnya, tulis jam sembilan pagi untuk promo produk baru.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner",
-      "cameraMode": "zoom_computer",
       "pose": "menunjuk",
       "transition": "none",
-      "sfx": "click",
+      "sfx": null,
       "card": {
-        "type": "screen_gemini",
-        "url": "gemini.google.com/saved-info",
-        "sidebarActive": "saved-info",
-        "highlightTarget": "input-box",
-        "panelTitle": "Pengaturan AI Pribadi",
-        "panelSub": "Otomatis aktif di setiap obrolan baru",
-        "typedText": "",
-        "chips": [
-          "Bahasa santai",
-          "Langsung ke inti"
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Cara Buat Jadwal",
+        "titleAccent": "",
+        "steps": [
+          "Buka Google Sheets gratis",
+          "Buat kolom tanggal dan jam",
+          "Beri tanda centang selesai"
         ],
-        "callout": "Pasang sekali, pakai setiap hari",
-        "cursorFrom": [
-          64,
-          58
-        ],
-        "cursorTo": [
-          28,
-          44
-        ],
-        "clickAtProgress": 0.55
+        "activeIndex": 1
       }
     },
     {
-      "id": "s10_step3",
-      "text": "Langkah ketiga, beri tanda centang jika konten sudah diposting.",
+      "id": "s08_step3",
+      "text": "Beri satu kolom khusus untuk centang.",
       "tone": "jelaskan",
       "bgMode": "studio_corner",
       "cameraMode": "explain",
       "pose": "menunjuk",
       "transition": "none",
-      "sfx": "pop",
-      "card": null
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Cara Buat Jadwal",
+        "titleAccent": "",
+        "steps": [
+          "Buka Google Sheets gratis",
+          "Buat kolom tanggal dan jam",
+          "Beri tanda centang selesai"
+        ],
+        "activeIndex": 2
+      }
     },
     {
-      "id": "s11_demo3",
-      "text": "Centang ini membantu kamu tahu sisa hutang konten hari ini.",
+      "id": "s09_demo",
+      "text": "Contohnya seperti jadwal posting jualan ini.",
       "tone": "jelaskan",
       "bgMode": "studio_corner",
       "cameraMode": "zoom_computer",
       "pose": "mengangguk",
       "transition": "none",
-      "sfx": "click",
+      "sfx": "pop",
       "card": {
-        "type": "screen_gemini",
-        "url": "gemini.google.com/saved-info",
-        "sidebarActive": "saved-info",
-        "highlightTarget": "input-box",
-        "panelTitle": "Pengaturan AI Pribadi",
-        "panelSub": "Otomatis aktif di setiap obrolan baru",
-        "typedText": "",
-        "chips": [
-          "Bahasa santai",
-          "Langsung ke inti"
+        "type": "screen_sheet",
+        "judul": "Jadwal Posting Mei",
+        "kolom": [
+          "Tanggal",
+          "Jam",
+          "Konten",
+          "Status"
         ],
-        "callout": "Pasang sekali, pakai setiap hari",
-        "cursorFrom": [
-          64,
-          58
+        "baris": [
+          [
+            "12 Mei",
+            "11:00",
+            "Promo Hijab",
+            "Selesai"
+          ],
+          [
+            "12 Mei",
+            "19:00",
+            "Testimoni",
+            "Belum"
+          ]
         ],
-        "cursorTo": [
-          28,
-          44
-        ],
-        "clickAtProgress": 0.55
+        "sel": "D2",
+        "rumus": "",
+        "callout": "Tandai yang sudah diposting"
       }
     },
     {
-      "id": "s12_reminder",
-      "text": "Selalu periksa kembali data toko kamu sebelum disimpan di aplikasi.",
+      "id": "s10_benefit",
+      "text": "Jadi kita tahu sisa hutang konten.",
       "tone": "santai",
       "bgMode": "studio_corner",
       "cameraMode": "explain",
       "pose": "mengangguk",
       "transition": "none",
-      "sfx": "pop",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s11_reminder",
+      "text": "Jangan lupa cek lagi datanya ya.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s12_validation",
+      "text": "Cara ini gratis dan sangat membantu.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
       "card": null
     },
     {
       "id": "s13_result",
-      "text": "Hasilnya, tidak ada lagi jadwal posting jualan yang terlewat.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
-      "cameraMode": "explain_halfbody",
-      "pose": "melambai",
-      "transition": "none",
-      "sfx": "whoosh",
-      "card": null
-    },
-    {
-      "id": "s14_takeaway",
-      "text": "Pekerjaan admin toko online jadi jauh lebih tenang dan terarah.",
+      "text": "Sekarang jualan jadi lebih rutin terus.",
       "tone": "santai",
       "bgMode": "studio_corner_shelf",
       "cameraMode": "closeup",
       "pose": "mengangguk",
       "transition": "none",
-      "sfx": "pop",
+      "sfx": null,
       "card": null
     },
     {
-      "id": "s15_cta",
-      "text": "Bagaimana cara kamu mengatur jadwal posting jualan selama ini?",
-      "tone": "tanya",
+      "id": "s14_conclusion",
+      "text": "Semakin rajin posting jualan makin laris.",
+      "tone": "santai",
       "bgMode": "studio_corner_shelf",
-      "cameraMode": "explain",
-      "pose": "melambai",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
       "transition": "none",
       "sfx": "pop",
       "card": null
     },
     {
-      "id": "s16_outro",
-      "text": "Posting rutin, jualan makin laris!",
+      "id": "s15_question",
+      "text": "Kamu biasanya posting jualan jam berapa?",
+      "tone": "tanya",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s16_closing",
+      "text": "Cerita pengalaman kamu di komentar yuk.",
       "tone": "santai",
       "bgMode": "studio_corner_shelf",
-      "cameraMode": "explain_halfbody",
+      "cameraMode": "explain",
       "pose": "melambai",
       "transition": "none",
       "sfx": null,
       "card": {
         "type": "card_cta",
         "variant": "community",
-        "promptLabel": "💬 NGOBROL DI KOMENTAR",
-        "dmTitle": "Kerjaan apa yang pengen dibikin simpel?",
-        "dmBody": "Tulis di komentar ya, nanti kita bahas bareng."
+        "promptLabel": "Tulis di kolom komentar",
+        "dmTitle": "Jam Berapa?",
+        "dmBody": "Bagikan jadwal posting andalanmu di bawah ya!"
       }
     }
   ]

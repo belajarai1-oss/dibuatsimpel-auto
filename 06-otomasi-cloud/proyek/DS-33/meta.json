@@ -4,15 +4,15 @@
   "judul": "Atur Jadwal Posting Sosmed Biar Tidak Ada yang Terlewat",
   "sumber": "ide-ai",
   "outroMode": "community",
-  "totalKata": 142,
-  "estimasiDetik": 57,
+  "totalKata": 97,
+  "estimasiDetik": 39,
   "caption": {
-    "ig": "Sering lupa posting jualan di jam ramai karena catatan berantakan? Coba buat tabel sederhana di Google Sheets berisi tanggal, jam, dan ide konten.\n\nBeri tanda centang jika sudah diposting supaya kamu tahu sisa hutang konten setiap hari. Pekerjaan admin toko online jadi jauh lebih tenang.\n\nBagaimana cara kamu mengatur jadwal posting jualan selama ini? Ceritakan di kolom komentar ya.",
-    "tiktok": "Sering lupa posting jualan karena catatan berantakan? Yuk pakai tabel Google Sheets untuk atur jadwal postingan kamu.\n\nBagaimana cara kamu mengatur jadwal posting selama ini? Ceritakan di komentar ya.\n\n#adminolshop #jadwalposting #tipsbisnis #kelolausaha #dibuatsimpel",
+    "ig": "Sering lupa posting jualan padahal konten sudah siap? Rasanya sayang banget kalau jam ramai pembeli terlewat begitu saja.\n\nCoba cara simpel ini. Pakai Google Sheets buat tabel jadwal sederhana. Isi tanggal, jam, dan ide kontennya. Jangan lupa kasih kolom centang buat tanda kalau sudah diposting. Jadi ketahuan mana yang masih jadi hutang konten.\n\nKamu biasanya posting jualan jam berapa saja? Cerita di kolom komentar yuk!",
+    "tiktok": "Lupa jadwal posting jualan? Pakai tabel simpel ini biar rutin terus. Kamu biasanya posting jam berapa? Yuk cerita di komentar! #dibuatsimpel #jadwalsosmed #tipsadmin #umkmindonesia #catatanbisnis",
     "ctaKeyword": "SIMPEL",
     "outroMode": "community"
   },
-  "diperbaruiPada": "2026-12-27T22:07:56.999Z",
+  "diperbaruiPada": "2026-12-28T17:29:08.947Z",
   "openingHook": "Lupa Jadwal Posting?",
   "totalScene": 16,
   "ide": {
