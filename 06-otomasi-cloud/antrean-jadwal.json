@@ -150,8 +150,14 @@
         "ctaKeyword": "SIMPEL",
         "outroMode": "community"
       },
-      "diperbaruiPada": "2026-12-28T17:29:08.947Z",
-      "status": "MENUNGGU_RENDER"
+      "diperbaruiPada": "2026-12-28T18:15:05.709Z",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-33/DS-33.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-33/cover-DS-33.jpg",
+      "releaseTag": "render-DS-33",
+      "ukuranMB": 30.1,
+      "durasiDetik": 42.3,
+      "ttsDipakai": "gemini"
     },
     {
       "slug": "DS-29",
