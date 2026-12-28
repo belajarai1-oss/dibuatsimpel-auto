@@ -1,0 +1,282 @@
+{
+  "title": "Admin Pilih Laptop atau HP",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "gaya": "sampul",
+    "tema": "tosca",
+    "pose": "menunjuk",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Rekap Pakai HP atau Laptop?"
+  },
+  "highlightWords": [
+    "admin",
+    "laptop",
+    "rekap",
+    "excel",
+    "simpel"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Pilih Laptop",
+    "headlineAccent": "Atau HP?",
+    "headlineLine2": "Buat Rekap Admin",
+    "subtext": "Tips kerja admin lebih cepat",
+    "bgMode": "studio_corner",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Halo teman admin yang sering lembur rekap.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_relate",
+      "text": "Sering rekap di HP tapi merasa lambat?",
+      "tone": "tanya",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s03_problem",
+      "text": "Layar HP yang kecil bikin mata pegal.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain_halfbody",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": null
+    },
+    {
+      "id": "s04_comparison",
+      "text": "Mari kita bandingkan kegunaan keduanya sekarang.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Pilih Mana Buat Admin?",
+        "leftTitle": "Pakai HP",
+        "leftItems": [
+          "Balas chat cepat",
+          "Bisa sambil jalan"
+        ],
+        "rightTitle": "Pakai Laptop",
+        "rightItems": [
+          "Layar lega",
+          "Rumus Excel jelas"
+        ]
+      }
+    },
+    {
+      "id": "s05_hp_use",
+      "text": "HP memang juara untuk membalas pesan.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s06_laptop_use",
+      "text": "Tapi laptop wajib buat urusan laporan.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s07_steps_start",
+      "text": "Ini alur kerja simpel yang bisa ditiru.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Alur Kerja Admin Simpel",
+        "titleAccent": "",
+        "steps": [
+          "Balas pesan pelanggan lewat HP",
+          "Pindahkan data penjualan tiap sore",
+          "Pakai laptop untuk hitung laporan",
+          "Cek ulang semua angka akhir"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s08_step_1",
+      "text": "Pertama balas semua chat pelanggan lewat HP.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Alur Kerja Admin Simpel",
+        "titleAccent": "",
+        "steps": [
+          "Balas pesan pelanggan lewat HP",
+          "Pindahkan data penjualan tiap sore",
+          "Pakai laptop untuk hitung laporan",
+          "Cek ulang semua angka akhir"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s09_stat",
+      "text": "Rekap di laptop bisa menghemat waktu banyak.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_stat",
+        "tag": "POIN PRAKTIS",
+        "value": "60 Menit",
+        "label": "Waktu hemat rekap di laptop contohnya"
+      }
+    },
+    {
+      "id": "s10_step_2",
+      "text": "Gunakan laptop agar rumus terlihat sangat jelas.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Alur Kerja Admin Simpel",
+        "titleAccent": "",
+        "steps": [
+          "Balas pesan pelanggan lewat HP",
+          "Pindahkan data penjualan tiap sore",
+          "Pakai laptop untuk hitung laporan",
+          "Cek ulang semua angka akhir"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s11_demo",
+      "text": "Lihat contoh tabel penjualan sederhana ini.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s12_accuracy",
+      "text": "Layar luas membuat kita minim salah ketik.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s13_takeaway",
+      "text": "Gunakan alat sesuai dengan jenis tugasnya.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s14_benefit",
+      "text": "Kerjaan selesai cepat dan hati jadi tenang.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s15_cta",
+      "text": "Simpan video ini untuk pengingat nanti.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "Simpan buat nanti",
+        "dmTitle": "Tips Admin Simpel",
+        "dmBody": "Ingat, HP buat chat, laptop buat rekap."
+      }
+    },
+    {
+      "id": "s16_outro",
+      "text": "Semoga tips sederhana ini membantu kamu.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "🔖 SIMPAN BIAR GAMPANG DICOBA",
+        "dmTitle": "Simpan dulu video ini buat nanti",
+        "dmBody": "Biar pas lagi butuh tinggal buka dan praktik."
+      }
+    }
+  ]
+}

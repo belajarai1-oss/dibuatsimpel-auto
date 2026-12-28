@@ -1,0 +1,26 @@
+{
+  "slug": "DS-36",
+  "nomor": 36,
+  "judul": "Admin Pilih Laptop atau HP",
+  "sumber": "ide-ai",
+  "outroMode": "save",
+  "totalKata": 105,
+  "estimasiDetik": 43,
+  "caption": {
+    "ig": "Sering merasa rekap data di HP itu melelahkan? Wajar saja, karena layar HP memang tidak didesain untuk melihat ribuan baris data Excel.\n\nTips simpelnya: gunakan HP khusus untuk membalas chat pelanggan dengan cepat. Tapi untuk urusan hitung laporan bulanan, wajib pindah ke laptop. Layar yang luas bikin mata tidak cepat lelah dan rumus jadi lebih mudah terlihat.\n\nSemoga membantu kerjaan admin kamu hari ini!",
+    "tiktok": "Admin pilih Laptop atau HP? HP buat chat pelanggan, Laptop buat rekap laporan bulanan. Kerja jadi lebih cepat dan minim salah ketik! #admin #tipsadmin #belajarexcel #umkmindonesia",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "save"
+  },
+  "diperbaruiPada": "2026-12-28T22:03:36.647Z",
+  "openingHook": "Rekap Pakai HP atau Laptop?",
+  "totalScene": 16,
+  "ide": {
+    "judul": "Admin Lebih Baik Pakai Laptop atau HP Buat Rekap",
+    "openingHook": "Rekap Pakai HP atau Laptop?",
+    "hook": "Sering rekap data di HP tapi merasa layar kekecilan dan lambat?",
+    "ringkasan": "HP cocok untuk membalas chat pelanggan dengan cepat saat di jalan, tapi untuk rekap laporan bulanan wajib pakai laptop agar rumus Excel terlihat jelas dan minim salah ketik.",
+    "ctaTeks": "Gunakan alat sesuai dengan jenis tugasnya.",
+    "pilar": "Banding A atau B untuk kerjaan admin"
+  }
+}
