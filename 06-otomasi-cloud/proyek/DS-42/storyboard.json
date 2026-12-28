@@ -1,0 +1,325 @@
+{
+  "title": "Balasan Sopan Saat Bukti Transfer Belum Masuk ke Bank",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 0.75,
+    "gaya": "sampul",
+    "tema": "navy",
+    "pose": "menunjuk",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Bukti Transfer Belum Muncul?"
+  },
+  "highlightWords": [
+    "pembeli",
+    "mutasi",
+    "rekening",
+    "sopan",
+    "tunggu"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Bukti Transfer",
+    "headlineAccent": "Belum Masuk",
+    "headlineLine2": "Mutasi Rekening",
+    "subtext": "Cara balas chat pembeli tanpa panik",
+    "bgMode": "studio_corner",
+    "pose": "menunjuk"
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Bukti transfer belum muncul di rekeningmu?",
+      "tone": "hook",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "closeup",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02_relate",
+      "text": "Pembeli sudah kirim foto bukti pembayaran.",
+      "tone": "tanya",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": null
+    },
+    {
+      "id": "s03_contrast",
+      "text": "Tapi saldo di mutasi rekening belum bertambah.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "sedih",
+      "transition": "none",
+      "sfx": "ding",
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Situasi Saat Terima Bukti Transfer",
+        "leftTitle": "Kondisi Pembeli",
+        "leftItems": [
+          "Sudah transfer dana",
+          "Kirim foto struk"
+        ],
+        "rightTitle": "Kondisi Toko",
+        "rightItems": [
+          "Mutasi belum update",
+          "Bingung cara balas"
+        ]
+      }
+    },
+    {
+      "id": "s04_stat",
+      "text": "Jangan langsung menuduh mereka mengirim bukti palsu.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s05_problem",
+      "text": "Hubungan baik dengan pelanggan bisa rusak seketika.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "whoosh",
+      "card": null
+    },
+    {
+      "id": "s06_step1_intro",
+      "text": "Gunakan pesan sopan untuk menjelaskan situasi saat ini.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "ding",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Tiga Langkah Balas Chat Pelanggan",
+        "titleAccent": "",
+        "steps": [
+          "Ucapkan terima kasih atas bukti transfer",
+          "Jelaskan sistem bank sedang dicek berkala",
+          "Minta pembeli menunggu sebentar dengan sabar"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s07_step1_demo",
+      "text": "Pertama, ucapkan terima kasih atas kiriman buktinya.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "click",
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/app",
+        "sidebarActive": "chat",
+        "highlightTarget": "input-box",
+        "panelTitle": "Obrolan Baru",
+        "panelSub": "Contoh pesan yang bisa kamu tiru",
+        "typedText": "Halo Kak, terima kasih sudah mengirimkan bukti transfer pembelian produk.",
+        "chips": [],
+        "callout": "Ucapkan terima kasih pada awal pesan",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          84,
+          88
+        ],
+        "clickAtProgress": 0.8
+      }
+    },
+    {
+      "id": "s08_step2_intro",
+      "text": "Langkah kedua, beri tahu bahwa sistem sedang dicek.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "ding",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Tiga Langkah Balas Chat Pelanggan",
+        "titleAccent": "",
+        "steps": [
+          "Ucapkan terima kasih atas bukti transfer",
+          "Jelaskan sistem bank sedang dicek berkala",
+          "Minta pembeli menunggu sebentar dengan sabar"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s09_step2_demo",
+      "text": "Ketik kalimat yang menjelaskan mutasi sedang diperiksa.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "click",
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/app",
+        "sidebarActive": "chat",
+        "highlightTarget": "input-box",
+        "panelTitle": "Obrolan Baru",
+        "panelSub": "Contoh pesan yang bisa kamu tiru",
+        "typedText": "Saat ini sistem mutasi bank kami sedang dicek secara berkala.",
+        "chips": [],
+        "callout": "Jelaskan kondisi bank tanpa menuduh",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          84,
+          88
+        ],
+        "clickAtProgress": 0.8
+      }
+    },
+    {
+      "id": "s10_ai_check",
+      "text": "Hapus data pribadi sebelum mengetik pesan ke kecerdasan buatan.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s11_step3_intro",
+      "text": "Langkah ketiga, minta pembeli menunggu sebentar saja.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "ding",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Tiga Langkah Balas Chat Pelanggan",
+        "titleAccent": "",
+        "steps": [
+          "Ucapkan terima kasih atas bukti transfer",
+          "Jelaskan sistem bank sedang dicek berkala",
+          "Minta pembeli menunggu sebentar dengan sabar"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s12_step3_demo",
+      "text": "Tutup pesan dengan meminta waktu sebentar untuk verifikasi.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "click",
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/app",
+        "sidebarActive": "chat",
+        "highlightTarget": "input-box",
+        "panelTitle": "Obrolan Baru",
+        "panelSub": "Contoh pesan yang bisa kamu tiru",
+        "typedText": "Mohon tunggu sebentar ya Kak, kami segera proses pesanannya.",
+        "chips": [],
+        "callout": "Minta waktu sebentar dengan sopan",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          84,
+          88
+        ],
+        "clickAtProgress": 0.8
+      }
+    },
+    {
+      "id": "s13_result",
+      "text": "Hubungan dengan pembeli tetap aman dan terjaga.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_takeaway",
+      "text": "Pelanggan merasa dihargai dan toko online makin dipercaya.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s15_closing_hint",
+      "text": "Jaga kepercayaan pelangganmu sekarang juga dengan mudah.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "ding",
+      "card": null
+    },
+    {
+      "id": "s16_cta",
+      "text": "Simpan video ini agar mudah dicari saat butuh.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "studio",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "Simpan Video Ini",
+        "dmTitle": "Butuh panduan balas chat?",
+        "dmBody": "Simpan video ini supaya gampang dicari saat bukti transfer belum mas"
+      }
+    }
+  ]
+}
