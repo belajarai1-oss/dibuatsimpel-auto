@@ -1,18 +1,18 @@
 {
   "slug": "DS-27",
   "nomor": 27,
-  "judul": "Hitung Kas Kecil Tanpa Kalkulator",
+  "judul": "Cara Hitung Sisa Saldo Kas Kecil Tanpa Kalkulator",
   "sumber": "ide-ai",
   "outroMode": "community",
-  "totalKata": 128,
-  "estimasiDetik": 52,
+  "totalKata": 112,
+  "estimasiDetik": 45,
   "caption": {
-    "ig": "Capek hitung kas kecil pakai kalkulator dan sering salah? 😅\n\nCobain cara simpel ini supaya saldo kantor terpantau otomatis setiap hari. Cukup buat tabel masuk dan keluar, biarkan rumus yang bekerja untuk kalian.\n\nLaporan jadi lebih rapi, hati pun tenang saat bos tanya sisa saldo. Selamat mencoba ya teman-teman admin!\n\n#adminindonesia #kaskecil #tipskantor #catatankeuangan #dibuatsimpel #kerjapraktis #umkmindonesia",
-    "tiktok": "Cara hitung saldo kas kecil otomatis tanpa kalkulator! 💸 Admin kantor & pemilik usaha wajib coba biar laporan rapi. #admin #tipskantor #kaskecil #keuangan #dibuatsimpel #tutorial",
+    "ig": "Sering bingung sisa uang kas kantor karena catatan pengeluaran berceceran? Cara ini bikin saldo terpantau otomatis tanpa perlu kalkulator lagi. Saldo akurat, bos pun tenang!\n\nTeman-teman biasanya catat uang kas pakai buku atau sudah di Excel? Cerita di bawah ya.\n\n#dibuatsimpel #adminoffice #tutorialexcel #kaskecil #tipskantor",
+    "tiktok": "Cara hitung sisa saldo kas kantor otomatis. Tidak perlu kalkulator lagi, catatan jadi rapi. Teman-teman biasa pakai cara apa? #admin #tutorialexcel #kaskecil #tipskantor #dibuatsimpel",
     "ctaKeyword": "SIMPEL",
     "outroMode": "community"
   },
-  "diperbaruiPada": "2026-12-27T22:03:36.495Z",
+  "diperbaruiPada": "2026-12-28T17:29:31.053Z",
   "openingHook": "Hitung Kas Sisa Berapa?",
   "totalScene": 16,
   "ide": {

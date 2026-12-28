@@ -143,29 +143,6 @@
       "ttsDipakai": "gemini"
     },
     {
-      "slug": "DS-27",
-      "nomor": 27,
-      "judul": "Hitung Kas Kecil Tanpa Kalkulator",
-      "sumber": "ide-ai",
-      "outroMode": "community",
-      "totalKata": 128,
-      "estimasiDetik": 52,
-      "caption": {
-        "ig": "Capek hitung kas kecil pakai kalkulator dan sering salah? 😅\n\nCobain cara simpel ini supaya saldo kantor terpantau otomatis setiap hari. Cukup buat tabel masuk dan keluar, biarkan rumus yang bekerja untuk kalian.\n\nLaporan jadi lebih rapi, hati pun tenang saat bos tanya sisa saldo. Selamat mencoba ya teman-teman admin!\n\n#adminindonesia #kaskecil #tipskantor #catatankeuangan #dibuatsimpel #kerjapraktis #umkmindonesia",
-        "tiktok": "Cara hitung saldo kas kecil otomatis tanpa kalkulator! 💸 Admin kantor & pemilik usaha wajib coba biar laporan rapi. #admin #tipskantor #kaskecil #keuangan #dibuatsimpel #tutorial",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "community"
-      },
-      "diperbaruiPada": "2026-12-27T22:34:07.958Z",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-27/DS-27.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-27/cover-DS-27.jpg",
-      "releaseTag": "render-DS-27",
-      "ukuranMB": 35.8,
-      "durasiDetik": 53,
-      "ttsDipakai": "gemini"
-    },
-    {
       "slug": "DS-31",
       "nomor": 31,
       "judul": "Susun Laporan Mingguan Singkat",
@@ -297,6 +274,23 @@
         "outroMode": "keyword"
       },
       "diperbaruiPada": "2026-12-28T17:29:27.012Z",
+      "status": "MENUNGGU_RENDER"
+    },
+    {
+      "slug": "DS-27",
+      "nomor": 27,
+      "judul": "Cara Hitung Sisa Saldo Kas Kecil Tanpa Kalkulator",
+      "sumber": "ide-ai",
+      "outroMode": "community",
+      "totalKata": 112,
+      "estimasiDetik": 45,
+      "caption": {
+        "ig": "Sering bingung sisa uang kas kantor karena catatan pengeluaran berceceran? Cara ini bikin saldo terpantau otomatis tanpa perlu kalkulator lagi. Saldo akurat, bos pun tenang!\n\nTeman-teman biasanya catat uang kas pakai buku atau sudah di Excel? Cerita di bawah ya.\n\n#dibuatsimpel #adminoffice #tutorialexcel #kaskecil #tipskantor",
+        "tiktok": "Cara hitung sisa saldo kas kantor otomatis. Tidak perlu kalkulator lagi, catatan jadi rapi. Teman-teman biasa pakai cara apa? #admin #tutorialexcel #kaskecil #tipskantor #dibuatsimpel",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "community"
+      },
+      "diperbaruiPada": "2026-12-28T17:29:31.053Z",
       "status": "MENUNGGU_RENDER"
     }
   ],
