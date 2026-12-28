@@ -1,18 +1,18 @@
 {
   "slug": "DS-26",
   "nomor": 26,
-  "judul": "Catat Uang Kas: Buku vs Sheets",
+  "judul": "Catat Uang Kas: Pilih Buku Tulis atau Google Sheets?",
   "sumber": "ide-ai",
   "outroMode": "save",
-  "totalKata": 128,
+  "totalKata": 129,
   "estimasiDetik": 52,
   "caption": {
-    "ig": "Masih pakai buku tulis buat catat uang kas? Hati-hati rawan terselip atau salah hitung manual.\n\nCoba pindah ke Google Sheets. Selain bisa dibuka lewat handphone, saldonya bisa terhitung otomatis pakai rumus sederhana. Kerja admin jadi lebih tenang dan rapi.\n\nSimpan video ini biar tidak bingung saat mau mencoba nanti!",
-    "tiktok": "Tips admin toko: Ganti buku tulis ke Google Sheets buat catat uang kas. Lebih aman, otomatis, dan bisa cek dari handphone kapan saja. Simpan panduan ini ya!",
+    "ig": "Masih repot bawa buku tulis ke mana-mana buat catat uang kas? 📖\n\nCoba deh pindah ke Google Sheets. Selain lebih aman karena tersimpan di internet, kamu tidak perlu hitung manual pakai kalkulator lagi. Saldo bisa langsung terhitung otomatis pakai rumus sederhana.\n\nSimpan video ini ya buat panduan kalau kamu mau mulai pindah ke catatan digital! ✨\n\n#dibuatsimpel #adminonline #tokoonline #catatankeuangan #googlesheets #tipsadmin #umkmindonesia",
+    "tiktok": "Masih catat uang kas di buku tulis? Pindah ke Google Sheets yuk biar saldo terhitung otomatis dan bisa dibuka lewat HP. Simpan video ini buat dicoba nanti! ✨ #dibuatsimpel #admin #umkm #googlesheets #tipsbisnis",
     "ctaKeyword": "SIMPEL",
     "outroMode": "save"
   },
-  "diperbaruiPada": "2026-12-27T22:02:52.017Z",
+  "diperbaruiPada": "2026-12-28T17:29:37.235Z",
   "openingHook": "Buku vs Google Sheets?",
   "totalScene": 16,
   "ide": {

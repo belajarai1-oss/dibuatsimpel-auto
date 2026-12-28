@@ -1,5 +1,5 @@
 {
-  "title": "Catat Uang Kas: Buku vs Sheets",
+  "title": "Catat Uang Kas: Pilih Buku Tulis atau Google Sheets?",
   "handle": "@dibuatsimpel26",
   "brandName": "dibuat simpel",
   "fps": 60,
@@ -12,30 +12,32 @@
     "duration": 2.1,
     "targetBgMode": "studio_corner",
     "voOverlap": 0.75,
-    "pose": "melambai",
+    "gaya": "sampul",
+    "tema": "terang",
+    "pose": "menunjuk",
     "hookBadge": "@dibuatsimpel26",
     "hookText": "Buku vs Google Sheets?"
   },
   "highlightWords": [
     "simpel",
     "otomatis",
-    "gratis",
     "aman",
-    "admin"
+    "praktis",
+    "gratis"
   ],
   "cover": {
     "badge": "@dibuatsimpel26",
     "headline": "Catat Uang Kas",
-    "headlineAccent": "Otomatis",
-    "headlineLine2": "Buku vs Google Sheets",
-    "subtext": "Cara admin rapi tanpa pusing",
-    "bgMode": "studio_corner_window",
-    "pose": "menunjuk"
+    "headlineAccent": "Simpel",
+    "headlineLine2": "Tanpa Kalkulator",
+    "subtext": "Pindah ke Google Sheets yuk",
+    "bgMode": "studio_corner",
+    "pose": "melambai"
   },
   "scenes": [
     {
       "id": "s01_hook",
-      "text": "Pernah bingung cari catatan uang kas yang terselip?",
+      "text": "Masih catat uang keluar masuk di buku tulis?",
       "tone": "tanya",
       "bgMode": "studio_corner",
       "cameraMode": "closeup",
@@ -46,264 +48,306 @@
     },
     {
       "id": "s02_relate",
-      "text": "Atau capek hitung ulang pakai kalkulator setiap sore?",
+      "text": "Hati-hati kalau bukunya terselip atau tidak sengaja hilang.",
       "tone": "santai",
       "bgMode": "studio_corner_window",
       "cameraMode": "explain",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": "whoosh",
-      "card": null
-    },
-    {
-      "id": "s03_contrast",
-      "text": "Buku tulis memang praktis namun punya risiko besar.",
-      "tone": "santai",
-      "bgMode": "studio_corner_window",
-      "cameraMode": "studio",
-      "pose": "sedih",
-      "transition": "none",
-      "sfx": "pop",
-      "card": {
-        "type": "card_comparison",
-        "tag": "PERBANDINGAN",
-        "title": "Biasanya vs Cara Simpel",
-        "leftTitle": "Buku Tulis",
-        "leftItems": [
-          "Harus revisi berulang kali",
-          "Kuota gratis cepat habis"
-        ],
-        "rightTitle": "Google Sheets",
-        "rightItems": [
-          "Sekali kirim langsung mendekati pas",
-          "Kuota jauh lebih awet"
-        ]
-      }
-    },
-    {
-      "id": "s04_problem",
-      "text": "Misalnya buku hilang, semua data pasti ikut hilang.",
-      "tone": "santai",
-      "bgMode": "studio_corner_window",
-      "cameraMode": "explain_halfbody",
       "pose": "sedih",
       "transition": "none",
       "sfx": null,
       "card": null
     },
     {
-      "id": "s05_solution",
-      "text": "Coba mulai gunakan Google Sheets yang lebih aman.",
+      "id": "s03_compare_intro",
+      "text": "Kita bandingkan cara lama dengan cara yang simpel.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Bandingkan Cara Catat Kas",
+        "leftTitle": "Buku Tulis",
+        "leftItems": [
+          "Rawan hilang atau basah",
+          "Hitung manual kalkulator"
+        ],
+        "rightTitle": "Google Sheets",
+        "rightItems": [
+          "Aman tersimpan di cloud",
+          "Saldo terhitung otomatis"
+        ]
+      }
+    },
+    {
+      "id": "s04_problem_1",
+      "text": "Pakai buku tulis itu rawan salah hitung manual.",
       "tone": "santai",
       "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Bandingkan Cara Catat Kas",
+        "leftTitle": "Buku Tulis",
+        "leftItems": [
+          "Rawan hilang atau basah",
+          "Hitung manual kalkulator"
+        ],
+        "rightTitle": "Google Sheets",
+        "rightItems": [
+          "Aman tersimpan di cloud",
+          "Saldo terhitung otomatis"
+        ]
+      }
+    },
+    {
+      "id": "s05_problem_2",
+      "text": "Belum lagi repot cari kalkulator setiap ada transaksi.",
+      "tone": "santai",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Bandingkan Cara Catat Kas",
+        "leftTitle": "Buku Tulis",
+        "leftItems": [
+          "Rawan hilang atau basah",
+          "Hitung manual kalkulator"
+        ],
+        "rightTitle": "Google Sheets",
+        "rightItems": [
+          "Aman tersimpan di cloud",
+          "Saldo terhitung otomatis"
+        ]
+      }
+    },
+    {
+      "id": "s06_solution",
+      "text": "Coba pindah ke Google Sheets biar lebih tenang.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
       "cameraMode": "explain",
       "pose": "mengangguk",
       "transition": "none",
       "sfx": "pop",
-      "card": null
-    },
-    {
-      "id": "s06_step1",
-      "text": "Kita bisa buka lewat handphone dari mana saja.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner",
-      "cameraMode": "studio",
-      "pose": "menunjuk",
-      "transition": "none",
-      "sfx": "whoosh",
       "card": {
         "type": "card_steps",
         "tag": "LANGKAH PRAKTIS",
-        "title": "Kelebihan Sheets",
+        "title": "Cara Pindah ke Sheets",
         "titleAccent": "",
         "steps": [
-          "Bisa akses lewat handphone",
-          "Data tersimpan otomatis",
-          "Rumus hitung tanpa salah"
+          "Buat tabel kolom sederhana",
+          "Masukkan rumus saldo",
+          "Buka aplikasi lewat HP"
         ],
         "activeIndex": 0
       }
     },
     {
-      "id": "s07_step2",
-      "text": "Pertama, buat tabel sederhana untuk mencatat uang masuk.",
+      "id": "s07_step_1",
+      "text": "Langkah pertama buat tabel sederhana di aplikasi Sheets.",
       "tone": "jelaskan",
       "bgMode": "studio_corner",
-      "cameraMode": "studio",
+      "cameraMode": "explain",
       "pose": "menunjuk",
       "transition": "none",
-      "sfx": "pop",
+      "sfx": null,
       "card": {
         "type": "card_steps",
         "tag": "LANGKAH PRAKTIS",
-        "title": "Kelebihan Sheets",
+        "title": "Cara Pindah ke Sheets",
         "titleAccent": "",
         "steps": [
-          "Bisa akses lewat handphone",
-          "Data tersimpan otomatis",
-          "Rumus hitung tanpa salah"
+          "Buat tabel kolom sederhana",
+          "Masukkan rumus saldo",
+          "Buka aplikasi lewat HP"
         ],
         "activeIndex": 1
       }
     },
     {
-      "id": "s08_demo1",
-      "text": "Isi kolom tanggal, keterangan, dan jumlah uang kas.",
+      "id": "s08_step_2",
+      "text": "Masukkan kolom tanggal keterangan dan juga jumlah uang.",
       "tone": "jelaskan",
       "bgMode": "studio_corner",
-      "cameraMode": "zoom_computer",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": "pop",
-      "card": {
-        "type": "screen_gemini",
-        "url": "gemini.google.com/saved-info",
-        "sidebarActive": "saved-info",
-        "highlightTarget": "input-box",
-        "panelTitle": "Pengaturan AI Pribadi",
-        "panelSub": "Otomatis aktif di setiap obrolan baru",
-        "typedText": "",
-        "chips": [
-          "Bahasa santai",
-          "Langsung ke inti"
-        ],
-        "callout": "Pasang sekali, pakai setiap hari",
-        "cursorFrom": [
-          64,
-          58
-        ],
-        "cursorTo": [
-          28,
-          44
-        ],
-        "clickAtProgress": 0.55
-      }
-    },
-    {
-      "id": "s09_demo2",
-      "text": "Gunakan rumus jumlah agar saldo terhitung secara otomatis.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner",
-      "cameraMode": "zoom_computer",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": "whoosh",
-      "card": {
-        "type": "screen_gemini",
-        "url": "gemini.google.com/saved-info",
-        "sidebarActive": "saved-info",
-        "highlightTarget": "input-box",
-        "panelTitle": "Pengaturan AI Pribadi",
-        "panelSub": "Otomatis aktif di setiap obrolan baru",
-        "typedText": "",
-        "chips": [
-          "Bahasa santai",
-          "Langsung ke inti"
-        ],
-        "callout": "Pasang sekali, pakai setiap hari",
-        "cursorFrom": [
-          64,
-          58
-        ],
-        "cursorTo": [
-          28,
-          44
-        ],
-        "clickAtProgress": 0.55
-      }
-    },
-    {
-      "id": "s10_stat",
-      "text": "Contohnya saldo lima juta rupiah selalu tampil tepat.",
-      "tone": "santai",
-      "bgMode": "studio_corner",
-      "cameraMode": "explain_halfbody",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": "pop",
-      "card": {
-        "type": "card_stat",
-        "tag": "POIN PRAKTIS",
-        "value": "100%",
-        "label": "Akurasi Perhitungan Saldo"
-      }
-    },
-    {
-      "id": "s11_benefit",
-      "text": "Tidak perlu lagi hitung manual yang memakan waktu.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
       "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Cara Pindah ke Sheets",
+        "titleAccent": "",
+        "steps": [
+          "Buat tabel kolom sederhana",
+          "Masukkan rumus saldo",
+          "Buka aplikasi lewat HP"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s09_demo_1",
+      "text": "Lihat contoh catatan uang kas sederhana seperti ini.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_sheet",
+        "judul": "Kas Toko Contoh",
+        "kolom": [
+          "Tanggal",
+          "Keterangan",
+          "Masuk",
+          "Saldo"
+        ],
+        "baris": [
+          [
+            "01/10",
+            "Modal",
+            "500000",
+            "500000"
+          ],
+          [
+            "02/10",
+            "Jual Baju",
+            "150000",
+            "650000"
+          ]
+        ],
+        "sel": "D3",
+        "rumus": "=D2+C3",
+        "callout": "Saldo otomatis bertambah sendiri"
+      }
+    },
+    {
+      "id": "s10_demo_2",
+      "text": "Rumus ini otomatis menghitung total saldo tanpa salah.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "screen_sheet",
+        "judul": "Kas Toko Contoh",
+        "kolom": [
+          "Tanggal",
+          "Keterangan",
+          "Masuk",
+          "Saldo"
+        ],
+        "baris": [
+          [
+            "01/10",
+            "Modal",
+            "500000",
+            "500000"
+          ],
+          [
+            "02/10",
+            "Jual Baju",
+            "150000",
+            "650000"
+          ]
+        ],
+        "sel": "D3",
+        "rumus": "=D2+C3",
+        "callout": "Saldo otomatis bertambah sendiri"
+      }
+    },
+    {
+      "id": "s11_benefit_mobile",
+      "text": "Data ini bisa kamu buka langsung lewat handphone.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s12_benefit_anywhere",
+      "text": "Jadi bisa catat di mana saja tanpa bawa buku.",
+      "tone": "santai",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
       "pose": "mengangguk",
       "transition": "none",
       "sfx": null,
       "card": null
     },
     {
-      "id": "s12_reminder",
-      "text": "Selalu periksa kembali angka sebelum kamu menutup aplikasi.",
+      "id": "s13_result_1",
+      "text": "Tidak perlu pusing lagi menghitung ulang setiap malam.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_result_2",
+      "text": "Catatan jadi lebih rapi dan sangat mudah dicari.",
       "tone": "santai",
       "bgMode": "studio_corner_shelf",
       "cameraMode": "closeup",
-      "pose": "menunjuk",
-      "transition": "none",
-      "sfx": "pop",
-      "card": null
-    },
-    {
-      "id": "s13_result",
-      "text": "Cara ini membuat kerja admin jadi lebih ringan.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
-      "cameraMode": "explain",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": "whoosh",
-      "card": null
-    },
-    {
-      "id": "s14_takeaway",
-      "text": "Catatan keuangan kantor jadi lebih rapi dan jelas.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
-      "cameraMode": "explain_halfbody",
       "pose": "mengangguk",
       "transition": "none",
       "sfx": null,
       "card": null
     },
     {
-      "id": "s15_closing1",
-      "text": "Simpan video ini untuk panduan kamu nanti ya.",
+      "id": "s15_closing_warm",
+      "text": "Pindah ke Sheets yuk agar kerjaan lebih aman.",
       "tone": "santai",
       "bgMode": "studio_corner_shelf",
-      "cameraMode": "studio",
-      "pose": "menunjuk",
+      "cameraMode": "explain",
+      "pose": "melambai",
       "transition": "none",
       "sfx": "pop",
       "card": {
         "type": "card_cta",
         "variant": "save",
         "promptLabel": "Simpan buat nanti",
-        "dmTitle": "Pindah ke Sheets yuk!",
-        "dmBody": "Mulai catat uang kas lebih aman dan otomatis hari ini."
+        "dmTitle": "Buku vs Google Sheets",
+        "dmBody": "Cara simpel catat uang kas otomatis tanpa hitung manual."
       }
     },
     {
-      "id": "s16_closing2",
-      "text": "Semoga tips sederhana ini membantu pekerjaan harian kamu.",
+      "id": "s16_closing_save",
+      "text": "Simpan video ini supaya tidak bingung saat mencoba.",
       "tone": "santai",
       "bgMode": "studio_corner_shelf",
-      "cameraMode": "explain_halfbody",
+      "cameraMode": "explain",
       "pose": "melambai",
       "transition": "none",
-      "sfx": "whoosh",
+      "sfx": null,
       "card": {
         "type": "card_cta",
         "variant": "save",
-        "promptLabel": "🔖 SIMPAN BIAR GAMPANG DICOBA",
-        "dmTitle": "Simpan dulu video ini buat nanti",
-        "dmBody": "Biar pas lagi butuh tinggal buka dan praktik."
+        "promptLabel": "Simpan buat nanti",
+        "dmTitle": "Buku vs Google Sheets",
+        "dmBody": "Cara simpel catat uang kas otomatis tanpa hitung manual."
       }
     }
   ]
