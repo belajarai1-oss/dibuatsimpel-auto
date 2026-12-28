@@ -246,8 +246,14 @@
         "ctaKeyword": "SIMPEL",
         "outroMode": "save"
       },
-      "diperbaruiPada": "2026-12-28T17:29:37.235Z",
-      "status": "MENUNGGU_RENDER"
+      "diperbaruiPada": "2026-12-28T17:58:57.377Z",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-26/DS-26.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-26/cover-DS-26.jpg",
+      "releaseTag": "render-DS-26",
+      "ukuranMB": 33.5,
+      "durasiDetik": 53.9,
+      "ttsDipakai": "gemini"
     }
   ],
   "riwayat": [
