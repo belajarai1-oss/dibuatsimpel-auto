@@ -1,0 +1,26 @@
+{
+  "slug": "DS-39",
+  "nomor": 39,
+  "judul": "Cara Aman Bagikan Link Google Sheets Tanpa Takut Data Dirusak",
+  "sumber": "ide-ai",
+  "outroMode": "community",
+  "totalKata": 106,
+  "estimasiDetik": 43,
+  "caption": {
+    "ig": "Pernah panik lihat data di Google Sheets tiba-tiba hilang atau berubah? Biasanya ini terjadi karena kita salah kasih akses link ke orang lain. \n\nYuk, mulai sekarang ubah pengaturannya jadi 'Lihat Saja' supaya data jualan tetap aman. Bagikan video ini ke teman admin lainnya ya!\n\n#dibuatsimpel #googlesheets #adminindonesia #belajarexcel #tipskantor #umkmindonesia #catatanbisnis",
+    "tiktok": "Data Google Sheets berantakan karena salah kasih akses link? Ubah jadi 'Lihat Saja' biar aman. Simak caranya di video! #googlesheets #tipsadmin #umkm #dibuatsimpel #tutorial",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "community"
+  },
+  "diperbaruiPada": "2026-12-28T22:08:03.970Z",
+  "openingHook": "Data Dihapus Orang?",
+  "totalScene": 15,
+  "ide": {
+    "judul": "Cara Aman Bagikan Link Google Sheets Tanpa Takut Data Dirusak",
+    "openingHook": "Data Dihapus Orang Lain?",
+    "hook": "Asal kasih link akses editor ke semua orang bisa bikin data hilang.",
+    "ringkasan": "Banyak admin bocorkan data karena salah pilih akses berbagi. Ubah pengaturan dari Editor menjadi Pengakses Lihat Saja agar orang lain tidak bisa mengubah isi catatanmu tanpa izin.",
+    "ctaTeks": "Amankan file kerjamu mulai hari ini.",
+    "pilar": "Kesalahan umum admin dan cara benarnya, termasuk salah memakai AI atau Excel dan membocorkan data pelanggan"
+  }
+}
