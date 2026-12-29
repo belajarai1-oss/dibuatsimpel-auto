@@ -9,14 +9,12 @@ export function buatCaptionDefault({
   outroMode = 'save',
 }) {
   const kw = String(ctaKeyword || 'SIMPEL').toUpperCase().replace(/[^A-Z0-9]/g, '') || 'SIMPEL';
-  const mode = ['save', 'community', 'keyword'].includes(outroMode) ? outroMode : 'save';
+  const mode = ['save', 'community'].includes(outroMode) ? outroMode : 'save';
 
   const kalimatAkhir =
-    mode === 'keyword'
-      ? `Kalau mau catatan lengkapnya (gratis), boleh komen "${kw}" ya atau cek di bio lynk.id/dibuatsimpel.`
-      : mode === 'community'
-        ? `Kamu paling sering pakai AI buat bantu kerjaan apa? Cerita di komentar ya, nanti aku buatkan versi simpelnya.`
-        : `Simpan dulu video ini biar nanti pas lagi butuh tinggal langsung praktik.`;
+    mode === 'community'
+      ? `Kamu sendiri biasanya pakai cara apa? Cerita di komentar ya.`
+      : `Simpan dulu video ini biar nanti pas lagi butuh tinggal langsung praktik.`;
 
   const pembuka = (hook || judul || 'Satu cara simpel biar pakai AI gratis makin terasa manfaatnya.').trim();
   const isi = (
@@ -54,7 +52,7 @@ export function rapikanCaption(captionObj, fallbackMeta) {
     ig: String(captionObj.ig || def.ig).trim().slice(0, 2200),
     tiktok: String(captionObj.tiktok || def.tiktok).trim().slice(0, 2200),
     ctaKeyword: String(captionObj.ctaKeyword || def.ctaKeyword).toUpperCase(),
-    outroMode: ['save', 'community', 'keyword'].includes(captionObj.outroMode)
+    outroMode: ['save', 'community'].includes(captionObj.outroMode)
       ? captionObj.outroMode
       : def.outroMode,
   };

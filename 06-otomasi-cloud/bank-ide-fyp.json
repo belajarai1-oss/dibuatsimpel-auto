@@ -11,7 +11,7 @@
       "judul": "Lanjutan Studio Baru — 1 Pengaturan Simpel Biar AI Langsung Paham Gayamu",
       "hook": "Halo, terima kasih banyak buat sekitar enam puluh teman yang sudah mampir dari video buka studio baru kemarin.",
       "ringkasan": "Sapaan singkat dan rendah hati sebagai lanjutan ringan dari video buka studio baru (akun masih sekitar 60 pengikut, bersyukur dan semangat belajar bareng). Setelah 2-3 kalimat sapaan (~8 detik), langsung masuk ke 1 tutorial AI gratis yang praktis: pasang profil singkat sekali saja di pengaturan AI (Saved Info / Personalisasi) berisi 3 hal — peran kita, gaya bahasa santai tanpa basa-basi, dan aturan tanya dulu kalau data kurang — biar enggak perlu mengetik ulang latar belakang setiap hari.",
-      "ctaTeks": "Kamu paling sering pakai AI buat bantu kerjaan apa? Tulis di komentar ya, nanti aku buatkan versi simpelnya.",
+      "ctaTeks": "Kamu paling sering pakai AI buat bantu kerjaan apa? Cerita di komentar ya.",
       "instruksiTambahan": "Sapaan penonton baru cukup 2-3 scene pertama (hangat, rendah hati, sebut masih sekitar 60 pengikut dan berterima kasih sudah mampir dari video buka studio baru). Pakai closeup saat menyapa, lalu pan ke studio_corner dan zoom_computer untuk 3 poin profil singkat + demo layar pengaturan. Penutup ajak komentar santai (bukan hard-sell); boleh sebut halus di caption kalau catatan gratisnya ada di bio."
     },
     {
@@ -61,13 +61,13 @@
     {
       "nomor": 6,
       "pilar": "Masalah Gaya Bahasa AI",
-      "outroMode": "keyword",
+      "outroMode": "save",
       "ctaKeyword": "SIMPEL",
       "openingHook": "Biar AI Enggak Kaku Kayak Robot",
       "judul": "Biar Jawaban AI Enggak Terdengar Kaku Kayak Robot, Tambah 2 Baris Ini",
       "hook": "Suka sebel enggak sih kalau jawaban AI bahasanya kaku banget dan penuh basa-basi?",
       "ringkasan": "Orang lain langsung tahu kalau tulisan kita 100% salin tempel dari AI karena gaya pembukanya klise dan terlalu formal. Solusi praktis: tambahkan 2 baris aturan sederhana — 'Tulis pakai Bahasa Indonesia obrolan sehari-hari yang ringkas, tanpa kalimat pembuka klise, dan langsung ke inti.' Hasilnya langsung luwes dan enak dibaca di layar HP.",
-      "ctaTeks": "Kalau kamu mau catatan lengkap contoh aturan dan rumus S.I.M.P.E.L. gratis, boleh komen SIMPEL ya."
+      "ctaTeks": "Simpan dulu video ini biar gampang dicoba nanti."
     },
     {
       "nomor": 7,
@@ -127,13 +127,13 @@
     {
       "nomor": 12,
       "pilar": "Trik Kualitas Hasil di Akun Gratis",
-      "outroMode": "keyword",
+      "outroMode": "save",
       "ctaKeyword": "SIMPEL",
       "openingHook": "Suruh AI Cek Kesalahannya Sendiri",
       "judul": "Trik Gratis: Suruh AI Mengecek Ulang Jawabannya Sendiri Sebelum Tampil",
       "hook": "Tahu enggak, AI gratis bisa disuruh mengecek kesalahannya sendiri sebelum jawabannya muncul?",
       "ringkasan": "Setelah memberi tugas, tambahkan 1 baris di akhir: 'Sebelum menampilkan jawaban, periksa ulang dulu apakah ada bagian yang bertele-tele, mengarang data, atau susah dibaca di layar HP, lalu langsung tampilkan versi terbaiknya.' Trik kecil ini bikin kualitas jawaban naik tanpa perlu revisi berkali-kali.",
-      "ctaTeks": "Kalau mau kumpulan trik dan panduan prompting S.I.M.P.E.L. versi gratis, boleh komen SIMPEL ya."
+      "ctaTeks": "Simpan dulu video ini biar gampang dicoba nanti."
     },
     {
       "nomor": 13,
@@ -197,13 +197,13 @@
       "nomor": 18,
       "lewati": true,
       "pilar": "Edukasi Inti · Rumus S.I.M.P.E.L.",
-      "outroMode": "keyword",
+      "outroMode": "save",
       "ctaKeyword": "SIMPEL",
       "openingHook": "Rumus 1 Kata Biar AI Paham",
       "judul": "Satu Kata Ini Bikin Perintahmu ke AI Langsung Jelas Tanpa Bahasa Teknis",
       "hook": "Bingung harus nulis apa biar AI langsung paham tanpa menghafal rumus rumit?",
       "ringkasan": "Cukup ingat tiga huruf awal dari S.I.M.P.E.L. buat mulai: Situasi (siapa peran AI), Instruksi (langkah yang kamu mau), dan Materi (bahan singkatnya), lalu tambah Pantangan biar enggak kaku atau mengarang. Simpel, gampang diingat, dan bisa dipakai di AI gratis apa saja.",
-      "ctaTeks": "Kalau mau e-book ringkas 10 halaman rumus S.I.M.P.E.L. gratis, boleh komen SIMPEL ya."
+      "ctaTeks": "Simpan dulu video ini biar gampang dicoba nanti."
     },
     {
       "nomor": 19,
@@ -267,13 +267,13 @@
       "nomor": 24,
       "lewati": true,
       "pilar": "Anti-Bingung Menu AI Berubah",
-      "outroMode": "keyword",
+      "outroMode": "save",
       "ctaKeyword": "SIMPEL",
       "openingHook": "Menu AI Berubah? Kirim Screenshot",
       "judul": "Tombol Aplikasi AI di HP Beda sama Tutorial? Jangan Dihafal, Pakai Cara Ini",
       "hook": "Sering ikut tutorial AI tapi pas buka di HP sendiri, letak tombolnya ternyata beda?",
       "ringkasan": "Tampilan Gemini, ChatGPT, dan Claude memang sering berubah setiap beberapa minggu. Trik paling aman: jangan hafalkan nama menunya — cukup screenshot layar aplikasimu, kirim ke AI-nya sendiri, lalu tanya 'Aku mau atur instruksi pribadi, tombol mana yang harus aku ketuk di layar ini?'",
-      "ctaTeks": "Kalau mau panduan rapi cara menata AI gratis biar makin praktis, boleh komen SIMPEL ya."
+      "ctaTeks": "Simpan dulu video ini biar gampang dicoba nanti."
     },
     {
       "nomor": 25,

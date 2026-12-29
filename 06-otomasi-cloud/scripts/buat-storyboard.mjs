@@ -22,6 +22,7 @@ import {rapikanCaption} from './lib/caption.mjs';
 import {bacaAntrean, ubahAntrean, targetPerHari} from './lib/antrean.mjs';
 import {buatIdeBaru, buatIdePromo, PENONTON} from './lib/ide.mjs';
 import {promoAktif, produkHariIni, periksaNaskahPromo, kartuPenutup, captionPromo, PRODUK} from './lib/promo.mjs';
+import {periksaJanji} from './lib/janji.mjs';
 import {betulkanTabel} from './lib/hitung-rumus.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -189,7 +190,7 @@ async function panggilGeminiJSON(prompt) {
 }
 
 /** Kartu yang isinya kurang dibuang (null). Jangan diganti teks bawaan, karena hasilnya tidak nyambung dengan topik. */
-function sanitasiCard(card, {fallbackKeyword = 'SIMPEL', outroMode = 'save'} = {}) {
+function sanitasiCard(card, {outroMode = 'save'} = {}) {
   if (!card || typeof card !== 'object' || !VALID_CARD_TYPES.has(card.type)) return null;
 
   if (card.type === 'card_stat') {
@@ -278,14 +279,8 @@ function sanitasiCard(card, {fallbackKeyword = 'SIMPEL', outroMode = 'save'} = {
     };
   }
 
-  // card_cta — mendukung 3 mode FYP: 'save' | 'community' | 'keyword'
-  const variant = ['save', 'community', 'keyword'].includes(card.variant) ? card.variant : outroMode;
-  const kw =
-    String(card.keyword || fallbackKeyword || 'SIMPEL')
-      .toUpperCase()
-      .replace(/[^A-Z0-9]/g, '')
-      .slice(0, 14) || 'SIMPEL';
-
+  // card_cta: 'save' | 'community'
+  const variant = ['save', 'community'].includes(card.variant) ? card.variant : outroMode;
   if (variant === 'save') {
     return {
       type: 'card_cta',
@@ -295,22 +290,12 @@ function sanitasiCard(card, {fallbackKeyword = 'SIMPEL', outroMode = 'save'} = {
       dmBody: bersihkanSingkatan(card.dmBody || 'Biar pas lagi butuh tinggal buka dan praktik.').slice(0, 68),
     };
   }
-  if (variant === 'community') {
-    return {
-      type: 'card_cta',
-      variant: 'community',
-      promptLabel: bersihkanSingkatan(card.promptLabel || '💬 NGOBROL DI KOMENTAR').slice(0, 40),
-      dmTitle: bersihkanSingkatan(card.dmTitle || 'Kerjaan apa yang pengen dibikin simpel?').slice(0, 54),
-      dmBody: bersihkanSingkatan(card.dmBody || 'Tulis di komentar ya, nanti kita bahas bareng.').slice(0, 68),
-    };
-  }
   return {
     type: 'card_cta',
-    variant: 'keyword',
-    promptLabel: bersihkanSingkatan(card.promptLabel || 'Kalau mau catatannya, boleh komen:').slice(0, 40),
-    keyword: kw,
-    dmTitle: bersihkanSingkatan(card.dmTitle || 'Catatan Gratis Dibuat Simpel').slice(0, 44),
-    dmBody: bersihkanSingkatan(card.dmBody || 'Nanti aku kirimkan ke DM ya.').slice(0, 56),
+    variant: 'community',
+    promptLabel: bersihkanSingkatan(card.promptLabel || '💬 NGOBROL DI KOMENTAR').slice(0, 40),
+    dmTitle: bersihkanSingkatan(card.dmTitle || 'Kerjaan apa yang pengen dibikin simpel?').slice(0, 54),
+    dmBody: bersihkanSingkatan(card.dmBody || 'Tulis di komentar ya, nanti kita bahas bareng.').slice(0, 68),
   };
 }
 
@@ -344,7 +329,7 @@ function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeywo
       const pose = VALID_POSES.has(sc.pose) ? sc.pose : 'mengangguk';
       const transition = sc.transition === 'wipe' ? 'wipe' : 'none';
       const sfx = VALID_SFX.has(sc.sfx) ? sc.sfx : idx === 0 ? 'pop' : null;
-      let card = sanitasiCard(sc.card, {fallbackKeyword: ctaKeyword, outroMode});
+      let card = sanitasiCard(sc.card, {outroMode});
 
       // Pastikan zoom_computer selalu punya layar komputer
       if (cameraMode === 'zoom_computer' && !KARTU_LAYAR.has(card?.type)) {
@@ -370,9 +355,9 @@ function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeywo
       // Pastikan scene terakhir punya card outro yang sesuai outroMode (anti-spam!)
       if (idx === arr.length - 1) {
         if (!card || card.type !== 'card_cta') {
-          card = sanitasiCard({type: 'card_cta', variant: outroMode}, {fallbackKeyword: ctaKeyword, outroMode});
+          card = sanitasiCard({type: 'card_cta', variant: outroMode}, {outroMode});
         } else {
-          card = sanitasiCard({...card, variant: outroMode}, {fallbackKeyword: ctaKeyword, outroMode});
+          card = sanitasiCard({...card, variant: outroMode}, {outroMode});
         }
         if (cameraMode === 'closeup' || cameraMode === 'zoom_computer') {
           cameraMode = 'explain_halfbody';
@@ -451,6 +436,7 @@ function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeywo
     ctaKeyword,
     outroMode,
   });
+  periksaJanji(storyboard, caption);
   if (ide.promo) {
     periksaNaskahPromo(ide.promo, storyboard, caption);
     caption = captionPromo(ide.promo, caption);
@@ -464,13 +450,10 @@ function buatPromptGemini({nomor, slug, ide, riwayatJudul, storyboardLama, revis
   const panduanOutro = ide?.promo
     ? `ENDING TIPE PROMO (ajakan halus, tidak memaksa):
    - Scene terakhir pakai card_cta dengan "variant": "save". Kalimatnya mengajak melihat detail ${PRODUK[ide.promo].nama} di link bio.`
-    : outroMode === 'keyword'
-      ? `ENDING TIPE "keyword" (Soft CTA catatan gratis, JANGAN jualan agresif):
-   - Scene terakhir pakai card_cta dengan "variant": "keyword", "keyword": "${ide?.ctaKeyword || 'SIMPEL'}", ajakan halus seperti "Kalau mau catatannya biar tinggal salin, boleh komen SIMPEL ya."`
-      : outroMode === 'community'
-        ? `ENDING TIPE "community" (Pancing komentar alami — TANPA jualan, TANPA minta komen kata kunci bot!):
+    : outroMode === 'community'
+      ? `ENDING TIPE "community" (Pancing komentar alami — TANPA jualan, TANPA minta komen kata kunci bot!):
    - Scene terakhir pakai card_cta dengan "variant": "community" (isi "promptLabel", "dmTitle" pertanyaan ringan relevan, "dmBody" ajakan cerita di komentar).`
-        : `ENDING TIPE "save" (Pancing simpan/bookmark — TANPA jualan, TANPA minta komen kata kunci bot!):
+      : `ENDING TIPE "save" (Pancing simpan/bookmark — TANPA jualan, TANPA minta komen kata kunci bot!):
    - Scene terakhir pakai card_cta dengan "variant": "save" (isi "promptLabel", "dmTitle" ajakan simpan buat nanti, "dmBody" 1 kalimat pengingat manfaat praktisnya).`;
 
   const blokTopik = ide
@@ -536,6 +519,7 @@ ATURAN MUTLAK KUALITAS KREATOR PRO (WAJIB PATUH 100%):
    - DILARANG menulis yg, dgn, tdk, gk, ga, gak, utk, krn, bgt, dlm, sm, klo, jd, sdh, blm, bs, tp, dr, pd, dpt, trs, lg, aja, bkn, org.
    - Jangan sebut "Markdown", ".md", atau "Context Engineering".
 
+   - Jangan menjanjikan kiriman DM, catatan, atau berkas, dan jangan minta penonton mengomentari kata kunci. Tidak ada yang mengirimkannya.
    - Jangan mengarang angka, statistik, harga, atau janji hasil pasti. Jangan menyebut nama menu atau fitur yang tidak kamu yakini ada.
    - Sisipkan 1 scene pengingat singkat yang alami: cek lagi hasil AI, atau hapus data pribadi sebelum dikirim ke AI (pilih yang paling cocok dengan topik).
 
@@ -544,7 +528,7 @@ ATURAN MUTLAK KUALITAS KREATOR PRO (WAJIB PATUH 100%):
    - "cover": headline jujur, rapi, jelas manfaatnya (headline maks 20 kar, headlineAccent maks 14 kar, headlineLine2 maks 24 kar, subtext maks 34 kar, bgMode salah satu dari 3 sisi Studio Kamar Baru).
 
 6. CAPTION INSTAGRAM REELS & TIKTOK:
-   - Natural, santai, langsung manfaat, sesuai tipe ending "${outroMode}" ${ide?.promo ? '(bahas masalah dan tipsnya saja, keterangan produk ditambahkan otomatis)' : '(jangan jualan kalau ending-nya "save" atau "community"!)'}.
+   - Natural, santai, langsung manfaat, sesuai tipe ending "${outroMode}" ${ide?.promo ? '(bahas masalah dan tipsnya saja, keterangan produk ditambahkan otomatis)' : '(jangan jualan!)'}.
    - IG: 2–3 paragraf pendek + 5–7 hashtag fokus. TikTok: 2 baris singkat + 4–5 hashtag fokus.
 
 KELUARKAN HANYA JSON VALID (tanpa markdown fence):
@@ -609,8 +593,7 @@ function semuaJudul(antrean, bank) {
 async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening, revisi = '', salah = ''}) {
   const slug = formatSlug(nomor);
   const sumber = dariBank ? `bank-fyp-#${nomor}` : 'ide-ai';
-  // Jaga rasio 80/20: 1 dari 5 episode soft CTA keyword SIMPEL, sisanya save/community
-  const outroMode = ide?.outroMode || (nomor % 5 === 0 ? 'keyword' : nomor % 2 === 0 ? 'save' : 'community');
+  const outroMode = ['save', 'community'].includes(ide?.outroMode) ? ide.outroMode : nomor % 2 === 0 ? 'save' : 'community';
   const storyboardLama = revisi ? bacaJSON(path.join(DIR_PROYEK, slug, 'storyboard.json')) : null;
   console.log(`🎬 Menyusun ${slug} (${sumber}, outro=${outroMode}${ide ? `: ${ide.judul}` : ''})...`);
 
