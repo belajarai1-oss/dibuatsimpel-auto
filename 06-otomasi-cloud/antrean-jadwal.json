@@ -140,41 +140,6 @@
       "jadwalLabel": "Sel, 2026-12-29 pukul 21:30 WIB"
     },
     {
-      "slug": "DS-32",
-      "nomor": 32,
-      "judul": "Cara Balas Komplain Barang Rusak",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 127,
-      "estimasiDetik": 51,
-      "caption": {
-        "ig": "Panik saat pembeli kirim foto barang pecah? 😱 Jangan cuma minta maaf, mereka butuh solusi nyata!\n\nGunakan rumus: Minta Maaf + Validasi Masalah + Solusi Jelas. Pembeli jadi merasa dihargai dan toko kamu tetap terlihat profesional. \n\nSimpan video ini buat contekan kalau suatu saat ada kendala pengiriman ya! ✨\n\n#DibuatSimpel #AdminTokoOnline #TipsBisnis #PelayananPelanggan #TemplateChat #JualanOnline",
-        "tiktok": "Cara balas komplain barang rusak biar pembeli tidak marah! 📦✨ Pakai rumus Maaf + Validasi + Solusi. Simpan buat contekan nanti ya! #DibuatSimpel #TipsAdmin #JualanOnline #TokoOnline #CustomerService",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-28T18:07:08.637Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-32/DS-32.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-32/cover-DS-32.jpg",
-      "releaseTag": "render-DS-32",
-      "ukuranMB": 34.7,
-      "durasiDetik": 56.5,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-29T08:30:00.000Z",
-      "tanggalTargetWIB": "2026-12-29",
-      "jadwalLabel": "Sel, 2026-12-29 pukul 15:30 WIB",
-      "diklaimPada": "2026-12-29T08:30:38.820Z",
-      "hasilUpload": {
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b336fb25a6ad1030a33ad09",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-26",
       "nomor": 26,
       "judul": "Catat Uang Kas: Pilih Buku Tulis atau Google Sheets?",
@@ -432,6 +397,21 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-32",
+      "nomor": 32,
+      "judul": "Cara Balas Komplain Barang Rusak",
+      "selesaiPada": "2026-12-29T08:34:55.712Z",
+      "hasil": {
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b336fb25a6ad1030a33ad09",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7724640585541373202",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-27",
       "nomor": 27,
