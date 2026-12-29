@@ -1,19 +1,19 @@
 {
   "slug": "DS-35",
   "nomor": 35,
-  "judul": "Pantau Absen Karyawan Pakai Google Form",
+  "judul": "Cara Pantau Kehadiran Karyawan Toko Pakai Google Form Gratis",
   "sumber": "ide-ai",
-  "outroMode": "keyword",
-  "totalKata": 113,
-  "estimasiDetik": 46,
+  "outroMode": "community",
+  "totalKata": 112,
+  "estimasiDetik": 45,
   "caption": {
-    "ig": "Masih pakai buku tulis buat absen karyawan? Selain rawan hilang, rekapnya juga bikin pusing setiap akhir bulan.\n\nPakai Google Form saja, gratis dan datanya otomatis masuk ke Google Sheets. Jam pengisiannya jujur karena tercatat otomatis oleh sistem. Pemilik toko bisa pantau dari mana saja lewat HP.\n\nMau panduan cara buatnya biar tinggal tiru? Boleh komen SIMPEL ya, nanti saya bagikan catatannya.",
-    "tiktok": "Cara pantau absen karyawan toko otomatis pakai Google Form. Gratis, rapi, dan tidak bisa dimanipulasi jamnya. Mau panduan lengkapnya? Komen SIMPEL ya!",
+    "ig": "Masih pusing urusan absen karyawan yang berantakan? 🤯\n\nCoba pakai cara ini, cuma modal Google Form gratis. Data masuk otomatis ke Google Sheets, rapi, dan jam masuknya tidak bisa dimanipulasi manual. Cocok banget buat admin toko atau kantor kecil.\n\nBagaimana cara kalian mencatat absen sekarang? Masih pakai buku tulis atau sudah digital? Cerita di kolom komentar yuk! 👇",
+    "tiktok": "Cara pantau absen karyawan toko pakai Google Form gratis! 📝 Data otomatis jadi tabel rapi. Gimana cara kalian absen sekarang? Yuk diskusi di komentar! #dibuatsimpel #admin #umkm #googleform #kerjapraktis",
     "ctaKeyword": "SIMPEL",
-    "outroMode": "keyword"
+    "outroMode": "community"
   },
-  "diperbaruiPada": "2026-12-28T22:02:07.448Z",
-  "openingHook": "Absen Manual Bikin Pusing?",
+  "diperbaruiPada": "2026-12-29T14:42:03.767Z",
+  "openingHook": "Absen Manual Pusing?",
   "totalScene": 16,
   "ide": {
     "judul": "Cara Pantau Kehadiran Karyawan Toko Pakai Google Form Gratis",
