@@ -207,7 +207,15 @@
       "ukuranMB": 34.2,
       "durasiDetik": 56.7,
       "ttsDipakai": "gemini",
-      "diklaimPada": "2026-12-29T05:52:24.988Z"
+      "diklaimPada": "2026-12-29T05:52:24.988Z",
+      "hasilUpload": {
+        "tiktok": {
+          "status": "DIPROSES",
+          "via": "buffer",
+          "id": "6b334a9e13c76ae06220e261",
+          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
+        }
+      }
     },
     {
       "slug": "DS-27",
