@@ -216,7 +216,15 @@
       "tayangPada": "2026-12-29T07:00:00.000Z",
       "tanggalTargetWIB": "2026-12-29",
       "jadwalLabel": "Sel, 2026-12-29 pukul 14:00 WIB",
-      "diklaimPada": "2026-12-29T07:00:43.717Z"
+      "diklaimPada": "2026-12-29T07:00:43.717Z",
+      "hasilUpload": {
+        "tiktok": {
+          "status": "DIPROSES",
+          "via": "buffer",
+          "id": "6b335aa028d8733306ee1378",
+          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
+        }
+      }
     },
     {
       "slug": "DS-31",
