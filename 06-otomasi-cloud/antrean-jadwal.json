@@ -140,32 +140,6 @@
       "jadwalLabel": "Sel, 2026-12-29 pukul 21:30 WIB"
     },
     {
-      "slug": "DS-29",
-      "nomor": 29,
-      "judul": "Nomor Urut Excel Otomatis",
-      "sumber": "ide-ai",
-      "outroMode": "community",
-      "totalKata": 114,
-      "estimasiDetik": 46,
-      "caption": {
-        "ig": "Pernah hapus satu baris di Excel terus nomor urutnya jadi berantakan semua? 😅\n\nJangan diketik manual lagi ya. Pakai rumus ROW supaya nomornya otomatis rapi meskipun ada data yang dibuang. Cara ini membantu sekali buat admin toko supaya tidak kerja dua kali.\n\nDi kantor atau tempat usaha, biasanya teman-teman paling sering mencatat data apa pakai Excel? Cerita di kolom komentar yuk!",
-        "tiktok": "Nomor Excel berantakan gara-gara hapus baris? Pakai rumus ROW biar otomatis rapi! ✨ #excelindonesia #tipsadmin #belajarexcel #umkmindonesia #dibuatsimpel",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "community"
-      },
-      "diperbaruiPada": "2026-12-28T18:16:30.506Z",
-      "status": "TERJADWAL_WIB",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-29/DS-29.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-29/cover-DS-29.jpg",
-      "releaseTag": "render-DS-29",
-      "ukuranMB": 35.1,
-      "durasiDetik": 51.4,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-29T11:30:00.000Z",
-      "tanggalTargetWIB": "2026-12-29",
-      "jadwalLabel": "Sel, 2026-12-29 pukul 18:30 WIB"
-    },
-    {
       "slug": "DS-32",
       "nomor": 32,
       "judul": "Cara Balas Komplain Barang Rusak",
