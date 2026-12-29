@@ -36,7 +36,7 @@
   Kuncinya bukan ganti aplikasi AI, tapi cara kita memberi konteks sejak pesan pertama. Di E-book Gratis 10 halaman ini, kamu akan langsung belajar satu rumus sederhana yang mudah dipakai pemula tanpa coding: Metode S.I.M.P.E.L.
 
   APA YANG KAMU DAPATKAN (100% GRATIS):
-  ✅ Rahasia kenapa prompt terlalu pendek justru bikin kuota chat habis 3x–5x lebih cepat
+  ✅ Rahasia kenapa prompt terlalu pendek justru bikin kuota chat lebih cepat habis
   ✅ Penjelasan jernih 6 unsur Metode S.I.M.P.E.L. + contoh bedah prompt utuh per huruf
   ✅ Kerangka Universal S.I.M.P.E.L. siap salin untuk kebutuhan apa saja
   ✅ Bonus 3 Prompt Siap Pakai:
@@ -55,7 +55,7 @@
 ## 2. Produk Berbayar #1A — Jalur Kilat (Rp10.000)
 
 - **Judul Produk:** `Kartu Prompt Perakit Customize AI (Gemini, ChatGPT, Claude)`
-- **Harga Coret:** `Rp29.000` → **Harga Jual:** `Rp10.000`
+- **Harga Jual:** `Rp10.000` (tanpa harga coret)
 - **Cover (1080×1080):** `04-produk-digital/01A-kartu-prompt-10rb/cover-produk-kartu-prompt-10rb.png`
 - **File Unggahan:** `04-produk-digital/01A-kartu-prompt-10rb/Paket-Kartu-Prompt-Customize-AI-dibuatsimpel26.zip`
 - **Deskripsi Siap Salin:**
@@ -94,7 +94,7 @@ PENTING SEBELUM MEMBELI:
 ## 3. Produk Berbayar #1B — Paket Lengkap (Rp59.000)
 
 - **Judul Produk:** `Paket Lengkap: Metode S.I.M.P.E.L. Customize AI + 5 Template Asisten`
-- **Harga Coret:** `Rp129.000` → **Harga Jual:** `Rp59.000`
+- **Harga Jual:** `Rp59.000` (tanpa harga coret)
 - **Cover (1080×1080):** `04-produk-digital/01B-paket-lengkap-customize-ai-59rb/cover-produk-customize-ai-lengkap.png`
 - **File Unggahan:** `04-produk-digital/01B-paket-lengkap-customize-ai-59rb/Paket-Lengkap-Metode-SIMPEL-Customize-AI-dibuatsimpel26.zip`
 - **Deskripsi Siap Salin:**
@@ -107,9 +107,9 @@ PENTING SEBELUM MEMBELI:
   • Alur E-book 100% linear (18 halaman padat): urutan baca = urutan praktik dari atas ke bawah, tanpa teori bertele-tele dan tanpa loncat-loncat halaman.
   • 100% file template berformat .txt siap salin: langsung tempel tanpa perlu diedit satu kata pun, super rapi dibuka dari HP maupun laptop!
   • Menu platform terbaru dwibahasa (Indonesia & Inggris):
-    - Google Gemini lengkap 3 pintu (Kecerdasan Personal/Memori, Impor Memori, & Asisten @Keahlian + jalur Chrome HP)
+    - Google Gemini lengkap 3 pintu (Kecerdasan Personal/Memori, Impor Memori, & Asisten @Keahlian, bisa dari HP maupun laptop)
     - ChatGPT lengkap (Personalisasi/Instruksi khusus & Proyek dengan "Memori khusus proyek" anti-campur)
-    - Claude lengkap (Pengaturan "Claude Anda", Memori bawaan, & Proyek Pro)
+    - Claude lengkap (Pengaturan "Claude Anda", Memori bawaan, & Proyek)
     - Trik Akun Gratis Universal ("1 Chat = 1 Asisten") yang jalan di semua AI!
   • Menanamkan 3 kebiasaan kerja praktis di semua AI gratis: Minta Rencana & ACC Dulu, AI Cek Sendiri Sebelum Setor, & Pisah Ruang Asisten (1 peran = 1 ruang).
 

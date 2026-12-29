@@ -58,7 +58,8 @@
       "aktif": true,
       "jam": "18:30",
       "produk": [
-        "admin-beres"
+        "admin-beres",
+        "rekap-gratis"
       ]
     },
     "produksiTerakhir": "2026-12-29",
