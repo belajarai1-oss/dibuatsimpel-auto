@@ -110,41 +110,6 @@
       "jadwalLabel": "Rab, 2026-12-30 pukul 08:00 WIB"
     },
     {
-      "slug": "DS-33",
-      "nomor": 33,
-      "judul": "Atur Jadwal Posting Sosmed Biar Tidak Ada yang Terlewat",
-      "sumber": "ide-ai",
-      "outroMode": "community",
-      "totalKata": 97,
-      "estimasiDetik": 39,
-      "caption": {
-        "ig": "Sering lupa posting jualan padahal konten sudah siap? Rasanya sayang banget kalau jam ramai pembeli terlewat begitu saja.\n\nCoba cara simpel ini. Pakai Google Sheets buat tabel jadwal sederhana. Isi tanggal, jam, dan ide kontennya. Jangan lupa kasih kolom centang buat tanda kalau sudah diposting. Jadi ketahuan mana yang masih jadi hutang konten.\n\nKamu biasanya posting jualan jam berapa saja? Cerita di kolom komentar yuk!",
-        "tiktok": "Lupa jadwal posting jualan? Pakai tabel simpel ini biar rutin terus. Kamu biasanya posting jam berapa? Yuk cerita di komentar! #dibuatsimpel #jadwalsosmed #tipsadmin #umkmindonesia #catatanbisnis",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "community"
-      },
-      "diperbaruiPada": "2026-12-28T18:15:05.709Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-33/DS-33.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-33/cover-DS-33.jpg",
-      "releaseTag": "render-DS-33",
-      "ukuranMB": 30.1,
-      "durasiDetik": 42.3,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-29T14:30:00.000Z",
-      "tanggalTargetWIB": "2026-12-29",
-      "jadwalLabel": "Sel, 2026-12-29 pukul 21:30 WIB",
-      "diklaimPada": "2026-12-29T14:30:42.248Z",
-      "hasilUpload": {
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b33c4178c7ad6599fc980d7",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-34",
       "nomor": 34,
       "judul": "Cara Benar Tulis Tanggal di Excel Biar Bisa Diurutkan Otomatis",
@@ -376,6 +341,21 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-33",
+      "nomor": 33,
+      "judul": "Atur Jadwal Posting Sosmed Biar Tidak Ada yang Terlewat",
+      "selesaiPada": "2026-12-29T14:35:01.611Z",
+      "hasil": {
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b33c4178c7ad6599fc980d7",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7724733437445442822",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-26",
       "nomor": 26,
