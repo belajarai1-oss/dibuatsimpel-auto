@@ -1,0 +1,30 @@
+{
+  "slug": "DS-44",
+  "nomor": 44,
+  "judul": "Masih Pakai Kalkulator Buat Hitung Total Penjualan Tiap Malam?",
+  "sumber": "ide-ai",
+  "outroMode": "save",
+  "totalKata": 120,
+  "estimasiDetik": 48,
+  "caption": {
+    "ig": "Masih sering lembur cuma buat hitung total jualan pakai kalkulator? Kadang sudah capek, eh malah salah pencet angka. Tips dari kami, coba mulai pakai Microsoft Excel di laptop. Masukkan saja datanya, biarkan rumus yang bekerja.\n\nKalau ingin yang sudah jadi, kami ada berkas Rekap Penjualan Harian yang simpel. Cukup masukkan data barang, total harian dan rincian cara bayar muncul otomatis. Teks laporan buat WhatsApp juga sudah siap salin. Cek detailnya di link bio ya!\n\nRekap Penjualan Harian (buatan kami sendiri). Gratis. Paling nyaman dibuka di laptop dengan Microsoft Excel. Link di bio: lynk.id/dibuatsimpel\n\n#rekapjualan #adminolshop #catatanpenjualan #umkmindonesia #tipsexcel #dibuatsimpel",
+    "tiktok": "Capek hitung jualan tiap malam? Pakai Excel saja biar otomatis dan akurat. Cek Rekap Penjualan Harian di bio untuk permudah laporan Anda!\nRekap Penjualan Harian (buatan kami sendiri). Gratis. Paling nyaman dibuka di laptop dengan Microsoft Excel. Link di bio: lynk.id/dibuatsimpel\n#rekapjualan #adminolshop #umkmindonesia #tipsexcel",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "save"
+  },
+  "diperbaruiPada": "2026-12-29T22:01:07.653Z",
+  "promo": "rekap-gratis",
+  "openingHook": "Hitung manual bikin pusing",
+  "totalScene": 16,
+  "ide": {
+    "judul": "Masih Pakai Kalkulator Buat Hitung Total Penjualan Tiap Malam?",
+    "openingHook": "Hitung manual bikin pusing",
+    "hook": "Sudah malam tapi masih harus memencet kalkulator berkali-kali hanya untuk tahu total jualan hari ini?",
+    "ringkasan": "Menghitung manual setelah toko tutup memang melelahkan dan rawan salah pencet angka. Tipsnya, mulai catat di Excel agar angka terjumlah otomatis tanpa perlu bantuan kalkulator lagi. Di Rekap Penjualan Harian ini, Anda cukup masukkan data barang maka total harian, rincian cara bayar seperti QRIS atau transfer, hingga teks laporan untuk WhatsApp sudah tersedia otomatis.",
+    "ctaTeks": "Lihat cara pakainya di link bio kami",
+    "pilar": "Promo Rekap Penjualan Harian",
+    "promo": "rekap-gratis",
+    "outroMode": "save",
+    "instruksiTambahan": "Ini video promosi produk sendiri yang jujur dan tidak memaksa.\nPRODUK YANG DIPROMOSIKAN: Rekap Penjualan Harian\nFAKTA (hanya ini yang boleh disebut tentang produknya):\n- Satu lembar Excel, muat 500 baris penjualan\n- Isi tanggal, barang, jumlah, harga, dan cara bayar, lalu total hari itu langsung muncul\n- Ada total 7 hari terakhir dan rincian tunai, transfer, QRIS, toko online, dan belum bayar\n- Teks laporan harian tinggal disalin ke WhatsApp\n- Paling nyaman dibuka di laptop dengan Microsoft Excel.\nSusunan: masalahnya, satu tips singkat yang tetap berguna tanpa membeli, lalu perlihatkan hasil dari Rekap Penjualan Harian dengan data contoh, lalu ajakan halus.\nSebut \"Rekap Penjualan Harian\" di dua atau tiga kalimat dan sebut bahwa ini berkas Excel. Kalimat terakhir mengajak melihat detailnya di link bio.\nUntuk memperlihatkan isi produknya, pakai 1 atau 2 kartu \"screen_sheet\" yang disalin PERSIS dari pilihan ini (pilih yang cocok dengan kalimatnya, tambahkan \"rumus\":\"\" dan \"callout\" sendiri):\n{\"type\":\"screen_sheet\",\"judul\":\"Rekap Penjualan Harian\",\"kolom\":[\"Laporan\",\"Jumlah\"],\"baris\":[[\"Total penjualan\",\"130.000\"],[\"Barang terjual\",\"2\"],[\"Tunai\",\"0\"],[\"Transfer\",\"130.000\"]],\"sel\":\"B2\"}\nKalimat di scene itu harus cocok dengan angkanya. Tabel lain hanya boleh dipakai untuk tips, dan wajib berisi rumus.\nJANGAN menyebut harga produk, diskon, jumlah pembeli, testimoni, jumlah waktu yang dihemat, kenaikan omzet, Google Sheets, WPS, atau pemakaian di HP."
+  }
+}
