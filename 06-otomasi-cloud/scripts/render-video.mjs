@@ -341,6 +341,7 @@ async function main() {
 
   const pesanSiap = [
     `🎬 <b>${escHTML(storyboard.title || target)}</b> (<code>${escHTML(target)}</code>)`,
+    ...(kerja.promo ? ['🛍️ <b>Video promo produk</b>'] : []),
     `⏱️ ${durasiDetik} detik${ttsDipakai === 'edge-fallback' ? ' · 🎙️ <b>suara cadangan</b> (jatah suara utama habis)' : ''}`,
     '',
     uploadOtomatis

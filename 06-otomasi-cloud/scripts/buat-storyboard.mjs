@@ -20,7 +20,8 @@ import {sekarangWIB} from './lib/waktu.mjs';
 import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
 import {rapikanCaption} from './lib/caption.mjs';
 import {bacaAntrean, ubahAntrean, targetPerHari} from './lib/antrean.mjs';
-import {buatIdeBaru, PENONTON} from './lib/ide.mjs';
+import {buatIdeBaru, buatIdePromo, PENONTON} from './lib/ide.mjs';
+import {promoAktif, produkHariIni, periksaNaskahPromo, kartuPenutup, captionPromo, PRODUK} from './lib/promo.mjs';
 import {betulkanTabel} from './lib/hitung-rumus.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -399,7 +400,7 @@ function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeywo
     headline: bersihkanSingkatan(coverRaw.headline || ide.judul).slice(0, 24),
     headlineAccent: bersihkanSingkatan(coverRaw.headlineAccent || 'Simpel').slice(0, 16),
     headlineLine2: bersihkanSingkatan(coverRaw.headlineLine2 || 'Biar Lebih Praktis').slice(0, 26),
-    subtext: bersihkanSingkatan(coverRaw.subtext || 'Trik AI Gratis • Langsung Praktik').slice(0, 38),
+    subtext: bersihkanSingkatan(coverRaw.subtext || (ide.promo ? 'Catatan toko lebih rapi' : 'Trik AI Gratis • Langsung Praktik')).slice(0, 38),
     bgMode: VALID_BG_MODES.has(coverRaw.bgMode) ? coverRaw.bgMode : 'studio_corner',
     pose: VALID_POSES.has(coverRaw.pose) ? coverRaw.pose : 'melambai',
   };
@@ -441,21 +442,29 @@ function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeywo
     scenes,
   };
 
-  const caption = rapikanCaption(raw.caption, {
+  if (ide.promo) scenes.at(-1).card = kartuPenutup(ide.promo);
+
+  let caption = rapikanCaption(raw.caption, {
     judul: storyboard.title,
     hook: ide.hook || scenes[0]?.text,
     ringkasan: ide.ringkasan,
     ctaKeyword,
     outroMode,
   });
+  if (ide.promo) {
+    periksaNaskahPromo(ide.promo, storyboard, caption);
+    caption = captionPromo(ide.promo, caption);
+  }
 
   const totalKata = scenes.map((s) => s.text).join(' ').split(/\s+/).filter(Boolean).length;
   return {storyboard, caption, totalKata};
 }
 
 function buatPromptGemini({nomor, slug, ide, riwayatJudul, storyboardLama, revisi, outroMode, salah = ''}) {
-  const panduanOutro =
-    outroMode === 'keyword'
+  const panduanOutro = ide?.promo
+    ? `ENDING TIPE PROMO (ajakan halus, tidak memaksa):
+   - Scene terakhir pakai card_cta dengan "variant": "save". Kalimatnya mengajak melihat detail ${PRODUK[ide.promo].nama} di link bio.`
+    : outroMode === 'keyword'
       ? `ENDING TIPE "keyword" (Soft CTA catatan gratis, JANGAN jualan agresif):
    - Scene terakhir pakai card_cta dengan "variant": "keyword", "keyword": "${ide?.ctaKeyword || 'SIMPEL'}", ajakan halus seperti "Kalau mau catatannya biar tinggal salin, boleh komen SIMPEL ya."`
       : outroMode === 'community'
@@ -535,7 +544,7 @@ ATURAN MUTLAK KUALITAS KREATOR PRO (WAJIB PATUH 100%):
    - "cover": headline jujur, rapi, jelas manfaatnya (headline maks 20 kar, headlineAccent maks 14 kar, headlineLine2 maks 24 kar, subtext maks 34 kar, bgMode salah satu dari 3 sisi Studio Kamar Baru).
 
 6. CAPTION INSTAGRAM REELS & TIKTOK:
-   - Natural, santai, langsung manfaat, sesuai tipe ending "${outroMode}" (jangan jualan kalau ending-nya "save" atau "community"!).
+   - Natural, santai, langsung manfaat, sesuai tipe ending "${outroMode}" ${ide?.promo ? '(bahas masalah dan tipsnya saja, keterangan produk ditambahkan otomatis)' : '(jangan jualan kalau ending-nya "save" atau "community"!)'}.
    - IG: 2–3 paragraf pendek + 5–7 hashtag fokus. TikTok: 2 baris singkat + 4–5 hashtag fokus.
 
 KELUARKAN HANYA JSON VALID (tanpa markdown fence):
@@ -617,7 +626,7 @@ async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening,
   const leadOpening = Math.max(0, storyboard.opening.duration - storyboard.opening.voOverlap);
   const estimasiDetik = Math.round(totalKata / 2.55 + leadOpening);
   const diperbaruiPada = new Date().toISOString();
-  const umum = {slug, nomor, judul: storyboard.title, sumber, outroMode, totalKata, estimasiDetik, caption, diperbaruiPada};
+  const umum = {slug, nomor, judul: storyboard.title, sumber, outroMode, totalKata, estimasiDetik, caption, diperbaruiPada, ...(ide?.promo ? {promo: ide.promo} : {})};
   const meta = {
     ...umum,
     openingHook: storyboard.opening.hookText,
@@ -671,7 +680,7 @@ const tombolRender = (slug) => [
   ],
 ];
 
-/** Jatah satu hari, atau satu episode saja (/buat). */
+/** Jatah satu hari (video biasa + satu promo), atau satu episode biasa saja (/buat). */
 async function buatEpisodeBaru() {
   const hariIni = sekarangWIB();
   const bank = muatBankFYP();
@@ -680,6 +689,7 @@ async function buatEpisodeBaru() {
   const pesanan = await ubahAntrean(modeHarian ? `mulai produksi ${hariIni.tanggalISO}` : 'pesan nomor episode', (a) => {
     alasan = '';
     let jumlah = 1;
+    let promo = '';
     if (modeHarian) {
       if (a.jadwal.produksiTerakhir === hariIni.tanggalISO) return false;
       if (a.jadwal.aktif === false) return false;
@@ -687,36 +697,40 @@ async function buatEpisodeBaru() {
         a.jadwal.produksiTerakhir = hariIni.tanggalISO;
         return {nomor: []};
       }
-      const target = targetPerHari(a);
-      const ruang = Math.max(0, target * 2 - a.pekerjaan.length);
-      jumlah = Math.min(target, ruang);
+      // Video biasa berhenti dulu kalau stoknya cukup untuk dua hari. Promo dihitung terpisah.
+      const stokPromo = a.pekerjaan.filter((k) => k.promo).length;
+      const target = targetPerHari(a) - (promoAktif(a) ? 1 : 0);
+      jumlah = Math.max(0, Math.min(target, target * 2 - (a.pekerjaan.length - stokPromo)));
+      if (promoAktif(a) && stokPromo < 2) promo = produkHariIni(a);
       a.jadwal.produksiTerakhir = hariIni.tanggalISO;
-      if (!jumlah) alasan = `⏸️ Hari ini tidak ada video baru, karena masih ada <b>${a.pekerjaan.length} video</b> yang menunggu. Setujui atau batalkan dulu yang ada ya.`;
+      if (!jumlah && !promo) alasan = `⏸️ Hari ini tidak ada video baru, karena masih ada <b>${a.pekerjaan.length} video</b> yang menunggu. Setujui atau batalkan dulu yang ada ya.`;
     }
     const sisa = (a.jadwal.nomorSisa ||= []);
     const nomor = [];
-    while (nomor.length < jumlah) {
+    while (nomor.length < jumlah + (promo ? 1 : 0)) {
       if (sisa.length) nomor.push(sisa.shift());
       else {
         nomor.push(Number(a.jadwal.nomorBerikutnya || 1));
         a.jadwal.nomorBerikutnya = nomor.at(-1) + 1;
       }
     }
-    return {nomor};
+    return {nomor, promo, nomorPromo: promo ? nomor.at(-1) : 0};
   });
   if (!pesanan || (!pesanan.nomor.length && !alasan)) return console.log('⏭️ Produksi hari ini sudah berjalan atau sedang libur.');
   if (alasan) return kabari(alasan);
 
-  const {nomor} = pesanan;
+  const {nomor, promo, nomorPromo} = pesanan;
   const antrean = bacaAntrean();
   const judul = semuaJudul(antrean, bank);
-  const ideBank = new Map(bank.filter((b) => !b.lewati).map((b) => [b.nomor, b]));
-  const tanpaBank = nomor.filter((n) => !ideBank.has(n));
-  const ideBaru = tanpaBank.length ? await buatIdeBaru(panggilGeminiJSON, tanpaBank, judul, {promoAktif: antrean.jadwal.promoRekapGratis === true}) : new Map();
+  const ideBank = new Map(bank.filter((b) => !b.lewati && b.nomor !== nomorPromo).map((b) => [b.nomor, b]));
+  const tanpaBank = nomor.filter((n) => !ideBank.has(n) && n !== nomorPromo);
+  const ideBaru = tanpaBank.length ? await buatIdeBaru(panggilGeminiJSON, tanpaBank, judul) : new Map();
   const renderOtomatis = antrean.otomatis?.render === true;
 
   if (nomor.length > 1) {
-    await kabari(`🎬 <b>Mulai membuat ${nomor.length} video.</b>\nVideonya menyusul satu per satu ke sini, biasanya mulai sekitar 1 jam lagi.`);
+    await kabari(`🎬 <b>Mulai membuat ${nomor.length} video${promo ? ', 1 di antaranya promo' : ''}.</b>\nVideonya menyusul satu per satu ke sini, biasanya mulai sekitar 1 jam lagi.`);
+  } else if (promo) {
+    await kabari(`🛍️ <b>Hari ini dibuat 1 video promo ${escHTML(PRODUK[promo].nama)}.</b>\nVideo biasa tidak ditambah, karena stoknya masih cukup.`);
   }
 
   const jadi = [];
@@ -726,7 +740,7 @@ async function buatEpisodeBaru() {
     const slug = formatSlug(n);
     const dariBank = ideBank.has(n);
     try {
-      const ide = ideBank.get(n) || ideBaru.get(n) || null;
+      const ide = n === nomorPromo ? await buatIdePromo(panggilGeminiJSON, promo, judul) : ideBank.get(n) || ideBaru.get(n) || null;
       const ep = await denganUlangan((salah) =>
         tulisEpisode({salah, nomor: n, ide, dariBank, riwayatJudul: judul, defaultOpening: antrean.defaultOpening}),
       );

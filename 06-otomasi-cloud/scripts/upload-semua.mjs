@@ -181,6 +181,7 @@ async function tayangkan(kerja) {
           channel,
           caption: (p === 'instagram' ? kerja.caption?.ig : kerja.caption?.tiktok) || kerja.judul,
           labelAI: antrean.otomatis?.labelAI !== false,
+          promo: Boolean(kerja.promo),
           ambilAssetId: async () => {
             fileVideo ||= await pastikanFileVideoLokal(kerja);
             return (assetId ||= await unggahVideoKeBuffer(fileVideo, channel.organizationId));

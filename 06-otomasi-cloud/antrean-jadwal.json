@@ -48,24 +48,19 @@
     "platform": [
       "tiktok"
     ],
-    "videoPerHari": 1,
-    "lonjakan": {
-      "videoPerHari": 10,
-      "sampai": "2027-01-25"
-    },
+    "videoPerHari": 3,
     "jamProduksi": "05:00",
     "jamTayang": [
       "08:00",
-      "09:30",
-      "11:00",
-      "12:30",
-      "14:00",
-      "15:30",
-      "17:00",
-      "18:30",
-      "20:00",
-      "21:30"
+      "12:30"
     ],
+    "promo": {
+      "aktif": true,
+      "jam": "18:30",
+      "produk": [
+        "admin-beres"
+      ]
+    },
     "produksiTerakhir": "2026-12-29",
     "nomorSisa": []
   },

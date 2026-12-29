@@ -115,9 +115,10 @@ export function targetPerHari(antrean, kini = new Date()) {
   return lonjakan?.sampai >= sekarangWIB(kini).tanggalISO ? Number(lonjakan.videoPerHari) : Number(videoPerHari);
 }
 
-/** Pasang jam tayang kosong terdekat ke sebuah pekerjaan. Panggil di dalam ubahAntrean supaya tidak ada jam ganda. */
+/** Pasang jam tayang kosong terdekat ke sebuah pekerjaan. Video promo memakai jam khusus di jadwal.promo.jam. Panggil di dalam ubahAntrean supaya tidak ada jam ganda. */
 export function pasangJadwal(antrean, kerja, kini = Date.now()) {
-  const jam = [...(antrean.jadwal.jamTayang?.length ? antrean.jadwal.jamTayang : ['12:00'])].sort();
+  const jamBiasa = antrean.jadwal.jamTayang?.length ? antrean.jadwal.jamTayang : ['12:00'];
+  const jam = kerja.promo && antrean.jadwal.promo?.jam ? [antrean.jadwal.promo.jam] : [...jamBiasa].sort();
   const terpakai = new Set(
     antrean.pekerjaan.filter((k) => k.slug !== kerja.slug && k.status === 'TERJADWAL_WIB').map((k) => k.tayangPada),
   );

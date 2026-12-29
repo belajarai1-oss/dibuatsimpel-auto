@@ -1,4 +1,6 @@
 // Membuat ide baru yang tidak mengulang topik lama.
+import {PRODUK, arahanPromo, faktaProduk, hariKe} from './promo.mjs';
+
 const KATA_UMUM = new Set(
   'ai yang dan di ke dari ini itu biar buat bikin pakai cara trik kamu mu aku saja cukup untuk dengan tanpa jadi cuma lebih langsung enggak tidak jangan bisa mau pas lagi satu dua tiga menit simpel gratis minta suruh a vs atau dalam kalau tapi padahal begini kenapa'.split(' '),
 );
@@ -30,35 +32,23 @@ const PILAR = {
   chat: 'Balas chat pelanggan: tawar-menawar, keluhan, retur, tagihan yang belum dibayar, dan pesanan yang belum jelas',
   salah: 'Kesalahan umum admin dan cara benarnya, termasuk salah memakai AI atau Excel dan membocorkan data pelanggan',
   banding: 'Banding A atau B untuk kerjaan admin: pilih sesuai kebutuhan',
-  promo: 'Rekap penjualan harian yang masih dihitung manual, dibereskan dengan satu lembar rekap di Excel',
 };
 
-// Satu putaran = 10 video. Memakai nomor episode, jadi tetap seimbang saat jatah harian turun.
-const URUTAN = ['promo', 'admin', 'chat', 'admin', 'salah', 'admin', 'banding', 'admin', 'chat', 'salah'];
+// Satu putaran = 10 video biasa. Video promo dibuat terpisah (lib/promo.mjs).
+const URUTAN = ['admin', 'admin', 'chat', 'admin', 'salah', 'admin', 'banding', 'admin', 'chat', 'salah'];
 
-/** Slot promo menjadi video admin biasa selama produk gratisnya belum terpasang di Lynk.id. */
-export const pilarUntuk = (nomor, promoAktif) => {
-  const p = URUTAN[nomor % 10];
-  return p === 'promo' && !promoAktif ? 'admin' : p;
-};
-
-const arahanPromo = {
-  outroMode: 'save',
-  instruksiTambahan:
-    'Isi video tetap berguna tanpa mengunduh apa pun. Di scene terakhir dan di caption, sebutkan dengan halus bahwa lembar rekap penjualan harian gratis ada di link bio. Jangan sebut produk berbayar atau harga.',
-};
+export const pilarUntuk = (nomor) => URUTAN[nomor % 10];
 
 /**
  * @param {(prompt: string) => Promise<any>} tanyaAI
  * @param {number[]} nomor nomor episode yang butuh ide
  * @param {string[]} judulLama semua judul yang pernah dibuat
- * @param {{promoAktif?: boolean}} [opsi]
  * @returns {Promise<Map<number, any>>} ide per nomor episode
  */
-export async function buatIdeBaru(tanyaAI, nomor, judulLama, {promoAktif = false} = {}) {
+export async function buatIdeBaru(tanyaAI, nomor, judulLama) {
   const hasilIde = new Map();
   for (let putaran = 0; putaran < 3 && hasilIde.size < nomor.length; putaran++) {
-    const kosong = nomor.filter((n) => !hasilIde.has(n)).map((n) => ({n, pilar: pilarUntuk(n, promoAktif)}));
+    const kosong = nomor.filter((n) => !hasilIde.has(n)).map((n) => ({n, pilar: pilarUntuk(n)}));
     const jatah = {};
     for (const {pilar} of kosong) jatah[pilar] = (jatah[pilar] || 0) + 1;
     const semua = [...judulLama, ...[...hasilIde.values()].map((i) => i.judul)];
@@ -99,8 +89,50 @@ Keluarkan HANYA JSON:
         continue;
       }
       const {kode, ...isi} = ide;
-      hasilIde.set(slot.n, {...isi, pilar: PILAR[kode].split(':')[0], ...(kode === 'promo' ? arahanPromo : {})});
+      hasilIde.set(slot.n, {...isi, pilar: PILAR[kode].split(':')[0]});
     }
   }
   return hasilIde;
+}
+
+/** Satu ide video promo untuk produk tertentu. Masalahnya bergilir, supaya promo harian tidak terasa sama. */
+export async function buatIdePromo(tanyaAI, produk, judulLama) {
+  const p = PRODUK[produk];
+  const sudut = [0, 1, 2].map((i) => p.sudut[(hariKe() + i) % p.sudut.length]);
+  const jadikanIde = (ide) => ({...ide, pilar: `Promo ${p.nama}`, promo: produk, outroMode: 'save', instruksiTambahan: arahanPromo(produk)});
+  let galat;
+  let cadangan;
+  for (const masalah of sudut) {
+    try {
+      const h = await tanyaAI(`Kamu perencana konten akun @dibuatsimpel26. Penonton: ${PENONTON}.
+
+Buat 1 ide video promosi yang jujur, 45 detik.
+MASALAH YANG DIANGKAT: ${masalah}.
+${faktaProduk(produk)}
+
+ATURAN:
+- Judul membahas masalah penonton, bukan nama produk. Maksimal 12 kata, jujur, tidak lebay.
+- Solusinya: satu tips yang berguna tanpa membeli, lalu contoh hasil dari ${p.nama}.
+- Jangan menyebut harga, diskon, testimoni, jumlah pembeli, waktu yang dihemat, atau janji hasil pasti.
+- Bahasa Indonesia santai tanpa singkatan.
+
+JUDUL YANG SUDAH ADA (jangan diulang):
+${judulLama.slice(-60).map((j) => `- ${j}`).join('\n')}
+
+Keluarkan HANYA JSON:
+{"judul":"...","openingHook":"2-4 kata tentang masalahnya, maksimal 26 huruf","hook":"kalimat pembuka yang menyebut masalahnya","ringkasan":"2-3 kalimat: masalah, tips, lalu hasil dari produknya","ctaTeks":"ajakan halus melihat detailnya di link bio"}`);
+      const ide = Array.isArray(h) ? h[0] : h?.ide?.[0] || h;
+      if (!ide?.judul || !ide?.ringkasan) throw new Error('Ide promo kosong');
+      if (judulLama.some((j) => mirip(j, ide.judul))) {
+        cadangan ||= ide;
+        throw new Error(`Ide promo mirip judul lama: ${ide.judul}`);
+      }
+      return jadikanIde(ide);
+    } catch (err) {
+      galat = err;
+      console.warn(`⚠️ ${err.message}`);
+    }
+  }
+  if (cadangan) return jadikanIde(cadangan);
+  throw galat;
 }

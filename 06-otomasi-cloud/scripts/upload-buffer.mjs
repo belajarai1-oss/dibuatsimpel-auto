@@ -138,7 +138,7 @@ export async function perbaruiStatusBuffer(hasil, jedaMs = [90_000, 150_000]) {
  * @param {object} o.channel hasil cariChannelBuffer()[platform]
  * @param {() => Promise<string>} o.ambilAssetId
  */
-export async function buatPostBuffer({platform, channel, ambilAssetId, caption, labelAI = true}) {
+export async function buatPostBuffer({platform, channel, ambilAssetId, caption, labelAI = true, promo = false}) {
   const nama = NAMA_LAYANAN[platform];
   if (channel.isDisconnected) throw new Error(`Sambungan ${nama} di Buffer terputus. Hubungkan ulang di Buffer.`);
   if (channel.isLocked) throw new Error(`Akun ${nama} terkunci di Buffer (biasanya karena batas paket).`);
@@ -157,7 +157,7 @@ export async function buatPostBuffer({platform, channel, ambilAssetId, caption, 
     metadata:
       platform === 'instagram'
         ? {instagram: {type: 'reel', shouldShareToFeed: true, isAiGenerated: labelAI}}
-        : {tiktok: {isAiGenerated: labelAI}},
+        : {tiktok: {isAiGenerated: labelAI, ...(promo ? {isBrandOrganic: true} : {})}}, // label "Konten promosi" dari TikTok
   };
 
   let createPost;
