@@ -192,38 +192,6 @@
       "jadwalLabel": "Sel, 2026-12-29 pukul 15:30 WIB"
     },
     {
-      "slug": "DS-30",
-      "nomor": 30,
-      "judul": "Tanda Otomatis untuk Barang yang Stoknya Hampir Habis",
-      "sumber": "ide-ai",
-      "outroMode": "keyword",
-      "totalKata": 129,
-      "estimasiDetik": 52,
-      "caption": {
-        "ig": "Pernah merasa pusing karena stok barang tiba-tiba habis tanpa sadar? Memang melelahkan kalau harus mengecek catatan satu per satu setiap hari.\n\nGunakan fitur warna otomatis di Excel agar mata langsung tahu mana barang yang menipis. Cukup atur batas angka, dan biarkan sistem bekerja untuk Anda.\n\nKalau mau contoh catatannya biar tinggal salin, boleh komentar SIMPEL ya.",
-        "tiktok": "Capek cek stok satu per satu? Pakai cara ini agar otomatis muncul warna merah kalau barang mau habis. Komen SIMPEL kalau mau filenya!",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "keyword"
-      },
-      "diperbaruiPada": "2026-12-28T18:30:21.880Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-30/DS-30.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-30/cover-DS-30.jpg",
-      "releaseTag": "render-DS-30",
-      "ukuranMB": 34.2,
-      "durasiDetik": 56.7,
-      "ttsDipakai": "gemini",
-      "diklaimPada": "2026-12-29T05:52:24.988Z",
-      "hasilUpload": {
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b334a9e13c76ae06220e261",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-27",
       "nomor": 27,
       "judul": "Cara Hitung Sisa Saldo Kas Kecil Tanpa Kalkulator",
@@ -533,6 +501,21 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-30",
+      "nomor": 30,
+      "judul": "Tanda Otomatis untuk Barang yang Stoknya Hampir Habis",
+      "selesaiPada": "2026-12-29T05:56:43.659Z",
+      "hasil": {
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b334a9e13c76ae06220e261",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7724599796983483649",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-24",
       "nomor": 24,
