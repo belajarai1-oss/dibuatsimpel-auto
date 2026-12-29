@@ -28,8 +28,8 @@
 | Tingkat | Produk | Harga | Lokasi File Siap Unggah | Status Audit |
 |---|---|---|---|---|
 | **1 (Gratis)** | E-book Panduan Prompting S.I.M.P.E.L. (10 Hal) + Prompt Vault Full | **Rp0** | `04-produk-digital/00-gratis-ebook-prompting-simpel/Ebook-Gratis-Prompting-SIMPEL-dibuatsimpel26.pdf`<br/>Cover: `cover-produk-gratis-prompting-simpel.png` | PASS (0px overflow, Shading/Transparency/SMask=0, 0 kata 2027) |
-| **2A (Jalur Kilat)** | Kartu Prompt Perakit Customize AI (Gemini, ChatGPT, Claude) | **Rp10.000** *(coret Rp29.000)* | `04-produk-digital/01A-kartu-prompt-10rb/Paket-Kartu-Prompt-Customize-AI-dibuatsimpel26.zip`<br/>Cover: `cover-produk-kartu-prompt-10rb.png` | PASS (4 `.txt` + PDF Mini 5 Hal, Shading/Transparency/SMask=0, 0 kata 2027) |
-| **2B (Paket Lengkap)** | Paket Lengkap: Metode S.I.M.P.E.L. Customize AI + 5 Template Asisten + Profil + 3 Kartu Prompt | **Rp59.000** *(coret Rp129.000)* | `04-produk-digital/01B-paket-lengkap-customize-ai-59rb/Paket-Lengkap-Metode-SIMPEL-Customize-AI-dibuatsimpel26.zip`<br/>Cover: `cover-produk-customize-ai-lengkap.png` | PASS (E-book 18 Hal Linear + 8 `.txt` + Bonus 3 Kartu, Shading/Transparency/SMask=0, 0 kata 2027) |
+| **2A (Jalur Kilat)** | Kartu Prompt Perakit Customize AI (Gemini, ChatGPT, Claude) | **Rp10.000** | `04-produk-digital/01A-kartu-prompt-10rb/Paket-Kartu-Prompt-Customize-AI-dibuatsimpel26.zip`<br/>Cover: `cover-produk-kartu-prompt-10rb.png` | PASS (4 `.txt` + PDF Mini 5 Hal, Shading/Transparency/SMask=0, 0 kata 2027) |
+| **2B (Paket Lengkap)** | Paket Lengkap: Metode S.I.M.P.E.L. Customize AI + 5 Template Asisten + Profil + 3 Kartu Prompt | **Rp59.000** | `04-produk-digital/01B-paket-lengkap-customize-ai-59rb/Paket-Lengkap-Metode-SIMPEL-Customize-AI-dibuatsimpel26.zip`<br/>Cover: `cover-produk-customize-ai-lengkap.png` | PASS (E-book 18 Hal Linear + 8 `.txt` + Bonus 3 Kartu, Shading/Transparency/SMask=0, 0 kata 2027) |
 | **3 (Waitlist)** | Paket AI Skills Pro per Bidang (Operasional Kantor Pro, UMKM Pro, Akademik Pro) | Segera Rilis | Copywriting waitlist di `05-lynkid-dan-konten/lynkid-rebrand.md` | Selaras di Web, E-book #1B Hal. 18, & Lynk.id |
 
 ---

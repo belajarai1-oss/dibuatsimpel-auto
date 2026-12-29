@@ -12,17 +12,18 @@ Ringkasan lengkap brand dan tautan resmi ada di **`point.md`**.
 | `02-karakter-dan-video/hasil-video/` | Video dan suara yang sudah jadi (motion, notulen tanpa ngetik, SIMPEL berbasis riset, dll.) | ✅ Selesai |
 | `02-karakter-dan-video/skill-video-dibuatsimpel/` | Skill pembuat video DibuatSimpel | ✅ Selesai |
 | `03-website/dibuatsimpel-web/` | Website (`index.html`) + gambar preview | ✅ Tayang di `dibuatsimpel26.pages.dev` (dipasang ulang 26 Des 2026, gambar pratinjau sudah ikut) |
-| `04-produk-digital/` | 3 produk: e-book gratis, Kartu Prompt Rp10rb, Paket Lengkap Rp59rb (ZIP siap unggah + cover + sumber) | ✅ Jadi. Ketiganya sudah tampil di Lynk.id (dicek 26 Des 2026) |
+| `04-produk-digital/` | 3 produk: e-book gratis, Kartu Prompt Rp10rb, Paket Lengkap Rp59rb (ZIP siap unggah + cover + sumber) | 🔄 E-book gratis dan Paket Lengkap diperbarui 29 Des 2026 (menu Gemini dan Claude, klaim angka, harga coret). **File baru belum diunggah ke Lynk.id.** Versi lama: `_ARSIP-LAMA/produk-sebelum-29-des-2026` |
 | `04-produk-digital/02-paket-admin-beres-49rb/` dan `00B-gratis-rekap-penjualan-harian/` | Paket Admin Beres (Excel kas, stok, laporan) dan versi gratisnya. Hitungannya diuji di Microsoft Excel | 🔄 Jadi 26 Des 2026, Admin Beres sudah tampil di Lynk.id, versi gratis belum. Teks jualan: `05-lynkid-dan-konten/lynkid-admin-beres.md` |
 | `05-lynkid-dan-konten/` | Teks etalase Lynk.id dan bank 22 ide konten | ✅ Siap pakai |
-| `06-otomasi-cloud/` | Otomasi 10 video per hari (sampai 25 Jan 2027, lalu kembali 1 per hari): dibuat mulai 05.00, disetujui lewat Telegram, tayang di 10 jam antara 08.00 dan 21.30 WIB ke TikTok saja (Instagram dimatikan 29 Des 2026). Panduan: `PANDUAN-SETUP-GRATIS.md` | ✅ Jalan lewat Buffer. DS-03 tayang di Instagram dan TikTok (26 Des 2026) |
+| `06-otomasi-cloud/` | Otomasi 3 video per hari (sejak 29 Des 2026): video biasa 08.00 dan 12.30, promo produk 18.30 WIB. Dibuat mulai 05.00, disetujui lewat Telegram, tayang ke TikTok saja (Instagram dimatikan 29 Des 2026). Panduan: `PANDUAN-SETUP-GRATIS.md` | ✅ Jalan lewat Buffer. DS-03 tayang di Instagram dan TikTok (26 Des 2026) |
 | `tools/` | Alat pembuat PDF dan gambar | ✅ |
 | `_ARSIP-LAMA/` | Versi lama: branding lama, web lama, produk lama, kit dan produk awal | 📦 Arsip, jangan diubah |
 
 ## Belum dikerjakan (urut dari yang paling penting)
-0. Pasang versi gratis Rekap Penjualan di Lynk.id (Admin Beres sudah tampil 26 Des 2026). Ubah harga Admin Beres ke Rp49.000 setelah 20 pembeli. Setelah versi gratisnya tampil, isi `"promoRekapGratis": true` pada `jadwal` di `06-otomasi-cloud/antrean-jadwal.json` supaya 1 dari 10 video mengajak mengambilnya.
+0. Unggah file baru ke Lynk.id: ZIP dan cover Paket Lengkap, cover Kartu Prompt, PDF e-book gratis. Hapus harga coret dan kalimat "3x–5x lebih cepat" di sana, lalu pasang ulang website (harga coret sudah dihapus di `index.html`).
+0a. Pasang versi gratis Rekap Penjualan di Lynk.id. Setelah tampil, tambahkan `"rekap-gratis"` ke `jadwal.promo.produk` di `06-otomasi-cloud/antrean-jadwal.json`. Ubah harga Admin Beres ke Rp49.000 setelah 20 pembeli, sekaligus di `06-otomasi-cloud/scripts/lib/promo.mjs`.
 1. Otomasi: pantau sekitar seminggu, lalu putuskan apakah tayang tanpa ketuk setuju (`otomatis.upload`). Cek juga masa berlaku kunci Buffer.
-2. Otomasi 10 video per hari: sudah dipasang 26 Des 2026 dan lolos simulasi. Pantau hari pertama (suara, mutu, jatah Buffer). Mulai DS-14, idenya diarahkan ke admin toko dan kantor kecil.
+2. Otomasi 3 video per hari: pantau video promo pertama (30 Des 2026). Video biasa dibuat lagi kalau stok yang belum tayang di bawah 4.
 3. Mulai konten promosi mingguan dari `05-lynkid-dan-konten/bank-ide-konten-dibuatsimpel26.md`.
 4. Tulis naskah-02 dan buat video Simo berikutnya di `karakter-simo-remotion`.
 5. Siapkan produk tingkat 3 (AI Skills Pro per bidang) kalau waitlist sudah ada peminat.
