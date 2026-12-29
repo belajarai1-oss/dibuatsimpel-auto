@@ -16,28 +16,28 @@
     "tema": "navy",
     "pose": "menunjuk",
     "hookBadge": "@dibuatsimpel26",
-    "hookText": "Lama Cari Harga?"
+    "hookText": "Lama Cari Harga Barang?"
   },
   "highlightWords": [
     "simpel",
     "admin",
-    "otomatis",
     "praktis",
-    "cepat"
+    "cepat",
+    "excel"
   ],
   "cover": {
     "badge": "@dibuatsimpel26",
     "headline": "Cari Harga",
     "headlineAccent": "Kilat",
     "headlineLine2": "Tanpa Scroll Tabel",
-    "subtext": "Trik VLOOKUP untuk admin toko",
+    "subtext": "Pakai Rumus Excel Sederhana",
     "bgMode": "studio_corner",
     "pose": "melambai"
   },
   "scenes": [
     {
       "id": "s01_hook",
-      "text": "Sering lama cari harga barang pas pelanggan tanya?",
+      "text": "Pernah bingung cari harga di tabel panjang?",
       "tone": "tanya",
       "bgMode": "studio_corner",
       "cameraMode": "closeup",
@@ -48,7 +48,7 @@
     },
     {
       "id": "s02_relate",
-      "text": "Apalagi kalau datanya sudah sampai ratusan baris.",
+      "text": "Apalagi kalau pelanggan sudah menunggu balasan kita.",
       "tone": "santai",
       "bgMode": "studio_corner",
       "cameraMode": "studio",
@@ -58,8 +58,8 @@
       "card": null
     },
     {
-      "id": "s03_problem",
-      "text": "Scroll manual ke bawah itu melelahkan sekali.",
+      "id": "s03_problem_manual",
+      "text": "Biasanya kita scroll manual sampai bawah sekali.",
       "tone": "santai",
       "bgMode": "studio_corner_window",
       "cameraMode": "explain",
@@ -69,22 +69,24 @@
       "card": {
         "type": "card_comparison",
         "tag": "PERBANDINGAN",
-        "title": "Cara Cari Harga Barang",
-        "leftTitle": "Cara Manual",
+        "title": "Cara Cari Harga",
+        "leftTitle": "Cara Lama",
         "leftItems": [
-          "Scroll ratusan baris",
-          "Mata cepat lelah"
+          "Scroll tabel panjang",
+          "Mata cepat lelah",
+          "Sering salah lihat"
         ],
         "rightTitle": "Cara Simpel",
         "rightItems": [
-          "Cukup ketik nama",
-          "Harga langsung ada"
+          "Ketik nama barang",
+          "Harga langsung muncul",
+          "Hasil pasti akurat"
         ]
       }
     },
     {
-      "id": "s04_consequence",
-      "text": "Bisa-bisa salah lihat karena mata sudah lelah.",
+      "id": "s04_problem_impact",
+      "text": "Cara ini sangat melelahkan dan bikin pusing.",
       "tone": "santai",
       "bgMode": "studio_corner_window",
       "cameraMode": "explain_halfbody",
@@ -94,76 +96,10 @@
       "card": null
     },
     {
-      "id": "s05_solution",
-      "text": "Padahal kita bisa buat kotak pencarian otomatis.",
+      "id": "s05_solution_intro",
+      "text": "Padahal ada cara otomatis yang lebih cepat.",
       "tone": "santai",
       "bgMode": "studio_corner_window",
-      "cameraMode": "explain",
-      "pose": "menunjuk",
-      "transition": "none",
-      "sfx": "ding",
-      "card": null
-    },
-    {
-      "id": "s06_step1",
-      "text": "Caranya simpel sekali, cukup pakai rumus VLOOKUP.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner",
-      "cameraMode": "explain",
-      "pose": "menunjuk",
-      "transition": "none",
-      "sfx": "pop",
-      "card": {
-        "type": "card_steps",
-        "tag": "LANGKAH PRAKTIS",
-        "title": "Trik Cari Harga",
-        "titleAccent": "",
-        "steps": [
-          "Buat kotak pencarian",
-          "Masukkan rumus VLOOKUP",
-          "Ketik nama barang"
-        ],
-        "activeIndex": 0
-      }
-    },
-    {
-      "id": "s07_step2",
-      "text": "Pertama, siapkan satu kotak kosong untuk mencari.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner",
-      "cameraMode": "explain_halfbody",
-      "pose": "menunjuk",
-      "transition": "none",
-      "sfx": null,
-      "card": {
-        "type": "card_steps",
-        "tag": "LANGKAH PRAKTIS",
-        "title": "Trik Cari Harga",
-        "titleAccent": "",
-        "steps": [
-          "Buat kotak pencarian",
-          "Masukkan rumus VLOOKUP",
-          "Ketik nama barang"
-        ],
-        "activeIndex": 1
-      }
-    },
-    {
-      "id": "s08_demo1",
-      "text": "Lalu kita masukkan rumus di kotak sebelahnya.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner",
-      "cameraMode": "closeup",
-      "pose": "menunjuk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s09_demo2",
-      "text": "Ketik VLOOKUP, pilih kotak cari, lalu tabelnya.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner",
       "cameraMode": "studio",
       "pose": "menunjuk",
       "transition": "none",
@@ -171,22 +107,110 @@
       "card": null
     },
     {
-      "id": "s10_demo3",
-      "text": "Contohnya seperti ini, sangat mudah untuk ditiru.",
-      "tone": "jelaskan",
-      "bgMode": "studio_corner",
-      "cameraMode": "closeup",
-      "pose": "menunjuk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s11_reminder",
-      "text": "Pastikan data barang kamu sudah rapi dahulu.",
+      "id": "s06_solution_goal",
+      "text": "Kita buat kotak pencarian harga saja yuk.",
       "tone": "santai",
       "bgMode": "studio_corner",
       "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Tahapan Buat Kotak Cari",
+        "titleAccent": "",
+        "steps": [
+          "Siapkan tabel data barang",
+          "Buat satu kotak pencarian",
+          "Masukkan rumus VLOOKUP"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s07_step_data",
+      "text": "Siapkan tabel barang dan harga kamu dulu.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Tahapan Buat Kotak Cari",
+        "titleAccent": "",
+        "steps": [
+          "Siapkan tabel data barang",
+          "Buat satu kotak pencarian",
+          "Masukkan rumus VLOOKUP"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s08_step_input",
+      "text": "Buat satu kotak khusus untuk mengetik nama.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Tahapan Buat Kotak Cari",
+        "titleAccent": "",
+        "steps": [
+          "Siapkan tabel data barang",
+          "Buat satu kotak pencarian",
+          "Masukkan rumus VLOOKUP"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s09_step_formula",
+      "text": "Gunakan rumus VLOOKUP di kotak harga tersebut.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Tahapan Buat Kotak Cari",
+        "titleAccent": "",
+        "steps": [
+          "Siapkan tabel data barang",
+          "Buat satu kotak pencarian",
+          "Masukkan rumus VLOOKUP"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s10_demo_1",
+      "text": "Ketik sama dengan VLOOKUP buka kurung dulu.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s11_demo_2",
+      "text": "Pilih kotak nama, tabel, lalu angka dua.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
       "pose": "mengangguk",
       "transition": "none",
       "sfx": null,
@@ -194,29 +218,29 @@
     },
     {
       "id": "s12_result",
-      "text": "Sekarang harga otomatis muncul saat nama diketik.",
+      "text": "Sekarang harga muncul otomatis saat nama diketik.",
       "tone": "santai",
       "bgMode": "studio_corner",
-      "cameraMode": "explain",
-      "pose": "menunjuk",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
       "transition": "none",
-      "sfx": "pop",
-      "card": {
-        "type": "card_steps",
-        "tag": "LANGKAH PRAKTIS",
-        "title": "Trik Cari Harga",
-        "titleAccent": "",
-        "steps": [
-          "Buat kotak pencarian",
-          "Masukkan rumus VLOOKUP",
-          "Ketik nama barang"
-        ],
-        "activeIndex": 2
-      }
+      "sfx": null,
+      "card": null
     },
     {
-      "id": "s13_benefit1",
-      "text": "Kerjaan jadi cepat dan pelanggan tidak menunggu.",
+      "id": "s13_reminder",
+      "text": "Ingat untuk cek penulisan nama barangnya ya.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_benefit",
+      "text": "Pekerjaan admin jadi lebih santai dan akurat.",
       "tone": "santai",
       "bgMode": "studio_corner_shelf",
       "cameraMode": "explain_halfbody",
@@ -226,43 +250,37 @@
       "card": null
     },
     {
-      "id": "s14_benefit2",
-      "text": "Admin jadi lebih tenang mengurus catatan stok.",
+      "id": "s15_cta",
+      "text": "Simpan video ini buat bekal kerja besok.",
       "tone": "santai",
       "bgMode": "studio_corner_shelf",
       "cameraMode": "explain",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s15_closing",
-      "text": "Semoga tips sederhana ini bermanfaat untuk kamu.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
-      "cameraMode": "closeup",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s16_cta",
-      "text": "Kalau mau catatannya, boleh komen SIMPEL ya.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
-      "cameraMode": "explain",
-      "pose": "melambai",
+      "pose": "menunjuk",
       "transition": "none",
       "sfx": "pop",
       "card": {
         "type": "card_cta",
-        "variant": "keyword",
-        "promptLabel": "Kalau mau catatannya, boleh komen:",
-        "keyword": "SIMPEL",
-        "dmTitle": "Catatan Gratis Dibuat Simpel",
-        "dmBody": "Nanti aku kirimkan ke DM ya."
+        "variant": "save",
+        "promptLabel": "Butuh cara ini nanti?",
+        "dmTitle": "Simpan Biar Tidak Lupa",
+        "dmBody": "Cara cepat cari harga barang otomatis pakai rumus VLOOKUP."
+      }
+    },
+    {
+      "id": "s16_closing",
+      "text": "Semangat terus ya buat para admin semua.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "melambai",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "🔖 SIMPAN BIAR GAMPANG DICOBA",
+        "dmTitle": "Simpan dulu video ini buat nanti",
+        "dmBody": "Biar pas lagi butuh tinggal buka dan praktik."
       }
     }
   ]
