@@ -159,7 +159,15 @@
       "tayangPada": "2026-12-29T10:00:00.000Z",
       "tanggalTargetWIB": "2026-12-29",
       "jadwalLabel": "Sel, 2026-12-29 pukul 17:00 WIB",
-      "diklaimPada": "2026-12-29T10:00:41.761Z"
+      "diklaimPada": "2026-12-29T10:00:41.761Z",
+      "hasilUpload": {
+        "tiktok": {
+          "status": "DIPROSES",
+          "via": "buffer",
+          "id": "6b3384cf28d8733306fe75b5",
+          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
+        }
+      }
     },
     {
       "slug": "DS-34",
