@@ -266,42 +266,6 @@
       "jadwalLabel": "Sab, 2027-01-02 pukul 12:30 WIB"
     },
     {
-      "slug": "DS-44",
-      "nomor": 44,
-      "judul": "Masih Pakai Kalkulator Buat Hitung Total Penjualan Tiap Malam?",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 120,
-      "estimasiDetik": 48,
-      "caption": {
-        "ig": "Masih sering lembur cuma buat hitung total jualan pakai kalkulator? Kadang sudah capek, eh malah salah pencet angka. Tips dari kami, coba mulai pakai Microsoft Excel di laptop. Masukkan saja datanya, biarkan rumus yang bekerja.\n\nKalau ingin yang sudah jadi, kami ada berkas Rekap Penjualan Harian yang simpel. Cukup masukkan data barang, total harian dan rincian cara bayar muncul otomatis. Teks laporan buat WhatsApp juga sudah siap salin. Cek detailnya di link bio ya!\n\nRekap Penjualan Harian (buatan kami sendiri). Gratis. Paling nyaman dibuka di laptop dengan Microsoft Excel. Link di bio: lynk.id/dibuatsimpel\n\n#rekapjualan #adminolshop #catatanpenjualan #umkmindonesia #tipsexcel #dibuatsimpel",
-        "tiktok": "Capek hitung jualan tiap malam? Pakai Excel saja biar otomatis dan akurat. Cek Rekap Penjualan Harian di bio untuk permudah laporan Anda!\nRekap Penjualan Harian (buatan kami sendiri). Gratis. Paling nyaman dibuka di laptop dengan Microsoft Excel. Link di bio: lynk.id/dibuatsimpel\n#rekapjualan #adminolshop #umkmindonesia #tipsexcel",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-29T23:00:01.101Z",
-      "promo": "rekap-gratis",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-44/DS-44.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-44/cover-DS-44.jpg",
-      "releaseTag": "render-DS-44",
-      "ukuranMB": 34.3,
-      "durasiDetik": 54.5,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-30T11:30:00.000Z",
-      "tanggalTargetWIB": "2026-12-30",
-      "jadwalLabel": "Rab, 2026-12-30 pukul 18:30 WIB",
-      "diklaimPada": "2026-12-30T11:30:40.602Z",
-      "hasilUpload": {
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b34eb651ce30ac4b7dad7dd",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-35",
       "nomor": 35,
       "judul": "Cara Pantau Absen Karyawan Toko Pakai Google Form Gratis",
@@ -355,6 +319,21 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-44",
+      "nomor": 44,
+      "judul": "Masih Pakai Kalkulator Buat Hitung Total Penjualan Tiap Malam?",
+      "selesaiPada": "2026-12-30T11:32:28.156Z",
+      "hasil": {
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b34eb651ce30ac4b7dad7dd",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7725058088218283265",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-42",
       "nomor": 42,
