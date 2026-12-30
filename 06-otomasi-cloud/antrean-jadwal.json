@@ -281,7 +281,7 @@
       },
       "diperbaruiPada": "2026-12-29T23:00:01.101Z",
       "promo": "rekap-gratis",
-      "status": "TERJADWAL_WIB",
+      "status": "SEDANG_TAYANG",
       "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-44/DS-44.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-44/cover-DS-44.jpg",
       "releaseTag": "render-DS-44",
@@ -290,7 +290,8 @@
       "ttsDipakai": "gemini",
       "tayangPada": "2026-12-30T11:30:00.000Z",
       "tanggalTargetWIB": "2026-12-30",
-      "jadwalLabel": "Rab, 2026-12-30 pukul 18:30 WIB"
+      "jadwalLabel": "Rab, 2026-12-30 pukul 18:30 WIB",
+      "diklaimPada": "2026-12-30T11:30:40.602Z"
     },
     {
       "slug": "DS-35",
