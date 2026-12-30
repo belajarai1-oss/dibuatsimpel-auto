@@ -338,9 +338,15 @@
         "ctaKeyword": "SIMPEL",
         "outroMode": "save"
       },
-      "diperbaruiPada": "2026-12-30T22:00:59.047Z",
+      "diperbaruiPada": "2026-12-30T23:45:57.973Z",
       "promo": "ebook-ai",
-      "status": "MENUNGGU_RENDER"
+      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-45/DS-45.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-45/cover-DS-45.jpg",
+      "releaseTag": "render-DS-45",
+      "ukuranMB": 45.1,
+      "durasiDetik": 119.8,
+      "ttsDipakai": "rekaman-siap"
     }
   ],
   "riwayat": [
