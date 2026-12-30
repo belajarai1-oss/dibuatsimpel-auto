@@ -1,12 +1,12 @@
 {
  "nama": "ai-2027",
- "tugas": "daftar+rekam",
- "putaran": 1,
+ "tugas": "rekam",
+ "putaran": 2,
  "suara": {
-  "aku": "Puck",
-  "dimas": "Zubenelgenubi",
-  "darto": "Algenib",
-  "rara": "Leda"
+  "aku": "id-id-podcaster-1",
+  "dimas": "id-id-assistant-1",
+  "darto": "id-id-podcaster-3",
+  "rara": "id-id-storyteller-1"
  },
  "bagian": [
   {
