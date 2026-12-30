@@ -264,7 +264,15 @@
       "tayangPada": "2026-12-30T05:30:00.000Z",
       "tanggalTargetWIB": "2026-12-30",
       "jadwalLabel": "Rab, 2026-12-30 pukul 12:30 WIB",
-      "diklaimPada": "2026-12-30T05:30:41.503Z"
+      "diklaimPada": "2026-12-30T05:30:41.503Z",
+      "hasilUpload": {
+        "tiktok": {
+          "status": "DIPROSES",
+          "via": "buffer",
+          "id": "6b349705ea7c68aecbf6e68e",
+          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
+        }
+      }
     },
     {
       "slug": "DS-43",
