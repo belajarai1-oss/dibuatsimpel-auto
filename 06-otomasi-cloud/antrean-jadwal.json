@@ -291,7 +291,15 @@
       "tayangPada": "2026-12-30T11:30:00.000Z",
       "tanggalTargetWIB": "2026-12-30",
       "jadwalLabel": "Rab, 2026-12-30 pukul 18:30 WIB",
-      "diklaimPada": "2026-12-30T11:30:40.602Z"
+      "diklaimPada": "2026-12-30T11:30:40.602Z",
+      "hasilUpload": {
+        "tiktok": {
+          "status": "DIPROSES",
+          "via": "buffer",
+          "id": "6b34eb651ce30ac4b7dad7dd",
+          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
+        }
+      }
     },
     {
       "slug": "DS-35",
