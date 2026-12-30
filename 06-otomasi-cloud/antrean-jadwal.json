@@ -292,29 +292,6 @@
       "jadwalLabel": "Sab, 2027-01-02 pukul 12:30 WIB"
     },
     {
-      "slug": "DS-40",
-      "nomor": 40,
-      "judul": "Cara Cepat Cari Harga Barang Tanpa Scroll Tabel Panjang",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 112,
-      "estimasiDetik": 45,
-      "caption": {
-        "ig": "Capek scroll tabel panjang cuma buat cari satu harga? 😅\n\nPakai cara ini biar kerjaan admin makin ringan. Cukup buat satu kotak pencarian, masukkan rumus VLOOKUP, dan biarkan Excel yang bekerja untuk kamu.\n\nSimpan video ini ya supaya tidak bingung saat mau mencoba di kantor nanti! ✨\n\n#adminonline #tipsexcel #umkmindonesia #kerjapraktis #vlookup #dibuatsimpel",
-        "tiktok": "Cara cepat cari harga barang tanpa scroll manual! 🚀 Cocok buat admin toko online yang sibuk. Simpan buat dicoba besok ya! #admin #excel #tipsbisnis #umkm #dibuatsimpel",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-29T15:47:31.178Z",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-40/DS-40.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-40/cover-DS-40.jpg",
-      "releaseTag": "render-DS-40",
-      "ukuranMB": 34.5,
-      "durasiDetik": 51.3,
-      "ttsDipakai": "gemini"
-    },
-    {
       "slug": "DS-44",
       "nomor": 44,
       "judul": "Masih Pakai Kalkulator Buat Hitung Total Penjualan Tiap Malam?",
@@ -356,6 +333,23 @@
         "outroMode": "community"
       },
       "diperbaruiPada": "2026-12-30T05:27:09.815Z",
+      "status": "MENUNGGU_RENDER"
+    },
+    {
+      "slug": "DS-40",
+      "nomor": 40,
+      "judul": "Cara Cepat Cari Harga Barang Tanpa Scroll Tabel Panjang",
+      "sumber": "ide-ai",
+      "outroMode": "save",
+      "totalKata": 112,
+      "estimasiDetik": 45,
+      "caption": {
+        "ig": "Masih zamannya scroll tabel ratusan baris cuma buat cari satu harga? 😰\n\nKasihan mata kamu kalau harus melototin layar terus. Mending pakai cara simpel ini: buat satu kotak pencarian otomatis pakai rumus VLOOKUP. Cukup ketik nama barangnya, harganya langsung muncul di sebelah.\n\nJangan lupa tambahkan kata FALSE di akhir rumus supaya Excel mencari nama yang benar-benar sama persis. Simpan video ini ya buat dipraktikkan besok di kantor! ✨\n\n#vlookup #belajarexcel #adminlife #tipsadmin #umkmindonesia #dibuatsimpel",
+        "tiktok": "Cara cepat cari harga barang tanpa scroll tabel panjang! 🚀 Cukup pakai rumus VLOOKUP sederhana ini buat bantu kerjaan admin kamu. Simpan dulu biar nggak lupa rumusnya ya! #belajarexcel #adminasik #tipsbisnis #umkm #dibuatsimpel",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "save"
+      },
+      "diperbaruiPada": "2026-12-30T05:27:15.011Z",
       "status": "MENUNGGU_RENDER"
     }
   ],
