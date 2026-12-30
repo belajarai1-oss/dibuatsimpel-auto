@@ -1,0 +1,35 @@
+name: 07 - Rekam Suara Khusus (Tidak Menayangkan Apa Pun)
+
+on:
+  push:
+    branches: [main]
+    paths: ['06-otomasi-cloud/suara-khusus/**/naskah-suara.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rekam-suara
+
+jobs:
+  rekam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rekam suara lalu simpan sebagai aset rilis
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for f in 06-otomasi-cloud/suara-khusus/*/naskah-suara.json; do
+            nama=$(basename "$(dirname "$f")")
+            putaran=$(node -p "JSON.parse(require('fs').readFileSync('$f')).putaran")
+            tag="suara-$nama-$putaran"
+            gh release view "$tag" >/dev/null 2>&1 && continue
+            node 06-otomasi-cloud/scripts/rekam-suara.mjs "$f" "hasil-$tag"
+            gh release create "$tag" --prerelease --title "Bahan suara $nama ($putaran)" --notes "Bahan suara untuk video, bukan untuk ditayangkan." hasil-$tag/*
+          done

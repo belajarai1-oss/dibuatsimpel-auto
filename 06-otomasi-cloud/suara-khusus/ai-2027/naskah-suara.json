@@ -1,0 +1,248 @@
+{
+ "nama": "ai-2027",
+ "tugas": "daftar+rekam",
+ "putaran": 1,
+ "suara": {
+  "aku": "Puck",
+  "dimas": "Zubenelgenubi",
+  "darto": "Algenib",
+  "rara": "Leda"
+ },
+ "bagian": [
+  {
+   "id": "1-hook",
+   "baris": [
+    [
+     "aku",
+     "AI, AI, AI, AI!",
+     "shouting playfully, fast, building excitement"
+    ],
+    [
+     "aku",
+     "Coba bayangin... 2027 mau GIMANA?!",
+     "provocative, teasing, wide-eyed"
+    ],
+    [
+     "aku",
+     "Temanmu pakai AI. Sainganmu JUGA pakai AI.",
+     "confiding, a little tense"
+    ],
+    [
+     "aku",
+     "Aplikasinya sama. Gratisnya juga sama.",
+     "casual"
+    ],
+    [
+     "aku",
+     "Terus, kok hasilnya bisa beda JAUH?",
+     "curious, puzzled"
+    ],
+    [
+     "aku",
+     "Bedanya, ada AI yang sudah diatur, ada yang masih polos.",
+     "revealing a secret"
+    ],
+    [
+     "aku",
+     "Nih, aku buktikan ke tiga orang.",
+     "confident, energetic"
+    ]
+   ]
+  },
+  {
+   "id": "2-dimas",
+   "baris": [
+    [
+     "dimas",
+     "<sigh> Aduh, baru selesai rapat. Catatanku cuma begini.",
+     "tired, overwhelmed"
+    ],
+    [
+     "aku",
+     "Coba kasih ke AI polos dulu.",
+     "casual, amused"
+    ],
+    [
+     "dimas",
+     "Hah? Kok cuma diringkas? Tugasku yang mana?",
+     "confused, slightly annoyed"
+    ],
+    [
+     "aku",
+     "Sekarang, kasih ke AI yang sudah DIATUR.",
+     "confident, building anticipation"
+    ],
+    [
+     "dimas",
+     "<gasp> Wah, ini dia! Siapa, ngerjain apa, kapan!",
+     "amazed and relieved"
+    ],
+    [
+     "aku",
+     "Yang belum jelas ditandai, bukan dikarang.",
+     "calm, reassuring"
+    ],
+    [
+     "dimas",
+     "Tinggal kirim ke grup, dong! <laugh>",
+     "happy"
+    ]
+   ]
+  },
+  {
+   "id": "3-darto",
+   "baris": [
+    [
+     "darto",
+     "Lha, kalau warung saya gimana? Notanya numpuk begini.",
+     "worried older shop owner, warm"
+    ],
+    [
+     "aku",
+     "Boleh, Pak! Isinya gula, gelas, gas, sama es batu.",
+     "friendly, quick"
+    ],
+    [
+     "darto",
+     "Lho, saya minta rekap, kok malah DINASIHATI?",
+     "comically offended"
+    ],
+    [
+     "aku",
+     "<chuckle> Itu AI polos, Pak. Nah, ini yang sudah diatur.",
+     "amused, friendly"
+    ],
+    [
+     "darto",
+     "Nah, ini baru BERES! Totalnya langsung kelihatan.",
+     "delighted, proud"
+    ],
+    [
+     "aku",
+     "Harga es batu kosong, jadi dia tanya dulu.",
+     "calm, explaining"
+    ]
+   ]
+  },
+  {
+   "id": "4-rara",
+   "baris": [
+    [
+     "rara",
+     "Kak, besok aku ujian biologi! Sudah baca ini, lupa terus.",
+     "panicked young student"
+    ],
+    [
+     "aku",
+     "Jangan minta ringkasan. Jadikan AI tutormu.",
+     "encouraging"
+    ],
+    [
+     "rara",
+     "Eh, daun itu seperti dapur? Ooh, gitu!",
+     "sudden understanding, delighted"
+    ],
+    [
+     "rara",
+     "Lho, aku malah dikasih soal!",
+     "surprised, playful"
+    ],
+    [
+     "aku",
+     "Nah, jawab dulu, baru dikoreksi.",
+     "warm, teasing"
+    ],
+    [
+     "aku",
+     "Tiga orang, tiga kerjaan. Aplikasinya tetap SAMA.",
+     "confident"
+    ],
+    [
+     "aku",
+     "Ternyata bedanya cuma instruksi yang dipasang di awal.",
+     "revealing the key point"
+    ],
+    [
+     "rara",
+     "Caranya gimana, Kak?",
+     "eager"
+    ]
+   ]
+  },
+  {
+   "id": "5-cara",
+   "baris": [
+    [
+     "aku",
+     "Gini caranya!",
+     "energetic, inviting"
+    ],
+    [
+     "aku",
+     "Satu. Buka pengaturan AI, cari bagian instruksi.",
+     "clear, friendly tutorial"
+    ],
+    [
+     "aku",
+     "Namanya beda tiap aplikasi, tapi isinya bisa sama.",
+     "casual"
+    ],
+    [
+     "aku",
+     "Dua. Tulis peran, aturan, dan bentuk hasilnya.",
+     "clear, friendly tutorial"
+    ],
+    [
+     "aku",
+     "Contohnya, buat notulen, isinya begini.",
+     "casual"
+    ],
+    [
+     "aku",
+     "Tiga. Coba satu tugas asli, lalu perbaiki.",
+     "clear, friendly tutorial"
+    ],
+    [
+     "aku",
+     "Tapi ingat, jangan masukkan kata sandi atau nomor KTP.",
+     "serious but caring"
+    ],
+    [
+     "aku",
+     "Hasilnya tetap dicek, karena AI bisa salah.",
+     "honest, caring"
+    ]
+   ]
+  },
+  {
+   "id": "6-ajakan",
+   "baris": [
+    [
+     "darto",
+     "Waduh, saya malas nulis dari nol.",
+     "sheepish, comical"
+    ],
+    [
+     "aku",
+     "Tenang, Pak. Tiga perintahnya sudah kami siapkan.",
+     "reassuring, warm"
+    ],
+    [
+     "aku",
+     "Ada di Panduan Prompting Simpel, e-book GRATIS.",
+     "excited, inviting"
+    ],
+    [
+     "aku",
+     "Jadi, 2027 nanti... AI-mu mau tetap polos?",
+     "slow, provocative, smiling"
+    ],
+    [
+     "aku",
+     "Ketik alamat di layar ini di browser kamu.",
+     "warm, direct invitation"
+    ]
+   ]
+  }
+ ]
+}
