@@ -216,9 +216,11 @@ async function main() {
 
   // 1. Sinkronisasi audio VO + lip-sync 60fps
   const pythonBin = cariPython();
-  const ttsDipakai = jalankanSyncAudio({pythonBin, fileStoryboard, dirBuild, fps});
-  const fileSync = path.join(dirBuild, 'sync.json');
-  const fileAudio = path.join(dirBuild, 'vo.wav');
+  // Video istimewa: suara para pemeran, musik, dan waktunya sudah jadi, tinggal dipakai
+  const dirSiap = storyboard.suaraSiap ? path.join(DIR_OTOMASI, 'suara-khusus', path.basename(storyboard.suaraSiap)) : '';
+  const ttsDipakai = dirSiap ? 'rekaman-siap' : jalankanSyncAudio({pythonBin, fileStoryboard, dirBuild, fps});
+  const fileSync = path.join(dirSiap || dirBuild, 'sync.json');
+  const fileAudio = dirSiap ? path.join(dirSiap, 'suara.mp3') : path.join(dirBuild, 'vo.wav');
   if (!fs.existsSync(fileSync) || !fs.existsSync(fileAudio)) {
     throw new Error('Hasil sync_audio.py (sync.json / vo.wav) tidak ditemukan.');
   }

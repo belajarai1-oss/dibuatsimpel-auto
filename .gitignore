@@ -24,6 +24,8 @@ __pycache__/
 *.m4a
 # Wajib sertakan aset SFX bawaan mesin video-dibuatsimpel
 !02-karakter-dan-video/skill-video-dibuatsimpel/assets/sfx/*.wav
+# Suara dan musik yang sudah jadi untuk video istimewa
+!06-otomasi-cloud/suara-khusus/*/suara.mp3
 
 # Folder produk berbayar, arsip lama & proyek berat (TIDAK ikut ke repo GitHub publik)
 04-produk-digital/

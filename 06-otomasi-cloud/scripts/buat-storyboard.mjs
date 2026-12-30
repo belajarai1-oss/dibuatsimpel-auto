@@ -86,7 +86,7 @@ const STUDIO_KAMAR_BARU = ['studio_corner', 'studio_corner_window', 'studio_corn
 const VALID_BG_MODES = new Set(STUDIO_KAMAR_BARU);
 const VALID_CAMERAS = new Set(['studio', 'closeup', 'explain', 'explain_halfbody', 'zoom_computer']);
 const VALID_POSES = new Set(['melambai', 'loncat', 'menunjuk', 'mengangguk', 'jalan', 'sedih', 'berkedip']);
-const VALID_SFX = new Set(['pop', 'whoosh', 'click', 'ding']);
+const VALID_SFX = new Set(['pop', 'whoosh', 'click', 'ding', 'naik', 'salah', 'kertas', 'sorak']);
 const VALID_CARD_TYPES = new Set(['card_stat', 'card_steps', 'card_comparison', 'screen_gemini', 'screen_sheet', 'bukti_ai', 'card_cta']);
 const ANGKA_KARANGAN = /%|persen|\d\s*(detik|menit|jam|hari|minggu|bulan|kali|x)\b/i;
 const KARTU_LAYAR = new Set(['screen_gemini', 'screen_sheet', 'bukti_ai']);
@@ -614,8 +614,8 @@ async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening,
   console.log(`🎬 Menyusun ${slug} (${sumber}, outro=${outroMode}${ide ? `: ${ide.judul}` : ''})...`);
 
   // Naskah siap pakai hanya untuk pembuatan pertama. Buat Ulang dan /revisi selalu ditulis AI.
-  const {naskah, pembuka, durasiMenit, ...ideTanpaNaskah} = ide || {};
-  const hasilAI = naskah && !revisi && !salah ? naskah : await panggilGeminiJSON(buatPromptGemini({nomor, slug, ide, riwayatJudul, storyboardLama, revisi, outroMode, salah}));
+  const {naskah, pembuka, durasiMenit, siapPakai, ...ideTanpaNaskah} = ide || {};
+  const hasilAI = naskah && !revisi && (!salah || siapPakai) ? naskah : await panggilGeminiJSON(buatPromptGemini({nomor, slug, ide, riwayatJudul, storyboardLama, revisi, outroMode, salah}));
   const ctaKeyword = ide?.ctaKeyword || hasilAI?.caption?.ctaKeyword || 'SIMPEL';
   const {storyboard, caption, totalKata} = validasiDanRapikanStoryboard(hasilAI, {
     nomor,
@@ -623,8 +623,15 @@ async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening,
     defaultOpening,
     ctaKeyword,
     outroMode,
-    longgar,
+    longgar: longgar || Boolean(siapPakai),
   });
+  // Video istimewa yang suara dan adegannya sudah jadi (lihat suara-khusus/). "Buat Ulang" biasa tetap memakainya,
+  // hanya /revisi dengan catatan yang menulis naskah baru.
+  if (siapPakai && !revisi) {
+    const jadi = bacaJSON(path.join(DIR_OTOMASI, 'suara-khusus', path.basename(siapPakai), 'storyboard.json'));
+    if (!jadi?.scenes?.length) throw new Error(`Bahan jadi "${siapPakai}" tidak ditemukan`);
+    Object.assign(storyboard, {scenes: jadi.scenes, opening: jadi.opening, highlightWords: jadi.highlightWords, suaraSiap: path.basename(siapPakai)});
+  }
   const leadOpening = Math.max(0, storyboard.opening.duration - storyboard.opening.voOverlap);
   const estimasiDetik = Math.round(totalKata / 2.36 + leadOpening);
   const diperbaruiPada = new Date().toISOString();

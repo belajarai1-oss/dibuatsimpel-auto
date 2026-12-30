@@ -154,7 +154,7 @@ function collectSfxEvents(scenes, opening, words = []) {
     const startMs = Math.max(0, Math.round((sc.start || 0) * 1000));
     if (sc.sfx) {
       const f = resolveSfxPath(sc.sfx);
-      if (f) events.push({ file: f, delayMs: startMs, gain: 0.45 });
+      if (f) events.push({ file: f, delayMs: startMs + Math.round((sc.sfxTunda || 0) * 1000), gain: 0.45 });
     }
     if (sc.transition === 'wipe') {
       const f = resolveSfxPath('whoosh');
