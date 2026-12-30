@@ -214,6 +214,14 @@ export function buatPanggung(alat) {
     addBox(g, 1.14, 1.52, 0.05, sampul, 0, 0, 0.12); addBox(g, 1.10, 1.46, 0.18, mat('#ffffff', 0.8), 0.01, 0, 0); addBox(g, 1.14, 1.52, 0.05, mat('#0f766e', 0.6), 0, 0, -0.11); addBox(g, 0.06, 1.52, 0.28, mat('#0d9488', 0.6), -0.56, 0, 0); }
   { const g = baru('telepon'); addBox(g, 0.92, 1.72, 0.12, mat('#0f172a', 0.3, 0.2)); addBox(g, 0.82, 1.58, 0.03, tempel(kanvas(480, 924, (c, w, h) => { c.fillStyle = '#f8fafc'; c.fillRect(0, 0, w, h); c.fillStyle = '#e2e8f0'; c.beginPath(); c.roundRect(28, 60, w - 56, 92, 46); c.fill(); tulis(c, 'lynk.id/dibuatsimpel', w / 2, 107, 38, '#0f172a'); c.fillStyle = '#0f766e'; c.beginPath(); c.roundRect(60, 220, w - 120, 400, 34); c.fill(); tulis(c, 'E-BOOK', w / 2, 350, 74, '#ffffff'); tulis(c, 'GRATIS', w / 2, 450, 84, '#fde047'); c.fillStyle = '#14b8a6'; c.beginPath(); c.roundRect(60, 690, w - 120, 120, 60); c.fill(); tulis(c, 'Ambil', w / 2, 752, 56, '#ffffff'); }), 0.55), 0, 0, 0.055, false, false); }
 
+  const paket = (nama, bg, judul, sorot, kecil) => { // kotak produk
+    const g = baru(nama), muka = tempel(kanvas(720, 900, (c, w, h) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); tulis(c, 'dibuat simpel', w / 2, 92, 46, '#0a1326'); judul.forEach((x, i) => tulis(c, x, w / 2, 250 + i * 130, 128, '#0a1326')); c.fillStyle = '#0a1326'; c.beginPath(); c.roundRect(60, 480, w - 120, 180, 40); c.fill(); tulis(c, sorot, w / 2, 576, 122, '#ffffff'); tulis(c, kecil, w / 2, 780, 58, '#0a1326'); }));
+    addBox(g, 1.24, 1.55, 0.05, muka, 0, 0, 0.24); addBox(g, 1.24, 1.55, 0.44, mat(bg, 0.6), 0, 0, 0); };
+  paket('paketAI', '#fde047', ['Customize', 'AI'], '5 asisten', 'tinggal tempel');
+  paket('paketExcel', '#fdba74', ['Admin'], 'Beres', 'kas, stok, laporan');
+  { const g = baru('laptop'); addBox(g, 1.66, 1.08, 0.06, mat('#1e293b', 0.4, 0.2), 0, 0.10, 0); addBox(g, 1.54, 0.96, 0.02, tempel(kanvas(1000, 624, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.fillStyle = '#15803d'; c.fillRect(0, 0, w, 104); tulis(c, 'Penjualan', 36, 54, 58, '#ffffff', 'left'); [['Barang', 'Jumlah', true], ['Kaos', '2'], ['Topi', '1'], ['Jaket', '1']].forEach(([a, b, k], i) => { c.fillStyle = k ? '#dcfce7' : i % 2 ? '#fef9c3' : '#ffffff'; c.fillRect(0, 104 + i * 130, w, 130); tulis(c, a, 40, 170 + i * 130, 66, '#0f172a', 'left'); tulis(c, b, w - 60, 170 + i * 130, 66, '#0f172a', 'right'); c.fillStyle = '#cbd5e1'; c.fillRect(0, 104 + i * 130, w, 4); }); }), 0.25), 0, 0.10, 0.04);
+    addBox(g, 1.70, 0.07, 0.72, mat('#94a3b8', 0.4, 0.3), 0, -0.48, 0.36); addBox(g, 1.48, 0.02, 0.38, mat('#334155', 0.6), 0, -0.44, 0.30); }
+
   function aturBenda(b, e, d, t) {
     const g = benda[b.jenis]; if (!g) return; g.visible = true;
     const p = b.lanjut ? 1 : pegas(e / 0.42), x = b.x ?? 0, y = b.y ?? 1.2, z = b.z ?? 0.5, s = b.skala ?? 1;
@@ -223,6 +231,7 @@ export function buatPanggung(alat) {
     if (b.jenis === 'daun') g.api.forEach((o, i) => { o.scale.y = 0.85 + Math.sin(t * 17 + i * 2) * 0.30; });
     if (b.jenis === 'gerigi') { g.rotation.set(0, 0.25, 0); g.a.rotation.z = t * 1.5; g.b.rotation.z = -t * 1.5 * 10 / 8 + 0.2; }
     if (b.jenis === 'ebook') g.rotation.y = (b.lanjut ? 0 : (1 - halus(e / 0.8)) * -Math.PI * 2) - 0.22 + Math.sin(t * 1.4) * 0.22;
+    if (b.jenis === 'laptop') g.rotation.y = -0.22 + Math.sin(t * 1.2) * 0.08;
     if (b.jenis === 'telepon') g.rotation.y = -0.20 + Math.sin(t * 1.4) * 0.16;
   }
 
@@ -249,7 +258,7 @@ export function buatPanggung(alat) {
   function gambar(cur, rigUtama, e, d, t, mulut) {
     const p = cur.panggung; sembunyi();
     if (!p) return false;
-    akar.visible = true; const g = set[p.tempat] || set.panggung; g.visible = true;
+    akar.visible = true; const g = set[p.tempat] || set.panggung; g.visible = !p.polos;
     scene.background.set(LATAR[p.tempat] || LATAR.panggung); scene.fog.near = 40; scene.fog.far = 80;
     if (g.melayang) g.melayang.forEach((o, i) => { o.rotation.set(t * 0.5 + i, t * 0.7 + i, 0); o.position.y += 0; });
     const orang = p.pemeran || [], tanpaTempat = orang.filter((o) => o.x == null).length;

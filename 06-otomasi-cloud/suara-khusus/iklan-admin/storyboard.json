@@ -1,0 +1,482 @@
+{
+ "title": "Laris! Tapi Uangnya ke Mana?",
+ "brandName": "dibuat simpel",
+ "handle": "@dibuatsimpel26",
+ "fps": 60,
+ "defaultBgMode": "studio_corner",
+ "highlightWords": [
+  "Laris",
+  "uangnya",
+  "Excel",
+  "untungnya",
+  "gratis",
+  "kas",
+  "stok",
+  "WhatsApp"
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "text": "Laris, laris, laris! Tapi uangnya ke mana?!",
+   "tone": "hook",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": null,
+   "sfxTunda": 0,
+   "card": null,
+   "panggung": {
+    "tempat": "warung",
+    "kamera": "dekat",
+    "bicara": "darto",
+    "pemeran": [
+     {
+      "siapa": "darto",
+      "pose": "pusing"
+     }
+    ],
+    "benda": []
+   },
+   "start": 0.0,
+   "end": 4.32
+  },
+  {
+   "id": "s2",
+   "text": "Penjualannya dicatat di mana, Pak?",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": "pop",
+   "sfxTunda": 0,
+   "card": null,
+   "panggung": {
+    "tempat": "warung",
+    "kamera": "dua",
+    "bicara": "aku",
+    "pemeran": [
+     {
+      "siapa": "aku",
+      "pose": "jelas",
+      "masuk": "kiri"
+     },
+     {
+      "siapa": "darto",
+      "pose": "lihat",
+      "hadap": -0.35
+     }
+    ],
+    "benda": [
+     {
+      "jenis": "nota",
+      "x": 0,
+      "z": 0.5,
+      "skala": 1
+     }
+    ]
+   },
+   "start": 4.32,
+   "end": 5.782
+  },
+  {
+   "id": "s3",
+   "text": "Di buku. Stoknya, di kepala!",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": null,
+   "sfxTunda": 0,
+   "card": null,
+   "panggung": {
+    "tempat": "warung",
+    "kamera": "dekat",
+    "bicara": "darto",
+    "pemeran": [
+     {
+      "siapa": "darto",
+      "pose": "bingung"
+     }
+    ],
+    "benda": [],
+    "nama": "Pak Darto",
+    "peran": "punya warung"
+   },
+   "start": 5.782,
+   "end": 9.11
+  },
+  {
+   "id": "s4",
+   "text": "Nah, pindahkan ke satu berkas Excel ini.",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": "naik",
+   "sfxTunda": 0,
+   "card": null,
+   "panggung": {
+    "tempat": "warung",
+    "kamera": "dua",
+    "bicara": "aku",
+    "pemeran": [
+     {
+      "siapa": "aku",
+      "pose": "tunjuk_kanan",
+      "x": -0.66
+     }
+    ],
+    "benda": [
+     {
+      "jenis": "laptop",
+      "x": 0.6,
+      "y": 1.35,
+      "z": 0.4,
+      "skala": 0.74
+     }
+    ],
+    "tetap": true
+   },
+   "start": 9.11,
+   "end": 12.12
+  },
+  {
+   "id": "s5",
+   "text": "Isi barang yang laku. Satu baris saja.",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": "pop",
+   "sfxTunda": 0,
+   "card": {
+    "type": "bukti_ai",
+    "bab": "CONTOH TOKO",
+    "mode": "mentah",
+    "baris": [
+     "Kaos polos, 2 buah, tunai"
+    ],
+    "sorot": -1,
+    "lanjut": false,
+    "callout": "",
+    "label": "Kamu isi"
+   },
+   "panggung": {
+    "tempat": "warung",
+    "kamera": "dekat_kartu",
+    "bicara": "aku",
+    "pemeran": [
+     {
+      "siapa": "aku",
+      "pose": "jelas"
+     }
+    ],
+    "benda": []
+   },
+   "start": 12.12,
+   "end": 14.3
+  },
+  {
+   "id": "s6",
+   "text": "Lho! Untungnya kok langsung kelihatan?",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": "ding",
+   "sfxTunda": 0,
+   "card": {
+    "type": "bukti_ai",
+    "bab": "LAPORAN MINGGUAN",
+    "mode": "diatur",
+    "baris": [
+     "Untung kotor|Rp1.522.900",
+     "Biaya, barang rusak|Rp682.000",
+     "Untung bersih|Rp840.900"
+    ],
+    "sorot": 2,
+    "lanjut": false,
+    "callout": "",
+    "label": "Contoh toko"
+   },
+   "panggung": {
+    "tempat": "warung",
+    "kamera": "dua_kartu",
+    "bicara": "darto",
+    "pemeran": [
+     {
+      "siapa": "darto",
+      "pose": "kaget",
+      "x": -0.66
+     }
+    ],
+    "benda": [
+     {
+      "jenis": "laptop",
+      "x": 0.62,
+      "y": 1.1,
+      "z": 0.4,
+      "skala": 0.7
+     }
+    ]
+   },
+   "start": 14.3,
+   "end": 16.66
+  },
+  {
+   "id": "s7",
+   "text": "Kas, sisa stok, sampai laporan mingguan, terhitung sendiri.",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": "pop",
+   "sfxTunda": 0,
+   "card": {
+    "type": "bukti_ai",
+    "bab": "TERHITUNG SENDIRI",
+    "mode": "diatur",
+    "baris": [
+     "Saldo kas|Rp11.279.200",
+     "Stok jaket|sisa 4",
+     "Belum dibayar|Rp175.000"
+    ],
+    "sorot": -1,
+    "lanjut": false,
+    "callout": "",
+    "label": "Contoh toko"
+   },
+   "panggung": {
+    "tempat": "warung",
+    "kamera": "dua_kartu",
+    "bicara": "aku",
+    "pemeran": [
+     {
+      "siapa": "aku",
+      "pose": "tunjuk_atas"
+     },
+     {
+      "siapa": "darto",
+      "pose": "girang"
+     }
+    ],
+    "benda": []
+   },
+   "start": 16.66,
+   "end": 19.84
+  },
+  {
+   "id": "s8",
+   "text": "Laporannya tinggal aku salin ke WhatsApp!",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "wipe",
+   "sfx": "sorak",
+   "sfxTunda": 0,
+   "card": null,
+   "panggung": {
+    "tempat": "kantor",
+    "kamera": "dua",
+    "bicara": "dimas",
+    "pemeran": [
+     {
+      "siapa": "dimas",
+      "pose": "girang",
+      "x": -0.66
+     }
+    ],
+    "benda": [
+     {
+      "jenis": "laptop",
+      "x": 0.6,
+      "y": 1.35,
+      "z": 0.4,
+      "skala": 0.74
+     }
+    ],
+    "nama": "Dimas",
+    "peran": "admin",
+    "semburat": {
+     "x": 0,
+     "y": 2.2
+    }
+   },
+   "start": 19.84,
+   "end": 22.39
+  },
+  {
+   "id": "s9",
+   "text": "Namanya Admin Beres. Siapkan laptop dan Microsoft Excel, ya.",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "wipe",
+   "sfx": "ding",
+   "sfxTunda": 0,
+   "card": {
+    "type": "bukti_ai",
+    "bab": "PAKET ADMIN BERES",
+    "mode": "diatur",
+    "baris": [
+     "Kas, stok, untung, dan laporan"
+    ],
+    "sorot": -1,
+    "lanjut": false,
+    "callout": "",
+    "label": "Excel siap isi"
+   },
+   "panggung": {
+    "tempat": "panggung",
+    "kamera": "dua",
+    "bicara": "aku",
+    "pemeran": [
+     {
+      "siapa": "aku",
+      "pose": "tunjuk_kanan",
+      "x": -0.66
+     }
+    ],
+    "benda": [
+     {
+      "jenis": "paketExcel",
+      "x": 0.6,
+      "y": 1.45,
+      "z": 0.4,
+      "skala": 0.84
+     }
+    ],
+    "semburat": {
+     "x": 0.6,
+     "y": 1.6
+    },
+    "tetap": true
+   },
+   "start": 22.39,
+   "end": 26.09
+  },
+  {
+   "id": "s10",
+   "text": "Kalau cuma mau rekap jualan harian?",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": "pop",
+   "sfxTunda": 0,
+   "card": null,
+   "panggung": {
+    "tempat": "panggung",
+    "kamera": "dekat",
+    "bicara": "darto",
+    "pemeran": [
+     {
+      "siapa": "darto",
+      "pose": "bingung"
+     }
+    ],
+    "benda": [
+     {
+      "jenis": "tanya",
+      "x": 0,
+      "y": 2.66,
+      "z": 0.3,
+      "skala": 0.6
+     }
+    ]
+   },
+   "start": 26.09,
+   "end": 28.52
+  },
+  {
+   "id": "s11",
+   "text": "Ada yang gratis, Pak! Ketik alamat ini di browser.",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": "ding",
+   "sfxTunda": 0,
+   "card": {
+    "type": "card_cta",
+    "variant": "save",
+    "besar": true,
+    "promptLabel": "🔎 KETIK DI BROWSER",
+    "dmTitle": "lynk.id/dibuatsimpel",
+    "dmBody": "Excel rekap jualan harian, gratis"
+   },
+   "panggung": {
+    "tempat": "panggung",
+    "kamera": "ramai",
+    "bicara": "aku",
+    "pemeran": [
+     {
+      "siapa": "dimas",
+      "pose": "girang"
+     },
+     {
+      "siapa": "darto",
+      "pose": "melambai"
+     },
+     {
+      "siapa": "aku",
+      "pose": "melambai",
+      "z": 0.08
+     },
+     {
+      "siapa": "rara",
+      "pose": "girang"
+     }
+    ],
+    "benda": []
+   },
+   "start": 28.52,
+   "end": 32.47
+  }
+ ],
+ "opening": {
+  "enabled": true,
+  "duration": 4.44,
+  "voOverlap": 4.2,
+  "targetBgMode": "studio_corner",
+  "pose": "jelas",
+  "hookText": "Laris! Uangnya ke mana?",
+  "hookBadge": "@dibuatsimpel26",
+  "gaya": "sampul",
+  "tema": "oranye",
+  "panggung": {
+   "bicara": "darto",
+   "pemeran": [
+    {
+     "siapa": "darto",
+     "pose": "pusing",
+     "x": 0
+    }
+   ],
+   "benda": [
+    {
+     "jenis": "nota",
+     "x": 0,
+     "z": 0.5,
+     "skala": 1
+    }
+   ]
+  }
+ },
+ "cover": {
+  "headline": "Laris! Tapi Uangnya ke Mana?",
+  "bgMode": "studio_corner",
+  "pose": "melambai"
+ }
+}

@@ -1,0 +1,520 @@
+{
+ "title": "AI-mu Lupa Terus?",
+ "brandName": "dibuat simpel",
+ "handle": "@dibuatsimpel26",
+ "fps": 60,
+ "defaultBgMode": "studio_corner",
+ "highlightWords": [
+  "AI",
+  "lupa",
+  "nol",
+  "diatur",
+  "gratis",
+  "tempel",
+  "instruksinya"
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "text": "AI-mu lupa terus sama kamu?!",
+   "tone": "hook",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": null,
+   "sfxTunda": 0,
+   "card": null,
+   "panggung": {
+    "tempat": "panggung",
+    "kamera": "dekat",
+    "bicara": "aku",
+    "pemeran": [
+     {
+      "siapa": "aku",
+      "pose": "jelas"
+     }
+    ],
+    "benda": []
+   },
+   "start": 0.0,
+   "end": 1.89
+  },
+  {
+   "id": "s2",
+   "text": "Iya! Tiap buka obrolan baru, aku jelasin kerjaanku dari nol.",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": null,
+   "sfxTunda": 0,
+   "card": null,
+   "panggung": {
+    "tempat": "kantor",
+    "kamera": "dua",
+    "bicara": "dimas",
+    "pemeran": [
+     {
+      "siapa": "dimas",
+      "pose": "pusing",
+      "x": -0.66
+     },
+     {
+      "siapa": "robot",
+      "mode": "polos",
+      "x": 0.72,
+      "y": 1.0,
+      "skala": 0.74
+     }
+    ],
+    "benda": [],
+    "nama": "Dimas",
+    "peran": "karyawan"
+   },
+   "start": 1.89,
+   "end": 5.54
+  },
+  {
+   "id": "s3",
+   "text": "Itu karena AI-nya belum diatur.",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": "pop",
+   "sfxTunda": 0,
+   "card": null,
+   "panggung": {
+    "tempat": "kantor",
+    "kamera": "dekat",
+    "bicara": "aku",
+    "pemeran": [
+     {
+      "siapa": "aku",
+      "pose": "jelas",
+      "x": -0.3
+     },
+     {
+      "siapa": "robot",
+      "mode": "polos",
+      "x": 0.62,
+      "y": 1.05,
+      "skala": 0.55
+     }
+    ],
+    "benda": [],
+    "fokus": 0
+   },
+   "start": 5.54,
+   "end": 8.59
+  },
+  {
+   "id": "s4",
+   "text": "Coba pasang instruksinya, sekali di awal.",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": "naik",
+   "sfxTunda": 0.5,
+   "card": null,
+   "panggung": {
+    "tempat": "kantor",
+    "kamera": "dua",
+    "bicara": "aku",
+    "pemeran": [
+     {
+      "siapa": "aku",
+      "pose": "tunjuk_kanan",
+      "x": -0.66
+     },
+     {
+      "siapa": "robot",
+      "mode": "berubah",
+      "tunda": 0.5,
+      "x": 0.72,
+      "y": 1.0,
+      "skala": 0.78,
+      "tugas": "notulen"
+     }
+    ],
+    "benda": [],
+    "tetap": true
+   },
+   "start": 8.59,
+   "end": 11.44
+  },
+  {
+   "id": "s5",
+   "text": "Terus, aku cuma kirim catatan rapat begini?",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": "pop",
+   "sfxTunda": 0,
+   "card": {
+    "type": "bukti_ai",
+    "bab": "CONTOH",
+    "mode": "mentah",
+    "baris": [
+     "Brosur: Rina, Jumat",
+     "Stiker: Dodi"
+    ],
+    "sorot": -1,
+    "lanjut": false,
+    "callout": ""
+   },
+   "panggung": {
+    "tempat": "kantor",
+    "kamera": "dekat_kartu",
+    "bicara": "dimas",
+    "pemeran": [
+     {
+      "siapa": "dimas",
+      "pose": "angkat",
+      "pegang": "catatan"
+     }
+    ],
+    "benda": []
+   },
+   "start": 11.44,
+   "end": 14.01
+  },
+  {
+   "id": "s6",
+   "text": "Wah! Langsung jadi daftar tugas!",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": "ding",
+   "sfxTunda": 0,
+   "card": {
+    "type": "bukti_ai",
+    "bab": "CONTOH",
+    "mode": "diatur",
+    "baris": [
+     "Brosur|Rina, Jumat",
+     "Stiker|Dodi, [Perlu dicek]"
+    ],
+    "sorot": -1,
+    "lanjut": false,
+    "callout": ""
+   },
+   "panggung": {
+    "tempat": "kantor",
+    "kamera": "dua_kartu",
+    "bicara": "dimas",
+    "pemeran": [
+     {
+      "siapa": "dimas",
+      "pose": "kaget"
+     },
+     {
+      "siapa": "robot",
+      "mode": "diatur",
+      "x": 0.76,
+      "y": 0.8,
+      "skala": 0.66,
+      "tugas": "notulen"
+     }
+    ],
+    "benda": []
+   },
+   "start": 14.01,
+   "end": 15.68
+  },
+  {
+   "id": "s7",
+   "text": "Yang belum jelas ditandai, bukan dikarang.",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": null,
+   "sfxTunda": 0,
+   "card": {
+    "type": "bukti_ai",
+    "bab": "CONTOH",
+    "mode": "diatur",
+    "baris": [
+     "Brosur|Rina, Jumat",
+     "Stiker|Dodi, [Perlu dicek]"
+    ],
+    "sorot": 1,
+    "lanjut": true,
+    "callout": ""
+   },
+   "panggung": {
+    "tempat": "kantor",
+    "kamera": "dua_kartu",
+    "bicara": "aku",
+    "pemeran": [
+     {
+      "siapa": "aku",
+      "pose": "tunjuk_atas"
+     },
+     {
+      "siapa": "robot",
+      "mode": "diatur",
+      "x": 0.76,
+      "y": 0.8,
+      "skala": 0.66,
+      "tugas": "notulen"
+     }
+    ],
+    "benda": []
+   },
+   "start": 15.68,
+   "end": 18.29
+  },
+  {
+   "id": "s8",
+   "text": "Kalau balas chat pelanggan, bisa?",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "wipe",
+   "sfx": null,
+   "sfxTunda": 0,
+   "card": null,
+   "panggung": {
+    "tempat": "warung",
+    "kamera": "dekat",
+    "bicara": "darto",
+    "pemeran": [
+     {
+      "siapa": "darto",
+      "pose": "bingung"
+     }
+    ],
+    "benda": [],
+    "nama": "Pak Darto",
+    "peran": "punya warung"
+   },
+   "start": 18.29,
+   "end": 19.77
+  },
+  {
+   "id": "s9",
+   "text": "Bisa, Pak! Surat, urusan usaha, sampai belajar juga ada.",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": "pop",
+   "sfxTunda": 0,
+   "card": {
+    "type": "bukti_ai",
+    "bab": "5 ASISTEN AI",
+    "mode": "diatur",
+    "baris": [
+     "Notulen rapat",
+     "Surat dan email",
+     "Usaha kecil",
+     "Chat pelanggan",
+     "Teman belajar"
+    ],
+    "sorot": -1,
+    "lanjut": false,
+    "callout": "",
+    "label": "siap tempel"
+   },
+   "panggung": {
+    "tempat": "warung",
+    "kamera": "dua_kartu",
+    "bicara": "aku",
+    "pemeran": [
+     {
+      "siapa": "aku",
+      "pose": "tunjuk_atas",
+      "masuk": "kiri"
+     },
+     {
+      "siapa": "darto",
+      "pose": "girang"
+     }
+    ],
+    "benda": []
+   },
+   "start": 19.77,
+   "end": 23.24
+  },
+  {
+   "id": "s10",
+   "text": "Namanya Paket Lengkap Customize AI. Lima asisten, tinggal tempel!",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "wipe",
+   "sfx": "sorak",
+   "sfxTunda": 0,
+   "card": {
+    "type": "bukti_ai",
+    "bab": "PAKET LENGKAP CUSTOMIZE AI",
+    "mode": "diatur",
+    "baris": [
+     "Panduan memasangnya, langkah demi langkah"
+    ],
+    "sorot": -1,
+    "lanjut": false,
+    "callout": "",
+    "label": "Rp59.000"
+   },
+   "panggung": {
+    "tempat": "panggung",
+    "kamera": "dua",
+    "bicara": "aku",
+    "pemeran": [
+     {
+      "siapa": "aku",
+      "pose": "tunjuk_kanan",
+      "x": -0.66
+     }
+    ],
+    "benda": [
+     {
+      "jenis": "paketAI",
+      "x": 0.6,
+      "y": 1.45,
+      "z": 0.4,
+      "skala": 0.84
+     }
+    ],
+    "semburat": {
+     "x": 0.6,
+     "y": 1.6
+    },
+    "tetap": true
+   },
+   "start": 23.24,
+   "end": 27.66
+  },
+  {
+   "id": "s11",
+   "text": "Hmm, aku belum yakin, Kak.",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": "pop",
+   "sfxTunda": 0,
+   "card": null,
+   "panggung": {
+    "tempat": "panggung",
+    "kamera": "dekat",
+    "bicara": "rara",
+    "pemeran": [
+     {
+      "siapa": "rara",
+      "pose": "bingung"
+     }
+    ],
+    "benda": [
+     {
+      "jenis": "tanya",
+      "x": 0,
+      "y": 2.6,
+      "z": 0.3,
+      "skala": 0.6
+     }
+    ],
+    "nama": "Rara",
+    "peran": "pelajar"
+   },
+   "start": 27.66,
+   "end": 30.62
+  },
+  {
+   "id": "s12",
+   "text": "Coba yang gratis dulu. Ketik alamat ini, ya!",
+   "tone": "jelaskan",
+   "bgMode": "studio_corner",
+   "cameraMode": "studio",
+   "pose": "menunjuk",
+   "transition": "none",
+   "sfx": "ding",
+   "sfxTunda": 0,
+   "card": {
+    "type": "card_cta",
+    "variant": "save",
+    "besar": true,
+    "promptLabel": "🔎 KETIK DI BROWSER",
+    "dmTitle": "lynk.id/dibuatsimpel",
+    "dmBody": "Ada panduan AI gratis untuk dicoba dulu"
+   },
+   "panggung": {
+    "tempat": "panggung",
+    "kamera": "ramai",
+    "bicara": "aku",
+    "pemeran": [
+     {
+      "siapa": "dimas",
+      "pose": "girang"
+     },
+     {
+      "siapa": "darto",
+      "pose": "melambai"
+     },
+     {
+      "siapa": "aku",
+      "pose": "melambai",
+      "z": 0.08
+     },
+     {
+      "siapa": "rara",
+      "pose": "girang"
+     }
+    ],
+    "benda": []
+   },
+   "start": 30.62,
+   "end": 34.75
+  }
+ ],
+ "opening": {
+  "enabled": true,
+  "duration": 2.01,
+  "voOverlap": 1.77,
+  "targetBgMode": "studio_corner",
+  "pose": "jelas",
+  "hookText": "AI-mu lupa terus?",
+  "hookBadge": "@dibuatsimpel26",
+  "gaya": "sampul",
+  "tema": "kuning",
+  "panggung": {
+   "bicara": "aku",
+   "pemeran": [
+    {
+     "siapa": "aku",
+     "pose": "bingung",
+     "x": -0.62
+    },
+    {
+     "siapa": "robot",
+     "mode": "polos",
+     "x": 0.68,
+     "y": 1.0,
+     "skala": 0.8
+    }
+   ]
+  }
+ },
+ "cover": {
+  "headline": "AI-mu Lupa Terus?",
+  "bgMode": "studio_corner",
+  "pose": "melambai"
+ }
+}

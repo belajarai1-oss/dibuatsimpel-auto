@@ -296,11 +296,17 @@ async function bukaPanggung(browser, stageUrl, storyboard, sync) {
   return page;
 }
 
+// Browser yang kehabisan memori bisa diam selamanya, jadi tiap langkah diberi batas waktu
+function batasWaktu(janji, nama, ms = 60000) {
+  let jam;
+  return Promise.race([janji, new Promise((_, tolak) => { jam = setTimeout(() => tolak(new Error(`Macet di ${nama}`)), ms); })]).finally(() => clearTimeout(jam));
+}
+
 // Satu potongan video tanpa suara. Tiap gambar dihitung dari waktunya, jadi potongan bisa dibuat bersamaan.
 async function renderPotongan({ page, dari, sampai, fps, sync, maxrate, keluaran, catat }) {
   const ff = spawn('ffmpeg', [
     '-y', '-f', 'image2pipe', '-vcodec', 'mjpeg', '-framerate', String(fps), '-i', '-',
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', `${maxrate}k`, '-bufsize', `${maxrate * 2}k`,
+    '-c:v', 'libx264', ...(process.env.RENDER_HEMAT ? ['-threads', '2'] : []), '-preset', 'medium', '-crf', '20', '-maxrate', `${maxrate}k`, '-bufsize', `${maxrate * 2}k`,
     '-bf', '0', '-g', String(fps * 2), '-pix_fmt', 'yuv420p', keluaran
   ], { stdio: ['pipe', 'ignore', 'pipe'] });
   let galat = '';
@@ -311,13 +317,22 @@ async function renderPotongan({ page, dari, sampai, fps, sync, maxrate, keluaran
     ff.on('close', (kode) => (kode === 0 ? resolve() : reject(new Error(`FFmpeg gagal (${kode}):\n${galat}`))));
   });
   selesai.catch(() => {});
+  try {
   for (let f = dari; f < sampai; f++) {
     const syncFrame = Math.min(sync.totalFrames - 1, Math.round((f / fps) * (sync.fps || fps)));
-    await page.evaluate((idx) => window.renderFrame(idx, false), syncFrame);
+    await batasWaktu(page.evaluate((idx) => window.renderFrame(idx, false), syncFrame), `gambar ${f}`);
+    // Memori habis membuat layar putih atau benda hitam tanpa pesan galat, jadi diperiksa di tiap gambar
+    if (await batasWaktu(page.evaluate(() => window.__grafisRusak?.() || ''), `cek ${f}`)) {
+      throw new Error(`Memori grafis habis di gambar ${f}. Tutup program lain lalu render ulang.`);
+    }
     const buf = await page.screenshot({ type: 'jpeg', quality: 94 });
     if (ff.exitCode !== null) break;
     if (!ff.stdin.write(buf)) await Promise.race([new Promise((r) => ff.stdin.once('drain', r)), selesai]);
     catat();
+  }
+  } catch (e) {
+    ff.kill();
+    throw e;
   }
   ff.stdin.end();
   await selesai;
@@ -377,11 +392,14 @@ async function main() {
     const maxrate = Math.max(1500, Math.min(8000, Math.floor((45 * 8192) / renderDuration) - 200));
     const pekerja = Math.max(1, Math.min(Number(process.env.RENDER_PEKERJA) || Math.min(4, os.cpus().length), Math.ceil(maxFrames / (fps * 5))));
     console.log(`[VIDEO] ${pekerja} bagian dikerjakan bersamaan, maksimal ${maxrate} kbps`);
-    const potongan = Array.from({ length: pekerja }, (_, i) => ({
-      dari: Math.round((i * maxFrames) / pekerja),
-      sampai: Math.round(((i + 1) * maxFrames) / pekerja),
-      keluaran: path.join(outDir, `_potongan_${i}.mp4`)
-    }));
+    // Potongan boleh lebih banyak daripada pekerja: potongan pendek memakai browser baru, jadi memori kembali kosong
+    const jumlah = Math.max(pekerja, Math.min(Number(process.env.RENDER_POTONGAN) || pekerja, Math.ceil(maxFrames / fps)));
+    const potongan = Array.from({ length: jumlah }, (_, i) => ({
+      dari: Math.round((i * maxFrames) / jumlah),
+      sampai: Math.round(((i + 1) * maxFrames) / jumlah),
+    })).map((p) => ({ ...p, keluaran: path.join(outDir, `_potongan_${p.dari}-${p.sampai}.mp4`) }));
+    // RENDER_LANJUT=1: potongan yang sudah selesai dari percobaan sebelumnya tidak dibuat lagi
+    if (!process.env.RENDER_LANJUT) for (const p of potongan) fs.rmSync(p.keluaran, { force: true });
     const t0 = Date.now();
     let jadi = 0;
     const catat = () => {
@@ -390,14 +408,32 @@ async function main() {
         console.log(`[VIDEO] Progress: ${jadi}/${maxFrames} (${Math.round((jadi / maxFrames) * 100)}%) — ${((Date.now() - t0) / 1000).toFixed(0)}s`);
       }
     };
-    await Promise.all(potongan.map(async (p, i) => {
-      let hal = page;
-      if (i > 0) {
-        const b = await bukaBrowser();
-        browserTambahan.push(b);
-        hal = await bukaPanggung(b, stageUrl, storyboard, sync);
+    await browser.close().catch(() => {});
+    const antre = potongan.slice();
+    await Promise.all(Array.from({ length: pekerja }, async () => {
+      for (let p = antre.shift(); p; p = antre.shift()) {
+        if (fs.existsSync(p.keluaran)) { jadi += p.sampai - p.dari; continue; }
+        const sementara = p.keluaran.replace('.mp4', '.belum.mp4');
+        for (let coba = 1; ; coba++) {
+          const awal = jadi;
+          let b;
+          try {
+            b = await bukaBrowser();
+            browserTambahan.push(b);
+            const hal = await batasWaktu(bukaPanggung(b, stageUrl, storyboard, sync), 'membuka panggung', 120000);
+            await renderPotongan({ page: hal, ...p, keluaran: sementara, fps, sync, maxrate, catat });
+            fs.renameSync(sementara, p.keluaran);
+            break;
+          } catch (e) {
+            console.warn(`[VIDEO] Potongan ${p.dari}-${p.sampai} gagal (percobaan ${coba}): ${e.message.split('\n')[0]}`);
+            if (pekerja === 1) jadi = awal;
+            if (coba >= (Number(process.env.RENDER_COBA) || 3)) throw e;
+            await new Promise((r) => setTimeout(r, 8000));
+          } finally {
+            if (b) await Promise.race([b.close().catch(() => {}), new Promise((r) => setTimeout(r, 10000))]);
+          }
+        }
       }
-      await renderPotongan({ page: hal, ...p, fps, sync, maxrate, catat });
     }));
 
     const daftar = path.join(outDir, '_potongan.txt');
@@ -408,7 +444,7 @@ async function main() {
     if (fs.existsSync(mixedAudioPath)) fs.unlinkSync(mixedAudioPath);
     console.log(`[DONE] ${fps}fps MP4 ready: ${videoPath}`);
   } finally {
-    await Promise.all([browser, ...browserTambahan].map((b) => b.close().catch(() => {})));
+    await Promise.race([Promise.all([browser, ...browserTambahan].map((b) => b.close().catch(() => {}))), new Promise((r) => setTimeout(r, 10000))]);
     server.close();
   }
 }

@@ -772,6 +772,15 @@
 
     const canvas = document.getElementById('three-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+    // Dibaca render_video.mjs: isi pesan kalau gambar tidak bisa dipercaya lagi
+    let grafisRusak = '';
+    canvas.addEventListener('webglcontextlost', () => { grafisRusak = 'konteks hilang'; });
+    window.__grafisRusak = () => {
+      const gl = renderer.getContext();
+      if (gl.isContextLost()) grafisRusak = 'konteks hilang';
+      else if (gl.getError() === gl.OUT_OF_MEMORY) grafisRusak = 'memori habis';
+      return grafisRusak;
+    };
     renderer.setSize(W, H, false);
     renderer.setPixelRatio(1);
     renderer.shadowMap.enabled = true;
@@ -1863,7 +1872,7 @@
           const stepsHtml = (card.steps || []).map((s, i) => `<div class="step-item ${i === card.activeIndex ? 'active' : ''}"><div class="step-num">${i + 1}</div><div>${esc(s)}</div></div>`).join('');
           cardStage.innerHTML = `<div class="glass-card">${card.tag ? `<div class="card-tag">✦ ${esc(card.tag)}</div>` : ''}<div class="card-title">${esc(card.title)} ${card.titleAccent ? `<span>${esc(card.titleAccent)}</span>` : ''}</div><div class="step-list">${stepsHtml}</div></div>`;
         } else if (card.type === 'bukti_ai') {
-          const label = { mentah: '📝 Catatanmu', polos: '✕ AI polos', diatur: '✓ AI yang diatur' }[card.mode] || '';
+          const label = card.label ? esc(card.label) : { mentah: '📝 Catatanmu', polos: '✕ AI polos', diatur: '✓ AI yang diatur' }[card.mode] || '';
           const n = (card.baris || []).length;
           const tampil = card.lanjut ? n : Math.min(n, 1 + Math.floor(clamp01((progress - 0.08) / 0.5) * n));
           cardStage.innerHTML = `<div class="bukti ${esc(card.mode)}"><div class="bukti-atas"><div class="bukti-bab">${esc(card.bab)}</div><div class="bukti-mode">${label}</div></div>`
@@ -2015,7 +2024,9 @@
       tosca: { bg: '#14b8a6', teks: '#0a1326', sorotBg: '#0a1326', sorotTeks: '#ffffff' },
       navy: { bg: '#0f1f3d', teks: '#ffffff', sorotBg: '#2dd4bf', sorotTeks: '#0a1326' },
       terang: { bg: '#f3f5f8', teks: '#0a1326', sorotBg: '#14b8a6', sorotTeks: '#0a1326' },
-      merah: { bg: '#f43f5e', teks: '#ffffff', sorotBg: '#0a1326', sorotTeks: '#ffffff' }
+      merah: { bg: '#f43f5e', teks: '#ffffff', sorotBg: '#0a1326', sorotTeks: '#ffffff' },
+      kuning: { bg: '#fde047', teks: '#0a1326', sorotBg: '#0a1326', sorotTeks: '#ffffff' },
+      oranye: { bg: '#fb923c', teks: '#0a1326', sorotBg: '#0a1326', sorotTeks: '#ffffff' }
     };
     const kotak = (x, y, w, h, f, r = 10) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
     const BENDA_SAMPUL = {
@@ -2126,6 +2137,16 @@
         const hentak = lewat < 0 ? 0 : Math.min(1, lewat / 0.06) * Math.exp(-Math.max(0, lewat - 0.06) * 7);
         el.style.transform = `scale(${1 + 0.34 * hentak}) rotate(${(i % 2 ? 5 : -5) * hentak}deg)`;
       });
+      // Pembuka dengan pemeran pilihan (opening.panggung), misalnya Pak Darto dan notanya
+      const pmb = opening.panggung || sb.opening?.panggung;
+      if (pmb) {
+        hsBendaEl.style.display = 'none';
+        rig.root.visible = false;
+        panggung.gambar({ panggung: { tempat: 'panggung', kamera: 'dua', polos: true, ...pmb } }, rig, t, openDur, t, mouthOpen);
+        scene.background.set(tema.bg);
+        camera.position.set(0, 2.55, 8.4 - dorong);
+        camera.lookAt(0, 2.55, 0);
+      }
       if (opening.robot || sb.opening?.robot) {
         hsBendaEl.style.display = 'none';
         rig.root.position.x = 0; rig.root.scale.setScalar(0.68); rig.root.rotation.y = Math.sin(t * 2.2) * 0.10;
