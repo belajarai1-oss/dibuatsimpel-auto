@@ -1,0 +1,83 @@
+{
+ "nama": "iklan-admin",
+ "tugas": "rekam",
+ "putaran": 1,
+ "suara": {
+  "aku": "id-id-podcaster-1",
+  "dimas": "id-id-assistant-1",
+  "darto": "id-id-podcaster-3",
+  "rara": "id-id-storyteller-1"
+ },
+ "bagian": [
+  {
+   "id": "1-masalah",
+   "baris": [
+    [
+     "darto",
+     "Laris, laris, LARIS! Tapi... uangnya ke mana?!",
+     "excited older shop owner, then suddenly puzzled and comical"
+    ],
+    [
+     "aku",
+     "Penjualannya dicatat di mana, Pak?",
+     "friendly, curious"
+    ],
+    [
+     "darto",
+     "Di buku. Stoknya... di kepala! <laugh>",
+     "sheepish, comical"
+    ],
+    [
+     "aku",
+     "Nah, pindahkan ke satu berkas Excel ini.",
+     "confident, inviting"
+    ]
+   ]
+  },
+  {
+   "id": "2-bukti",
+   "baris": [
+    [
+     "aku",
+     "Isi barang yang laku. Satu baris saja.",
+     "clear, friendly"
+    ],
+    [
+     "darto",
+     "Lho! Untungnya kok langsung KELIHATAN?",
+     "amazed, delighted"
+    ],
+    [
+     "aku",
+     "Kas, sisa stok, sampai laporan mingguan, terhitung sendiri.",
+     "calm, proud"
+    ],
+    [
+     "dimas",
+     "Laporannya tinggal aku salin ke WhatsApp!",
+     "happy, relieved"
+    ]
+   ]
+  },
+  {
+   "id": "3-ajakan",
+   "baris": [
+    [
+     "aku",
+     "Namanya Admin Beres. Siapkan laptop dan Microsoft Excel, ya.",
+     "warm, clear"
+    ],
+    [
+     "darto",
+     "Kalau cuma mau rekap jualan harian?",
+     "curious, a little shy"
+    ],
+    [
+     "aku",
+     "Ada yang GRATIS, Pak! Ketik alamat ini di browser.",
+     "excited, direct invitation"
+    ]
+   ]
+  }
+ ]
+}

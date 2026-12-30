@@ -1,0 +1,88 @@
+{
+ "nama": "iklan-customize",
+ "tugas": "rekam",
+ "putaran": 1,
+ "suara": {
+  "aku": "id-id-podcaster-1",
+  "dimas": "id-id-assistant-1",
+  "darto": "id-id-podcaster-3",
+  "rara": "id-id-storyteller-1"
+ },
+ "bagian": [
+  {
+   "id": "1-masalah",
+   "baris": [
+    [
+     "aku",
+     "AI-mu LUPA terus sama kamu?!",
+     "provocative, teasing, energetic"
+    ],
+    [
+     "dimas",
+     "Iya! Tiap buka obrolan baru, aku jelasin kerjaanku dari NOL.",
+     "frustrated, fed up"
+    ],
+    [
+     "aku",
+     "Itu karena AI-nya belum diatur.",
+     "confiding, calm"
+    ],
+    [
+     "aku",
+     "Coba pasang instruksinya, SEKALI di awal.",
+     "confident, building anticipation"
+    ]
+   ]
+  },
+  {
+   "id": "2-bukti",
+   "baris": [
+    [
+     "dimas",
+     "Terus, aku cuma kirim catatan rapat begini?",
+     "doubtful, curious"
+    ],
+    [
+     "dimas",
+     "<gasp> Wah! Langsung jadi daftar tugas!",
+     "amazed, relieved"
+    ],
+    [
+     "aku",
+     "Yang belum jelas ditandai, bukan dikarang.",
+     "calm, reassuring"
+    ],
+    [
+     "darto",
+     "Kalau balas chat pelanggan, bisa?",
+     "curious older shop owner, warm"
+    ],
+    [
+     "aku",
+     "Bisa, Pak! Surat, urusan usaha, sampai belajar juga ada.",
+     "friendly, quick"
+    ]
+   ]
+  },
+  {
+   "id": "3-ajakan",
+   "baris": [
+    [
+     "aku",
+     "Namanya Paket Lengkap Customize AI. Lima asisten, tinggal TEMPEL!",
+     "excited, proud"
+    ],
+    [
+     "rara",
+     "Hmm, aku belum yakin, Kak.",
+     "hesitant, playful young student"
+    ],
+    [
+     "aku",
+     "Coba yang GRATIS dulu. Ketik alamat ini, ya!",
+     "warm, direct invitation"
+    ]
+   ]
+  }
+ ]
+}
