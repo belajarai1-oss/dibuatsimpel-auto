@@ -307,13 +307,16 @@
         "outroMode": "community"
       },
       "diperbaruiPada": "2026-12-30T06:00:43.158Z",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "status": "TERJADWAL_WIB",
       "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-35/DS-35.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-35/cover-DS-35.jpg",
       "releaseTag": "render-DS-35",
       "ukuranMB": 35.3,
       "durasiDetik": 50.5,
-      "ttsDipakai": "gemini"
+      "ttsDipakai": "gemini",
+      "tayangPada": "2027-01-04T01:00:00.000Z",
+      "tanggalTargetWIB": "2027-01-04",
+      "jadwalLabel": "Sen, 2027-01-04 pukul 08:00 WIB"
     },
     {
       "slug": "DS-40",
