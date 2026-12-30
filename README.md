@@ -14,7 +14,7 @@ Ringkasan lengkap brand dan tautan resmi ada di **`point.md`**.
 | `03-website/dibuatsimpel-web/` | Website (`index.html`) + gambar preview | ✅ Tayang di `dibuatsimpel26.pages.dev` (dipasang ulang 26 Des 2026, gambar pratinjau sudah ikut) |
 | `04-produk-digital/` | 3 produk: e-book gratis, Kartu Prompt Rp10rb, Paket Lengkap Rp59rb (ZIP siap unggah + cover + sumber) | 🔄 E-book gratis dan Paket Lengkap diperbarui 29 Des 2026 (menu Gemini dan Claude, klaim angka, harga coret). Semua file baru sudah tayang di Lynk.id. Versi lama: `_ARSIP-LAMA/produk-sebelum-29-des-2026` |
 | `04-produk-digital/02-paket-admin-beres-49rb/` dan `00B-gratis-rekap-penjualan-harian/` | Paket Admin Beres (Excel kas, stok, laporan) dan versi gratisnya. Hitungannya diuji di Microsoft Excel | 🔄 Jadi 26 Des 2026, keduanya sudah tampil di Lynk.id (versi gratis 29 Des 2026). Teks jualan: `05-lynkid-dan-konten/lynkid-admin-beres.md` |
-| `05-lynkid-dan-konten/` | Teks etalase Lynk.id dan bank 22 ide konten | ✅ Siap pakai |
+| `05-lynkid-dan-konten/` | Teks etalase Lynk.id dan bank 22 ide konten | ✅ Urutan toko, tulisan pembuka, dan deskripsi 3 produk berbayar diperbarui 30 Des 2026 |
 | `06-otomasi-cloud/` | Otomasi 3 video per hari (sejak 29 Des 2026): video biasa 08.00 dan 12.30, promo produk 18.30 WIB. Dibuat mulai 05.00, disetujui lewat Telegram, tayang ke TikTok saja (Instagram dimatikan 29 Des 2026). Panduan: `PANDUAN-SETUP-GRATIS.md` | ✅ Jalan lewat Buffer. DS-03 tayang di Instagram dan TikTok (26 Des 2026) |
 | `tools/` | Alat pembuat PDF dan gambar | ✅ |
 | `_ARSIP-LAMA/` | Versi lama: branding lama, web lama, produk lama, kit dan produk awal | 📦 Arsip, jangan diubah |
