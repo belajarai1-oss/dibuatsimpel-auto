@@ -1,0 +1,30 @@
+{
+  "slug": "DS-45",
+  "nomor": 45,
+  "judul": "AI AI AI AI! 2027 Mau Gimana?",
+  "sumber": "ide-ai",
+  "outroMode": "save",
+  "totalKata": 274,
+  "estimasiDetik": 116,
+  "caption": {
+    "ig": "AI AI AI AI! Coba bayangin, 2027 mau gimana?\n\nAplikasinya sama, tapi hasilnya beda kalau AI-mu sudah diatur. Di video ini ada contoh untuk pekerja, UMKM, dan pelajar, lalu cara memasangnya. Jangan masukkan kata sandi atau nomor KTP, dan tetap cek hasilnya.\n\nKamu tim pekerja, UMKM, atau pelajar?\n\nPanduan Prompting SIMPEL (buatan kami sendiri). Gratis. Bisa dibuka di HP atau laptop. Ketik lynk.id/dibuatsimpel di browser, atau tekan link di bio Instagram @dibuatsimpel26.\n\n#dibuatsimpel #tipsai #belajarai #umkm #pelajar",
+    "tiktok": "AI AI AI AI! 2027 mau gimana? Kamu tim pekerja, UMKM, atau pelajar?\nPanduan Prompting SIMPEL (buatan kami sendiri). Gratis. Bisa dibuka di HP atau laptop. Ketik lynk.id/dibuatsimpel di browser, atau tekan link di bio Instagram @dibuatsimpel26.\n#dibuatsimpel #tipsai #belajarai #umkm #pelajar",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "save"
+  },
+  "diperbaruiPada": "2026-12-30T22:00:59.047Z",
+  "promo": "ebook-ai",
+  "openingHook": "AI AI AI AI! 2027 Gimana?",
+  "totalScene": 41,
+  "ide": {
+    "promo": "ebook-ai",
+    "judul": "AI AI AI AI! 2027 Mau Gimana?",
+    "openingHook": "AI AI AI AI! 2027 Gimana?",
+    "hook": "AI AI AI AI! Coba bayangin, 2027 mau gimana?!",
+    "ringkasan": "Bukti AI polos dibanding AI yang sudah diatur untuk pekerja, UMKM, dan pelajar, lalu tiga langkah memasang instruksi.",
+    "ctaTeks": "ajakan halus mengetik alamat yang tampil di layar",
+    "pilar": "Promo Panduan Prompting SIMPEL",
+    "outroMode": "save",
+    "instruksiTambahan": "Ini video promosi produk sendiri yang jujur dan tidak memaksa.\nPRODUK YANG DIPROMOSIKAN: Panduan Prompting SIMPEL\nFAKTA (hanya ini yang boleh disebut tentang produknya):\n- E-book PDF 10 halaman untuk pemula, tanpa coding, bisa dipraktikkan di akun gratis Gemini, ChatGPT, atau Claude\n- Menjelaskan satu rumus enam bagian untuk menulis perintah ke AI: situasi, instruksi, materi, pantangan, ekspektasi hasil, lalu latih dan simpan\n- Berisi satu kerangka perintah umum siap salin dan tiga perintah bonus: pekerja kantor, usaha kecil, dan pelajar\n- Ada satu halaman contekan yang bisa disimpan di galeri HP\n- Bisa dibuka di HP atau laptop.\nSusunan: masalahnya, satu tips AI yang tetap berguna tanpa mengambil produknya, lalu perlihatkan satu potongan isi Panduan Prompting SIMPEL, lalu ajakan halus. Paling sedikit dua pertiga naskah adalah tips.\nSebut \"Panduan Prompting SIMPEL\" di dua atau tiga kalimat dan sebut bahwa isinya e-book PDF. Kalimat terakhir mengajak mengetik alamat yang tampil di layar ke browser, contoh: \"Ketik alamat di layar ini di browser kamu.\" Jangan mengeja alamatnya dan jangan menyebut bio atau link bio, juga di caption, karena link di bio TikTok belum bisa ditekan.\nUntuk memperlihatkan isi produknya, pakai minimal 1 kartu \"screen_gemini\" yang \"typedText\"-nya disalin PERSIS dari pilihan ini (tambahkan \"callout\" sendiri):\n{\"type\":\"screen_gemini\",\"typedText\":\"Dilarang mengarang harga -- untuk perkiraan harga yang belum saya sebutkan, wajib tulis [Isi harga lokal].\"}\n{\"type\":\"screen_gemini\",\"typedText\":\"Dilarang keras mengarang nama penanggung jawab (PIC), nominal anggaran, atau tenggat waktu. Jika tidak ada di catatan, wajib tulis [Perlu dicek].\"}\n{\"type\":\"screen_gemini\",\"typedText\":\"Untuk setiap istilah asing atau konsep sulit, berikan 1 analogi kehidupan sehari-hari di Indonesia.\"}\n{\"type\":\"screen_gemini\",\"typedText\":\"Susun dalam tabel 5 kolom: Prioritas | Nama Alat | Alasan Praktis | Perkiraan Biaya | Status.\"}\nKartu \"screen_gemini\" lain boleh dipakai untuk tips. JANGAN menyebut harga produk, diskon, jumlah pembeli, testimoni, jumlah waktu yang dihemat, atau janji hasil pasti."
+  }
+}
