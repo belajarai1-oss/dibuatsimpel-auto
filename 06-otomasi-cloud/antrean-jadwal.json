@@ -240,41 +240,6 @@
       "jadwalLabel": "Kam, 2026-12-31 pukul 08:00 WIB"
     },
     {
-      "slug": "DS-42",
-      "nomor": 42,
-      "judul": "Balasan Sopan Saat Bukti Transfer Belum Masuk ke Bank",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 117,
-      "estimasiDetik": 47,
-      "caption": {
-        "ig": "Pernah ngalamin pembeli kirim bukti transfer tapi saldo rekening belum nambah? Jangan buru-buru emosi atau menuduh ya.\n\nPakai cara sopan ini buat merespons chat pelanggan tanpa bikin hubungan rusak. Cukup ucapkan terima kasih, jelaskan sistem sedang dicek, dan minta mereka menunggu sebentar.\n\nSimpan video ini supaya gampang dicari saat kamu butuh nanti.\n\n#KelolaToko #AdminTokoOnline #TipsBisnis #CatatanUsaha #DibuatSimpel",
-        "tiktok": "Bingung cara balas chat saat bukti transfer belum masuk mutasi? Simpan video ini buat panduan praktis!\n\n#CatatanUsaha #AdminTokoOnline #TipsBisnis #DibuatSimpel",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-28T23:08:30.643Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-42/DS-42.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-42/cover-DS-42.jpg",
-      "releaseTag": "render-DS-42",
-      "ukuranMB": 33.1,
-      "durasiDetik": 51.6,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-30T05:30:00.000Z",
-      "tanggalTargetWIB": "2026-12-30",
-      "jadwalLabel": "Rab, 2026-12-30 pukul 12:30 WIB",
-      "diklaimPada": "2026-12-30T05:30:41.503Z",
-      "hasilUpload": {
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b349705ea7c68aecbf6e68e",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-43",
       "nomor": 43,
       "judul": "Cara Ambil Data Nama dan Alamat dari Chat Berantakan",
@@ -363,6 +328,21 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-42",
+      "nomor": 42,
+      "judul": "Balasan Sopan Saat Bukti Transfer Belum Masuk ke Bank",
+      "selesaiPada": "2026-12-30T05:34:58.698Z",
+      "hasil": {
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b349705ea7c68aecbf6e68e",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7724965300818677000",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-28",
       "nomor": 28,
@@ -962,13 +942,8 @@
   ],
   "bufferChannel": {
     "akun": "dibuatsimpel26",
-    "diperiksa": "2026-12-27T01:01:10.738Z",
+    "diperiksa": "2026-12-30T05:30:43.552Z",
     "channel": {
-      "instagram": {
-        "id": "6b2f407d01be4a856c0103a2",
-        "organizationId": "6b2f3e367343b90fe3621c01",
-        "type": "business"
-      },
       "tiktok": {
         "id": "6b2f3efd01be4a856c00f38f",
         "organizationId": "6b2f3e367343b90fe3621c01",
