@@ -87,9 +87,9 @@ const VALID_BG_MODES = new Set(STUDIO_KAMAR_BARU);
 const VALID_CAMERAS = new Set(['studio', 'closeup', 'explain', 'explain_halfbody', 'zoom_computer']);
 const VALID_POSES = new Set(['melambai', 'loncat', 'menunjuk', 'mengangguk', 'jalan', 'sedih', 'berkedip']);
 const VALID_SFX = new Set(['pop', 'whoosh', 'click', 'ding']);
-const VALID_CARD_TYPES = new Set(['card_stat', 'card_steps', 'card_comparison', 'screen_gemini', 'screen_sheet', 'card_cta']);
+const VALID_CARD_TYPES = new Set(['card_stat', 'card_steps', 'card_comparison', 'screen_gemini', 'screen_sheet', 'bukti_ai', 'card_cta']);
 const ANGKA_KARANGAN = /%|persen|\d\s*(detik|menit|jam|hari|minggu|bulan|kali|x)\b/i;
-const KARTU_LAYAR = new Set(['screen_gemini', 'screen_sheet']);
+const KARTU_LAYAR = new Set(['screen_gemini', 'screen_sheet', 'bukti_ai']);
 
 function bersihkanSingkatan(teks = '') {
   return String(teks)
@@ -270,6 +270,12 @@ function sanitasiCard(card, {outroMode = 'save'} = {}) {
       callout: potong(card.callout || '', 48),
     };
   }
+  if (card.type === 'bukti_ai') {
+    const baris = daftarTeks(card.baris, 5, 110);
+    if (!baris.length || !['mentah', 'polos', 'diatur'].includes(card.mode)) return null;
+    const sorot = Number.isInteger(card.sorot) && card.sorot >= 0 && card.sorot < baris.length ? card.sorot : -1;
+    return {type: 'bukti_ai', bab: potong(card.bab || 'CONTOH', 18), mode: card.mode, baris, sorot, lanjut: card.lanjut === true, callout: potong(card.callout || '', 44)};
+  }
   if (card.type === 'screen_gemini') {
     const typedText = potong(card.typedText || '', 170);
     if (typedText.length < 12) return null;
@@ -324,7 +330,7 @@ function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeywo
 
   let prevKey = '';
   const scenes = scenesMentah
-    .slice(0, 26)
+    .slice(0, 46)
     .map((sc, idx, arr) => {
       const id = String(sc.id || `scene_${idx + 1}`).replace(/[^a-zA-Z0-9_-]/g, '_');
       const text = bersihkanSingkatan(sc.text || '');
@@ -407,12 +413,13 @@ function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeywo
 
   const opening = {
     enabled: true,
-    duration: Number(defaultOpening?.duration || 2.1),
+    duration: Number(ide.pembuka?.duration || defaultOpening?.duration || 2.1),
     targetBgMode: VALID_BG_MODES.has(defaultOpening?.targetBgMode) ? defaultOpening.targetBgMode : 'studio_corner',
-    voOverlap: Number(defaultOpening?.voOverlap ?? 1.75),
+    voOverlap: Number(ide.pembuka?.voOverlap ?? defaultOpening?.voOverlap ?? 1.75),
     gaya: 'sampul',
     tema,
     pose,
+    ...(ide.pembuka?.benda ? {benda: ide.pembuka.benda} : {}),
     hookBadge: '@dibuatsimpel26',
     hookText: openingHookText,
   };
@@ -447,7 +454,7 @@ function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeywo
     outroMode,
   });
   periksaJanji(storyboard, caption);
-  periksaMutu(storyboard, {promo: Boolean(ide.promo), longgar});
+  periksaMutu(storyboard, {promo: Boolean(ide.promo), longgar, menit: ide.durasiMenit || 1});
   if (ide.promo) {
     periksaNaskahPromo(ide.promo, storyboard, caption);
     caption = captionPromo(ide.promo, caption);
@@ -520,6 +527,7 @@ ${panduanStruktur(nomor, panduanOutro)}
      • {"type":"card_stat","value":"maks 14 huruf","label":"maks 72 huruf"}
      • {"type":"screen_sheet","judul":"nama berkas contoh","kolom":["2-4 judul kolom, maks 14 huruf"],"baris":[["isi sesuai jumlah kolom, maks 16 huruf"]],"sel":"kotak yang disorot, contoh D2","rumus":"rumus yang sedang diajarkan","callout":"maks 48 huruf"}
        Judul kolom ada di baris 1 dan "baris" dimulai dari baris 2 (2-5 baris). "rumus" adalah rumus di kotak "sel" dan HARUS memperagakan cara yang diajarkan di video ini, bukan rumus lain. Kalau videonya tentang mengunci sel, rumusnya wajib memakai tanda $ dan tabelnya punya satu kotak acuan bersama (misalnya kolom diskon atau ongkir yang isinya hanya di baris 2). Isi "" kalau tidak memakai rumus. Paling panjang 46 huruf, pemisahnya titik koma, tidak boleh menunjuk ke kotaknya sendiri atau ke kotak di luar tabel. Isi "sel" di dalam "baris" harus sama dengan HASIL HITUNG rumusnya. Hitung dengan teliti.
+     • {"type":"bukti_ai","bab":"siapa, maks 18 huruf","mode":"mentah | polos | diatur","baris":["2-5 baris, idealnya di bawah 44 huruf, pakai | untuk dua kolom"],"sorot":-1,"callout":"maks 44 huruf"} untuk memperlihatkan bahan mentah, jawaban AI tanpa petunjuk, lalu jawaban setelah diberi petunjuk. Bahannya harus sama di ketiga mode dan sebut sebagai contoh.
      • {"type":"screen_gemini","typedText":"contoh pesan lengkap ke AI, 40-160 huruf","callout":"maks 48 huruf"}
 
 4. 0 SINGKATAN CHAT & 0 JARGON:
@@ -606,7 +614,7 @@ async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening,
   console.log(`🎬 Menyusun ${slug} (${sumber}, outro=${outroMode}${ide ? `: ${ide.judul}` : ''})...`);
 
   // Naskah siap pakai hanya untuk pembuatan pertama. Buat Ulang dan /revisi selalu ditulis AI.
-  const {naskah, ...ideTanpaNaskah} = ide || {};
+  const {naskah, pembuka, durasiMenit, ...ideTanpaNaskah} = ide || {};
   const hasilAI = naskah && !revisi && !salah ? naskah : await panggilGeminiJSON(buatPromptGemini({nomor, slug, ide, riwayatJudul, storyboardLama, revisi, outroMode, salah}));
   const ctaKeyword = ide?.ctaKeyword || hasilAI?.caption?.ctaKeyword || 'SIMPEL';
   const {storyboard, caption, totalKata} = validasiDanRapikanStoryboard(hasilAI, {
@@ -725,7 +733,7 @@ async function buatEpisodeBaru() {
   const renderOtomatis = antrean.otomatis?.render === true;
 
   if (nomor.length > 1) {
-    await kabari(`🎬 <b>Mulai membuat ${nomor.length} video${promo ? ', 1 di antaranya promo' : ''}.</b>\nVideonya menyusul satu per satu ke sini, biasanya mulai sekitar 1 jam lagi.`);
+    await kabari(`🎬 <b>Mulai membuat ${nomor.length} video${promo ? ', 1 di antaranya promo' : ''}.</b>\nVideonya menyusul satu per satu ke sini, biasanya mulai 1 jam lagi. Video 2 menit bisa 2 sampai 4 jam.`);
   } else if (promo) {
     await kabari(`🛍️ <b>Hari ini dibuat 1 video promo ${escHTML(PRODUK[promo].nama)}.</b>\nVideo biasa tidak ditambah, karena stoknya masih cukup.`);
   }
@@ -776,7 +784,7 @@ async function buatEpisodeBaru() {
       renderOtomatis ? {} : {tombol: jadi.flatMap((e) => [[{text: `✅ Buat Video ${e.kerja.slug}`, callback_data: `render:${e.kerja.slug}`}]])},
     );
   } else if (jadi.length) {
-    await kabari(`📝 Naskah <code>${jadi[0].kerja.slug}</code> selesai: <b>${escHTML(jadi[0].kerja.judul)}</b>. Videonya sedang dibuat, sekitar 1 jam lebih.`);
+    await kabari(`📝 Naskah <code>${jadi[0].kerja.slug}</code> selesai: <b>${escHTML(jadi[0].kerja.judul)}</b>. Videonya sedang dibuat, sekitar 1 jam lebih (video 2 menit bisa 2 sampai 4 jam).`);
   }
   if (gagal.length) {
     await kabari(`⚠️ <b>${gagal.length} naskah belum berhasil dibuat</b> dan akan dicoba lagi pada produksi berikutnya.\n<code>${escHTML(gagal.slice(0, 3).join('\n'))}</code>`);
@@ -817,7 +825,7 @@ async function tulisUlang() {
       '',
       ...ep.storyboard.scenes.map((sc, i) => `${i + 1}. ${escHTML(sc.text)}`),
       '',
-      otomatis ? 'Video barunya menyusul sekitar 1 jam lebih. Abaikan video lamanya ya.' : '',
+      otomatis ? 'Video barunya menyusul sekitar 1 jam lebih (video 2 menit bisa 2 sampai 4 jam). Abaikan video lamanya ya.' : '',
     ].filter((b, i) => b || i === 2).join('\n'),
     otomatis ? {} : {tombol: tombolRender(slug)},
   );

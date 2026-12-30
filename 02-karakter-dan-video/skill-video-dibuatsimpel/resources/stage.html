@@ -179,7 +179,7 @@
     padding: 15px 20px;
     border-radius: 20px;
     background: #f1f5f9;
-    font-size: 27px;
+    font-size: 34px;
     font-weight: 700;
     color: #1e293b;
   }
@@ -216,10 +216,10 @@
   }
   .comp-col.bad { background: #fff1f2; border: 2px solid #fecdd3; }
   .comp-col.good { background: #0f172a; border: 2px solid #2dd4bf; color: #ffffff; }
-  .comp-head { font-size: 25px; font-weight: 900; margin-bottom: 12px; }
+  .comp-head { font-size: 31px; font-weight: 900; margin-bottom: 12px; }
   .comp-col.bad .comp-head { color: #e11d48; }
   .comp-col.good .comp-head { color: #2dd4bf; }
-  .comp-item { font-size: 22px; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
+  .comp-item { font-size: 30px; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
 
   /* Browser / Computer Screen Frame */
   .monitor-frame {
@@ -319,6 +319,24 @@
     line-height: 1.35;
     color: #f8fafc;
   }
+  /* Kartu bukti: catatan mentah, jawaban AI polos, lalu jawaban AI yang sudah diatur */
+  .bukti { border-radius: 34px; padding: 30px 34px 34px; box-shadow: 0 26px 60px rgba(4, 9, 22, 0.55); font-weight: 800; border: 4px solid; }
+  .bukti-atas { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .bukti-bab { font-size: 26px; padding: 8px 20px; border-radius: 999px; background: #0a1326; color: #ffffff; white-space: nowrap; }
+  .bukti-mode { font-size: 32px; font-weight: 900; text-align: right; }
+  .bukti-baris { font-size: 40px; line-height: 1.25; padding: 13px 20px; border-radius: 18px; margin-top: 10px; display: flex; justify-content: space-between; gap: 18px; }
+  .bukti-baris b { font-weight: 900; text-align: right; }
+  .bukti.mentah { background: #fef3c7; border-color: #fbbf24; color: #422006; }
+  .bukti.mentah .bukti-baris { padding: 4px 6px; border-bottom: 3px dashed rgba(146, 64, 14, 0.28); border-radius: 0; font-style: italic; }
+  .bukti.polos { background: #e2e8f0; border-color: #94a3b8; color: #334155; }
+  .bukti.polos .bukti-mode { color: #be123c; }
+  .bukti.polos .bukti-baris { background: #f8fafc; }
+  .bukti.diatur { background: #0f172a; border-color: #2dd4bf; color: #f8fafc; }
+  .bukti.diatur .bukti-bab { background: #2dd4bf; color: #0a1326; }
+  .bukti.diatur .bukti-mode { color: #2dd4bf; }
+  .bukti.diatur .bukti-baris { background: rgba(45, 212, 191, 0.13); }
+  .bukti .sorot { background: #fde047 !important; color: #0a1326; }
+
   /* Contoh perintah adalah isi utama video, jadi hurufnya dibesarkan supaya terbaca di HP */
   .chat-lebar .gemini-sidebar { display: none; }
   .chat-lebar .gemini-input-box { font-size: 35px; min-height: 236px; padding: 20px 24px; }
@@ -540,6 +558,7 @@
     text-align: center; font-weight: 900; line-height: 1.0; letter-spacing: -2px;
   }
   #hook-sampul .hs-baris { display: block; white-space: nowrap; padding: 0 22px; border-radius: 22px; }
+  #hook-sampul .hs-kata { display: inline-block; }
   #hook-sampul .hs-benda { position: absolute; top: 960px; width: 340px; height: 340px; filter: drop-shadow(0 22px 26px rgba(6, 12, 26, 0.35)); }
   #hook-sampul .hs-benda.kiri { left: 48px; }
   #hook-sampul .hs-benda svg { width: 100%; height: 100%; }
@@ -1635,9 +1654,9 @@
       },
       studio_corner_shelf: {
         studio: { camPos: [-3.15, 2.28, 7.25], camLook: [2.25, 1.64, -2.45], fov: 34, charPos: [0.65, 0.08, -0.45], charRotY: -0.52, charScale: 0.68, veilOpacity: 0.34, lowerFade: 0.22 },
-        closeup: { camPos: [-1.95, 2.18, 4.95], camLook: [2.15, 1.60, -2.45], fov: 29, charPos: [0.66, 0.08, -0.46], charRotY: -0.50, charScale: 0.70, veilOpacity: 0.38, lowerFade: 0.44 },
+        closeup: { camPos: [-1.95, 2.18, 4.95], camLook: [1.55, 1.60, -2.45], fov: 29, charPos: [0.66, 0.08, -0.46], charRotY: -0.50, charScale: 0.70, veilOpacity: 0.38, lowerFade: 0.44 },
         explain: { camPos: [-3.20, 2.42, 7.45], camLook: [2.25, 1.98, -2.45], fov: 34, charPos: [0.82, 0.22, -0.55], charRotY: -0.46, charScale: 0.56, veilOpacity: 0.48, lowerFade: 0.26 },
-        explain_halfbody: { camPos: [-2.35, 2.42, 6.00], camLook: [2.20, 2.02, -2.45], fov: 32, charPos: [0.68, 0.18, -0.48], charRotY: -0.50, charScale: 0.64, veilOpacity: 0.44, lowerFade: 0.54 },
+        explain_halfbody: { camPos: [-2.35, 2.42, 6.00], camLook: [1.75, 2.02, -2.45], fov: 32, charPos: [0.68, 0.18, -0.48], charRotY: -0.50, charScale: 0.64, veilOpacity: 0.44, lowerFade: 0.54 },
         zoom_computer: { camPos: [1.25, 2.45, 7.35], camLook: [-1.25, 2.04, -2.25], fov: 34, charPos: [-0.32, 0.16, -0.45], charRotY: 0.16, charScale: 0.52, veilOpacity: 0.60, lowerFade: 0.36 },
         monitor_dive: { camPos: [-1.38, 1.72, -0.65], camLook: [-1.42, 1.72, -2.85], fov: 34 },
         cover: { camPos: [-3.15, 2.48, 7.25], camLook: [2.25, 2.18, -2.45], fov: 34, charPos: [0.65, 0.0, -0.45], charRotY: -0.52, charScale: 0.70, veilOpacity: 0.48, lowerFade: 0.0 }
@@ -1804,7 +1823,7 @@
         return;
       }
       const progress = Math.max(0, Math.min(1, sceneElapsed / Math.max(0.2, sceneDur)));
-      const needsDynamicDom = (card.type === 'screen_gemini' || card.type === 'screen_sheet' || card.type === 'card_screenshot');
+      const needsDynamicDom = (card.type === 'screen_gemini' || card.type === 'screen_sheet' || card.type === 'card_screenshot' || card.type === 'bukti_ai');
 
       if (lastCardSceneKey !== sceneId || needsDynamicDom) {
         if (card.type === 'card_stat') {
@@ -1812,6 +1831,13 @@
         } else if (card.type === 'card_steps') {
           const stepsHtml = (card.steps || []).map((s, i) => `<div class="step-item ${i === card.activeIndex ? 'active' : ''}"><div class="step-num">${i + 1}</div><div>${esc(s)}</div></div>`).join('');
           cardStage.innerHTML = `<div class="glass-card">${card.tag ? `<div class="card-tag">✦ ${esc(card.tag)}</div>` : ''}<div class="card-title">${esc(card.title)} ${card.titleAccent ? `<span>${esc(card.titleAccent)}</span>` : ''}</div><div class="step-list">${stepsHtml}</div></div>`;
+        } else if (card.type === 'bukti_ai') {
+          const label = { mentah: '📝 Catatanmu', polos: '✕ AI polos', diatur: '✓ AI yang diatur' }[card.mode] || '';
+          const n = (card.baris || []).length;
+          const tampil = card.lanjut ? n : Math.min(n, 1 + Math.floor(clamp01((progress - 0.08) / 0.5) * n));
+          cardStage.innerHTML = `<div class="bukti ${esc(card.mode)}"><div class="bukti-atas"><div class="bukti-bab">${esc(card.bab)}</div><div class="bukti-mode">${label}</div></div>`
+            + card.baris.map((b, i) => { const [a, c] = String(b).split('|'); return `<div class="bukti-baris ${i === card.sorot ? 'sorot' : ''}" style="visibility:${i < tampil ? 'visible' : 'hidden'}"><span>${esc(a)}</span>${c ? `<b>${esc(c)}</b>` : ''}</div>`; }).join('')
+            + `</div>${card.callout ? `<div style="text-align:center"><div class="screen-callout">👉 ${esc(card.callout)}</div></div>` : ''}`;
         } else if (card.type === 'card_comparison') {
           const lHtml = (card.leftItems || []).map((x) => `<div class="comp-item">✕ ${esc(x)}</div>`).join('');
           const rHtml = (card.rightItems || []).map((x) => `<div class="comp-item">✓ ${esc(x)}</div>`).join('');
@@ -1996,6 +2022,8 @@
       let terbaik = null;
       const coba = (sisa, baris) => {
         if (!sisa.length) {
+          // Kalimat baru selalu mulai di baris baru
+          if (baris.some((b) => /[!?.]\s/.test(b))) return;
           const ukuran = Math.min(190, 88000 / Math.max(...baris.map(lebar)), 560 / (baris.length * 1.1));
           if (!terbaik || ukuran > terbaik.ukuran + 1) terbaik = { baris, ukuran };
           return;
@@ -2020,7 +2048,7 @@
         const sorot = baris.length - 1;
         hsJudulEl.style.color = tema.teks;
         hsJudulEl.style.fontSize = `${Math.floor(ukuran)}px`;
-        hsJudulEl.innerHTML = baris.map((b, i) => `<span class="hs-baris"${i === sorot ? ` style="background:${tema.sorotBg};color:${tema.sorotTeks};padding-top:.06em;padding-bottom:.1em;margin-top:.08em"` : ''}>${esc(b)}</span>`).join('');
+        hsJudulEl.innerHTML = baris.map((b, i) => `<span class="hs-baris"${i === sorot ? ` style="background:${tema.sorotBg};color:${tema.sorotTeks};padding-top:.06em;padding-bottom:.1em;margin-top:.08em"` : ''}>${b.split(' ').map((k) => `<span class="hs-kata">${esc(k)}</span>`).join(' ')}</span>`).join('');
         hsBendaEl.innerHTML = `<svg viewBox="0 0 300 300">${BENDA_SAMPUL[benda] || BENDA_SAMPUL.dokumen}</svg>`;
       }
       return tema;
@@ -2055,6 +2083,18 @@
       const membal = 1 + 0.07 * Math.exp(-t * 9) * Math.cos(t * 26);
       hookSampulEl.style.display = 'block';
       hsJudulEl.style.transform = `scale(${membal})`;
+      // Tiap kata menghentak tepat saat diucapkan
+      const polosKata = (k) => String(k).toLowerCase().replace(/[^a-z0-9]/g, '');
+      const ucapan = (APP_DATA?.sync?.words || []).slice(0, 14);
+      let dari = 0;
+      hsJudulEl.querySelectorAll('.hs-kata').forEach((el) => {
+        const i = ucapan.findIndex((w, j) => j >= dari && polosKata(w.word) === polosKata(el.textContent));
+        if (i < 0) { el.style.transform = ''; return; }
+        dari = i + 1;
+        const lewat = t - ucapan[i].start;
+        const hentak = lewat < 0 ? 0 : Math.min(1, lewat / 0.06) * Math.exp(-Math.max(0, lewat - 0.06) * 7);
+        el.style.transform = `scale(${1 + 0.34 * hentak}) rotate(${(i % 2 ? 5 : -5) * hentak}deg)`;
+      });
       hsBendaEl.style.transform = `translateY(${Math.sin(t * 3.2) * 12}px) rotate(${-8 + Math.sin(t * 2.6) * 3}deg)`;
       openingHookEl.style.display = 'none';
       headerBar.style.display = 'none';

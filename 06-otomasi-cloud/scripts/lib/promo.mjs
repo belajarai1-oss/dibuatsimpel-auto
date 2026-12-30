@@ -34,6 +34,7 @@ export const PRODUK = {
     // Disalin dari isi e-book, jadi yang tampil sama dengan yang diterima
     contoh: [
       {type: 'screen_gemini', typedText: 'Dilarang mengarang harga -- untuk perkiraan harga yang belum saya sebutkan, wajib tulis [Isi harga lokal].'},
+      {type: 'screen_gemini', typedText: 'Dilarang keras mengarang nama penanggung jawab (PIC), nominal anggaran, atau tenggat waktu. Jika tidak ada di catatan, wajib tulis [Perlu dicek].'},
       {type: 'screen_gemini', typedText: 'Untuk setiap istilah asing atau konsep sulit, berikan 1 analogi kehidupan sehari-hari di Indonesia.'},
       {type: 'screen_gemini', typedText: 'Susun dalam tabel 5 kolom: Prioritas | Nama Alat | Alasan Praktis | Perkiraan Biaya | Status.'},
     ],

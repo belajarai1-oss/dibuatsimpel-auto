@@ -20,6 +20,7 @@ Ringkasan lengkap brand dan tautan resmi ada di **`point.md`**.
 | `_ARSIP-LAMA/` | Versi lama: branding lama, web lama, produk lama, kit dan produk awal | 📦 Arsip, jangan diubah |
 
 ## Belum dikerjakan (urut dari yang paling penting)
+0. ✅ Video utama 2 menit "AI AI AI AI! 2027 Mau Gimana?" (promo e-book gratis) dipasang untuk produksi 31 Des 2026. Contohnya di `02-karakter-dan-video/contoh-video-AI-2-menit.mp4`. Ide dengan `durasiMenit: 2` boleh lebih panjang. Render dibagi 4 bagian bersamaan, tetap 60 gambar per detik.
 0. ✅ Arah konten sejak 30 Des 2026: AI untuk kerjaan sehari-hari jadi yang utama, Excel pelengkap. Video baru lebih dari 1 menit. Aturan hook sampai penutup ada di `06-otomasi-cloud/scripts/lib/naskah.mjs`, ide dan naskah siap pakai ada di `06-otomasi-cloud/bank-ide-fyp.json` (`ideSiap`, `promoSiap`).
 0. ✅ Produk versi baru tayang di Lynk.id dan website dipasang ulang (29 Des 2026). Memasang website: dari `06-otomasi-cloud/bot-telegram-worker`, `npx wrangler pages deploy ../../03-website/dibuatsimpel-web --project-name dibuatsimpel26 --branch main`.
 0a. Ubah harga Admin Beres ke Rp49.000 setelah 20 pembeli, sekaligus di `06-otomasi-cloud/scripts/lib/promo.mjs`.

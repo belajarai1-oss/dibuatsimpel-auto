@@ -1842,6 +1842,732 @@
   "promoSiap": [
     {
       "promo": "ebook-ai",
+      "judul": "AI AI AI AI! 2027 Mau Gimana?",
+      "openingHook": "AI AI AI AI! 2027 Gimana?",
+      "hook": "AI AI AI AI! Coba bayangin, 2027 mau gimana?!",
+      "ringkasan": "Bukti AI polos dibanding AI yang sudah diatur untuk pekerja, UMKM, dan pelajar, lalu tiga langkah memasang instruksi.",
+      "ctaTeks": "ajakan halus mengetik alamat yang tampil di layar",
+      "durasiMenit": 2,
+      "pembuka": {
+        "duration": 4.8,
+        "voOverlap": 4.45,
+        "benda": "ai"
+      },
+      "naskah": {
+        "title": "AI AI AI AI! 2027 Mau Gimana?",
+        "openingHook": "AI AI AI AI! 2027 Gimana?",
+        "highlightWords": [
+          "AI",
+          "2027",
+          "polos",
+          "diatur",
+          "instruksi",
+          "buktinya",
+          "Panduan Prompting SIMPEL"
+        ],
+        "cover": {
+          "headline": "AI AI AI AI! 2027 Gimana?",
+          "headlineAccent": "",
+          "headlineLine2": ""
+        },
+        "scenes": [
+          {
+            "id": "s01",
+            "text": "AI AI AI AI!",
+            "tone": "hook",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s02",
+            "text": "Coba bayangin, 2027 mau gimana?!",
+            "tone": "hook",
+            "bgMode": "studio_corner",
+            "cameraMode": "studio",
+            "pose": "loncat",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s03",
+            "text": "Temanmu pakai AI, sainganmu juga pakai AI.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s04",
+            "text": "Aplikasinya sama, gratisnya juga sama.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain_halfbody",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "card_stat",
+              "value": "SAMA",
+              "label": "semua orang bisa memakai AI yang sama"
+            }
+          },
+          {
+            "id": "s05",
+            "text": "Terus, apa yang bikin hasilmu beda?",
+            "tone": "tanya",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s06",
+            "text": "Bukan aplikasi yang lebih mahal.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s07",
+            "text": "Jawabannya, AI yang sudah kamu atur sendiri.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "card_comparison",
+              "title": "AI yang sama, hasil beda",
+              "leftTitle": "AI polos",
+              "leftItems": [
+                "Menebak maumu",
+                "Jawabannya umum"
+              ],
+              "rightTitle": "AI yang diatur",
+              "rightItems": [
+                "Tahu kerjaanmu",
+                "Hasilnya siap pakai"
+              ]
+            }
+          },
+          {
+            "id": "s08",
+            "text": "Ini buktinya, tiga orang dengan tiga kerjaan.",
+            "tone": "semangat",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain_halfbody",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "card_steps",
+              "title": "Kita coba satu per satu",
+              "steps": [
+                "Pekerja: catatan rapat",
+                "UMKM: nota belanja",
+                "Pelajar: materi ujian"
+              ],
+              "activeIndex": 0,
+              "tag": "CONTOH"
+            }
+          },
+          {
+            "id": "s09",
+            "text": "Pertama, pekerja kantor yang baru selesai rapat.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "wipe",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s10",
+            "text": "Catatannya cuma begini, pendek dan belum lengkap.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain_halfbody",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "bukti_ai",
+              "bab": "CONTOH 1: PEKERJA",
+              "mode": "mentah",
+              "baris": [
+                "Brosur: Rina, Jumat",
+                "Stiker: Dodi",
+                "Harga: belum pasti"
+              ],
+              "sorot": -1,
+              "lanjut": false,
+              "callout": ""
+            }
+          },
+          {
+            "id": "s11",
+            "text": "AI polos menjawab rapi, tapi tidak ada tugasnya.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "whoosh",
+            "card": {
+              "type": "bukti_ai",
+              "bab": "CONTOH 1: PEKERJA",
+              "mode": "polos",
+              "baris": [
+                "Rapat membahas brosur, stiker, dan harga.",
+                "Semua pihak diharapkan bekerja sama."
+              ],
+              "sorot": 1,
+              "lanjut": false,
+              "callout": ""
+            }
+          },
+          {
+            "id": "s12",
+            "text": "Sekarang, AI yang sudah diatur jadi asisten notulen.",
+            "tone": "semangat",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain_halfbody",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "ding",
+            "card": {
+              "type": "bukti_ai",
+              "bab": "CONTOH 1: PEKERJA",
+              "mode": "diatur",
+              "baris": [
+                "Brosur|Rina, Jumat",
+                "Stiker|Dodi, [Perlu dicek]",
+                "Harga|[Perlu dicek]"
+              ],
+              "sorot": -1,
+              "lanjut": false,
+              "callout": ""
+            }
+          },
+          {
+            "id": "s13",
+            "text": "Siapa, mengerjakan apa, kapan, semuanya kelihatan.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "bukti_ai",
+              "bab": "CONTOH 1: PEKERJA",
+              "mode": "diatur",
+              "baris": [
+                "Brosur|Rina, Jumat",
+                "Stiker|Dodi, [Perlu dicek]",
+                "Harga|[Perlu dicek]"
+              ],
+              "sorot": 0,
+              "lanjut": true,
+              "callout": ""
+            }
+          },
+          {
+            "id": "s14",
+            "text": "Yang tidak disebut diberi tanda, bukan dikarang.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain_halfbody",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "bukti_ai",
+              "bab": "CONTOH 1: PEKERJA",
+              "mode": "diatur",
+              "baris": [
+                "Brosur|Rina, Jumat",
+                "Stiker|Dodi, [Perlu dicek]",
+                "Harga|[Perlu dicek]"
+              ],
+              "sorot": 1,
+              "lanjut": true,
+              "callout": ""
+            }
+          },
+          {
+            "id": "s15",
+            "text": "Tinggal kirim ke grup, tidak perlu mengulang rapat.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "closeup",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s16",
+            "text": "Kedua, pemilik warung dengan nota yang menumpuk.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "wipe",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s17",
+            "text": "Isinya gula, gelas, gas, dan es batu tanpa harga.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "explain",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "bukti_ai",
+              "bab": "CONTOH 2: UMKM",
+              "mode": "mentah",
+              "baris": [
+                "Gula 36 ribu",
+                "Gelas plastik 15 ribu",
+                "Gas 22 ribu",
+                "Es batu, lupa harganya"
+              ],
+              "sorot": -1,
+              "lanjut": false,
+              "callout": ""
+            }
+          },
+          {
+            "id": "s18",
+            "text": "AI polos malah memberi tips mengatur keuangan.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "explain_halfbody",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "whoosh",
+            "card": {
+              "type": "bukti_ai",
+              "bab": "CONTOH 2: UMKM",
+              "mode": "polos",
+              "baris": [
+                "Catat pengeluaran setiap hari.",
+                "Pisahkan uang pribadi dan usaha."
+              ],
+              "sorot": 0,
+              "lanjut": false,
+              "callout": ""
+            }
+          },
+          {
+            "id": "s19",
+            "text": "AI yang sudah diatur langsung membuat rekapnya.",
+            "tone": "semangat",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "explain",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "ding",
+            "card": {
+              "type": "bukti_ai",
+              "bab": "CONTOH 2: UMKM",
+              "mode": "diatur",
+              "baris": [
+                "Gula|Rp36.000",
+                "Gelas plastik|Rp15.000",
+                "Gas|Rp22.000",
+                "Es batu|[Isi harga]",
+                "Sementara|Rp73.000"
+              ],
+              "sorot": -1,
+              "lanjut": false,
+              "callout": ""
+            }
+          },
+          {
+            "id": "s20",
+            "text": "Totalnya muncul, harga es batu ditanyakan dulu.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "explain_halfbody",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "bukti_ai",
+              "bab": "CONTOH 2: UMKM",
+              "mode": "diatur",
+              "baris": [
+                "Gula|Rp36.000",
+                "Gelas plastik|Rp15.000",
+                "Gas|Rp22.000",
+                "Es batu|[Isi harga]",
+                "Sementara|Rp73.000"
+              ],
+              "sorot": 3,
+              "lanjut": true,
+              "callout": ""
+            }
+          },
+          {
+            "id": "s21",
+            "text": "Nota yang tadinya di laci, sekarang jadi catatan rapi.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s22",
+            "text": "Ketiga, pelajar yang besok ujian biologi.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "mengangguk",
+            "transition": "wipe",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s23",
+            "text": "AI polos memberi ringkasan panjang, dibaca, lalu lupa.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "whoosh",
+            "card": {
+              "type": "bukti_ai",
+              "bab": "CONTOH 3: PELAJAR",
+              "mode": "polos",
+              "baris": [
+                "Fotosintesis adalah proses pembuatan makanan pada tumbuhan yang terjadi di kloroplas ...",
+                "Proses ini terdiri dari reaksi terang dan reaksi gelap ..."
+              ],
+              "sorot": -1,
+              "lanjut": false,
+              "callout": ""
+            }
+          },
+          {
+            "id": "s24",
+            "text": "AI yang diatur jadi tutor malah balik bertanya.",
+            "tone": "semangat",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain_halfbody",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "ding",
+            "card": {
+              "type": "bukti_ai",
+              "bab": "CONTOH 3: PELAJAR",
+              "mode": "diatur",
+              "baris": [
+                "Daun itu seperti dapur.",
+                "Soal 1: dapur itu butuh bahan apa saja?",
+                "Jawab dulu, kuncinya nanti."
+              ],
+              "sorot": -1,
+              "lanjut": false,
+              "callout": ""
+            }
+          },
+          {
+            "id": "s25",
+            "text": "Dijelaskan pakai dapur, lalu diuji satu soal.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "bukti_ai",
+              "bab": "CONTOH 3: PELAJAR",
+              "mode": "diatur",
+              "baris": [
+                "Daun itu seperti dapur.",
+                "Soal 1: dapur itu butuh bahan apa saja?",
+                "Jawab dulu, kuncinya nanti."
+              ],
+              "sorot": 0,
+              "lanjut": true,
+              "callout": ""
+            }
+          },
+          {
+            "id": "s26",
+            "text": "Kamu jawab dulu, baru dikoreksi.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s27",
+            "text": "Tiga orang, tiga kerjaan, aplikasinya tetap sama.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "card_steps",
+              "title": "Aplikasinya tetap sama",
+              "steps": [
+                "Pekerja: catatan rapat",
+                "UMKM: nota belanja",
+                "Pelajar: materi ujian"
+              ],
+              "activeIndex": 2,
+              "tag": "BUKTI"
+            }
+          },
+          {
+            "id": "s28",
+            "text": "Ternyata bedanya cuma satu, instruksi yang dipasang di awal.",
+            "tone": "semangat",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s29",
+            "text": "Gini caranya.",
+            "tone": "hook",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "loncat",
+            "transition": "wipe",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s30",
+            "text": "Satu, buka pengaturan AI, cari bagian instruksi.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain_halfbody",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "card_steps",
+              "title": "Gini caranya",
+              "steps": [
+                "Buka pengaturan, cari instruksi",
+                "Tulis peran, aturan, bentuk hasil",
+                "Coba satu tugas asli, perbaiki"
+              ],
+              "activeIndex": 0,
+              "tag": "3 LANGKAH"
+            }
+          },
+          {
+            "id": "s31",
+            "text": "Namanya beda tiap aplikasi, tapi isinya bisa sama.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "card_steps",
+              "title": "Nama menunya",
+              "steps": [
+                "Gemini: Petunjuk untuk Gemini",
+                "ChatGPT: Instruksi khusus",
+                "Claude: Instruksi"
+              ],
+              "activeIndex": 0,
+              "tag": "BISA BERUBAH"
+            }
+          },
+          {
+            "id": "s32",
+            "text": "Dua, tulis peran, aturan, dan bentuk hasilnya.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain_halfbody",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "card_steps",
+              "title": "Gini caranya",
+              "steps": [
+                "Buka pengaturan, cari instruksi",
+                "Tulis peran, aturan, bentuk hasil",
+                "Coba satu tugas asli, perbaiki"
+              ],
+              "activeIndex": 1,
+              "tag": "3 LANGKAH"
+            }
+          },
+          {
+            "id": "s33",
+            "text": "Contohnya, untuk notulen isinya seperti ini.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "zoom_computer",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Kamu sekretaris rapat. Pisahkan keputusan dan tugas. Jangan mengarang nama atau tanggal. Hasilnya tabel: tugas, siapa, tenggat.",
+              "callout": "Peran, aturan, bentuk hasil"
+            }
+          },
+          {
+            "id": "s34",
+            "text": "Tiga, coba dengan satu tugas asli, lalu perbaiki.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain_halfbody",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "card_steps",
+              "title": "Gini caranya",
+              "steps": [
+                "Buka pengaturan, cari instruksi",
+                "Tulis peran, aturan, bentuk hasil",
+                "Coba satu tugas asli, perbaiki"
+              ],
+              "activeIndex": 2,
+              "tag": "3 LANGKAH"
+            }
+          },
+          {
+            "id": "s35",
+            "text": "Tapi ingat, jangan masukkan kata sandi atau nomor KTP.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "closeup",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s36",
+            "text": "Hasilnya juga tetap kamu cek, karena AI bisa salah.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s37",
+            "text": "Malas menulis dari nol? Tiga perintahnya sudah kami siapkan.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "zoom_computer",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Dilarang keras mengarang nama penanggung jawab (PIC), nominal anggaran, atau tenggat waktu. Jika tidak ada di catatan, wajib tulis [Perlu dicek].",
+              "callout": "Potongan dari e-book"
+            }
+          },
+          {
+            "id": "s38",
+            "text": "Ada di Panduan Prompting SIMPEL, e-book gratis.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "explain_halfbody",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "card_steps",
+              "title": "3 perintah siap salin",
+              "steps": [
+                "Pekerja: notulen rapat",
+                "UMKM: nota sampai belanja alat",
+                "Pelajar: tutor dan soal latihan"
+              ],
+              "activeIndex": 0,
+              "tag": "E-BOOK GRATIS"
+            }
+          },
+          {
+            "id": "s39",
+            "text": "Jadi, 2027 nanti, AI-mu mau tetap polos?",
+            "tone": "tanya",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s40",
+            "text": "Ketik alamat di layar ini di browser kamu.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "explain_halfbody",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "pop",
+            "card": {
+              "type": "card_cta",
+              "variant": "save",
+              "promptLabel": "",
+              "dmTitle": "",
+              "dmBody": ""
+            }
+          }
+        ],
+        "caption": {
+          "outroMode": "save",
+          "ig": "AI AI AI AI! Coba bayangin, 2027 mau gimana?\n\nAplikasinya sama, tapi hasilnya beda kalau AI-mu sudah diatur. Di video ini ada contoh untuk pekerja, UMKM, dan pelajar, lalu cara memasangnya. Jangan masukkan kata sandi atau nomor KTP, dan tetap cek hasilnya.\n\nKamu tim pekerja, UMKM, atau pelajar?\n\n#dibuatsimpel #tipsai #belajarai #umkm #pelajar",
+          "tiktok": "AI AI AI AI! 2027 mau gimana? Kamu tim pekerja, UMKM, atau pelajar?\n#dibuatsimpel #tipsai #belajarai #umkm #pelajar"
+        }
+      }
+    },
+    {
+      "promo": "ebook-ai",
       "judul": "Lima Alat Mau Dibeli, Uangnya Cuma Cukup Buat Dua",
       "openingHook": "Beli Mana Dulu?",
       "hook": "Lima alat mau dibeli, uangnya cuma cukup buat dua.",

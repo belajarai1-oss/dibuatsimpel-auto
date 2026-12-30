@@ -123,8 +123,14 @@ function resolveSfxPath(name) {
   return outWav;
 }
 
-function collectSfxEvents(scenes, opening) {
+function collectSfxEvents(scenes, opening, words = []) {
   const events = [];
+  // Hook berulang ("AI, AI, AI, AI!"): satu ketukan bunyi per kata
+  const awal = words.slice(0, 6).map((w) => String(w.word).toLowerCase().replace(/[^a-z0-9]/g, ''));
+  if (opening?.enabled && awal[0] && awal[0] === awal[1]) {
+    const f = resolveSfxPath('pop');
+    words.slice(0, 6).forEach((w, i) => { if (f && awal[i] === awal[0]) events.push({ file: f, delayMs: Math.round(w.start * 1000), gain: 0.5 }); });
+  }
   if (opening && opening.enabled) {
     const dur = Math.max(1.8, Number(opening.duration || 3.0));
     const scale = dur / 3.0;
@@ -247,16 +253,7 @@ async function renderQaSheet(page, sync, outDir) {
   }
 }
 
-async function main() {
-  const args = parseArgs(process.argv);
-  const storyboard = JSON.parse(fs.readFileSync(path.resolve(args.storyboard), 'utf-8'));
-  const sync = args.sync ? JSON.parse(fs.readFileSync(path.resolve(args.sync), 'utf-8')) : null;
-  const outDir = path.resolve(args.outDir);
-  fs.mkdirSync(outDir, { recursive: true });
-
-  const { server, port } = await startDualServer(SKILL_DIR, path.resolve(args.workspace));
-  const stageUrl = `http://127.0.0.1:${port}/_skill/resources/stage.html`;
-
+async function bukaBrowser() {
   let browser;
   const isCiLinux = Boolean(process.env.CI) || process.platform === 'linux';
   const swiftshaderArgs = [
@@ -285,16 +282,62 @@ async function main() {
       browser = await chromium.launch({ headless: true, args: swiftshaderArgs });
     }
   }
+  return browser;
+}
+
+async function bukaPanggung(browser, stageUrl, storyboard, sync) {
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+  page.on('pageerror', (err) => console.error('[STAGE ERROR]', err));
+  await page.goto(stageUrl, { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => typeof window.initProject === 'function', null, { timeout: 60000 });
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate((payload) => window.initProject(payload), { storyboard, sync });
+  await page.waitForFunction(() => window.__STAGE_READY__ === true, null, { timeout: 60000 });
+  return page;
+}
+
+// Satu potongan video tanpa suara. Tiap gambar dihitung dari waktunya, jadi potongan bisa dibuat bersamaan.
+async function renderPotongan({ page, dari, sampai, fps, sync, maxrate, keluaran, catat }) {
+  const ff = spawn('ffmpeg', [
+    '-y', '-f', 'image2pipe', '-vcodec', 'mjpeg', '-framerate', String(fps), '-i', '-',
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', `${maxrate}k`, '-bufsize', `${maxrate * 2}k`,
+    '-bf', '0', '-g', String(fps * 2), '-pix_fmt', 'yuv420p', keluaran
+  ], { stdio: ['pipe', 'ignore', 'pipe'] });
+  let galat = '';
+  ff.stderr.on('data', (d) => (galat = (galat + d.toString()).slice(-4000)));
+  ff.stdin.on('error', () => {});
+  const selesai = new Promise((resolve, reject) => {
+    ff.on('error', reject);
+    ff.on('close', (kode) => (kode === 0 ? resolve() : reject(new Error(`FFmpeg gagal (${kode}):\n${galat}`))));
+  });
+  selesai.catch(() => {});
+  for (let f = dari; f < sampai; f++) {
+    const syncFrame = Math.min(sync.totalFrames - 1, Math.round((f / fps) * (sync.fps || fps)));
+    await page.evaluate((idx) => window.renderFrame(idx, false), syncFrame);
+    const buf = await page.screenshot({ type: 'jpeg', quality: 94 });
+    if (ff.exitCode !== null) break;
+    if (!ff.stdin.write(buf)) await Promise.race([new Promise((r) => ff.stdin.once('drain', r)), selesai]);
+    catat();
+  }
+  ff.stdin.end();
+  await selesai;
+}
+
+async function main() {
+  const args = parseArgs(process.argv);
+  const storyboard = JSON.parse(fs.readFileSync(path.resolve(args.storyboard), 'utf-8'));
+  const sync = args.sync ? JSON.parse(fs.readFileSync(path.resolve(args.sync), 'utf-8')) : null;
+  const outDir = path.resolve(args.outDir);
+  fs.mkdirSync(outDir, { recursive: true });
+
+  const { server, port } = await startDualServer(SKILL_DIR, path.resolve(args.workspace));
+  const stageUrl = `http://127.0.0.1:${port}/_skill/resources/stage.html`;
+
+  const browser = await bukaBrowser();
+  const browserTambahan = [];
 
   try {
-    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-    page.on('pageerror', (err) => console.error('[STAGE ERROR]', err));
-
-    await page.goto(stageUrl, { waitUntil: 'networkidle' });
-    await page.waitForFunction(() => typeof window.initProject === 'function', null, { timeout: 15000 });
-    await page.evaluate(() => document.fonts.ready);
-    await page.evaluate((payload) => window.initProject(payload), { storyboard, sync });
-    await page.waitForFunction(() => window.__STAGE_READY__ === true, null, { timeout: 15000 });
+    const page = await bukaPanggung(browser, stageUrl, storyboard, sync);
 
     // 1. Render Cover PNG (4:5 safe)
     await page.evaluate((dbg) => window.renderCover(dbg), args.debugGuides);
@@ -322,7 +365,7 @@ async function main() {
 
     // 3. Mix VO + subtle studio SFX
     const mixedAudioPath = path.join(outDir, '_mixed_audio.m4a');
-    const sfxEvents = collectSfxEvents(sync.scenes, sync.opening || storyboard.opening);
+    const sfxEvents = collectSfxEvents(sync.scenes, sync.opening || storyboard.opening, sync.words);
     console.log(`[AUDIO] Mixing VO + ${sfxEvents.length} SFX events...`);
     await runFfmpegAudioMix(path.resolve(args.audio), sfxEvents, mixedAudioPath, renderDuration);
 
@@ -330,56 +373,42 @@ async function main() {
     const videoPath = path.join(outDir, 'video.mp4');
     console.log(`[VIDEO] Rendering ${maxFrames} frames (${renderDuration.toFixed(2)}s @ ${fps}fps) -> ${videoPath}`);
 
-    const ff = spawn('ffmpeg', [
-      '-y',
-      '-f', 'image2pipe',
-      '-vcodec', 'mjpeg',
-      '-framerate', String(fps),
-      '-i', '-',
-      '-i', mixedAudioPath,
-      '-map', '0:v:0',
-      '-map', '1:a:0',
-      '-c:v', 'libx264',
-      '-preset', 'fast',
-      '-crf', '20',
-      '-pix_fmt', 'yuv420p',
-      '-c:a', 'copy',
-      '-movflags', '+faststart',
-      '-shortest',
-      videoPath
-    ], { stdio: ['pipe', 'ignore', 'pipe'] });
-
-    let ffStderr = '';
-    ff.stderr.on('data', (d) => (ffStderr += d.toString()));
-
+    // Batas ukuran sekitar 45 MB, supaya video panjang pun masih bisa dikirim lewat Telegram
+    const maxrate = Math.max(1500, Math.min(8000, Math.floor((45 * 8192) / renderDuration) - 200));
+    const pekerja = Math.max(1, Math.min(Number(process.env.RENDER_PEKERJA) || Math.min(4, os.cpus().length), Math.ceil(maxFrames / (fps * 5))));
+    console.log(`[VIDEO] ${pekerja} bagian dikerjakan bersamaan, maksimal ${maxrate} kbps`);
+    const potongan = Array.from({ length: pekerja }, (_, i) => ({
+      dari: Math.round((i * maxFrames) / pekerja),
+      sampai: Math.round(((i + 1) * maxFrames) / pekerja),
+      keluaran: path.join(outDir, `_potongan_${i}.mp4`)
+    }));
     const t0 = Date.now();
-    for (let f = 0; f < maxFrames; f++) {
-      // Map frame index cleanly if --fps differs from sync.fps
-      const syncFrame = Math.min(sync.totalFrames - 1, Math.round((f / fps) * (sync.fps || fps)));
-      await page.evaluate((idx) => window.renderFrame(idx, false), syncFrame);
-      const buf = await page.screenshot({ type: 'jpeg', quality: 94 });
-      if (!ff.stdin.write(buf)) {
-        await new Promise((r) => ff.stdin.once('drain', r));
+    let jadi = 0;
+    const catat = () => {
+      jadi += 1;
+      if (jadi % (fps * 5) === 0 || jadi === maxFrames) {
+        console.log(`[VIDEO] Progress: ${jadi}/${maxFrames} (${Math.round((jadi / maxFrames) * 100)}%) — ${((Date.now() - t0) / 1000).toFixed(0)}s`);
       }
-      if ((f + 1) % fps === 0 || f === maxFrames - 1) {
-        const pct = Math.round(((f + 1) / maxFrames) * 100);
-        const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
-        console.log(`[VIDEO] Progress: ${f + 1}/${maxFrames} (${pct}%) — ${elapsed}s`);
+    };
+    await Promise.all(potongan.map(async (p, i) => {
+      let hal = page;
+      if (i > 0) {
+        const b = await bukaBrowser();
+        browserTambahan.push(b);
+        hal = await bukaPanggung(b, stageUrl, storyboard, sync);
       }
-    }
+      await renderPotongan({ page: hal, ...p, fps, sync, maxrate, catat });
+    }));
 
-    ff.stdin.end();
-    await new Promise((resolve, reject) => {
-      ff.on('close', (code) => {
-        if (code === 0) resolve();
-        else reject(new Error(`FFmpeg encode failed (${code}):\n${ffStderr}`));
-      });
-    });
+    const daftar = path.join(outDir, '_potongan.txt');
+    fs.writeFileSync(daftar, potongan.map((p) => `file '${path.basename(p.keluaran)}'`).join('\n'));
+    await runCmd('ffmpeg', ['-y', '-f', 'concat', '-safe', '0', '-i', daftar, '-i', mixedAudioPath, '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy', '-movflags', '+faststart', '-shortest', videoPath]);
+    for (const f of [daftar, ...potongan.map((p) => p.keluaran)]) fs.unlinkSync(f);
 
     if (fs.existsSync(mixedAudioPath)) fs.unlinkSync(mixedAudioPath);
-    console.log(`[DONE] 60fps MP4 ready: ${videoPath}`);
+    console.log(`[DONE] ${fps}fps MP4 ready: ${videoPath}`);
   } finally {
-    await browser.close();
+    await Promise.all([browser, ...browserTambahan].map((b) => b.close().catch(() => {})));
     server.close();
   }
 }

@@ -49,7 +49,7 @@ const kataPenting = (t) =>
     .filter((k) => (k.length > 3 || k === 'ai' || k === 'bos') && !UMUM.has(k));
 
 /** Daftar kekurangan mutu. Kosong berarti lolos. */
-export function kekuranganNaskah(storyboard, {promo = false} = {}) {
+export function kekuranganNaskah(storyboard, {promo = false, menit = 1} = {}) {
   const s = storyboard.scenes;
   const kurang = [];
   const awal = s[0]?.text || '';
@@ -65,8 +65,8 @@ export function kekuranganNaskah(storyboard, {promo = false} = {}) {
     if (jumlahKata(x.text) > 14) kurang.push(`kalimat terlalu panjang: "${x.text}"`);
   }
   const total = jumlahKata(s.map((x) => x.text).join(' '));
-  if (total < KATA_MIN) kurang.push(`naskah baru ${total} kata, videonya belum sampai 1 menit. Tambah contoh nyata sampai 168–182 kata`);
-  if (total > 200) kurang.push(`naskah ${total} kata, kepanjangan. Target 168–182 kata`);
+  if (total < KATA_MIN * menit * (menit > 1 ? 0.85 : 1)) kurang.push(`naskah baru ${total} kata, videonya belum sampai 1 menit. Tambah contoh nyata sampai 168–182 kata`);
+  if (total > 200 * menit) kurang.push(`naskah ${total} kata, kepanjangan. Target 168–182 kata`);
   const ajakan = s.slice(0, -1).find((x) => AJAKAN.test(x.text));
   if (ajakan) kurang.push(`ajakan muncul sebelum penutup: "${ajakan.text}"`);
   const akhir = s.at(-1)?.text || '';
@@ -79,8 +79,8 @@ export function kekuranganNaskah(storyboard, {promo = false} = {}) {
 }
 
 /** Percobaan terakhir dilonggarkan, supaya soal gaya bahasa tidak membuat video hari itu kosong. */
-export function periksaMutu(storyboard, {promo = false, longgar = false} = {}) {
-  const kurang = kekuranganNaskah(storyboard, {promo});
+export function periksaMutu(storyboard, {promo = false, longgar = false, menit = 1} = {}) {
+  const kurang = kekuranganNaskah(storyboard, {promo, menit});
   if (!kurang.length) return;
   if (longgar) return console.warn(`⚠️ Naskah tetap dipakai walau: ${kurang.join('; ')}`);
   throw new Error(kurang.slice(0, 5).join('; '));
