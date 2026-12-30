@@ -449,7 +449,7 @@ function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeywo
 function buatPromptGemini({nomor, slug, ide, riwayatJudul, storyboardLama, revisi, outroMode, salah = ''}) {
   const panduanOutro = ide?.promo
     ? `ENDING TIPE PROMO (ajakan halus, tidak memaksa):
-   - Scene terakhir pakai card_cta dengan "variant": "save". Kalimatnya mengajak melihat detail ${PRODUK[ide.promo].nama} di link bio.`
+   - Scene terakhir pakai card_cta dengan "variant": "save". Kalimatnya mengajak mengetik alamat yang tampil di layar ke browser untuk melihat ${PRODUK[ide.promo].nama}. Jangan menyebut link bio.`
     : outroMode === 'community'
       ? `ENDING TIPE "community" (Pancing komentar alami — TANPA jualan, TANPA minta komen kata kunci bot!):
    - Scene terakhir pakai card_cta dengan "variant": "community" (isi "promptLabel", "dmTitle" pertanyaan ringan relevan, "dmBody" ajakan cerita di komentar).`

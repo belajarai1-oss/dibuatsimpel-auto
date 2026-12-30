@@ -4,6 +4,8 @@
 import {sekarangWIB} from './waktu.mjs';
 
 const TOKO = 'lynk.id/dibuatsimpel';
+// Link di bio TikTok belum bisa ditekan (follower belum cukup), jadi penonton diajak mengetik alamatnya.
+const IG = '@dibuatsimpel26';
 
 export const PRODUK = {
   'admin-beres': {
@@ -88,7 +90,7 @@ export const arahanPromo = (id) => {
   return `Ini video promosi produk sendiri yang jujur dan tidak memaksa.
 ${faktaProduk(id)}
 Susunan: masalahnya, satu tips singkat yang tetap berguna tanpa membeli, lalu perlihatkan hasil dari ${p.nama} dengan data contoh, lalu ajakan halus.
-Sebut "${p.nama}" di dua atau tiga kalimat dan sebut bahwa ini berkas Excel. Kalimat terakhir mengajak melihat detailnya di link bio.
+Sebut "${p.nama}" di dua atau tiga kalimat dan sebut bahwa ini berkas Excel. Kalimat terakhir mengajak mengetik alamat yang tampil di layar ke browser, contoh: "Ketik alamat di layar ini di browser kamu." Jangan mengeja alamatnya dan jangan menyebut bio atau link bio, juga di caption, karena link di bio TikTok belum bisa ditekan.
 Untuk memperlihatkan isi produknya, pakai 1 atau 2 kartu "screen_sheet" yang disalin PERSIS dari pilihan ini (pilih yang cocok dengan kalimatnya, tambahkan "rumus":"" dan "callout" sendiri):
 ${p.contoh.map((c) => JSON.stringify({type: 'screen_sheet', ...c})).join('\n')}
 Kalimat di scene itu harus cocok dengan angkanya. Tabel lain hanya boleh dipakai untuk tips, dan wajib berisi rumus.
@@ -117,6 +119,9 @@ export function periksaNaskahPromo(id, storyboard, caption) {
     const kena = semua.match(pola);
     if (kena) throw new Error(`Naskah promo ${sebab}: "${kena[0]}"`);
   }
+  const bio = [suara, caption.ig, caption.tiktok].join(' ').match(/\b(?:link|tautan|cek|di)\s+(?:di\s+)?bio\b/i);
+  if (bio) throw new Error(`Naskah promo menyebut "${bio[0]}", padahal link di bio TikTok belum bisa ditekan. Ajak mengetik alamat yang ada di layar`);
+  if (!/\b(?:ketik|alamat)/i.test(storyboard.scenes.at(-1).text)) throw new Error('Kalimat terakhir naskah promo belum mengajak mengetik alamat yang ada di layar');
   if (id !== 'rekap-gratis' && /\bgratis\b/i.test(semua)) throw new Error('Naskah promo menyebut "gratis", padahal produknya berbayar');
 }
 
@@ -124,14 +129,14 @@ export function periksaNaskahPromo(id, storyboard, caption) {
 export const kartuPenutup = (id) => ({
   type: 'card_cta',
   variant: 'save',
-  promptLabel: '🔗 LINK ADA DI BIO',
-  dmTitle: PRODUK[id].nama,
-  dmBody: `${PRODUK[id].kartu} · ${TOKO}`,
+  promptLabel: '🔎 KETIK DI BROWSER',
+  dmTitle: TOKO,
+  dmBody: `${PRODUK[id].nama}: ${PRODUK[id].kartu}`,
 });
 
 export function captionPromo(id, caption) {
   const p = PRODUK[id];
-  const info = `${p.nama} (buatan kami sendiri). ${p.harga} ${p.syarat} Link di bio: ${TOKO}`;
+  const info = `${p.nama} (buatan kami sendiri). ${p.harga} ${p.syarat} Ketik ${TOKO} di browser, atau tekan link di bio Instagram ${IG}.`;
   // Keterangan produk ditaruh sebelum tagar
   const sisipkan = (teks, pemisah) => {
     const i = teks.search(/#\w/);
