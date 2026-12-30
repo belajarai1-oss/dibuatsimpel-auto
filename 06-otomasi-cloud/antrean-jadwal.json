@@ -84,41 +84,6 @@
       "status": "MENUNGGU_RENDER"
     },
     {
-      "slug": "DS-28",
-      "nomor": 28,
-      "judul": "Tolak Halus Pembeli Minta Diskon",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 112,
-      "estimasiDetik": 45,
-      "caption": {
-        "ig": "Bingung balas chat pembeli yang menawar harga sampai di bawah modal? Jangan langsung bilang tidak. Gunakan bantuan AI untuk membuat kalimat penolakan sopan yang menjelaskan kualitas barang sambil menawarkan bonus kecil. Tetap sopan tanpa rugi jualan! Simpan video ini buat dicontek nanti ya.\n\n#dibuatsimpel #tipsjualan #adminolshop #bisnisanakmuda #pelayananpelanggan #belajarAI #umkmindonesia",
-        "tiktok": "Tolak diskon di luar nalar tanpa bikin pembeli kabur. Pakai cara simpel ini biar jualan tetap untung dan hubungan tetap baik. Simpan videonya buat nanti! #tipsbisnis #adminolshop #jualanonline #umkm #dibuatsimpel",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-28T18:10:59.302Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-28/DS-28.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-28/cover-DS-28.jpg",
-      "releaseTag": "render-DS-28",
-      "ukuranMB": 32.9,
-      "durasiDetik": 47.4,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-30T01:00:00.000Z",
-      "tanggalTargetWIB": "2026-12-30",
-      "jadwalLabel": "Rab, 2026-12-30 pukul 08:00 WIB",
-      "diklaimPada": "2026-12-30T01:00:44.234Z",
-      "hasilUpload": {
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b3457c2929979eff788081c",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-34",
       "nomor": 34,
       "judul": "Cara Benar Tulis Tanggal di Excel Biar Bisa Diurutkan Otomatis",
@@ -401,6 +366,21 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-28",
+      "nomor": 28,
+      "judul": "Tolak Halus Pembeli Minta Diskon",
+      "selesaiPada": "2026-12-30T01:05:04.316Z",
+      "hasil": {
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b3457c2929979eff788081c",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7724895763418893575",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-33",
       "nomor": 33,
