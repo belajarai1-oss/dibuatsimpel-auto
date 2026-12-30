@@ -1,7 +1,7 @@
 {
  "nama": "ai-2027",
  "tugas": "rekam",
- "putaran": 2,
+ "putaran": 3,
  "suara": {
   "aku": "id-id-podcaster-1",
   "dimas": "id-id-assistant-1",
@@ -134,7 +134,7 @@
     ],
     [
      "aku",
-     "Jangan minta ringkasan. Jadikan AI tutormu.",
+     "Jangan minta ringkasan. Jadikan AI tutor kamu.",
      "encouraging"
     ],
     [
@@ -229,7 +229,7 @@
     ],
     [
      "aku",
-     "Ada di Panduan Prompting Simpel, e-book GRATIS.",
+     "Ada di Panduan Prompting Simpel. GRATIS!",
      "excited, inviting"
     ],
     [
@@ -239,10 +239,15 @@
     ],
     [
      "aku",
-     "Ketik alamat di layar ini di browser kamu.",
+     "Tinggal ketik alamat ini di browser kamu, ya.",
      "warm, direct invitation"
     ]
    ]
   }
+ ],
+ "hanya": [
+  "1-hook",
+  "4-rara",
+  "6-ajakan"
  ]
 }
