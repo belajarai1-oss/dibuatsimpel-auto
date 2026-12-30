@@ -20,6 +20,7 @@ Ringkasan lengkap brand dan tautan resmi ada di **`point.md`**.
 | `_ARSIP-LAMA/` | Versi lama: branding lama, web lama, produk lama, kit dan produk awal | 📦 Arsip, jangan diubah |
 
 ## Belum dikerjakan (urut dari yang paling penting)
+0. ✅ Arah konten sejak 30 Des 2026: AI untuk kerjaan sehari-hari jadi yang utama, Excel pelengkap. Video baru lebih dari 1 menit. Aturan hook sampai penutup ada di `06-otomasi-cloud/scripts/lib/naskah.mjs`, ide dan naskah siap pakai ada di `06-otomasi-cloud/bank-ide-fyp.json` (`ideSiap`, `promoSiap`).
 0. ✅ Produk versi baru tayang di Lynk.id dan website dipasang ulang (29 Des 2026). Memasang website: dari `06-otomasi-cloud/bot-telegram-worker`, `npx wrangler pages deploy ../../03-website/dibuatsimpel-web --project-name dibuatsimpel26 --branch main`.
 0a. Ubah harga Admin Beres ke Rp49.000 setelah 20 pembeli, sekaligus di `06-otomasi-cloud/scripts/lib/promo.mjs`.
 1. Otomasi: pantau sekitar seminggu, lalu putuskan apakah tayang tanpa ketuk setuju (`otomatis.upload`). Cek juga masa berlaku kunci Buffer.

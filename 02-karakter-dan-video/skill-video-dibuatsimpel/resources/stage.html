@@ -319,6 +319,10 @@
     line-height: 1.35;
     color: #f8fafc;
   }
+  /* Contoh perintah adalah isi utama video, jadi hurufnya dibesarkan supaya terbaca di HP */
+  .chat-lebar .gemini-sidebar { display: none; }
+  .chat-lebar .gemini-input-box { font-size: 35px; min-height: 236px; padding: 20px 24px; }
+  .chat-lebar .gemini-sub { font-size: 22px; }
   .typing-caret {
     display: inline-block;
     width: 3px;
@@ -1817,8 +1821,9 @@
           const hl = card.highlightTarget || '';
           const clickAt = card.clickAtProgress ?? 0.35;
           const fullText = card.typedText || '';
-          const typeStart = Math.max(0.12, clickAt * 0.65);
-          const typeFrac = Math.max(0, Math.min(1, (progress - typeStart) / Math.max(0.25, 0.85 - typeStart)));
+          // Selesai terketik sebelum separuh adegan, supaya sempat dibaca
+          const typeStart = 0.04;
+          const typeFrac = Math.max(0, Math.min(1, (progress - typeStart) / 0.38));
           const shownText = fullText.slice(0, Math.floor(fullText.length * typeFrac));
           const caret = (Math.floor(sceneElapsed * 5) % 2 === 0) ? 1 : 0;
           const chipsHtml = (card.chips || []).map((c) => `<span class="gemini-chip">✓ ${esc(c)}</span>`).join('');
@@ -1828,7 +1833,7 @@
                 <div class="win-dots"><span class="win-dot" style="background:#f43f5e"></span><span class="win-dot" style="background:#fbbf24"></span><span class="win-dot" style="background:#2dd4bf"></span></div>
                 <div class="win-url">🔒 ${esc(card.url || 'gemini.google.com/saved-info')}</div>
               </div>
-              <div class="gemini-body">
+              <div class="gemini-body${active === 'chat' ? ' chat-lebar' : ''}">
                 <div class="gemini-sidebar">
                   <div>
                     <div class="gemini-logo"><span class="gemini-spark"></span>Gemini</div>
@@ -1966,10 +1971,13 @@
       uang: kotak(14, 74, 272, 160, '#22c55e', 24) + kotak(30, 90, 240, 128, '#bbf7d0', 16) + '<circle cx="150" cy="154" r="46" fill="#22c55e"/><text x="150" y="172" text-anchor="middle" font-size="50" font-weight="900" fill="#ffffff" font-family="Nunito">Rp</text>',
       dokumen: '<path d="M62 18h126l58 58v188a18 18 0 0 1-18 18H62a18 18 0 0 1-18-18V36a18 18 0 0 1 18-18z" fill="#ffffff"/><path d="M188 18l58 58h-58z" fill="#94a3b8"/>'
         + [104, 142, 180, 218].map((y, i) => kotak(74, y, i === 3 ? 90 : 142, 18, i === 1 ? '#14b8a6' : '#cbd5e1', 9)).join(''),
+      ai: kotak(141, 18, 18, 48, '#94a3b8', 9) + '<circle cx="150" cy="22" r="18" fill="#fde047"/>' + kotak(8, 124, 30, 76, '#94a3b8', 12) + kotak(262, 124, 30, 76, '#94a3b8', 12)
+        + kotak(28, 60, 244, 206, '#ffffff', 48) + kotak(54, 92, 192, 112, '#0f172a', 34) + '<circle cx="110" cy="146" r="19" fill="#2dd4bf"/><circle cx="190" cy="146" r="19" fill="#2dd4bf"/>' + kotak(112, 224, 76, 14, '#94a3b8', 7),
       jadwal: kotak(22, 42, 256, 236, '#ffffff', 26) + kotak(22, 42, 256, 66, '#f43f5e', 26) + kotak(22, 80, 256, 28, '#f43f5e', 0) + kotak(82, 20, 18, 48, '#0f172a', 9) + kotak(200, 20, 18, 48, '#0f172a', 9)
         + [0, 1, 2].map((b) => [0, 1, 2, 3].map((k) => kotak(44 + k * 56, 126 + b * 48, 42, 34, b === 1 && k === 2 ? '#14b8a6' : '#cbd5e1', 8)).join('')).join('')
     };
     const POLA_BENDA = [
+      ['ai', /\bAI\b|gemini|chatgpt|prompt|perintah/i],
       ['chat', /chat|balas|pesan|nawar|diskon|komplain|pembeli|pelanggan|marah|maaf/i],
       ['stok', /stok|gudang|barang/i],
       ['jadwal', /jadwal|posting|tugas|rapat/i],

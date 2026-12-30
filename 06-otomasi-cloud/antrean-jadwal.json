@@ -3,7 +3,7 @@
   "zonaWaktu": "Asia/Jakarta",
   "aturanProduksi": {
     "fase": "Pertumbuhan Organik FYP (~60 -> 1.000+ pengikut)",
-    "rasioKonten": "84% murni solusi masalah harian pakai AI gratis (CTA simpan/komentar) : 16% soft CTA catatan gratis SIMPEL",
+    "rasioKonten": "AI untuk kerjaan sehari-hari jadi yang utama, Excel pelengkap (1 dari 10 video biasa, 1 dari 4 promo)",
     "studioKamarBaruWajib": true,
     "bgModeDiizinkan": [
       "studio_corner",
@@ -18,14 +18,15 @@
       "zoom_computer"
     ],
     "openingDioramaWajib": true,
-    "gayaBicara": "Santai, jujur, rendah hati, terasa seperti ngobrol dengan teman yang berbagi cara praktis, langsung ke isi. Dilarang lebay, dramatis, klikbait berlebihan, atau bahasa kaku ala robot AI."
+    "gayaBicara": "Santai, jujur, rendah hati, terasa seperti ngobrol dengan teman yang berbagi cara praktis, langsung ke isi. Dilarang lebay, dramatis, klikbait berlebihan, atau bahasa kaku ala robot AI.",
+    "durasi": "lebih dari 1 menit"
   },
   "defaultOpening": {
     "enabled": true,
     "duration": 2.1,
     "targetBgMode": "studio_corner",
-    "voOverlap": 0.75,
-    "pose": "melambai"
+    "voOverlap": 1.75,
+    "pose": "menunjuk"
   },
   "otomatis": {
     "render": true,
@@ -58,8 +59,14 @@
       "aktif": true,
       "jam": "18:30",
       "produk": [
-        "admin-beres",
-        "rekap-gratis"
+        "ebook-ai",
+        "paket-lengkap",
+        "ebook-ai",
+        "rekap-gratis",
+        "paket-lengkap",
+        "ebook-ai",
+        "paket-lengkap",
+        "admin-beres"
       ]
     },
     "produksiTerakhir": "2026-12-30",

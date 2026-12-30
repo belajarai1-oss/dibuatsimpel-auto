@@ -1,6 +1,6 @@
 {
   "versi": "2.0-fyp-growth",
-  "fokusFase": "Fase Pertumbuhan Organik (~60 -> 1.000+ pengikut): 84% murni bantu beresin masalah harian pakai AI gratis, 16% soft CTA catatan gratis SIMPEL. Gaya santai, jujur, rendah hati, langsung ke isi.",
+  "fokusFase": "AI untuk kerjaan sehari-hari jadi yang utama, Excel pelengkap. ideSiap dipakai dulu, urut dari atas.",
   "episodes": [
     {
       "nomor": 1,
@@ -285,6 +285,2324 @@
       "hook": "Capek ngetik satu-satu angka dari tumpukan struk belanja bulanan atau nota warung?",
       "ringkasan": "Foto struknya dengan cahaya jelas (tutup nomor rekening kalau ada), unggah ke AI gratis, lalu minta diubah jadi tabel berisi tanggal, nama barang, jumlah, dan harga yang siap disalin ke Excel atau Google Sheets — plus minta tandai tulisan yang buram supaya tetap kita cek ulang manual.",
       "ctaTeks": "Simpan dulu trik ini biar rekap nota akhir bulan jadi jauh lebih cepat."
+    }
+  ],
+  "ideSiap": [
+    {
+      "pilar": "AI bereskan kerjaan",
+      "outroMode": "save",
+      "judul": "Obrolan Rapat Panjang Jadi Daftar Tugas yang Jelas",
+      "openingHook": "Siapa Kerjakan Apa?",
+      "hook": "Rapat bubar, tidak ada yang ingat tugasnya siapa.",
+      "ringkasan": "Catatan rapat biasanya mencampur obrolan, keputusan, dan tugas. Tempel catatannya ke AI, minta dipisah: keputusan, lalu tabel tugas, penanggung jawab, dan tenggat. Trik tambahan: minta tanda \"perlu dicek\" kalau nama atau tanggalnya tidak disebut, supaya AI tidak mengarang.",
+      "ctaTeks": "Simpan video ini sebelum rapat berikutnya.",
+      "instruksiTambahan": "Pakai pesan ini di kartu screen_gemini, boleh dirapikan sedikit: \"Dari catatan rapat ini, buat tabel tugas, penanggung jawab, dan tenggat. Kalau tidak disebut, tulis perlu dicek. Jangan mengarang nama.\"",
+      "naskah": {
+        "title": "Obrolan Rapat Panjang Jadi Daftar Tugas yang Jelas",
+        "openingHook": "Siapa Kerjakan Apa?",
+        "highlightWords": [
+          "tugasnya",
+          "tabel",
+          "perlu dicek",
+          "AI"
+        ],
+        "cover": {
+          "headline": "Siapa Kerjakan Apa?",
+          "headlineAccent": "",
+          "headlineLine2": ""
+        },
+        "scenes": [
+          {
+            "id": "s01",
+            "text": "Rapat bubar, tidak ada yang ingat tugasnya siapa.",
+            "tone": "hook",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "pop",
+            "card": null
+          },
+          {
+            "id": "s02",
+            "text": "Besoknya semua saling tunggu, lalu bos bertanya ke kamu.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "studio",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s03",
+            "text": "Padahal catatan seacak ini bisa jadi tabel sejelas ini.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_comparison",
+              "title": "Catatan yang sama",
+              "leftTitle": "Catatan mentah",
+              "leftItems": [
+                "brosur?? tanya Rina",
+                "stiker, jumat kali ya"
+              ],
+              "rightTitle": "Setelah dirapikan",
+              "rightItems": [
+                "Rina: brosur, Jumat",
+                "Dodi: stiker, perlu dicek"
+              ]
+            }
+          },
+          {
+            "id": "s04",
+            "text": "Catatan rapat biasanya mencampur obrolan, keputusan, dan tugas.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s05",
+            "text": "Makanya dibaca tiga kali pun tetap bikin bingung.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "closeup",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s06",
+            "text": "Pertama, kumpulkan catatannya, seacak apa pun tulisannya.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain_halfbody",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Rapikan catatan rapat",
+              "steps": [
+                "Kumpulkan semua catatan",
+                "Samarkan nama dan nomor",
+                "Tempel ke AI dengan perintah jelas"
+              ],
+              "activeIndex": 0
+            }
+          },
+          {
+            "id": "s07",
+            "text": "Kedua, samarkan nama pelanggan dan hapus nomor teleponnya.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Rapikan catatan rapat",
+              "steps": [
+                "Kumpulkan semua catatan",
+                "Samarkan nama dan nomor",
+                "Tempel ke AI dengan perintah jelas"
+              ],
+              "activeIndex": 1
+            }
+          },
+          {
+            "id": "s08",
+            "text": "Ketiga, tempel ke AI dengan perintah yang jelas.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain_halfbody",
+            "pose": "berkedip",
+            "transition": "wipe",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Rapikan catatan rapat",
+              "steps": [
+                "Kumpulkan semua catatan",
+                "Samarkan nama dan nomor",
+                "Tempel ke AI dengan perintah jelas"
+              ],
+              "activeIndex": 2
+            }
+          },
+          {
+            "id": "s09",
+            "text": "Minta tabel berisi tugas, penanggung jawab, dan tenggat.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "zoom_computer",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Dari catatan rapat ini, buat tabel berisi tugas, penanggung jawab, dan tenggat.",
+              "callout": "Tempel catatanmu di bawahnya"
+            }
+          },
+          {
+            "id": "s10",
+            "text": "Dalam contoh ini, Rina pegang brosur sampai hari Jumat.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "zoom_computer",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_sheet",
+              "judul": "Contoh hasil rapat",
+              "kolom": [
+                "Tugas",
+                "Siapa",
+                "Tenggat"
+              ],
+              "baris": [
+                [
+                  "Cetak brosur",
+                  "Rina",
+                  "Jumat"
+                ],
+                [
+                  "Pesan stiker",
+                  "Dodi",
+                  "Senin"
+                ],
+                [
+                  "Foto produk",
+                  "Sari",
+                  "Rabu"
+                ]
+              ],
+              "sel": "B2",
+              "rumus": "",
+              "callout": "Contoh data"
+            }
+          },
+          {
+            "id": "s11",
+            "text": "Tapi ada satu kolom yang bisa diisi AI seenaknya.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s12",
+            "text": "Tenggat yang tidak pernah disebut, tiba-tiba ada tanggalnya.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain_halfbody",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_comparison",
+              "title": "Kolom tenggat",
+              "leftTitle": "Jawaban AI",
+              "leftItems": [
+                "Dodi: pesan stiker",
+                "Tenggat: Senin?"
+              ],
+              "rightTitle": "Catatan aslinya",
+              "rightItems": [
+                "Dodi: pesan stiker",
+                "Tanggal tidak disebut"
+              ]
+            }
+          },
+          {
+            "id": "s13",
+            "text": "Jadi, tambahkan aturan ini di bawah perintahmu.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "zoom_computer",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Kalau nama atau tanggalnya tidak disebut, tulis \"perlu dicek\". Jangan mengarang.",
+              "callout": "Satu aturan supaya AI tidak menebak"
+            }
+          },
+          {
+            "id": "s14",
+            "text": "Kalau datanya kosong, AI menulis perlu dicek.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "zoom_computer",
+            "pose": "menunjuk",
+            "transition": "wipe",
+            "sfx": "click",
+            "card": {
+              "type": "screen_sheet",
+              "judul": "Contoh hasil rapat",
+              "kolom": [
+                "Tugas",
+                "Siapa",
+                "Tenggat"
+              ],
+              "baris": [
+                [
+                  "Cetak brosur",
+                  "Rina",
+                  "Jumat"
+                ],
+                [
+                  "Pesan stiker",
+                  "Dodi",
+                  "Perlu dicek"
+                ],
+                [
+                  "Foto produk",
+                  "Sari",
+                  "Rabu"
+                ]
+              ],
+              "sel": "C3",
+              "rumus": "",
+              "callout": "Yang kosong langsung kelihatan"
+            }
+          },
+          {
+            "id": "s15",
+            "text": "Kamu tinggal tanya satu orang, bukan mengulang rapat.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "closeup",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s16",
+            "text": "Ternyata, catatan itu masih bisa dipakai sekali lagi.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s17",
+            "text": "Minta versi lima baris untuk dikirim ke grup.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "zoom_computer",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Ringkas tabel tadi jadi pesan WhatsApp untuk grup kantor. Maksimal 5 baris.",
+              "callout": "Sekali kerja, dua hasil"
+            }
+          },
+          {
+            "id": "s18",
+            "text": "Sebelum dikirim, cocokkan nama dan tanggal dengan catatanmu.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "explain_halfbody",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Cek sebelum kirim",
+              "steps": [
+                "Namanya benar",
+                "Tanggalnya sesuai catatan",
+                "Tidak ada tugas tambahan"
+              ],
+              "activeIndex": 1,
+              "tag": "CEK DULU"
+            }
+          },
+          {
+            "id": "s19",
+            "text": "Sekarang semua orang tahu tugasnya, lengkap dengan tenggatnya.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "ding",
+            "card": null
+          },
+          {
+            "id": "s20",
+            "text": "Rapat boleh panjang, tapi hasilnya cukup satu tabel.",
+            "tone": "santai",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "explain_halfbody",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_stat",
+              "value": "1 tabel",
+              "label": "tugas, siapa yang mengerjakan, dan kapan selesai"
+            }
+          },
+          {
+            "id": "s21",
+            "text": "Simpan video ini sebelum rapat kamu berikutnya.",
+            "tone": "santai",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": {
+              "type": "card_cta",
+              "variant": "save",
+              "promptLabel": "🔖 SIMPAN DULU",
+              "dmTitle": "Buat rapat berikutnya",
+              "dmBody": "Tinggal buka, lalu tiru perintahnya."
+            }
+          }
+        ],
+        "caption": {
+          "outroMode": "save",
+          "ig": "Rapat bubar, tapi tidak ada yang ingat tugasnya siapa.\n\nTempel catatan rapat ke AI, lalu minta tabel tugas, penanggung jawab, dan tenggat. Tambahkan aturan: kalau tidak disebut, tulis \"perlu dicek\". Cocokkan lagi dengan catatanmu sebelum dikirim.\n\nSimpan buat rapat berikutnya.\n\n#dibuatsimpel #tipsai #belajarai #aigratis #tipskerja",
+          "tiktok": "Rapat bubar, tapi tidak ada yang ingat tugasnya siapa. Simpan buat rapat berikutnya.\n#dibuatsimpel #tipsai #belajarai #aigratis #tipskerja"
+        }
+      }
+    },
+    {
+      "pilar": "Atur AI sekali",
+      "outroMode": "save",
+      "judul": "Dua Perintah ke AI untuk Satu Pengumuman, Hasilnya Beda Jauh",
+      "openingHook": "Beda Satu Perintah",
+      "hook": "Dua perintah, satu pengumuman, hasilnya beda jauh.",
+      "ringkasan": "Perintah pertama cuma \"buatkan pengumuman libur\". AI menebak pembacanya, jadi hasilnya panjang dan umum. Perintah kedua menyebut untuk siapa, isi pentingnya, dan bentuk hasilnya. Contoh kedua di tengah video: undangan rapat dengan tiga hal yang sama.",
+      "ctaTeks": "Simpan video ini buat pengumuman berikutnya.",
+      "instruksiTambahan": "Pakai pesan ini di kartu screen_gemini, boleh dirapikan sedikit: \"Buatkan pengumuman libur toko untuk pelanggan di WhatsApp. Libur tanggal 1 Januari, buka lagi tanggal 2. Maksimal 4 baris, ramah, tanpa basa-basi.\"",
+      "naskah": {
+        "title": "Dua Perintah ke AI untuk Satu Pengumuman, Hasilnya Beda Jauh",
+        "openingHook": "Beda Satu Perintah",
+        "highlightWords": [
+          "pengumuman",
+          "tiga hal",
+          "empat baris",
+          "AI"
+        ],
+        "cover": {
+          "headline": "Beda Satu Perintah",
+          "headlineAccent": "",
+          "headlineLine2": ""
+        },
+        "scenes": [
+          {
+            "id": "s01",
+            "text": "Dua perintah, satu pengumuman, hasilnya beda jauh.",
+            "tone": "hook",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "pop",
+            "card": null
+          },
+          {
+            "id": "s02",
+            "text": "Yang pertama bikin pelanggan berhenti baca di baris kedua.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "studio",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s03",
+            "text": "Yang kedua selesai dibaca sambil jalan.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_comparison",
+              "title": "Pengumuman libur toko",
+              "leftTitle": "Perintah singkat",
+              "leftItems": [
+                "Panjang dan kaku",
+                "Tanggal buka tidak ada"
+              ],
+              "rightTitle": "Perintah jelas",
+              "rightItems": [
+                "Cukup 4 baris",
+                "Tanggal libur dan buka jelas"
+              ]
+            }
+          },
+          {
+            "id": "s04",
+            "text": "Perintah pertama cuma begini: buatkan pengumuman libur.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "zoom_computer",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Buatkan pengumuman libur.",
+              "callout": "Terlalu sedikit petunjuk"
+            }
+          },
+          {
+            "id": "s05",
+            "text": "AI tidak tahu ini untuk siapa, jadi ia menebak.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "closeup",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s06",
+            "text": "Hasilnya kaku, panjang, dan tanggal bukanya tidak ada.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s07",
+            "text": "Perintah kedua cuma menambahkan tiga hal pendek.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "closeup",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s08",
+            "text": "Pertama, siapa yang membaca: pelanggan toko di WhatsApp.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain_halfbody",
+            "pose": "berkedip",
+            "transition": "wipe",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Tambahkan 3 hal ini",
+              "steps": [
+                "Siapa yang membaca",
+                "Isi yang wajib ada",
+                "Bentuk dan panjangnya"
+              ],
+              "activeIndex": 0
+            }
+          },
+          {
+            "id": "s09",
+            "text": "Kedua, isi wajibnya: tanggal libur dan tanggal buka.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Tambahkan 3 hal ini",
+              "steps": [
+                "Siapa yang membaca",
+                "Isi yang wajib ada",
+                "Bentuk dan panjangnya"
+              ],
+              "activeIndex": 1
+            }
+          },
+          {
+            "id": "s10",
+            "text": "Ketiga, bentuknya: empat baris, ramah, tanpa basa-basi.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain_halfbody",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Tambahkan 3 hal ini",
+              "steps": [
+                "Siapa yang membaca",
+                "Isi yang wajib ada",
+                "Bentuk dan panjangnya"
+              ],
+              "activeIndex": 2
+            }
+          },
+          {
+            "id": "s11",
+            "text": "Kalau digabung, perintahnya jadi seperti ini.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "zoom_computer",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Buatkan pengumuman libur toko untuk pelanggan di WhatsApp. Libur 1 Januari, buka lagi 2 Januari. Maksimal 4 baris, ramah, tanpa basa-basi.",
+              "callout": "Pembaca, isi wajib, dan bentuk"
+            }
+          },
+          {
+            "id": "s12",
+            "text": "Justru bagian ketiga yang paling gampang terlupa.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "studio",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s13",
+            "text": "Tanpa batas panjang, AI bebas menulis sepanjang apa pun.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s14",
+            "text": "Sekarang coba tiga hal itu untuk undangan rapat.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "zoom_computer",
+            "pose": "menunjuk",
+            "transition": "wipe",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Buatkan undangan rapat untuk tim gudang. Selasa jam 10 di ruang depan, bahas stok. Maksimal 3 baris.",
+              "callout": "Rumus yang sama, tugas yang beda"
+            }
+          },
+          {
+            "id": "s15",
+            "text": "Pembacanya tim gudang, isinya jam dan tempat, bentuknya tiga baris.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Undangan rapat",
+              "steps": [
+                "Pembaca: tim gudang",
+                "Isi: Selasa jam 10, ruang depan",
+                "Bentuk: 3 baris"
+              ],
+              "activeIndex": 1,
+              "tag": "CONTOH KEDUA"
+            }
+          },
+          {
+            "id": "s16",
+            "text": "Tapi jangan langsung disalin ke grup.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s17",
+            "text": "Baca sekali lagi, cocokkan tanggal dan jamnya.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Cek sebelum kirim",
+              "steps": [
+                "Tanggalnya benar",
+                "Jamnya benar",
+                "Tempatnya benar"
+              ],
+              "activeIndex": 0,
+              "tag": "CEK DULU"
+            }
+          },
+          {
+            "id": "s18",
+            "text": "AI bisa salah menulis hari, walau kalimatnya terlihat rapi.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s19",
+            "text": "Setelah semuanya cocok, baru kirim.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s20",
+            "text": "Perintah yang jelas itu tidak harus panjang.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "ding",
+            "card": null
+          },
+          {
+            "id": "s21",
+            "text": "Yang penting ada pembaca, isi wajib, dan bentuknya.",
+            "tone": "santai",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "explain",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_stat",
+              "value": "3 hal",
+              "label": "pembaca, isi wajib, dan bentuk hasilnya"
+            }
+          },
+          {
+            "id": "s22",
+            "text": "Simpan video ini buat pengumuman kamu berikutnya.",
+            "tone": "santai",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": {
+              "type": "card_cta",
+              "variant": "save",
+              "promptLabel": "🔖 SIMPAN DULU",
+              "dmTitle": "Buat pengumuman berikutnya",
+              "dmBody": "Pembaca, isi wajib, dan bentuknya."
+            }
+          }
+        ],
+        "caption": {
+          "outroMode": "save",
+          "ig": "Dua perintah, satu pengumuman, hasilnya beda jauh.\n\nBedanya cuma tiga hal: siapa yang membaca, isi yang wajib ada, dan bentuk hasilnya. Cocokkan lagi tanggal dan jamnya sebelum dikirim.\n\nSimpan buat pengumuman berikutnya.\n\n#dibuatsimpel #tipsai #belajarai #aigratis #tipskerja",
+          "tiktok": "Dua perintah, satu pengumuman, hasilnya beda jauh. Simpan buat pengumuman berikutnya.\n#dibuatsimpel #tipsai #belajarai #aigratis #tipskerja"
+        }
+      }
+    },
+    {
+      "pilar": "Atur AI sekali",
+      "outroMode": "community",
+      "judul": "Satu Kalimat Penutup yang Bikin AI Bertanya Balik",
+      "openingHook": "AI Jangan Nebak",
+      "hook": "Tambahkan satu kalimat ini di akhir perintahmu.",
+      "ringkasan": "AI jarang bilang kalau datanya kurang, ia langsung menebak. Minta AI mengajukan tiga pertanyaan dulu sebelum mengerjakan. Contoh: surat izin tidak masuk kerja, lalu contoh kedua: rencana acara kantor. Tunjukkan beda hasil sebelum dan sesudah ditanya.",
+      "ctaTeks": "Kalimat mana yang biasa kamu taruh di akhir perintah? Tulis di komentar.",
+      "instruksiTambahan": "Pakai pesan ini di kartu screen_gemini, boleh dirapikan sedikit: \"Buatkan surat izin tidak masuk kerja. Sebelum menulis, tanyakan dulu maksimal 3 hal yang kurang jelas.\"",
+      "naskah": {
+        "title": "Satu Kalimat Penutup yang Bikin AI Bertanya Balik",
+        "openingHook": "AI Jangan Nebak",
+        "highlightWords": [
+          "satu kalimat",
+          "tiga hal",
+          "menebak",
+          "AI"
+        ],
+        "cover": {
+          "headline": "AI Jangan Nebak",
+          "headlineAccent": "",
+          "headlineLine2": ""
+        },
+        "scenes": [
+          {
+            "id": "s01",
+            "text": "Tambahkan satu kalimat ini di akhir perintahmu.",
+            "tone": "hook",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "pop",
+            "card": null
+          },
+          {
+            "id": "s02",
+            "text": "Tanpa itu, AI menebak dan kamu yang sibuk revisi.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "studio",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s03",
+            "text": "Lihat bedanya di surat izin yang sama.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_comparison",
+              "title": "Surat izin kerja",
+              "leftTitle": "Langsung ditulis",
+              "leftItems": [
+                "Alasannya ditebak",
+                "Tanggalnya kosong"
+              ],
+              "rightTitle": "Ditanya dulu",
+              "rightItems": [
+                "Alasan sesuai ceritamu",
+                "Tanggalnya sudah benar"
+              ]
+            }
+          },
+          {
+            "id": "s04",
+            "text": "AI sering diam saja walau bahannya kurang.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s05",
+            "text": "Ia tetap menjawab, lalu mengisi bagian kosongnya sendiri.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "closeup",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s06",
+            "text": "Nah, kalimatnya begini: tanyakan dulu maksimal tiga hal.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "zoom_computer",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Buatkan surat izin tidak masuk kerja. Sebelum menulis, tanyakan dulu maksimal 3 hal yang kurang jelas.",
+              "callout": "Kalimat kedua ini kuncinya"
+            }
+          },
+          {
+            "id": "s07",
+            "text": "Taruh di paling bawah, setelah tugas utamanya.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "closeup",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s08",
+            "text": "Sekarang AI membalas dengan pertanyaan, bukan langsung surat.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "studio",
+            "pose": "berkedip",
+            "transition": "wipe",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s09",
+            "text": "Misalnya, izinnya tanggal berapa dan alasannya apa.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Contoh pertanyaan AI",
+              "steps": [
+                "Izinnya untuk tanggal berapa?",
+                "Alasannya apa?",
+                "Suratnya ditujukan ke siapa?"
+              ],
+              "activeIndex": 0,
+              "tag": "AI BERTANYA"
+            }
+          },
+          {
+            "id": "s10",
+            "text": "Lalu, surat ini ditujukan untuk siapa.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain_halfbody",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Contoh pertanyaan AI",
+              "steps": [
+                "Izinnya untuk tanggal berapa?",
+                "Alasannya apa?",
+                "Suratnya ditujukan ke siapa?"
+              ],
+              "activeIndex": 2,
+              "tag": "AI BERTANYA"
+            }
+          },
+          {
+            "id": "s11",
+            "text": "Jawab pendek saja, seperti membalas chat teman.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "zoom_computer",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Tanggal 5 Januari, anak sakit, untuk Bu Sari bagian personalia.",
+              "callout": "Jawab seperlunya saja"
+            }
+          },
+          {
+            "id": "s12",
+            "text": "Ternyata angka tiga di kalimat itu ada gunanya.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "studio",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s13",
+            "text": "Tanpa batas, pertanyaan dari AI bisa kebanyakan.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_comparison",
+              "title": "Kenapa dibatasi?",
+              "leftTitle": "Tanpa batas",
+              "leftItems": [
+                "Pertanyaannya bisa banyak",
+                "Capek menjawab"
+              ],
+              "rightTitle": "Maksimal 3",
+              "rightItems": [
+                "Hanya yang penting",
+                "Cepat mulai"
+              ]
+            }
+          },
+          {
+            "id": "s14",
+            "text": "Kamu malah capek menjawab sebelum tugasnya dimulai.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "wipe",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s15",
+            "text": "Kalimat ini juga cocok untuk tugas yang lebih besar.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "closeup",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s16",
+            "text": "Contohnya, menyusun acara makan siang kantor.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "zoom_computer",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Susun rencana makan siang kantor untuk 20 orang. Sebelum menyusun, tanyakan dulu maksimal 3 hal yang kurang jelas.",
+              "callout": "Kalimat yang sama, tugas lebih besar"
+            }
+          },
+          {
+            "id": "s17",
+            "text": "AI bisa menanyakan anggaran, tempat, dan pantangan makanan.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Yang bisa ditanyakan",
+              "steps": [
+                "Anggarannya berapa?",
+                "Tempatnya di mana?",
+                "Ada pantangan makanan?"
+              ],
+              "activeIndex": 1,
+              "tag": "CONTOH KEDUA"
+            }
+          },
+          {
+            "id": "s18",
+            "text": "Tapi ada pertanyaan yang tidak boleh kamu jawab.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s19",
+            "text": "Nomor KTP, kata sandi, dan nomor rekening jangan diketik.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "explain",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Jangan diketik ke AI",
+              "steps": [
+                "Nomor KTP",
+                "Kata sandi",
+                "Nomor rekening"
+              ],
+              "activeIndex": 0,
+              "tag": "JAGA DATAMU"
+            }
+          },
+          {
+            "id": "s20",
+            "text": "Hasil akhirnya lebih pas karena bahannya dari kamu.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "ding",
+            "card": null
+          },
+          {
+            "id": "s21",
+            "text": "Jadi, jangan biarkan AI menebak sendirian.",
+            "tone": "santai",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s22",
+            "text": "Kalimat apa yang biasa ada di perintahmu? Tulis di komentar.",
+            "tone": "santai",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": {
+              "type": "card_cta",
+              "variant": "community",
+              "promptLabel": "💬 NGOBROL DI KOMENTAR",
+              "dmTitle": "Kalimat andalanmu apa?",
+              "dmBody": "Tulis di komentar, biar yang lain bisa meniru."
+            }
+          }
+        ],
+        "caption": {
+          "outroMode": "community",
+          "ig": "AI sering menebak, bukan bertanya.\n\nTambahkan kalimat ini di akhir perintahmu: \"Sebelum menulis, tanyakan dulu maksimal 3 hal yang kurang jelas.\" Jangan pernah mengetik nomor KTP, kata sandi, atau nomor rekening.\n\nKalimat andalanmu apa? Tulis di komentar ya.\n\n#dibuatsimpel #tipsai #belajarai #aigratis #tipskerja",
+          "tiktok": "AI sering menebak, bukan bertanya. Kalimat andalanmu apa? Tulis di komentar ya.\n#dibuatsimpel #tipsai #belajarai #aigratis #tipskerja"
+        }
+      }
+    },
+    {
+      "pilar": "AI bantu menulis",
+      "outroMode": "community",
+      "judul": "Bikin AI Meniru Gaya Tulisanmu Pakai Tiga Contoh",
+      "openingHook": "Email Rasa Robot?",
+      "hook": "Bos langsung tahu email itu buatan AI.",
+      "ringkasan": "Tulisan AI terasa asing karena AI tidak tahu caramu menulis. Tempel tiga pesan lama buatanmu yang nama dan datanya sudah dihapus, minta AI mencatat ciri gayanya, baru minta menulis pesan baru. Trik tambahan: simpan catatan gaya itu supaya bisa dipakai lagi.",
+      "ctaTeks": "Kata apa yang paling ketahuan AI banget? Tulis di komentar.",
+      "instruksiTambahan": "Pakai pesan ini di kartu screen_gemini, boleh dirapikan sedikit: \"Ini 3 contoh pesan yang aku tulis. Catat ciri gayanya, lalu tulis email laporan mingguan dengan gaya yang sama.\"",
+      "naskah": {
+        "title": "Bikin AI Meniru Gaya Tulisanmu Pakai Tiga Contoh",
+        "openingHook": "Email Rasa Robot?",
+        "highlightWords": [
+          "tiga contoh",
+          "gayanya",
+          "buatan AI",
+          "AI"
+        ],
+        "cover": {
+          "headline": "Email Rasa Robot?",
+          "headlineAccent": "",
+          "headlineLine2": ""
+        },
+        "scenes": [
+          {
+            "id": "s01",
+            "text": "Bos langsung tahu email itu buatan AI.",
+            "tone": "hook",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "pop",
+            "card": null
+          },
+          {
+            "id": "s02",
+            "text": "Padahal isinya benar, cuma bahasanya bukan bahasa kamu.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "studio",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s03",
+            "text": "Bandingkan dua email ini, kabarnya sama.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_comparison",
+              "title": "Laporan mingguan",
+              "leftTitle": "Rasa robot",
+              "leftItems": [
+                "Bersama ini kami sampaikan",
+                "laporan sebagaimana terlampir"
+              ],
+              "rightTitle": "Rasa kamu",
+              "rightItems": [
+                "Pak, ini laporan minggu ini",
+                "Ada satu kendala di stok"
+              ]
+            }
+          },
+          {
+            "id": "s04",
+            "text": "AI tidak tahu caramu menulis, jadi ia memakai gaya umum.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s05",
+            "text": "Menyuruhnya menulis lebih santai saja belum cukup.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "closeup",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s06",
+            "text": "Kasih tiga contoh tulisanmu sendiri.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s07",
+            "text": "Ambil dari email atau chat lama yang kamu suka.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Ajari AI gayamu",
+              "steps": [
+                "Cari 3 pesan lama buatanmu",
+                "Hapus nama, nomor, dan data kantor",
+                "Minta AI mencatat ciri gayanya"
+              ],
+              "activeIndex": 0
+            }
+          },
+          {
+            "id": "s08",
+            "text": "Hapus dulu nama orang, nomor, dan data kantor.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain_halfbody",
+            "pose": "berkedip",
+            "transition": "wipe",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Ajari AI gayamu",
+              "steps": [
+                "Cari 3 pesan lama buatanmu",
+                "Hapus nama, nomor, dan data kantor",
+                "Minta AI mencatat ciri gayanya"
+              ],
+              "activeIndex": 1
+            }
+          },
+          {
+            "id": "s09",
+            "text": "Lalu minta AI mencatat ciri gayanya.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Ajari AI gayamu",
+              "steps": [
+                "Cari 3 pesan lama buatanmu",
+                "Hapus nama, nomor, dan data kantor",
+                "Minta AI mencatat ciri gayanya"
+              ],
+              "activeIndex": 2
+            }
+          },
+          {
+            "id": "s10",
+            "text": "Perintahnya seperti ini, contohnya tempel di bawahnya.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "zoom_computer",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Ini 3 contoh pesan yang aku tulis. Catat ciri gayanya, lalu tulis email laporan mingguan dengan gaya yang sama.",
+              "callout": "Tempel 3 contohmu di bawahnya"
+            }
+          },
+          {
+            "id": "s11",
+            "text": "AI bisa menemukan kebiasaan kecil yang tidak kamu sadari.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s12",
+            "text": "Misalnya, sapaanmu singkat dan kamu jarang memakai kata mohon.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain_halfbody",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Contoh catatan gaya",
+              "steps": [
+                "Sapaannya singkat",
+                "Kalimatnya pendek",
+                "Jarang memakai kata mohon"
+              ],
+              "activeIndex": 2,
+              "tag": "CIRI TULISANMU"
+            }
+          },
+          {
+            "id": "s13",
+            "text": "Tapi jangan berhenti di satu email saja.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s14",
+            "text": "Salin catatan gaya itu ke aplikasi catatan di HP.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "wipe",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s15",
+            "text": "Besok tinggal tempel catatannya, lalu sebut tugas barunya.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "zoom_computer",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Pakai catatan gaya ini untuk menulis pesan ke pelanggan: pesanannya terlambat satu hari.",
+              "callout": "Catatan sama, tugas baru"
+            }
+          },
+          {
+            "id": "s16",
+            "text": "Contohnya, mengabari pelanggan kalau pesanannya terlambat sehari.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s17",
+            "text": "Masalahnya, AI kadang menambah janji yang tidak kamu maksud.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "closeup",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s18",
+            "text": "Jadi baca lagi, coret kalimat yang tidak akan kamu ucapkan.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "explain_halfbody",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Cek sebelum kirim",
+              "steps": [
+                "Tidak ada janji tambahan",
+                "Faktanya benar",
+                "Terdengar seperti kamu"
+              ],
+              "activeIndex": 0,
+              "tag": "CEK DULU"
+            }
+          },
+          {
+            "id": "s19",
+            "text": "Caranya, baca dengan suara keras sekali sebelum dikirim.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s20",
+            "text": "Kalau lidahmu tersandung, kalimat itu perlu diganti.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "ding",
+            "card": null
+          },
+          {
+            "id": "s21",
+            "text": "AI membantu menulis, tapi suaranya tetap suara kamu.",
+            "tone": "santai",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "explain",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_stat",
+              "value": "3 contoh",
+              "label": "cukup untuk mulai mengenalkan gaya tulisanmu"
+            }
+          },
+          {
+            "id": "s22",
+            "text": "Kata apa yang paling ketahuan buatan AI? Tulis di komentar.",
+            "tone": "santai",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": {
+              "type": "card_cta",
+              "variant": "community",
+              "promptLabel": "💬 NGOBROL DI KOMENTAR",
+              "dmTitle": "Kata apa yang AI banget?",
+              "dmBody": "Tulis di komentar, kita kumpulkan bareng."
+            }
+          }
+        ],
+        "caption": {
+          "outroMode": "community",
+          "ig": "Isinya benar, tapi bos langsung tahu itu buatan AI.\n\nKasih AI tiga contoh tulisanmu, minta ia mencatat cirinya, baru minta menulis. Hapus dulu nama dan data kantor, lalu baca ulang hasilnya sebelum dikirim.\n\nKata apa yang paling ketahuan AI? Tulis di komentar.\n\n#dibuatsimpel #tipsai #belajarai #aigratis #tipskerja",
+          "tiktok": "Isinya benar, tapi bos langsung tahu itu buatan AI. Kata apa yang paling ketahuan AI? Tulis di komentar.\n#dibuatsimpel #tipsai #belajarai #aigratis #tipskerja"
+        }
+      }
+    },
+    {
+      "pilar": "AI bereskan kerjaan",
+      "outroMode": "save",
+      "judul": "Laporan Sehalaman Jadi Empat Baris buat Atasan",
+      "openingHook": "Laporanmu Tidak Dibaca",
+      "hook": "Laporan satu halaman itu cuma dibaca judulnya.",
+      "ringkasan": "Atasan mencari tiga hal: hasilnya apa, kendalanya apa, dan butuh keputusan apa. Minta AI memadatkan laporan menjadi empat baris dengan urutan itu. Contoh kedua: ubah lagi menjadi pesan WhatsApp. Ingatkan untuk mencocokkan angka dengan laporan asli.",
+      "ctaTeks": "Simpan video ini buat laporan minggu depan.",
+      "instruksiTambahan": "Pakai pesan ini di kartu screen_gemini, boleh dirapikan sedikit: \"Padatkan laporan ini jadi 4 baris untuk atasan: hasil, kendala, langkah berikutnya, dan keputusan yang dibutuhkan. Jangan ubah angkanya.\""
+    },
+    {
+      "pilar": "AI bereskan kerjaan",
+      "outroMode": "save",
+      "judul": "Minta AI Mencari Lubang di Proposalmu Sebelum Dikirim",
+      "openingHook": "Proposalmu Bolong?",
+      "hook": "Proposal ditolak gara-gara satu pertanyaan sederhana.",
+      "ringkasan": "Kebanyakan orang meminta AI memuji atau merapikan tulisannya. Balik perannya: minta AI menjadi pembaca yang cerewet dan menulis lima pertanyaan yang mungkin muncul. Jawab satu per satu, lalu perbaiki proposalnya. Contoh kedua: penawaran harga ke pelanggan.",
+      "ctaTeks": "Simpan video ini sebelum mengirim proposal.",
+      "instruksiTambahan": "Pakai pesan ini di kartu screen_gemini, boleh dirapikan sedikit: \"Jadilah atasan yang teliti. Baca proposal ini, lalu tulis 5 pertanyaan yang membuatmu ragu menyetujuinya. Jangan perbaiki dulu.\""
+    },
+    {
+      "pilar": "AI bantu belajar",
+      "outroMode": "community",
+      "judul": "Belajar Pakai AI: Minta Diuji, Bukan Diringkaskan",
+      "openingHook": "Ringkasan Bikin Lupa",
+      "hook": "Ringkasan rapi itu hilang dari kepala besok pagi.",
+      "ringkasan": "Membaca ringkasan terasa paham, padahal belum diuji. Minta AI memberi soal satu per satu dari materi, menunggu jawaban kita, baru mengoreksi. Trik tambahan: minta soal ulang khusus untuk bagian yang salah. Ingatkan mencocokkan jawaban AI dengan materi aslinya.",
+      "ctaTeks": "Mata pelajaran apa yang paling susah masuk? Tulis di komentar.",
+      "instruksiTambahan": "Pakai pesan ini di kartu screen_gemini, boleh dirapikan sedikit: \"Uji aku dari materi ini. Beri 1 soal, tunggu jawabanku, lalu koreksi. Jangan tampilkan kunci jawabannya dulu.\""
+    },
+    {
+      "pilar": "Kesalahan memakai AI",
+      "outroMode": "save",
+      "judul": "Sumber dari AI Bisa Palsu, Begini Cara Mengeceknya",
+      "openingHook": "Sumbernya Palsu?",
+      "hook": "Judul jurnal dari AI itu ternyata tidak ada.",
+      "ringkasan": "AI bisa menulis judul, nama penulis, dan tahun yang terlihat meyakinkan padahal tidak ada. Cara mengeceknya: salin judul lengkapnya ke Google Scholar, cocokkan penulis dan tahunnya, lalu buka isinya. Trik tambahan: beri AI dokumen aslinya dan minta menjawab hanya dari dokumen itu.",
+      "ctaTeks": "Simpan video ini sebelum menulis daftar sumber.",
+      "instruksiTambahan": "Pakai pesan ini di kartu screen_gemini, boleh dirapikan sedikit: \"Jawab hanya dari dokumen yang aku lampirkan. Sebutkan halaman berapa. Kalau tidak ada di dokumen, tulis tidak ditemukan.\""
+    },
+    {
+      "pilar": "AI ketemu Excel",
+      "outroMode": "save",
+      "judul": "Rumus Excel Warisan Tidak Paham? Tempel ke AI",
+      "openingHook": "Rumus Apa Ini?",
+      "hook": "Rumus sepanjang ini ditinggal karyawan lama.",
+      "ringkasan": "Mengubah rumus yang tidak dipahami bisa merusak berkas. Salin rumusnya ke AI, minta dijelaskan per bagian dengan bahasa sehari-hari, lalu minta satu contoh angka. Perlihatkan contohnya di tabel dengan rumus IF sederhana. Coba di salinan berkas dulu, jangan di berkas asli.",
+      "ctaTeks": "Simpan video ini buat berkas warisan berikutnya.",
+      "instruksiTambahan": "Pakai pesan ini di kartu screen_gemini, boleh dirapikan sedikit: \"Jelaskan rumus Excel ini per bagian dengan bahasa sehari-hari, lalu beri 1 contoh angka: =IF(C2>=10;B2*0,9;B2)\""
+    },
+    {
+      "pilar": "AI bereskan kerjaan",
+      "outroMode": "community",
+      "judul": "Penjelasan Kerja lewat Pesan Suara Jadi Panduan Karyawan Baru",
+      "openingHook": "Ngajarin Terus?",
+      "hook": "Karyawan baru bertanya hal yang sama tiga kali.",
+      "ringkasan": "Cara kerja yang cuma ada di kepala harus diulang terus. Ceritakan langkahnya dengan bahasa bebas, pakai tombol mikrofon di papan ketik HP, lalu minta AI menyusunnya jadi panduan bernomor. Trik tambahan: minta daftar centang satu halaman. Minta satu orang mencobanya untuk mencari langkah yang kurang.",
+      "ctaTeks": "Tugas apa yang paling sering kamu jelaskan ulang? Tulis di komentar.",
+      "instruksiTambahan": "Pakai pesan ini di kartu screen_gemini, boleh dirapikan sedikit: \"Susun ceritaku ini jadi panduan kerja bernomor untuk karyawan baru. Kalimat pendek. Tandai langkah yang belum jelas.\""
+    },
+    {
+      "pilar": "Atur AI sekali",
+      "outroMode": "save",
+      "judul": "Jawaban AI Kepanjangan? Kunci Bentuknya dari Awal",
+      "openingHook": "Kepanjangan!",
+      "hook": "Kamu tanya satu hal, AI jawab dua halaman.",
+      "ringkasan": "AI memilih bentuk sendiri kalau tidak diberi tahu. Sebutkan bentuk, panjang, dan yang tidak perlu ditulis. Contoh pertama: tabel tiga kolom untuk membandingkan dua pilihan. Contoh kedua: tiga poin untuk dibaca di HP.",
+      "ctaTeks": "Simpan video ini sebelum bertanya ke AI lagi.",
+      "instruksiTambahan": "Pakai pesan ini di kartu screen_gemini, boleh dirapikan sedikit: \"Bandingkan printer tinta dan laser untuk toko kecil. Tabel 3 kolom, maksimal 5 baris, tanpa pembuka dan penutup.\""
+    },
+    {
+      "pilar": "AI bantu belajar",
+      "outroMode": "save",
+      "judul": "Latihan Wawancara Kerja Bareng AI Sebelum Hari H",
+      "openingHook": "Besok Wawancara?",
+      "hook": "Pertanyaan pertama saja sudah bikin dia diam.",
+      "ringkasan": "Membaca daftar pertanyaan tidak sama dengan menjawabnya. Beri AI isi lowongan, minta menjadi pewawancara yang bertanya satu per satu, lalu minta masukan setelah tiap jawaban. Trik tambahan: minta satu pertanyaan sulit tentang kekurangan kita. Jangan memakai jawaban AI mentah-mentah, pakai cerita sendiri.",
+      "ctaTeks": "Simpan video ini sebelum hari wawancara.",
+      "instruksiTambahan": "Pakai pesan ini di kartu screen_gemini, boleh dirapikan sedikit: \"Jadilah pewawancara untuk lowongan ini. Ajukan 1 pertanyaan, tunggu jawabanku, lalu beri 1 masukan singkat.\""
+    }
+  ],
+  "promoSiap": [
+    {
+      "promo": "ebook-ai",
+      "judul": "Lima Alat Mau Dibeli, Uangnya Cuma Cukup Buat Dua",
+      "openingHook": "Beli Mana Dulu?",
+      "hook": "Lima alat mau dibeli, uangnya cuma cukup buat dua.",
+      "ringkasan": "Sebutkan usahamu, uangnya, dan daftar alatnya, lalu minta AI mengurutkan dari yang paling mendesak. Larang AI mengarang harga, dan cek harga aslinya di toko.",
+      "ctaTeks": "ajakan halus mengetik alamat yang tampil di layar",
+      "naskah": {
+        "title": "Lima Alat Mau Dibeli, Uangnya Cuma Cukup Buat Dua",
+        "openingHook": "Beli Mana Dulu?",
+        "highlightWords": [
+          "mendesak",
+          "harga",
+          "AI",
+          "Panduan Prompting SIMPEL"
+        ],
+        "cover": {
+          "headline": "Beli Mana Dulu?",
+          "headlineAccent": "",
+          "headlineLine2": ""
+        },
+        "scenes": [
+          {
+            "id": "s01",
+            "text": "Lima alat mau dibeli, uangnya cuma cukup buat dua.",
+            "tone": "hook",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "pop",
+            "card": null
+          },
+          {
+            "id": "s02",
+            "text": "Kalau salah pilih, timbangan rusak tetap dipakai sebulan lagi.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "studio",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s03",
+            "text": "AI bisa bantu mengurutkan, asal perintahnya benar.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_comparison",
+              "title": "Tanya soal belanja alat",
+              "leftTitle": "Perintah pendek",
+              "leftItems": [
+                "Sarannya umum",
+                "Harganya bisa dikarang"
+              ],
+              "rightTitle": "Perintah lengkap",
+              "rightItems": [
+                "Urut dari yang mendesak",
+                "Harga kosong diberi tanda"
+              ]
+            }
+          },
+          {
+            "id": "s04",
+            "text": "Perintah pendek membuat AI menebak usaha dan uangmu.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "zoom_computer",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Alat usaha apa yang harus saya beli dulu?",
+              "callout": "AI tidak tahu usahamu apa"
+            }
+          },
+          {
+            "id": "s05",
+            "text": "Jadi, sebutkan dulu tiga hal ini.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "closeup",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s06",
+            "text": "Pertama, usahamu apa dan uangnya berapa.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain_halfbody",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Sebutkan 3 hal ini",
+              "steps": [
+                "Usahamu apa, uangnya berapa",
+                "Semua alat yang ingin dibeli",
+                "Urutkan dari yang paling mendesak"
+              ],
+              "activeIndex": 0
+            }
+          },
+          {
+            "id": "s07",
+            "text": "Kedua, tulis semua alat yang ingin dibeli.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Sebutkan 3 hal ini",
+              "steps": [
+                "Usahamu apa, uangnya berapa",
+                "Semua alat yang ingin dibeli",
+                "Urutkan dari yang paling mendesak"
+              ],
+              "activeIndex": 1
+            }
+          },
+          {
+            "id": "s08",
+            "text": "Ketiga, minta diurutkan dari yang paling mendesak.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain_halfbody",
+            "pose": "berkedip",
+            "transition": "wipe",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Sebutkan 3 hal ini",
+              "steps": [
+                "Usahamu apa, uangnya berapa",
+                "Semua alat yang ingin dibeli",
+                "Urutkan dari yang paling mendesak"
+              ],
+              "activeIndex": 2
+            }
+          },
+          {
+            "id": "s09",
+            "text": "Contohnya untuk usaha kue rumahan seperti ini.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "zoom_computer",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Usaha kue rumahan, uang Rp1,5 juta. Urutkan dari yang paling mendesak: timbangan, loyang, rak kaca, stiker, mixer cadangan.",
+              "callout": "Contoh, ganti dengan usahamu"
+            }
+          },
+          {
+            "id": "s10",
+            "text": "Timbangan yang mulai rusak bisa naik ke urutan atas.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "zoom_computer",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_sheet",
+              "judul": "Contoh urutan belanja",
+              "kolom": [
+                "Urutan",
+                "Alat",
+                "Kapan"
+              ],
+              "baris": [
+                [
+                  "1",
+                  "Timbangan",
+                  "Bulan ini"
+                ],
+                [
+                  "2",
+                  "Loyang",
+                  "Bulan ini"
+                ],
+                [
+                  "3",
+                  "Stiker",
+                  "Bisa ditunda"
+                ],
+                [
+                  "4",
+                  "Rak kaca",
+                  "Bisa ditunda"
+                ]
+              ],
+              "sel": "B2",
+              "rumus": "",
+              "callout": "Contoh jawaban"
+            }
+          },
+          {
+            "id": "s11",
+            "text": "Tapi hati-hati dengan harganya, di situ AI bisa mengarang.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s12",
+            "text": "Angkanya terlihat masuk akal, padahal belum tentu sesuai toko.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "studio",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s13",
+            "text": "Tutup celah itu dengan satu kalimat ini.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "zoom_computer",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Dilarang mengarang harga -- untuk perkiraan harga yang belum saya sebutkan, wajib tulis [Isi harga lokal].",
+              "callout": "Potongan dari e-book"
+            }
+          },
+          {
+            "id": "s14",
+            "text": "Kalimat itu kami ambil dari Panduan Prompting SIMPEL.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "wipe",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s15",
+            "text": "Isinya e-book gratis sepuluh halaman untuk pemula.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Isi e-book-nya",
+              "steps": [
+                "Rumus perintah enam bagian",
+                "Kerangka umum siap salin",
+                "3 perintah bonus"
+              ],
+              "activeIndex": 0,
+              "tag": "E-BOOK GRATIS"
+            }
+          },
+          {
+            "id": "s16",
+            "text": "Ada kerangka siap salin, jadi tidak mulai dari layar kosong.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain_halfbody",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Isi e-book-nya",
+              "steps": [
+                "Rumus perintah enam bagian",
+                "Kerangka umum siap salin",
+                "3 perintah bonus"
+              ],
+              "activeIndex": 1,
+              "tag": "E-BOOK GRATIS"
+            }
+          },
+          {
+            "id": "s17",
+            "text": "Ternyata semua rumusnya cukup diringkas di satu halaman.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "closeup",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s18",
+            "text": "Halaman itu bisa kamu taruh di galeri HP.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s19",
+            "text": "Tetap cek harga asli sebelum uangnya keluar.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "explain",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Sebelum membeli",
+              "steps": [
+                "Cek harga di toko",
+                "Cocokkan dengan uangmu",
+                "Baru beli"
+              ],
+              "activeIndex": 0,
+              "tag": "CEK DULU"
+            }
+          },
+          {
+            "id": "s20",
+            "text": "Yang mendesak dibeli dulu, sisanya bisa menunggu.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "ding",
+            "card": null
+          },
+          {
+            "id": "s21",
+            "text": "Panduan Prompting SIMPEL bisa kamu ambil gratis.",
+            "tone": "santai",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s22",
+            "text": "Ketik alamat di layar ini di browser kamu.",
+            "tone": "santai",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": {
+              "type": "card_cta",
+              "variant": "save",
+              "promptLabel": "",
+              "dmTitle": "",
+              "dmBody": ""
+            }
+          }
+        ],
+        "caption": {
+          "outroMode": "save",
+          "ig": "Lima alat mau dibeli, uangnya cuma cukup buat dua.\n\nSebutkan usahamu, uangnya, dan daftar alatnya, lalu minta AI mengurutkan dari yang paling mendesak. Larang AI mengarang harga, dan cek harga aslinya di toko.\n\nAlat apa yang mau kamu beli dulu?\n\n#dibuatsimpel #tipsai #belajarai #aigratis #tipskerja",
+          "tiktok": "Lima alat mau dibeli, uangnya cuma cukup buat dua. Alat apa yang mau kamu beli dulu?\n#dibuatsimpel #tipsai #belajarai #aigratis #tipskerja"
+        }
+      }
+    },
+    {
+      "promo": "paket-lengkap",
+      "judul": "Tiap Obrolan Baru, Jelaskan dari Nol Lagi ke AI",
+      "openingHook": "Jelaskan Lagi?",
+      "hook": "Obrolan baru, kamu jelaskan lagi semuanya dari nol.",
+      "ringkasan": "Isi instruksi di pengaturan AI-mu: pekerjaanmu, gaya bahasanya, dan yang tidak boleh dilakukan. Tetap cek hasilnya, karena AI bisa salah.",
+      "ctaTeks": "ajakan halus mengetik alamat yang tampil di layar",
+      "naskah": {
+        "title": "Tiap Obrolan Baru, Jelaskan dari Nol Lagi ke AI",
+        "openingHook": "Jelaskan Lagi?",
+        "highlightWords": [
+          "dari nol",
+          "sekali",
+          "AI",
+          "Paket Lengkap Customize AI"
+        ],
+        "cover": {
+          "headline": "Jelaskan Lagi?",
+          "headlineAccent": "",
+          "headlineLine2": ""
+        },
+        "scenes": [
+          {
+            "id": "s01",
+            "text": "Obrolan baru, kamu jelaskan lagi semuanya dari nol.",
+            "tone": "hook",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "pop",
+            "card": null
+          },
+          {
+            "id": "s02",
+            "text": "Kamu mengetik penjelasan yang sama untuk kesekian kalinya minggu ini.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "studio",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s03",
+            "text": "Padahal penjelasan itu cukup dipasang sekali.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_comparison",
+              "title": "Sebelum mulai kerja",
+              "leftTitle": "Tanpa diatur",
+              "leftItems": [
+                "Jelaskan pekerjaan",
+                "Jelaskan gaya bahasa",
+                "Baru sebut tugasnya"
+              ],
+              "rightTitle": "Sudah diatur",
+              "rightItems": [
+                "Langsung sebut tugasnya"
+              ]
+            }
+          },
+          {
+            "id": "s04",
+            "text": "AI gratis pun punya tempat untuk menyimpan instruksi.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s05",
+            "text": "Letaknya di menu pengaturan, namanya beda tiap aplikasi.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "closeup",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s06",
+            "text": "Isinya cukup tiga bagian yang pendek.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s07",
+            "text": "Satu, pekerjaanmu dan siapa yang membaca hasilnya.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Isi instruksimu",
+              "steps": [
+                "Pekerjaanmu dan pembaca hasilnya",
+                "Gaya bahasa yang kamu mau",
+                "Yang tidak boleh dilakukan AI"
+              ],
+              "activeIndex": 0
+            }
+          },
+          {
+            "id": "s08",
+            "text": "Dua, gaya bahasa yang kamu mau.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain_halfbody",
+            "pose": "berkedip",
+            "transition": "wipe",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Isi instruksimu",
+              "steps": [
+                "Pekerjaanmu dan pembaca hasilnya",
+                "Gaya bahasa yang kamu mau",
+                "Yang tidak boleh dilakukan AI"
+              ],
+              "activeIndex": 1
+            }
+          },
+          {
+            "id": "s09",
+            "text": "Tiga, apa yang tidak boleh dilakukan AI.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "explain",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Isi instruksimu",
+              "steps": [
+                "Pekerjaanmu dan pembaca hasilnya",
+                "Gaya bahasa yang kamu mau",
+                "Yang tidak boleh dilakukan AI"
+              ],
+              "activeIndex": 2
+            }
+          },
+          {
+            "id": "s10",
+            "text": "Contohnya untuk admin kantor seperti ini.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "zoom_computer",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Saya admin kantor. Hasilnya dibaca atasan. Bahasa sopan dan singkat. Jangan mengarang angka atau tanggal.",
+              "callout": "Contoh, ganti dengan pekerjaanmu"
+            }
+          },
+          {
+            "id": "s11",
+            "text": "Tapi ada satu aturan yang gampang ketinggalan.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s12",
+            "text": "Suruh AI bertanya dulu kalau datanya kurang.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "zoom_computer",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_gemini",
+              "typedText": "Tanyakan dulu jika data kurang: ajukan dulu maksimal 3 pertanyaan singkat sebelum menyusun jawaban penuh.",
+              "callout": "Potongan dari paketnya"
+            }
+          },
+          {
+            "id": "s13",
+            "text": "Jadi, ia tidak diam-diam mengisi bagian yang kosong.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner",
+            "cameraMode": "closeup",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s14",
+            "text": "Aturan itu ada di Paket Lengkap Customize AI.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "studio",
+            "pose": "menunjuk",
+            "transition": "wipe",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s15",
+            "text": "Isinya e-book dan lima teks asisten siap tempel.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Asisten di dalamnya",
+              "steps": [
+                "Notulen rapat",
+                "Surat dan laporan",
+                "Usaha kecil dan chat WhatsApp",
+                "Teman belajar"
+              ],
+              "activeIndex": 0,
+              "tag": "ISI PAKET"
+            }
+          },
+          {
+            "id": "s16",
+            "text": "Ada asisten notulen, surat, sampai balasan chat WhatsApp.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "explain_halfbody",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "card_steps",
+              "title": "Asisten di dalamnya",
+              "steps": [
+                "Notulen rapat",
+                "Surat dan laporan",
+                "Usaha kecil dan chat WhatsApp",
+                "Teman belajar"
+              ],
+              "activeIndex": 2,
+              "tag": "ISI PAKET"
+            }
+          },
+          {
+            "id": "s17",
+            "text": "Misalnya, catatan rapat ditempel, lalu keputusan dan tugasnya dipisahkan.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_window",
+            "cameraMode": "zoom_computer",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": "click",
+            "card": {
+              "type": "screen_sheet",
+              "judul": "Contoh daftar tugas",
+              "kolom": [
+                "Tugas",
+                "Siapa",
+                "Tenggat"
+              ],
+              "baris": [
+                [
+                  "Cetak brosur",
+                  "Rina",
+                  "Jumat"
+                ],
+                [
+                  "Pesan stiker",
+                  "Dodi",
+                  "Perlu dicek"
+                ]
+              ],
+              "sel": "C3",
+              "rumus": "",
+              "callout": "Contoh data"
+            }
+          },
+          {
+            "id": "s18",
+            "text": "Ternyata bagian yang kosong juga ditandai, bukan ditebak.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "berkedip",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s19",
+            "text": "Kamu tetap perlu mengecek, karena AI bisa salah.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s20",
+            "text": "Bedanya, kamu tidak mulai dari nol lagi.",
+            "tone": "jelaskan",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "jalan",
+            "transition": "none",
+            "sfx": "ding",
+            "card": null
+          },
+          {
+            "id": "s21",
+            "text": "Paket Lengkap Customize AI dibuat untuk pemula, tanpa coding.",
+            "tone": "santai",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "closeup",
+            "pose": "menunjuk",
+            "transition": "none",
+            "sfx": null,
+            "card": null
+          },
+          {
+            "id": "s22",
+            "text": "Ketik alamat di layar ini di browser kamu.",
+            "tone": "santai",
+            "bgMode": "studio_corner_shelf",
+            "cameraMode": "studio",
+            "pose": "mengangguk",
+            "transition": "none",
+            "sfx": null,
+            "card": {
+              "type": "card_cta",
+              "variant": "save",
+              "promptLabel": "",
+              "dmTitle": "",
+              "dmBody": ""
+            }
+          }
+        ],
+        "caption": {
+          "outroMode": "save",
+          "ig": "Tiap obrolan baru, kamu menjelaskan lagi dari nol ke AI.\n\nIsi instruksi di pengaturan AI-mu: pekerjaanmu, gaya bahasanya, dan yang tidak boleh dilakukan. Tetap cek hasilnya, karena AI bisa salah.\n\nKamu paling capek menjelaskan apa ke AI?\n\n#dibuatsimpel #tipsai #belajarai #tipskerja",
+          "tiktok": "Tiap obrolan baru, kamu menjelaskan lagi dari nol ke AI. Kamu paling capek menjelaskan apa ke AI?\n#dibuatsimpel #tipsai #belajarai #tipskerja"
+        }
+      }
     }
   ]
 }

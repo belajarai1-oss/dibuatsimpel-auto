@@ -24,18 +24,26 @@ export function mirip(a, b) {
   return sama >= 2 && sama / Math.min(x.size, y.size) >= 0.6;
 }
 
-// Arah konten: 05-lynkid-dan-konten/arah-konten-2027.md
-export const PENONTON = 'admin toko online, admin kantor kecil, dan pemilik usaha yang mengurus catatannya sendiri di Indonesia, awam teknologi';
+// Arah konten sejak 30 Des 2026: AI untuk kerjaan sehari-hari jadi yang utama, Excel pelengkap (sesuai janji di profil).
+export const PENONTON = 'pekerja kantor, admin, pemilik usaha kecil, guru, dan mahasiswa di Indonesia yang memakai AI gratis di HP atau laptop, awam teknologi';
 
 const PILAR = {
-  admin: 'Kerjaan admin beres: rekap penjualan, stok barang, kas, tagihan, laporan ke atasan, notulen, arsip, dan jadwal, memakai Excel atau Google Sheets dan AI gratis',
-  chat: 'Balas chat pelanggan: tawar-menawar, keluhan, retur, tagihan yang belum dibayar, dan pesanan yang belum jelas',
-  salah: 'Kesalahan umum admin dan cara benarnya, termasuk salah memakai AI atau Excel dan membocorkan data pelanggan',
-  banding: 'Banding A atau B untuk kerjaan admin: pilih sesuai kebutuhan',
+  kerja: 'AI bereskan kerjaan: notulen, laporan ke atasan, email, SOP, daftar tugas, dan bahan presentasi. Bahan mentah masuk, hasil siap pakai keluar',
+  atur: 'Atur AI sekali, enak dipakai terus: cara memberi peran, contoh, batasan, dan bentuk hasil, supaya tidak menjelaskan dari nol',
+  tulis: 'AI bantu menulis: balas chat pelanggan, pesan sopan, pengumuman, dan caption yang tetap terdengar seperti manusia',
+  salah: 'Kesalahan memakai AI dan cara benarnya: perintah terlalu umum, percaya mentah-mentah, dan membocorkan data pribadi',
+  belajar: 'AI bantu belajar: memahami materi, latihan soal, persiapan ujian, presentasi, dan wawancara kerja',
+  excel: 'AI ketemu Excel: minta AI menjelaskan rumus, membuat rumus dasar, atau merapikan data, lalu dicek di tabel',
 };
 
 // Satu putaran = 10 video biasa. Video promo dibuat terpisah (lib/promo.mjs).
-const URUTAN = ['admin', 'admin', 'chat', 'admin', 'salah', 'admin', 'banding', 'admin', 'chat', 'salah'];
+const URUTAN = ['kerja', 'atur', 'tulis', 'kerja', 'salah', 'excel', 'kerja', 'belajar', 'atur', 'salah'];
+
+/** Ambil ide yang sudah disiapkan pemilik, urut dari atas, dan lewati yang judulnya sudah pernah dibuat. */
+export function ambilIdeSiap(ideSiap, nomor, judulLama) {
+  const sisa = ideSiap.filter((i) => i?.judul && i.ringkasan && !judulLama.includes(i.judul));
+  return new Map(nomor.slice(0, sisa.length).map((n, i) => [n, sisa[i]]));
+}
 
 export const pilarUntuk = (nomor) => URUTAN[nomor % 10];
 
@@ -54,9 +62,9 @@ export async function buatIdeBaru(tanyaAI, nomor, judulLama) {
     const semua = [...judulLama, ...[...hasilIde.values()].map((i) => i.judul)];
     let hasil;
     try {
-      hasil = await tanyaAI(`Kamu perencana konten akun @dibuatsimpel26 (video pendek: kerjaan admin yang ribet dibuat simpel). Penonton: ${PENONTON}.
+      hasil = await tanyaAI(`Kamu perencana konten akun @dibuatsimpel26 (video pendek: kerjaan sehari-hari yang ribet dibuat simpel memakai AI gratis). Penonton: ${PENONTON}.
 
-Buat ide video BARU. Setiap ide berangkat dari satu masalah kerja harian yang spesifik dan berbeda, dengan satu solusi yang bisa langsung ditiru dalam 45 detik.
+Buat ide video BARU. Setiap ide berangkat dari satu masalah kerja harian yang spesifik dan berbeda, dengan satu solusi yang bisa langsung ditiru dalam video 1 menit lebih.
 
 JUMLAH PER KODE:
 ${Object.entries(jatah).map(([k, j]) => `- "${k}": ${j + 2} ide. ${PILAR[k]}.`).join('\n')}
@@ -64,6 +72,7 @@ ${Object.entries(jatah).map(([k, j]) => `- "${k}": ${j + 2} ide. ${PILAR[k]}.`).
 ATURAN:
 - Setiap ide harus berbeda MASALAH dan berbeda SOLUSI, bukan judul lama yang diganti kata-katanya.
 - Tunjukkan keadaan sebelum dan sesudah: catatan berantakan menjadi hasil yang rapi.
+- Uji setiap ide: kalau tidak bisa dibuka dengan satu kalimat konkret yang bikin orang berhenti menggeser, ganti idenya.
 - Janjikan hasil kerjanya, bukan kecanggihan AI. Hindari berita AI dan daftar prompt umum.
 - Kalau memakai Excel, cukup langkah dasar atau rumus sederhana yang kamu yakin benar, seperti SUM, SUMIF, atau IF.
 - Angka di dalam contoh harus disebut sebagai contoh. Jangan mengarang statistik, nama fitur, atau janji hasil pasti.
@@ -74,7 +83,7 @@ TOPIK YANG SUDAH PERNAH DIBUAT (jangan diulang):
 ${semua.map((j) => `- ${j}`).join('\n')}
 
 Keluarkan HANYA JSON:
-{"ide":[{"kode":"${Object.keys(jatah).join('|')}","judul":"...","openingHook":"3-5 kata, maksimal 32 huruf","hook":"kalimat pembuka yang menyebut masalahnya","ringkasan":"2-3 kalimat: kenapa ribet, lalu langkah solusinya secara konkret","ctaTeks":"kalimat penutup ringan"}]}`);
+{"ide":[{"kode":"${Object.keys(jatah).join('|')}","judul":"...","openingHook":"3-5 kata, maksimal 32 huruf","hook":"kalimat pertama 5-10 kata: kejadian, benda, atau hasil yang spesifik, bukan sapaan dan bukan diawali Sering atau Pernah","ringkasan":"2-3 kalimat: kenapa ribet, lalu langkah solusinya secara konkret","ctaTeks":"kalimat penutup ringan"}]}`);
     } catch (err) {
       console.warn(`⚠️ Ide baru gagal dibuat: ${err.message}`);
       continue;
@@ -106,7 +115,7 @@ export async function buatIdePromo(tanyaAI, produk, judulLama) {
     try {
       const h = await tanyaAI(`Kamu perencana konten akun @dibuatsimpel26. Penonton: ${PENONTON}.
 
-Buat 1 ide video promosi yang jujur, 45 detik.
+Buat 1 ide video promosi yang jujur, 1 menit lebih.
 MASALAH YANG DIANGKAT: ${masalah}.
 ${faktaProduk(produk)}
 
@@ -120,7 +129,7 @@ JUDUL YANG SUDAH ADA (jangan diulang):
 ${judulLama.slice(-60).map((j) => `- ${j}`).join('\n')}
 
 Keluarkan HANYA JSON:
-{"judul":"...","openingHook":"2-4 kata tentang masalahnya, maksimal 26 huruf","hook":"kalimat pembuka yang menyebut masalahnya","ringkasan":"2-3 kalimat: masalah, tips, lalu hasil dari produknya","ctaTeks":"ajakan halus melihat detailnya di link bio"}`);
+{"judul":"...","openingHook":"2-4 kata tentang masalahnya, maksimal 26 huruf","hook":"kalimat pertama 5-10 kata: kejadian atau benda yang spesifik, bukan sapaan","ringkasan":"2-3 kalimat: masalah, tips, lalu hasil dari produknya","ctaTeks":"ajakan halus mengetik alamat yang tampil di layar"}`);
       const ide = Array.isArray(h) ? h[0] : h?.ide?.[0] || h;
       if (!ide?.judul || !ide?.ringkasan) throw new Error('Ide promo kosong');
       if (judulLama.some((j) => mirip(j, ide.judul))) {

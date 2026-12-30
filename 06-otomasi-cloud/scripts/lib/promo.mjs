@@ -8,8 +8,70 @@ const TOKO = 'lynk.id/dibuatsimpel';
 const IG = '@dibuatsimpel26';
 
 export const PRODUK = {
+  'ebook-ai': {
+    nama: 'Panduan Prompting SIMPEL',
+    jenis: 'ai',
+    gratis: true,
+    bentuk: 'e-book PDF',
+    sampul: 'Trik AI, langsung praktik',
+    harga: 'Gratis.',
+    syarat: 'Bisa dibuka di HP atau laptop.',
+    kartu: 'e-book AI, gratis',
+    fakta: [
+      'E-book PDF 10 halaman untuk pemula, tanpa coding, bisa dipraktikkan di akun gratis Gemini, ChatGPT, atau Claude',
+      'Menjelaskan satu rumus enam bagian untuk menulis perintah ke AI: situasi, instruksi, materi, pantangan, ekspektasi hasil, lalu latih dan simpan',
+      'Berisi satu kerangka perintah umum siap salin dan tiga perintah bonus: pekerja kantor, usaha kecil, dan pelajar',
+      'Ada satu halaman contekan yang bisa disimpan di galeri HP',
+    ],
+    sudut: [
+      'hasil AI meleset karena perintahnya terlalu pendek',
+      'revisi berkali-kali sampai jatah AI gratis habis',
+      'AI mengarang harga atau angka yang tidak pernah kita berikan',
+      'rencana belanja alat usaha tidak jelas mana yang harus didahulukan',
+      'materi belajar tebal cuma dibaca lalu lupa',
+      'tidak tahu harus mengetik apa ke AI selain satu kalimat pendek',
+    ],
+    // Disalin dari isi e-book, jadi yang tampil sama dengan yang diterima
+    contoh: [
+      {type: 'screen_gemini', typedText: 'Dilarang mengarang harga -- untuk perkiraan harga yang belum saya sebutkan, wajib tulis [Isi harga lokal].'},
+      {type: 'screen_gemini', typedText: 'Untuk setiap istilah asing atau konsep sulit, berikan 1 analogi kehidupan sehari-hari di Indonesia.'},
+      {type: 'screen_gemini', typedText: 'Susun dalam tabel 5 kolom: Prioritas | Nama Alat | Alasan Praktis | Perkiraan Biaya | Status.'},
+    ],
+  },
+  'paket-lengkap': {
+    nama: 'Paket Lengkap Customize AI',
+    jenis: 'ai',
+    bentuk: 'e-book dan lima teks asisten siap tempel',
+    sampul: 'Atur AI sekali, pakai terus',
+    harga: 'Harga Rp59.000.',
+    syarat: 'Bisa dipakai di akun gratis Gemini, ChatGPT, atau Claude.',
+    kartu: 'e-book + 5 asisten AI',
+    fakta: [
+      'Panduan menyiapkan asisten di Gemini, ChatGPT, atau Claude: pengaturannya dipasang di awal, lalu sehari-hari cukup mengirim tugasnya',
+      'E-book 18 halaman, dibaca urut sambil dipraktikkan, tanpa coding',
+      'Lima teks asisten siap tempel: notulen rapat, surat dan laporan, urusan usaha kecil, balasan chat WhatsApp, dan teman belajar',
+      'Asisten notulen memisahkan keputusan, daftar tugas, penanggung jawab, dan tenggat, lalu memberi tanda perlu dicek kalau datanya tidak ada',
+      'Ada aturan umum siap tempel supaya AI bertanya dulu kalau data kurang dan tidak mengarang, serta lembar profil yang diisi sendiri satu kali',
+      'Batasnya: AI tetap bisa salah, jadi hasilnya perlu dicek. Paket ini berisi panduan dan teks, bukan aplikasi baru',
+    ],
+    sudut: [
+      'tiap buka obrolan baru harus menjelaskan pekerjaan dari nol ke AI',
+      'catatan rapat acak dan tidak jelas siapa mengerjakan apa',
+      'balasan chat dari AI terdengar kaku seperti mesin',
+      'AI mengarang tanggal atau nama penanggung jawab yang tidak ada di catatan',
+      'email dan laporan ke atasan selalu ditulis ulang dari awal',
+      'perintah AI yang bagus hilang karena tidak pernah disimpan',
+    ],
+    contoh: [
+      {type: 'screen_gemini', typedText: 'Dilarang keras mengarang nama penanggung jawab (PIC), angka anggaran, atau tanggal tenggat.'},
+      {type: 'screen_gemini', typedText: 'Tanyakan dulu jika data kurang: ajukan dulu maksimal 3 pertanyaan singkat sebelum menyusun jawaban penuh.'},
+      {type: 'screen_gemini', typedText: 'Tampilkan 2 pilihan balasan singkat (masing-masing 3-5 baris pendek yang enak dibaca di WA).'},
+    ],
+  },
   'admin-beres': {
     nama: 'Paket Admin Beres',
+    jenis: 'excel',
+    sampul: 'Catatan toko lebih rapi',
     harga: 'Harga perkenalan Rp29.000 untuk 20 pembeli pertama, setelah itu Rp49.000.',
     syarat: 'Butuh laptop dan Microsoft Excel.',
     kartu: 'Excel kas, stok, dan laporan toko',
@@ -44,6 +106,9 @@ export const PRODUK = {
   },
   'rekap-gratis': {
     nama: 'Rekap Penjualan Harian',
+    jenis: 'excel',
+    sampul: 'Catatan toko lebih rapi',
+    gratis: true,
     harga: 'Gratis.',
     syarat: 'Paling nyaman dibuka di laptop dengan Microsoft Excel.',
     kartu: 'Excel rekap penjualan, gratis',
@@ -87,6 +152,15 @@ ${[...p.fakta, p.syarat].map((f) => `- ${f}`).join('\n')}`;
 
 export const arahanPromo = (id) => {
   const p = PRODUK[id];
+  if (p.jenis === 'ai') {
+    return `Ini video promosi produk sendiri yang jujur dan tidak memaksa.
+${faktaProduk(id)}
+Susunan: masalahnya, satu tips AI yang tetap berguna tanpa mengambil produknya, lalu perlihatkan satu potongan isi ${p.nama}, lalu ajakan halus. Paling sedikit dua pertiga naskah adalah tips.
+Sebut "${p.nama}" di dua atau tiga kalimat dan sebut bahwa isinya ${p.bentuk}. Kalimat terakhir mengajak mengetik alamat yang tampil di layar ke browser, contoh: "Ketik alamat di layar ini di browser kamu." Jangan mengeja alamatnya dan jangan menyebut bio atau link bio, juga di caption, karena link di bio TikTok belum bisa ditekan.
+Untuk memperlihatkan isi produknya, pakai minimal 1 kartu "screen_gemini" yang "typedText"-nya disalin PERSIS dari pilihan ini (tambahkan "callout" sendiri):
+${p.contoh.map((c) => JSON.stringify(c)).join('\n')}
+Kartu "screen_gemini" lain boleh dipakai untuk tips. JANGAN menyebut harga produk, diskon, jumlah pembeli, testimoni, jumlah waktu yang dihemat, atau janji hasil pasti.${p.gratis ? '' : ' Produknya berbayar: kata "gratis" hanya boleh dipakai dalam "AI gratis" atau "akun gratis".'}`;
+  }
   return `Ini video promosi produk sendiri yang jujur dan tidak memaksa.
 ${faktaProduk(id)}
 Susunan: masalahnya, satu tips singkat yang tetap berguna tanpa membeli, lalu perlihatkan hasil dari ${p.nama} dengan data contoh, lalu ajakan halus.
@@ -104,16 +178,27 @@ const TERLARANG = [
   [/diskon produk|harga promo|harga perkenalan|cuma (seharga|rp)|hanya rp/i, 'menyebut harga produk di dalam video'],
 ];
 
-/** Melempar galat kalau naskah promo tidak menyebut produk atau berisi klaim yang tidak bisa dipertanggungjawabkan. */
-export function periksaNaskahPromo(id, storyboard, caption) {
-  const p = PRODUK[id];
-  const suara = storyboard.scenes.map((s) => s.text).join(' ');
-  if (!suara.toLowerCase().includes(p.nama.toLowerCase())) throw new Error(`Naskah promo belum menyebut "${p.nama}"`);
+/** Produk Excel harus disebut Excel dan diperlihatkan dengan tabel yang sama persis dengan isinya. */
+function periksaIsiExcel(p, suara, storyboard) {
   if (!/excel/i.test(suara)) throw new Error('Naskah promo belum menyebut bahwa produknya berkas Excel');
   const tabel = storyboard.scenes.map((s) => s.card).filter((c) => c?.type === 'screen_sheet');
   const sama = (c) => p.contoh.some((x) => JSON.stringify([x.kolom, x.baris]) === JSON.stringify([c.kolom, c.baris]));
   if (!tabel.some(sama)) throw new Error('Naskah promo belum memperlihatkan contoh isi produk yang disalin persis dari pilihan');
   if (tabel.some((c) => !c.rumus && !sama(c))) throw new Error('Naskah promo memakai tabel tanpa rumus yang bukan contoh isi produk');
+}
+
+/** Melempar galat kalau naskah promo tidak menyebut produk atau berisi klaim yang tidak bisa dipertanggungjawabkan. */
+export function periksaNaskahPromo(id, storyboard, caption) {
+  const p = PRODUK[id];
+  const suara = storyboard.scenes.map((s) => s.text).join(' ');
+  if (!suara.toLowerCase().includes(p.nama.toLowerCase())) throw new Error(`Naskah promo belum menyebut "${p.nama}"`);
+  if (p.jenis === 'excel') periksaIsiExcel(p, suara, storyboard);
+  else {
+    if (!/e-?book|teks|panduan/i.test(suara.replaceAll(p.nama, ''))) throw new Error(`Naskah promo belum menyebut bahwa isinya ${p.bentuk}`);
+    const huruf = (t) => String(t).toLowerCase().replace(/[^a-z0-9]/g, '');
+    const asli = p.contoh.map((c) => huruf(c.typedText));
+    if (!storyboard.scenes.some((s) => s.card?.type === 'screen_gemini' && asli.includes(huruf(s.card.typedText)))) throw new Error('Naskah promo belum memperlihatkan potongan isi produk yang disalin persis dari pilihan');
+  }
   const semua = [suara, JSON.stringify(storyboard.scenes.map((s) => s.card)), JSON.stringify(storyboard.cover), storyboard.opening.hookText, caption.ig, caption.tiktok].join(' ');
   for (const [pola, sebab] of TERLARANG) {
     const kena = semua.match(pola);
@@ -122,7 +207,7 @@ export function periksaNaskahPromo(id, storyboard, caption) {
   const bio = [suara, caption.ig, caption.tiktok].join(' ').match(/\b(?:link|tautan|cek|di)\s+(?:di\s+)?bio\b/i);
   if (bio) throw new Error(`Naskah promo menyebut "${bio[0]}", padahal link di bio TikTok belum bisa ditekan. Ajak mengetik alamat yang ada di layar`);
   if (!/\b(?:ketik|alamat)/i.test(storyboard.scenes.at(-1).text)) throw new Error('Kalimat terakhir naskah promo belum mengajak mengetik alamat yang ada di layar');
-  if (id !== 'rekap-gratis' && /\bgratis\b/i.test(semua)) throw new Error('Naskah promo menyebut "gratis", padahal produknya berbayar');
+  if (!p.gratis && /\bgratis\b/i.test(p.jenis === 'ai' ? semua.replace(/\b(?:AI|akun|versi|Gemini|ChatGPT|Claude)(?: yang)? gratis\b|#\w*gratis\w*/gi, '') : semua)) throw new Error('Naskah promo menyebut "gratis", padahal produknya berbayar');
 }
 
 /** Kartu penutup dan keterangan produk ditulis dari sini, bukan oleh AI. */

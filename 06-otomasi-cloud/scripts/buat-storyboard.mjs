@@ -3,7 +3,7 @@
 //   84% murni value + CTA simpan/komentar alami, 16% soft CTA catatan gratis SIMPEL),
 //   lalu otomatis meneruskan ide segar berbasis masalah harian nyata tanpa duplikat.
 // - Mengunci Studio Kamar Baru (studio_corner, studio_corner_window, studio_corner_shelf)
-//   + Pembuka bergaya sampul (2.1 detik: judul raksasa + tokoh, voOverlap 0.75s)
+//   + Pembuka bergaya sampul (2.1 detik: judul raksasa + tokoh, suara masuk di detik ke-0,35)
 //   + Variasi 5 sudut kamera (studio, closeup, explain, explain_halfbody, zoom_computer)
 //   + Anti-monoton (pattern interrupt otomatis tiap 2-3 detik)
 //   + Gaya bicara santai, jujur, rendah hati, langsung ke isi (anti-lebay & anti-bahasa-robot-AI).
@@ -20,9 +20,10 @@ import {sekarangWIB} from './lib/waktu.mjs';
 import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
 import {rapikanCaption} from './lib/caption.mjs';
 import {bacaAntrean, ubahAntrean, targetPerHari} from './lib/antrean.mjs';
-import {buatIdeBaru, buatIdePromo, PENONTON} from './lib/ide.mjs';
-import {promoAktif, produkHariIni, periksaNaskahPromo, kartuPenutup, captionPromo, PRODUK} from './lib/promo.mjs';
+import {ambilIdeSiap, buatIdeBaru, buatIdePromo, PENONTON} from './lib/ide.mjs';
+import {promoAktif, produkHariIni, periksaNaskahPromo, kartuPenutup, captionPromo, arahanPromo, PRODUK} from './lib/promo.mjs';
 import {periksaJanji} from './lib/janji.mjs';
+import {panduanStruktur, periksaMutu} from './lib/naskah.mjs';
 import {betulkanTabel} from './lib/hitung-rumus.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -126,6 +127,15 @@ function muatBankFYP() {
   if (!fs.existsSync(FILE_BANK_FYP)) return [];
   const data = JSON.parse(fs.readFileSync(FILE_BANK_FYP, 'utf8'));
   return Array.isArray(data.episodes) ? data.episodes.sort((a, b) => a.nomor - b.nomor) : [];
+}
+
+/** Ide tanpa nomor di bank-ide-fyp.json (ideSiap, promoSiap), dipakai urut dari atas. Kalau ada `naskah`, naskah itu dipakai apa adanya. */
+const muatIdeSiap = (daftar = 'ideSiap') => (fs.existsSync(FILE_BANK_FYP) ? JSON.parse(fs.readFileSync(FILE_BANK_FYP, 'utf8'))[daftar] || [] : []);
+
+/** Ide promo yang sudah disiapkan untuk produk ini, atau null. */
+function promoTersedia(produk, judulLama) {
+  const ide = muatIdeSiap('promoSiap').find((i) => i.promo === produk && !judulLama.includes(i.judul));
+  return ide ? {...ide, pilar: `Promo ${PRODUK[produk].nama}`, outroMode: 'save', instruksiTambahan: arahanPromo(produk)} : null;
 }
 
 function formatSlug(nomor) {
@@ -306,19 +316,19 @@ function gayaSampul(nomor, hook) {
   return {tema: ['tosca', 'terang', 'navy'][urut % 3], pose: hook.includes('?') ? 'menunjuk' : ['melambai', 'loncat'][nomor % 2]};
 }
 
-function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeyword, outroMode}) {
+function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeyword, outroMode, longgar = false}) {
   const scenesMentah = Array.isArray(raw.scenes) ? raw.scenes : [];
   if (scenesMentah.length < 8) {
-    throw new Error(`Scene terlalu sedikit (${scenesMentah.length}), minimal 8 scene agar durasi >= 40 detik.`);
+    throw new Error(`Scene terlalu sedikit (${scenesMentah.length}), minimal 8 scene.`);
   }
 
   let prevKey = '';
   const scenes = scenesMentah
-    .slice(0, 22)
+    .slice(0, 26)
     .map((sc, idx, arr) => {
       const id = String(sc.id || `scene_${idx + 1}`).replace(/[^a-zA-Z0-9_-]/g, '_');
       const text = bersihkanSingkatan(sc.text || '');
-      const tone = VALID_TONES.has(sc.tone) ? sc.tone : idx === 0 ? 'santai' : 'jelaskan';
+      const tone = VALID_TONES.has(sc.tone) ? sc.tone : idx === 0 ? 'hook' : 'jelaskan';
 
       // Kunci bgMode ke 3 sisi Studio Kamar Baru
       let bgMode = VALID_BG_MODES.has(sc.bgMode)
@@ -385,12 +395,12 @@ function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeywo
     headline: bersihkanSingkatan(coverRaw.headline || ide.judul).slice(0, 24),
     headlineAccent: bersihkanSingkatan(coverRaw.headlineAccent || 'Simpel').slice(0, 16),
     headlineLine2: bersihkanSingkatan(coverRaw.headlineLine2 || 'Biar Lebih Praktis').slice(0, 26),
-    subtext: bersihkanSingkatan(coverRaw.subtext || (ide.promo ? 'Catatan toko lebih rapi' : 'Trik AI Gratis • Langsung Praktik')).slice(0, 38),
+    subtext: bersihkanSingkatan(coverRaw.subtext || (ide.promo ? PRODUK[ide.promo].sampul : 'Trik AI Gratis • Langsung Praktik')).slice(0, 38),
     bgMode: VALID_BG_MODES.has(coverRaw.bgMode) ? coverRaw.bgMode : 'studio_corner',
     pose: VALID_POSES.has(coverRaw.pose) ? coverRaw.pose : 'melambai',
   };
 
-  // Pembuka 2.1 detik bergaya sampul: judul raksasa + tokoh sejak gambar pertama, VO masuk di 1.35 detik.
+  // Pembuka 2.1 detik bergaya sampul: judul raksasa + tokoh sejak gambar pertama, suara masuk di detik ke-0,35 supaya hook langsung terdengar.
   // Buffer mengambil gambar awal dari detik ke-1, jadi layar inilah yang tampil di profil.
   const openingHookText = potong(raw.openingHook || ide.openingHook || `${cover.headline} ${cover.headlineAccent}`, 34);
   const {tema, pose} = gayaSampul(nomor, openingHookText);
@@ -399,7 +409,7 @@ function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeywo
     enabled: true,
     duration: Number(defaultOpening?.duration || 2.1),
     targetBgMode: VALID_BG_MODES.has(defaultOpening?.targetBgMode) ? defaultOpening.targetBgMode : 'studio_corner',
-    voOverlap: Number(defaultOpening?.voOverlap ?? 0.75),
+    voOverlap: Number(defaultOpening?.voOverlap ?? 1.75),
     gaya: 'sampul',
     tema,
     pose,
@@ -437,6 +447,7 @@ function validasiDanRapikanStoryboard(raw, {nomor, ide, defaultOpening, ctaKeywo
     outroMode,
   });
   periksaJanji(storyboard, caption);
+  periksaMutu(storyboard, {promo: Boolean(ide.promo), longgar});
   if (ide.promo) {
     periksaNaskahPromo(ide.promo, storyboard, caption);
     caption = captionPromo(ide.promo, caption);
@@ -489,13 +500,9 @@ ATURAN MUTLAK KUALITAS KREATOR PRO (WAJIB PATUH 100%):
    - DILARANG gaya lebay, dramatis, hiperbola, klikbait murahan, atau bahasa klise AI.
    - KATA TERLARANG: "di era digital", "tentu saja", "sangatlah penting", "luar biasa", "revolusioner", "jangan lewatkan", "wajib kamu tahu", "gila banget", "auto jago", "bikin kaget", "rahasia tersembunyi", "stop sekarang juga".
    - Buat setiap kalimat pendek (6–9 kata per scene), mengalir lisan saat dibacakan suara, bukan gaya buku teks.
+   - Konkret mengalahkan pintar: sebut benda, orang, atau isi pesannya. "Bos minta notulen" lebih kuat daripada "pekerjaan menumpuk".
 
-2. STRUKTUR RETENSI FYP (15–16 SCENE · TOTAL 112–136 KATA · ~45–54 DETIK):
-   - Scene 1–2 (Hook + Relate, 0–8 dtk): Langsung sentuh masalah nyata atau sapaan jujur singkat (pakai "closeup" atau "studio" dengan "card": null biar karakter & kamar baru tampil personal!).
-   - Scene 3–5 (Kontras / Kenapa Cara Biasa Capek): Pindah sudut ke "studio_corner_window" + tampilkan "card_comparison" atau "card_stat" yang bikin penonton merasa "iya banget!".
-   - Scene 6–12 (Inti Praktik Langkah 1–2–3 + Demo Layar): Pindah ke "studio_corner", pakai "card_steps" (activeIndex 0 → 1 → 2 bertahap!) lalu 1–2 scene "zoom_computer" + layar contoh yang langsung bisa ditiru penonton ("screen_sheet" kalau caranya di Excel atau Google Sheets, "screen_gemini" hanya kalau caranya mengetik pesan ke AI)!
-   - Scene 13–14 (Hasil Nyata & Takeaway): Pindah ke "studio_corner_shelf" dengan "closeup" atau "explain_halfbody" untuk menekankan 1 hasil paling terasa.
-   - Scene 15–16 (Penutup Hangat): ${panduanOutro}
+${panduanStruktur(nomor, panduanOutro)}
 
 3. STUDIO KAMAR BARU WAJIB + VARIASI SUDUT KAMERA (PATTERN INTERRUPT TIAP 2–3 DETIK):
    - Seluruh "bgMode" di scenes & cover HANYA BOLEH memilih dari 3 sisi Studio Kamar Baru:
@@ -503,7 +510,7 @@ ATURAN MUTLAK KUALITAS KREATOR PRO (WAJIB PATUH 100%):
      • "studio_corner_window" (jendela tirai hangat & kabinet — cerita santai, bahas masalah)
      • "studio_corner_shelf" (rak buku & lampu kubus hangat — kesimpulan & penutup hangat)
    - DILARANG pakai "studio" lama atau "bokeh_*".
-   - Variasikan "cameraMode" secara aktif: "studio", "closeup" (tanpa card, sangat bagus untuk sapaan/momen jujur!), "explain", "explain_halfbody", "zoom_computer" (wajib dengan card "screen_sheet" atau "screen_gemini").
+   - Variasikan "cameraMode" secara aktif: "studio", "closeup" (tanpa card, sangat bagus untuk hook dan momen jujur!), "explain", "explain_halfbody", "zoom_computer" (wajib dengan card "screen_sheet" atau "screen_gemini").
    - Variasikan "pose": "melambai", "menunjuk", "mengangguk", "jalan" (pakai "loncat" / "sedih" secukupnya saja agar tetap kalem & tulus).
    - Isi "tone" tiap scene: utamakan "santai", "jelaskan", "tanya", dan "hook" yang tenang (tidak teriak).
 
@@ -524,7 +531,7 @@ ATURAN MUTLAK KUALITAS KREATOR PRO (WAJIB PATUH 100%):
    - Sisipkan 1 scene pengingat singkat yang alami: cek lagi hasil AI, atau hapus data pribadi sebelum dikirim ke AI (pilih yang paling cocok dengan topik).
 
 5. VISUAL HOOK OPENING & COVER 4:5-SAFE:
-   - "openingHook": 2–4 kata (maks 26 karakter) yang menjadi JUDUL RAKSASA di sampul dan detik pertama. Sebut masalah yang langsung dikenali penonton, dan harus paham tanpa membaca judul lain. Contoh bagus: "Stok Mau Habis?", "Rumus Excel Error?". Taruh kata terkuat di akhir. Tetap jujur dan sesuai isi video.
+   - "openingHook": 2–4 kata (maks 26 karakter), melengkapi kalimat scene 1 dan tidak mengulangnya persis, yang menjadi JUDUL RAKSASA di sampul dan detik pertama. Sebut masalah yang langsung dikenali penonton, dan harus paham tanpa membaca judul lain. Contoh bagus: "Stok Mau Habis?", "Rumus Excel Error?". Taruh kata terkuat di akhir. Tetap jujur dan sesuai isi video.
    - "cover": headline jujur, rapi, jelas manfaatnya (headline maks 20 kar, headlineAccent maks 14 kar, headlineLine2 maks 24 kar, subtext maks 34 kar, bgMode salah satu dari 3 sisi Studio Kamar Baru).
 
 6. CAPTION INSTAGRAM REELS & TIKTOK:
@@ -533,6 +540,7 @@ ATURAN MUTLAK KUALITAS KREATOR PRO (WAJIB PATUH 100%):
 
 KELUARKAN HANYA JSON VALID (tanpa markdown fence):
 {
+  "calonHook": ["3 calon kalimat pertama"],
   "title": "Judul konten singkat, jujur, dan jelas",
   "openingHook": "3-5 kata hook visual",
   "highlightWords": ["simpel", "AI", "gratis", "praktis", "kuota"],
@@ -548,10 +556,10 @@ KELUARKAN HANYA JSON VALID (tanpa markdown fence):
     {
       "id": "s01_hook",
       "text": "Kalimat lisan 6-9 kata santai bebas singkatan.",
-      "tone": "santai",
+      "tone": "hook",
       "bgMode": "studio_corner",
       "cameraMode": "closeup",
-      "pose": "melambai",
+      "pose": "menunjuk",
       "transition": "none",
       "sfx": "pop",
       "card": null
@@ -590,14 +598,16 @@ function semuaJudul(antrean, bank) {
   ];
 }
 
-async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening, revisi = '', salah = ''}) {
+async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening, revisi = '', salah = '', longgar = false}) {
   const slug = formatSlug(nomor);
   const sumber = dariBank ? `bank-fyp-#${nomor}` : 'ide-ai';
   const outroMode = ['save', 'community'].includes(ide?.outroMode) ? ide.outroMode : nomor % 2 === 0 ? 'save' : 'community';
   const storyboardLama = revisi ? bacaJSON(path.join(DIR_PROYEK, slug, 'storyboard.json')) : null;
   console.log(`🎬 Menyusun ${slug} (${sumber}, outro=${outroMode}${ide ? `: ${ide.judul}` : ''})...`);
 
-  const hasilAI = await panggilGeminiJSON(buatPromptGemini({nomor, slug, ide, riwayatJudul, storyboardLama, revisi, outroMode, salah}));
+  // Naskah siap pakai hanya untuk pembuatan pertama. Buat Ulang dan /revisi selalu ditulis AI.
+  const {naskah, ...ideTanpaNaskah} = ide || {};
+  const hasilAI = naskah && !revisi && !salah ? naskah : await panggilGeminiJSON(buatPromptGemini({nomor, slug, ide, riwayatJudul, storyboardLama, revisi, outroMode, salah}));
   const ctaKeyword = ide?.ctaKeyword || hasilAI?.caption?.ctaKeyword || 'SIMPEL';
   const {storyboard, caption, totalKata} = validasiDanRapikanStoryboard(hasilAI, {
     nomor,
@@ -605,16 +615,17 @@ async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening,
     defaultOpening,
     ctaKeyword,
     outroMode,
+    longgar,
   });
   const leadOpening = Math.max(0, storyboard.opening.duration - storyboard.opening.voOverlap);
-  const estimasiDetik = Math.round(totalKata / 2.55 + leadOpening);
+  const estimasiDetik = Math.round(totalKata / 2.36 + leadOpening);
   const diperbaruiPada = new Date().toISOString();
   const umum = {slug, nomor, judul: storyboard.title, sumber, outroMode, totalKata, estimasiDetik, caption, diperbaruiPada, ...(ide?.promo ? {promo: ide.promo} : {})};
   const meta = {
     ...umum,
     openingHook: storyboard.opening.hookText,
     totalScene: storyboard.scenes.length,
-    ...(ide && !dariBank ? {ide} : {}),
+    ...(ide && !dariBank ? {ide: ideTanpaNaskah} : {}),
   };
   const rel = `06-otomasi-cloud/proyek/${slug}`;
   return {
@@ -627,11 +638,11 @@ async function tulisEpisode({nomor, ide, dariBank, riwayatJudul, defaultOpening,
   };
 }
 
-async function denganUlangan(fungsi, kali = 3) {
+async function denganUlangan(fungsi, kali = 4) {
   let salah = '';
   for (let i = 1; ; i++) {
     try {
-      return await fungsi(salah);
+      return await fungsi(salah, i === kali);
     } catch (err) {
       if (i >= kali) throw err;
       salah = err.message;
@@ -707,7 +718,10 @@ async function buatEpisodeBaru() {
   const judul = semuaJudul(antrean, bank);
   const ideBank = new Map(bank.filter((b) => !b.lewati && b.nomor !== nomorPromo).map((b) => [b.nomor, b]));
   const tanpaBank = nomor.filter((n) => !ideBank.has(n) && n !== nomorPromo);
-  const ideBaru = tanpaBank.length ? await buatIdeBaru(panggilGeminiJSON, tanpaBank, judul) : new Map();
+  // Ide yang sudah disiapkan dipakai dulu, sisanya dibuatkan AI
+  const siap = ambilIdeSiap(muatIdeSiap(), tanpaBank, judul);
+  const kurangIde = tanpaBank.filter((n) => !siap.has(n));
+  const ideBaru = new Map([...siap, ...(kurangIde.length ? await buatIdeBaru(panggilGeminiJSON, kurangIde, [...judul, ...[...siap.values()].map((i) => i.judul)]) : [])]);
   const renderOtomatis = antrean.otomatis?.render === true;
 
   if (nomor.length > 1) {
@@ -723,9 +737,9 @@ async function buatEpisodeBaru() {
     const slug = formatSlug(n);
     const dariBank = ideBank.has(n);
     try {
-      const ide = n === nomorPromo ? await buatIdePromo(panggilGeminiJSON, promo, judul) : ideBank.get(n) || ideBaru.get(n) || null;
-      const ep = await denganUlangan((salah) =>
-        tulisEpisode({salah, nomor: n, ide, dariBank, riwayatJudul: judul, defaultOpening: antrean.defaultOpening}),
+      const ide = n === nomorPromo ? promoTersedia(promo, judul) || await buatIdePromo(panggilGeminiJSON, promo, judul) : ideBank.get(n) || ideBaru.get(n) || null;
+      const ep = await denganUlangan((salah, longgar) =>
+        tulisEpisode({salah, longgar, nomor: n, ide, dariBank, riwayatJudul: judul, defaultOpening: antrean.defaultOpening}),
       );
       await ubahAntrean(`naskah ${slug}`, (a) => {
         a.pekerjaan = [...a.pekerjaan.filter((k) => k.slug !== slug), ep.kerja];
@@ -762,7 +776,7 @@ async function buatEpisodeBaru() {
       renderOtomatis ? {} : {tombol: jadi.flatMap((e) => [[{text: `✅ Buat Video ${e.kerja.slug}`, callback_data: `render:${e.kerja.slug}`}]])},
     );
   } else if (jadi.length) {
-    await kabari(`📝 Naskah <code>${jadi[0].kerja.slug}</code> selesai: <b>${escHTML(jadi[0].kerja.judul)}</b>. Videonya sedang dibuat, sekitar 45 menit.`);
+    await kabari(`📝 Naskah <code>${jadi[0].kerja.slug}</code> selesai: <b>${escHTML(jadi[0].kerja.judul)}</b>. Videonya sedang dibuat, sekitar 1 jam lebih.`);
   }
   if (gagal.length) {
     await kabari(`⚠️ <b>${gagal.length} naskah belum berhasil dibuat</b> dan akan dicoba lagi pada produksi berikutnya.\n<code>${escHTML(gagal.slice(0, 3).join('\n'))}</code>`);
@@ -784,8 +798,8 @@ async function tulisUlang() {
   const bank = muatBankFYP();
   const dariBank = bank.find((b) => b.nomor === nomor && !b.lewati) || null;
   const ide = dariBank || bacaJSON(path.join(DIR_PROYEK, slug, 'meta.json'))?.ide || null;
-  const ep = await denganUlangan((salah) =>
-    tulisEpisode({salah, nomor, ide, dariBank: Boolean(dariBank), riwayatJudul: semuaJudul(antrean, bank), defaultOpening: antrean.defaultOpening, revisi: catatanRevisi}),
+  const ep = await denganUlangan((salah, longgar) =>
+    tulisEpisode({salah, longgar, nomor, ide, dariBank: Boolean(dariBank), riwayatJudul: semuaJudul(antrean, bank), defaultOpening: antrean.defaultOpening, revisi: catatanRevisi}),
   );
   const tersimpan = await ubahAntrean(`tulis ulang ${slug}`, (a) => {
     if (a.riwayat.some((r) => r.slug === slug) || a.pekerjaan.some((k) => k.slug === slug && k.status === 'SEDANG_TAYANG')) return false;
@@ -803,7 +817,7 @@ async function tulisUlang() {
       '',
       ...ep.storyboard.scenes.map((sc, i) => `${i + 1}. ${escHTML(sc.text)}`),
       '',
-      otomatis ? 'Video barunya menyusul sekitar 45 menit lagi. Abaikan video lamanya ya.' : '',
+      otomatis ? 'Video barunya menyusul sekitar 1 jam lebih. Abaikan video lamanya ya.' : '',
     ].filter((b, i) => b || i === 2).join('\n'),
     otomatis ? {} : {tombol: tombolRender(slug)},
   );

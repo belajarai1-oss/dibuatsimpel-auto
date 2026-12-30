@@ -341,7 +341,7 @@ async function main() {
       '-map', '1:a:0',
       '-c:v', 'libx264',
       '-preset', 'fast',
-      '-crf', '18',
+      '-crf', '20',
       '-pix_fmt', 'yuv420p',
       '-c:a', 'copy',
       '-movflags', '+faststart',

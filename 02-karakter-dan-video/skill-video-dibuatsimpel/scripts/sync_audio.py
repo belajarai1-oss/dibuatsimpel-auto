@@ -819,7 +819,7 @@ def main() -> None:
     opening_meta = None
     if isinstance(opening_cfg, dict) and opening_cfg.get("enabled"):
         open_dur = max(1.8, float(opening_cfg.get("duration", 3.0)))
-        vo_overlap = max(0.0, min(open_dur * 0.4, float(opening_cfg.get("voOverlap", 0.0))))
+        vo_overlap = max(0.0, min(open_dur - 0.3, float(opening_cfg.get("voOverlap", 0.0))))
         lead_sec = round(open_dur - vo_overlap, 3)
         if lead_sec > 0.0:
             pad_samples = np.zeros(int(round(SR * lead_sec)), dtype=np.float32)
