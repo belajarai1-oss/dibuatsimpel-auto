@@ -315,32 +315,6 @@
       "ttsDipakai": "gemini"
     },
     {
-      "slug": "DS-35",
-      "nomor": 35,
-      "judul": "Cara Pantau Kehadiran Karyawan Toko Pakai Google Form Gratis",
-      "sumber": "ide-ai",
-      "outroMode": "community",
-      "totalKata": 112,
-      "estimasiDetik": 45,
-      "caption": {
-        "ig": "Masih pusing urusan absen karyawan yang berantakan? 🤯\n\nCoba pakai cara ini, cuma modal Google Form gratis. Data masuk otomatis ke Google Sheets, rapi, dan jam masuknya tidak bisa dimanipulasi manual. Cocok banget buat admin toko atau kantor kecil.\n\nBagaimana cara kalian mencatat absen sekarang? Masih pakai buku tulis atau sudah digital? Cerita di kolom komentar yuk! 👇",
-        "tiktok": "Cara pantau absen karyawan toko pakai Google Form gratis! 📝 Data otomatis jadi tabel rapi. Gimana cara kalian absen sekarang? Yuk diskusi di komentar! #dibuatsimpel #admin #umkm #googleform #kerjapraktis",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "community"
-      },
-      "diperbaruiPada": "2026-12-29T15:26:18.723Z",
-      "status": "TERJADWAL_WIB",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-35/DS-35.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-35/cover-DS-35.jpg",
-      "releaseTag": "render-DS-35",
-      "ukuranMB": 34.6,
-      "durasiDetik": 49.5,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2027-01-03T05:30:00.000Z",
-      "tanggalTargetWIB": "2027-01-03",
-      "jadwalLabel": "Min, 2027-01-03 pukul 12:30 WIB"
-    },
-    {
       "slug": "DS-44",
       "nomor": 44,
       "judul": "Masih Pakai Kalkulator Buat Hitung Total Penjualan Tiap Malam?",
@@ -366,6 +340,23 @@
       "tayangPada": "2026-12-30T11:30:00.000Z",
       "tanggalTargetWIB": "2026-12-30",
       "jadwalLabel": "Rab, 2026-12-30 pukul 18:30 WIB"
+    },
+    {
+      "slug": "DS-35",
+      "nomor": 35,
+      "judul": "Cara Pantau Absen Karyawan Toko Pakai Google Form Gratis",
+      "sumber": "ide-ai",
+      "outroMode": "community",
+      "totalKata": 112,
+      "estimasiDetik": 45,
+      "caption": {
+        "ig": "Masih pakai buku tulis buat absen karyawan? Selain rawan hilang, rekapnya juga bikin pusing. Pakai Google Form saja, gratis dan jam pengisian tercatat otomatis oleh sistem. Tetap ingat buat mencocokkan dengan kehadiran fisik ya. Teman-teman punya kendala apa saat mengurus absen di toko? Cerita di kolom komentar yuk!",
+        "tiktok": "Cara pantau absen karyawan toko pakai Google Form gratis. Jam pengisian tercatat otomatis, rekap jadi lebih rapi. Teman-teman biasanya pakai cara apa buat absen? #absenkaryawan #adminindonesia #tipsbisnis #googleform #dibuatsimpel",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "community"
+      },
+      "diperbaruiPada": "2026-12-30T05:27:09.815Z",
+      "status": "MENUNGGU_RENDER"
     }
   ],
   "riwayat": [

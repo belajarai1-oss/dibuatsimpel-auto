@@ -1,5 +1,5 @@
 {
-  "title": "Cara Pantau Kehadiran Karyawan Toko Pakai Google Form Gratis",
+  "title": "Cara Pantau Absen Karyawan Toko Pakai Google Form Gratis",
   "handle": "@dibuatsimpel26",
   "brandName": "dibuat simpel",
   "fps": 60,
@@ -23,7 +23,7 @@
     "gratis",
     "rapi",
     "otomatis",
-    "jujur"
+    "toko"
   ],
   "cover": {
     "badge": "@dibuatsimpel26",
@@ -59,7 +59,7 @@
     },
     {
       "id": "s03_problem",
-      "text": "Buku sering hilang atau rawan titip teman.",
+      "text": "Buku sering hilang atau terselip di toko.",
       "tone": "santai",
       "bgMode": "studio_corner_window",
       "cameraMode": "explain",
@@ -73,18 +73,18 @@
         "leftTitle": "Buku Tulis",
         "leftItems": [
           "Data rawan hilang",
-          "Bisa titip teman"
+          "Rawan titip absen"
         ],
         "rightTitle": "Google Form",
         "rightItems": [
-          "Data tersimpan aman",
-          "Jam tidak bisa diubah"
+          "Tersimpan rapi",
+          "Catatan otomatis"
         ]
       }
     },
     {
       "id": "s04_pain_point",
-      "text": "Kalau begini, hitung gaji jadi repot sekali.",
+      "text": "Kalau berantakan begini, hitung gaji jadi repot.",
       "tone": "santai",
       "bgMode": "studio_corner_window",
       "cameraMode": "closeup",
@@ -135,7 +135,7 @@
         "title": "Langkah Absen Digital",
         "titleAccent": "",
         "steps": [
-          "Buat formulir nama & jam",
+          "Buat formulir nama dan jam",
           "Bagikan link ke karyawan",
           "Pantau lewat Google Sheets"
         ],
@@ -144,7 +144,7 @@
     },
     {
       "id": "s08_step_1_detail",
-      "text": "Cukup buat pertanyaan sederhana agar tidak bingung.",
+      "text": "Cukup buat pilihan nama agar karyawan mudah.",
       "tone": "jelaskan",
       "bgMode": "studio_corner",
       "cameraMode": "closeup",
@@ -168,7 +168,7 @@
         "title": "Langkah Absen Digital",
         "titleAccent": "",
         "steps": [
-          "Buat formulir nama & jam",
+          "Buat formulir nama dan jam",
           "Bagikan link ke karyawan",
           "Pantau lewat Google Sheets"
         ],
@@ -190,7 +190,7 @@
         "title": "Langkah Absen Digital",
         "titleAccent": "",
         "steps": [
-          "Buat formulir nama & jam",
+          "Buat formulir nama dan jam",
           "Bagikan link ke karyawan",
           "Pantau lewat Google Sheets"
         ],
@@ -199,7 +199,7 @@
     },
     {
       "id": "s11_demo_result",
-      "text": "Data masuk otomatis lengkap dengan waktu asli.",
+      "text": "Hasilnya akan menjadi tabel yang sangat rapi.",
       "tone": "jelaskan",
       "bgMode": "studio_corner",
       "cameraMode": "zoom_computer",
@@ -208,7 +208,7 @@
       "sfx": "pop",
       "card": {
         "type": "screen_sheet",
-        "judul": "Rekap Absen Otomatis",
+        "judul": "Rekap Absen Toko",
         "kolom": [
           "Waktu",
           "Nama",
@@ -217,7 +217,7 @@
         "baris": [
           [
             "08:01",
-            "Budi",
+            "Andi",
             "Masuk"
           ],
           [
@@ -228,12 +228,12 @@
         ],
         "sel": "A2",
         "rumus": "",
-        "callout": "Jam pengisian tercatat sistem otomatis"
+        "callout": "Jam pengisian tercatat otomatis oleh sistem"
       }
     },
     {
-      "id": "s12_trust",
-      "text": "Catatan ini jujur dan tidak bisa dimanipulasi.",
+      "id": "s12_disclaimer",
+      "text": "Tapi ingat, titip absen masih mungkin terjadi.",
       "tone": "santai",
       "bgMode": "studio_corner",
       "cameraMode": "closeup",
@@ -243,19 +243,30 @@
       "card": null
     },
     {
-      "id": "s13_benefit",
+      "id": "s13_check",
+      "text": "Tetap cocokkan data dengan orang yang hadir.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s14_benefit",
       "text": "Sekarang pantau kehadiran tinggal buka tabel saja.",
       "tone": "jelaskan",
       "bgMode": "studio_corner_shelf",
       "cameraMode": "explain_halfbody",
       "pose": "menunjuk",
       "transition": "none",
-      "sfx": "ding",
+      "sfx": "pop",
       "card": null
     },
     {
-      "id": "s14_recap",
-      "text": "Rekap gaji bulanan jadi tenang dan akurat.",
+      "id": "s15_conclusion",
+      "text": "Sangat praktis untuk admin toko yang sibuk.",
       "tone": "santai",
       "bgMode": "studio_corner_shelf",
       "cameraMode": "studio",
@@ -265,31 +276,20 @@
       "card": null
     },
     {
-      "id": "s15_outro_question",
-      "text": "Bagaimana cara kalian mencatat absen karyawan sekarang?",
+      "id": "s16_closing",
+      "text": "Teman-teman punya kendala apa saat mengurus absen?",
       "tone": "tanya",
       "bgMode": "studio_corner_shelf",
-      "cameraMode": "closeup",
-      "pose": "mengangguk",
-      "transition": "none",
-      "sfx": null,
-      "card": null
-    },
-    {
-      "id": "s16_outro_cta",
-      "text": "Yuk berbagi cerita kalian di kolom komentar.",
-      "tone": "santai",
-      "bgMode": "studio_corner_shelf",
-      "cameraMode": "explain",
+      "cameraMode": "explain_halfbody",
       "pose": "melambai",
       "transition": "none",
       "sfx": "pop",
       "card": {
         "type": "card_cta",
         "variant": "community",
-        "promptLabel": "Cerita Absen",
-        "dmTitle": "Pernah pakai Google Form?",
-        "dmBody": "Tulis pengalaman atau kendala kalian di kolom komentar ya!"
+        "promptLabel": "TANYA ADMIN",
+        "dmTitle": "Kendala Absen",
+        "dmBody": "Ceritakan pengalaman teman-teman di kolom komentar ya!"
       }
     }
   ]
