@@ -143,41 +143,6 @@
       "jadwalLabel": "Sab, 2027-01-02 pukul 08:00 WIB"
     },
     {
-      "slug": "DS-37",
-      "nomor": 37,
-      "judul": "Trik Kelompokkan Kas Kecil Pakai Menu Pilihan",
-      "sumber": "ide-ai",
-      "outroMode": "community",
-      "totalKata": 121,
-      "estimasiDetik": 49,
-      "caption": {
-        "ig": "Sering kelelahan merapikan catatan kas kecil cuma gara-gara nama biaya ditulis beda-beda?\n\nPakai menu pilihan atau dropdown lewat fitur Validasi Data di Excel. Cukup sekali atur, ke depannya kamu tinggal klik panah untuk memilih kategori seperti bensin, konsumsi, atau alat tulis tanpa perlu mengetik ulang.\n\nBagaimana cara kamu mengurus laporan kas kecil kantor atau tokomu saat ini? Cerita di kolom komentar ya!",
-        "tiktok": "Trik bikin menu dropdown kategori kas kecil di Excel biar tidak salah ketik lagi. Kamu biasanya catat kas kecil pakai cara apa?",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "community"
-      },
-      "diperbaruiPada": "2026-12-28T22:55:07.282Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-37/DS-37.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-37/cover-DS-37.jpg",
-      "releaseTag": "render-DS-37",
-      "ukuranMB": 34,
-      "durasiDetik": 56.4,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-31T05:30:00.000Z",
-      "tanggalTargetWIB": "2026-12-31",
-      "jadwalLabel": "Kam, 2026-12-31 pukul 12:30 WIB",
-      "diklaimPada": "2026-12-31T05:30:41.592Z",
-      "hasilUpload": {
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b35e885897ea29066e47f1f",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-38",
       "nomor": 38,
       "judul": "Cara Balas Chat Pembeli yang Tanya Stok Padahal Jelas",
@@ -309,6 +274,21 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-37",
+      "nomor": 37,
+      "judul": "Trik Kelompokkan Kas Kecil Pakai Menu Pilihan",
+      "selesaiPada": "2026-12-31T05:34:58.307Z",
+      "hasil": {
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b35e885897ea29066e47f1f",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7725336367013629185",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-45",
       "nomor": 45,
