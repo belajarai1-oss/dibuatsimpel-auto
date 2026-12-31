@@ -297,33 +297,6 @@
       "tayangPada": "2027-01-03T05:30:00.000Z",
       "tanggalTargetWIB": "2027-01-03",
       "jadwalLabel": "Min, 2027-01-03 pukul 12:30 WIB"
-    },
-    {
-      "slug": "DS-45",
-      "nomor": 45,
-      "judul": "AI AI AI AI! 2027 Mau Gimana?",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 274,
-      "estimasiDetik": 116,
-      "caption": {
-        "ig": "AI AI AI AI! Coba bayangin, 2027 mau gimana?\n\nAplikasinya sama, tapi hasilnya beda kalau AI-mu sudah diatur. Di video ini ada contoh untuk pekerja, UMKM, dan pelajar, lalu cara memasangnya. Jangan masukkan kata sandi atau nomor KTP, dan tetap cek hasilnya.\n\nKamu tim pekerja, UMKM, atau pelajar?\n\nPanduan Prompting SIMPEL (buatan kami sendiri). Gratis. Bisa dibuka di HP atau laptop. Ketik lynk.id/dibuatsimpel di browser, atau tekan link di bio Instagram @dibuatsimpel26.\n\n#dibuatsimpel #tipsai #belajarai #umkm #pelajar",
-        "tiktok": "AI AI AI AI! 2027 mau gimana? Kamu tim pekerja, UMKM, atau pelajar?\nPanduan Prompting SIMPEL (buatan kami sendiri). Gratis. Bisa dibuka di HP atau laptop. Ketik lynk.id/dibuatsimpel di browser, atau tekan link di bio Instagram @dibuatsimpel26.\n#dibuatsimpel #tipsai #belajarai #umkm #pelajar",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-30T23:45:57.973Z",
-      "promo": "ebook-ai",
-      "status": "TERJADWAL_WIB",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-45/DS-45.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-45/cover-DS-45.jpg",
-      "releaseTag": "render-DS-45",
-      "ukuranMB": 45.1,
-      "durasiDetik": 119.8,
-      "ttsDipakai": "rekaman-siap",
-      "tayangPada": "2026-12-31T11:30:00.000Z",
-      "tanggalTargetWIB": "2026-12-31",
-      "jadwalLabel": "Kam, 2026-12-31 pukul 18:30 WIB"
     }
   ],
   "riwayat": [
