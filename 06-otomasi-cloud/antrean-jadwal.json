@@ -235,7 +235,7 @@
         "outroMode": "community"
       },
       "diperbaruiPada": "2026-12-28T23:07:14.704Z",
-      "status": "TERJADWAL_WIB",
+      "status": "SEDANG_TAYANG",
       "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-41/DS-41.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-41/cover-DS-41.jpg",
       "releaseTag": "render-DS-41",
@@ -244,7 +244,8 @@
       "ttsDipakai": "gemini",
       "tayangPada": "2026-12-31T01:00:00.000Z",
       "tanggalTargetWIB": "2026-12-31",
-      "jadwalLabel": "Kam, 2026-12-31 pukul 08:00 WIB"
+      "jadwalLabel": "Kam, 2026-12-31 pukul 08:00 WIB",
+      "diklaimPada": "2026-12-31T01:00:39.305Z"
     },
     {
       "slug": "DS-43",
