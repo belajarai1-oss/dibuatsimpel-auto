@@ -315,7 +315,14 @@
         "ctaKeyword": "SIMPEL",
         "outroMode": "save"
       },
-      "hasilUpload": {},
+      "hasilUpload": {
+        "tiktok": {
+          "status": "DIPROSES",
+          "via": "buffer",
+          "id": "6b35dfcf1ce30ac4b749c0f2",
+          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
+        }
+      },
       "diklaimPada": "2026-12-31T04:53:30.196Z"
     }
   ],
