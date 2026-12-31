@@ -70,7 +70,9 @@
       ]
     },
     "produksiTerakhir": "2027-01-01",
-    "nomorSisa": []
+    "nomorSisa": [
+      46
+    ]
   },
   "pekerjaan": [
     {
