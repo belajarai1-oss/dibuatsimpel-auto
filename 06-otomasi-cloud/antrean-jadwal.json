@@ -221,41 +221,6 @@
       "jadwalLabel": "Jum, 2027-01-01 pukul 12:30 WIB"
     },
     {
-      "slug": "DS-41",
-      "nomor": 41,
-      "judul": "Cara Rapi Simpan Foto Bukti Transfer Biar Mudah Dicari",
-      "sumber": "ide-ai",
-      "outroMode": "community",
-      "totalKata": 106,
-      "estimasiDetik": 43,
-      "caption": {
-        "ig": "Sering bingung mencari bukti transfer lama saat ada pelanggan bertanya?\n\nKuncinya ada di nama file. Ubah nama acak bawaan HP menjadi format Tanggal_Nama_Nominal (contohnya: 20241025_Budi_150rb). Saat perlu dicari, cukup ketik nama pelanggan di kolom pencarian folder.\n\nBagaimana caramu menyimpan bukti transfer selama ini? Tulis pengalamanmu di kolom komentar ya!\n\n#adminolshop #tipsadmin #tokoonline #kerjapraktis #dibuatsimpel #catatankeuangan",
-        "tiktok": "Cara rapi simpan bukti transfer biar tidak hilang saat dicari. Cukup ganti nama filenya!\n\nBagaimana caramu simpan bukti transfer selama ini? Tulis di komentar ya.\n\n#tipsadmin #adminolshop #tokoonline #dibuatsimpel #kerjacerdas",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "community"
-      },
-      "diperbaruiPada": "2026-12-28T23:07:14.704Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-41/DS-41.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-41/cover-DS-41.jpg",
-      "releaseTag": "render-DS-41",
-      "ukuranMB": 33.8,
-      "durasiDetik": 51.7,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2026-12-31T01:00:00.000Z",
-      "tanggalTargetWIB": "2026-12-31",
-      "jadwalLabel": "Kam, 2026-12-31 pukul 08:00 WIB",
-      "diklaimPada": "2026-12-31T01:00:39.305Z",
-      "hasilUpload": {
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b35a93cbb0f54f22d994408",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-43",
       "nomor": 43,
       "judul": "Cara Ambil Data Nama dan Alamat dari Chat Berantakan",
@@ -362,6 +327,21 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-41",
+      "nomor": 41,
+      "judul": "Cara Rapi Simpan Foto Bukti Transfer Biar Mudah Dicari",
+      "selesaiPada": "2026-12-31T01:04:57.557Z",
+      "hasil": {
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b35a93cbb0f54f22d994408",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7725266809707891976",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-44",
       "nomor": 44,
