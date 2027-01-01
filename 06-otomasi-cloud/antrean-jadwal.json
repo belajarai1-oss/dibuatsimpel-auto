@@ -93,41 +93,6 @@
       "status": "MENUNGGU_RENDER"
     },
     {
-      "slug": "DS-34",
-      "nomor": 34,
-      "judul": "Cara Benar Tulis Tanggal di Excel Biar Bisa Diurutkan Otomatis",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 112,
-      "estimasiDetik": 45,
-      "caption": {
-        "ig": "Halo teman-teman admin! Sering pusing gara-gara tanggal di Excel tidak bisa diurutkan? Ternyata masalahnya simpel, cuma salah format ketik saja.\n\nDi video ini saya bagikan cara benar tulis tanggal dan trik tombol cepat biar kerjaan makin ringan. Simpan video ini ya buat contekan nanti kalau lagi rekap data!\n\n#belajarexcel #adminindonesia #tipsexcel #catatanonline #dibuatsimpel #kerjapraktis #umkmindonesia",
-        "tiktok": "Tanggal Excel berantakan? Ini cara benar tulisnya biar bisa otomatis urut. Simpel dan cepat buat admin toko online! 📁✨\n\n#excel #admin #umkmindonesia #tipskerja #dibuatsimpel",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-28T22:54:37.094Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-34/DS-34.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-34/cover-DS-34.jpg",
-      "releaseTag": "render-DS-34",
-      "ukuranMB": 33,
-      "durasiDetik": 47.7,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2027-01-01T01:00:00.000Z",
-      "tanggalTargetWIB": "2027-01-01",
-      "jadwalLabel": "Jum, 2027-01-01 pukul 08:00 WIB",
-      "diklaimPada": "2027-01-01T01:00:37.179Z",
-      "hasilUpload": {
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b36faba57624d7ef77c6d3d",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-36",
       "nomor": 36,
       "judul": "Admin Pilih Laptop atau HP",
@@ -285,6 +250,21 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-34",
+      "nomor": 34,
+      "judul": "Cara Benar Tulis Tanggal di Excel Biar Bisa Diurutkan Otomatis",
+      "selesaiPada": "2027-01-01T01:04:56.035Z",
+      "hasil": {
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b36faba57624d7ef77c6d3d",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7725637909327482133",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-37",
       "nomor": 37,
