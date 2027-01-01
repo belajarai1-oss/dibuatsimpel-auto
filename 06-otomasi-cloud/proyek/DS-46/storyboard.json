@@ -1,0 +1,465 @@
+{
+  "title": "Obrolan Rapat Panjang Jadi Daftar Tugas yang Jelas",
+  "handle": "@dibuatsimpel26",
+  "brandName": "dibuat simpel",
+  "fps": 60,
+  "voice": "id-ID-ArdiNeural",
+  "geminiVoice": "Puck",
+  "rate": "+6%",
+  "defaultBgMode": "studio_corner",
+  "opening": {
+    "enabled": true,
+    "duration": 2.1,
+    "targetBgMode": "studio_corner",
+    "voOverlap": 1.75,
+    "gaya": "sampul",
+    "tema": "terang",
+    "pose": "menunjuk",
+    "hookBadge": "@dibuatsimpel26",
+    "hookText": "Siapa Kerjakan Apa?"
+  },
+  "highlightWords": [
+    "tugasnya",
+    "tabel",
+    "perlu dicek",
+    "AI"
+  ],
+  "cover": {
+    "badge": "@dibuatsimpel26",
+    "headline": "Siapa Kerjakan Apa?",
+    "headlineAccent": "Simpel",
+    "headlineLine2": "Biar Lebih Praktis",
+    "subtext": "Trik AI Gratis • Langsung Praktik",
+    "bgMode": "studio_corner",
+    "pose": "melambai"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "text": "Rapat bubar, tidak ada yang ingat tugasnya siapa.",
+      "tone": "hook",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "pop",
+      "card": null
+    },
+    {
+      "id": "s02",
+      "text": "Besoknya semua saling tunggu, lalu bos bertanya ke kamu.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "studio",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s03",
+      "text": "Padahal catatan seacak ini bisa jadi tabel sejelas ini.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain",
+      "pose": "berkedip",
+      "transition": "none",
+      "sfx": "click",
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Catatan yang sama",
+        "leftTitle": "Catatan mentah",
+        "leftItems": [
+          "brosur?? tanya Rina",
+          "stiker, jumat kali ya"
+        ],
+        "rightTitle": "Setelah dirapikan",
+        "rightItems": [
+          "Rina: brosur, Jumat",
+          "Dodi: stiker, perlu dicek"
+        ]
+      }
+    },
+    {
+      "id": "s04",
+      "text": "Catatan rapat biasanya mencampur obrolan, keputusan, dan tugas.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s05",
+      "text": "Makanya dibaca tiga kali pun tetap bikin bingung.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "closeup",
+      "pose": "jalan",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s06",
+      "text": "Pertama, kumpulkan catatannya, seacak apa pun tulisannya.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "click",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Rapikan catatan rapat",
+        "titleAccent": "",
+        "steps": [
+          "Kumpulkan semua catatan",
+          "Samarkan nama dan nomor",
+          "Tempel ke AI dengan perintah jelas"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "s07",
+      "text": "Kedua, samarkan nama pelanggan dan hapus nomor teleponnya.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "explain",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "click",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Rapikan catatan rapat",
+        "titleAccent": "",
+        "steps": [
+          "Kumpulkan semua catatan",
+          "Samarkan nama dan nomor",
+          "Tempel ke AI dengan perintah jelas"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s08",
+      "text": "Ketiga, tempel ke AI dengan perintah yang jelas.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "berkedip",
+      "transition": "wipe",
+      "sfx": "click",
+      "card": {
+        "type": "card_steps",
+        "tag": "LANGKAH PRAKTIS",
+        "title": "Rapikan catatan rapat",
+        "titleAccent": "",
+        "steps": [
+          "Kumpulkan semua catatan",
+          "Samarkan nama dan nomor",
+          "Tempel ke AI dengan perintah jelas"
+        ],
+        "activeIndex": 2
+      }
+    },
+    {
+      "id": "s09",
+      "text": "Minta tabel berisi tugas, penanggung jawab, dan tenggat.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "click",
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/app",
+        "sidebarActive": "chat",
+        "highlightTarget": "input-box",
+        "panelTitle": "Obrolan Baru",
+        "panelSub": "Contoh pesan yang bisa kamu tiru",
+        "typedText": "Dari catatan rapat ini, buat tabel berisi tugas, penanggung jawab, dan tenggat.",
+        "chips": [],
+        "callout": "Tempel catatanmu di bawahnya",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          84,
+          88
+        ],
+        "clickAtProgress": 0.8
+      }
+    },
+    {
+      "id": "s10",
+      "text": "Dalam contoh ini, Rina pegang brosur sampai hari Jumat.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "jalan",
+      "transition": "none",
+      "sfx": "click",
+      "card": {
+        "type": "screen_sheet",
+        "judul": "Contoh hasil rapat",
+        "kolom": [
+          "Tugas",
+          "Siapa",
+          "Tenggat"
+        ],
+        "baris": [
+          [
+            "Cetak brosur",
+            "Rina",
+            "Jumat"
+          ],
+          [
+            "Pesan stiker",
+            "Dodi",
+            "Senin"
+          ],
+          [
+            "Foto produk",
+            "Sari",
+            "Rabu"
+          ]
+        ],
+        "sel": "B2",
+        "rumus": "",
+        "callout": "Contoh data"
+      }
+    },
+    {
+      "id": "s11",
+      "text": "Tapi ada satu kolom yang bisa diisi AI seenaknya.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "closeup",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s12",
+      "text": "Tenggat yang tidak pernah disebut, tiba-tiba ada tanggalnya.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "explain_halfbody",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "click",
+      "card": {
+        "type": "card_comparison",
+        "tag": "PERBANDINGAN",
+        "title": "Kolom tenggat",
+        "leftTitle": "Jawaban AI",
+        "leftItems": [
+          "Dodi: pesan stiker",
+          "Tenggat: Senin?"
+        ],
+        "rightTitle": "Catatan aslinya",
+        "rightItems": [
+          "Dodi: pesan stiker",
+          "Tanggal tidak disebut"
+        ]
+      }
+    },
+    {
+      "id": "s13",
+      "text": "Jadi, tambahkan aturan ini di bawah perintahmu.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner",
+      "cameraMode": "zoom_computer",
+      "pose": "berkedip",
+      "transition": "none",
+      "sfx": "click",
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/app",
+        "sidebarActive": "chat",
+        "highlightTarget": "input-box",
+        "panelTitle": "Obrolan Baru",
+        "panelSub": "Contoh pesan yang bisa kamu tiru",
+        "typedText": "Kalau nama atau tanggalnya tidak disebut, tulis \"perlu dicek\". Jangan mengarang.",
+        "chips": [],
+        "callout": "Satu aturan supaya AI tidak menebak",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          84,
+          88
+        ],
+        "clickAtProgress": 0.8
+      }
+    },
+    {
+      "id": "s14",
+      "text": "Kalau datanya kosong, AI menulis perlu dicek.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "zoom_computer",
+      "pose": "menunjuk",
+      "transition": "wipe",
+      "sfx": "click",
+      "card": {
+        "type": "screen_sheet",
+        "judul": "Contoh hasil rapat",
+        "kolom": [
+          "Tugas",
+          "Siapa",
+          "Tenggat"
+        ],
+        "baris": [
+          [
+            "Cetak brosur",
+            "Rina",
+            "Jumat"
+          ],
+          [
+            "Pesan stiker",
+            "Dodi",
+            "Perlu dicek"
+          ],
+          [
+            "Foto produk",
+            "Sari",
+            "Rabu"
+          ]
+        ],
+        "sel": "C3",
+        "rumus": "",
+        "callout": "Yang kosong langsung kelihatan"
+      }
+    },
+    {
+      "id": "s15",
+      "text": "Kamu tinggal tanya satu orang, bukan mengulang rapat.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "closeup",
+      "pose": "jalan",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s16",
+      "text": "Ternyata, catatan itu masih bisa dipakai sekali lagi.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "studio",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": null
+    },
+    {
+      "id": "s17",
+      "text": "Minta versi lima baris untuk dikirim ke grup.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_window",
+      "cameraMode": "zoom_computer",
+      "pose": "mengangguk",
+      "transition": "none",
+      "sfx": "click",
+      "card": {
+        "type": "screen_gemini",
+        "url": "gemini.google.com/app",
+        "sidebarActive": "chat",
+        "highlightTarget": "input-box",
+        "panelTitle": "Obrolan Baru",
+        "panelSub": "Contoh pesan yang bisa kamu tiru",
+        "typedText": "Ringkas tabel tadi jadi pesan WhatsApp untuk grup kantor. Maksimal 5 baris.",
+        "chips": [],
+        "callout": "Sekali kerja, dua hasil",
+        "cursorFrom": [
+          64,
+          58
+        ],
+        "cursorTo": [
+          84,
+          88
+        ],
+        "clickAtProgress": 0.8
+      }
+    },
+    {
+      "id": "s18",
+      "text": "Sebelum dikirim, cocokkan nama dan tanggal dengan catatanmu.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "berkedip",
+      "transition": "none",
+      "sfx": "click",
+      "card": {
+        "type": "card_steps",
+        "tag": "CEK DULU",
+        "title": "Cek sebelum kirim",
+        "titleAccent": "",
+        "steps": [
+          "Namanya benar",
+          "Tanggalnya sesuai catatan",
+          "Tidak ada tugas tambahan"
+        ],
+        "activeIndex": 1
+      }
+    },
+    {
+      "id": "s19",
+      "text": "Sekarang semua orang tahu tugasnya, lengkap dengan tenggatnya.",
+      "tone": "jelaskan",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "closeup",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": "ding",
+      "card": null
+    },
+    {
+      "id": "s20",
+      "text": "Rapat boleh panjang, tapi hasilnya cukup satu tabel.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "jalan",
+      "transition": "none",
+      "sfx": "click",
+      "card": {
+        "type": "card_stat",
+        "tag": "POIN PRAKTIS",
+        "value": "1 tabel",
+        "label": "tugas, siapa yang mengerjakan, dan kapan selesai"
+      }
+    },
+    {
+      "id": "s21",
+      "text": "Simpan video ini sebelum rapat kamu berikutnya.",
+      "tone": "santai",
+      "bgMode": "studio_corner_shelf",
+      "cameraMode": "explain_halfbody",
+      "pose": "menunjuk",
+      "transition": "none",
+      "sfx": null,
+      "card": {
+        "type": "card_cta",
+        "variant": "save",
+        "promptLabel": "🔖 SIMPAN DULU",
+        "dmTitle": "Buat rapat berikutnya",
+        "dmBody": "Tinggal buka, lalu tiru perintahnya."
+      }
+    }
+  ]
+}

@@ -71,7 +71,25 @@
     "produksiTerakhir": "2027-01-02",
     "nomorSisa": []
   },
-  "pekerjaan": [],
+  "pekerjaan": [
+    {
+      "slug": "DS-46",
+      "nomor": 46,
+      "judul": "Obrolan Rapat Panjang Jadi Daftar Tugas yang Jelas",
+      "sumber": "ide-ai",
+      "outroMode": "save",
+      "totalKata": 168,
+      "estimasiDetik": 72,
+      "caption": {
+        "ig": "Rapat bubar, tapi tidak ada yang ingat tugasnya siapa.\n\nTempel catatan rapat ke AI, lalu minta tabel tugas, penanggung jawab, dan tenggat. Tambahkan aturan: kalau tidak disebut, tulis \"perlu dicek\". Cocokkan lagi dengan catatanmu sebelum dikirim.\n\nSimpan buat rapat berikutnya.\n\n#dibuatsimpel #tipsai #belajarai #aigratis #tipskerja",
+        "tiktok": "Rapat bubar, tapi tidak ada yang ingat tugasnya siapa. Simpan buat rapat berikutnya.\n#dibuatsimpel #tipsai #belajarai #aigratis #tipskerja",
+        "ctaKeyword": "SIMPEL",
+        "outroMode": "save"
+      },
+      "diperbaruiPada": "2027-01-01T22:00:38.165Z",
+      "status": "MENUNGGU_RENDER"
+    }
+  ],
   "riwayat": [
     {
       "slug": "DS-39",

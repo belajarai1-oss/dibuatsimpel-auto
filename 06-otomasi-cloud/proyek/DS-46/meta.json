@@ -1,0 +1,28 @@
+{
+  "slug": "DS-46",
+  "nomor": 46,
+  "judul": "Obrolan Rapat Panjang Jadi Daftar Tugas yang Jelas",
+  "sumber": "ide-ai",
+  "outroMode": "save",
+  "totalKata": 168,
+  "estimasiDetik": 72,
+  "caption": {
+    "ig": "Rapat bubar, tapi tidak ada yang ingat tugasnya siapa.\n\nTempel catatan rapat ke AI, lalu minta tabel tugas, penanggung jawab, dan tenggat. Tambahkan aturan: kalau tidak disebut, tulis \"perlu dicek\". Cocokkan lagi dengan catatanmu sebelum dikirim.\n\nSimpan buat rapat berikutnya.\n\n#dibuatsimpel #tipsai #belajarai #aigratis #tipskerja",
+    "tiktok": "Rapat bubar, tapi tidak ada yang ingat tugasnya siapa. Simpan buat rapat berikutnya.\n#dibuatsimpel #tipsai #belajarai #aigratis #tipskerja",
+    "ctaKeyword": "SIMPEL",
+    "outroMode": "save"
+  },
+  "diperbaruiPada": "2027-01-01T22:00:38.165Z",
+  "openingHook": "Siapa Kerjakan Apa?",
+  "totalScene": 21,
+  "ide": {
+    "pilar": "AI bereskan kerjaan",
+    "outroMode": "save",
+    "judul": "Obrolan Rapat Panjang Jadi Daftar Tugas yang Jelas",
+    "openingHook": "Siapa Kerjakan Apa?",
+    "hook": "Rapat bubar, tidak ada yang ingat tugasnya siapa.",
+    "ringkasan": "Catatan rapat biasanya mencampur obrolan, keputusan, dan tugas. Tempel catatannya ke AI, minta dipisah: keputusan, lalu tabel tugas, penanggung jawab, dan tenggat. Trik tambahan: minta tanda \"perlu dicek\" kalau nama atau tanggalnya tidak disebut, supaya AI tidak mengarang.",
+    "ctaTeks": "Simpan video ini sebelum rapat berikutnya.",
+    "instruksiTambahan": "Pakai pesan ini di kartu screen_gemini, boleh dirapikan sedikit: \"Dari catatan rapat ini, buat tabel tugas, penanggung jawab, dan tenggat. Kalau tidak disebut, tulis perlu dicek. Jangan mengarang nama.\""
+  }
+}
