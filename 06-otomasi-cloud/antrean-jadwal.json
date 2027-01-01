@@ -117,7 +117,15 @@
       "tayangPada": "2027-01-01T01:00:00.000Z",
       "tanggalTargetWIB": "2027-01-01",
       "jadwalLabel": "Jum, 2027-01-01 pukul 08:00 WIB",
-      "diklaimPada": "2027-01-01T01:00:37.179Z"
+      "diklaimPada": "2027-01-01T01:00:37.179Z",
+      "hasilUpload": {
+        "tiktok": {
+          "status": "DIPROSES",
+          "via": "buffer",
+          "id": "6b36faba57624d7ef77c6d3d",
+          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
+        }
+      }
     },
     {
       "slug": "DS-36",
