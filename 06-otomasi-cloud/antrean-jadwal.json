@@ -169,7 +169,15 @@
       "tayangPada": "2027-01-01T05:30:00.000Z",
       "tanggalTargetWIB": "2027-01-01",
       "jadwalLabel": "Jum, 2027-01-01 pukul 12:30 WIB",
-      "diklaimPada": "2027-01-01T05:30:38.163Z"
+      "diklaimPada": "2027-01-01T05:30:38.163Z",
+      "hasilUpload": {
+        "tiktok": {
+          "status": "DIPROSES",
+          "via": "buffer",
+          "id": "6b373a031ce30ac4b7db3910",
+          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
+        }
+      }
     },
     {
       "slug": "DS-43",
