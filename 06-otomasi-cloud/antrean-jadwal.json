@@ -107,7 +107,7 @@
         "outroMode": "save"
       },
       "diperbaruiPada": "2026-12-28T22:54:37.094Z",
-      "status": "TERJADWAL_WIB",
+      "status": "SEDANG_TAYANG",
       "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-34/DS-34.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-34/cover-DS-34.jpg",
       "releaseTag": "render-DS-34",
@@ -116,7 +116,8 @@
       "ttsDipakai": "gemini",
       "tayangPada": "2027-01-01T01:00:00.000Z",
       "tanggalTargetWIB": "2027-01-01",
-      "jadwalLabel": "Jum, 2027-01-01 pukul 08:00 WIB"
+      "jadwalLabel": "Jum, 2027-01-01 pukul 08:00 WIB",
+      "diklaimPada": "2027-01-01T01:00:37.179Z"
     },
     {
       "slug": "DS-36",
