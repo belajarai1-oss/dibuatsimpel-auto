@@ -1,0 +1,6 @@
+# Lindungi data penjualan privat & catatan internal agar tidak ikut ter-push ke repo publik
+data/sales_log.json
+data/studio_private_metrics.json
+data/ad_experiments_private.json
+__pycache__/
+*.pyc

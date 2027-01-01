@@ -1,0 +1,86 @@
+{
+  "account": {
+    "brand": "dibuat simpel",
+    "handle": "@dibuatsimpel26",
+    "tiktok_url": "https://www.tiktok.com/@dibuatsimpel26",
+    "instagram_url": "https://www.instagram.com/dibuatsimpel26",
+    "website_url": "https://dibuatsimpel26.pages.dev",
+    "salin_url": "https://dibuatsimpel26.pages.dev/salin",
+    "store_url": "https://lynk.id/dibuatsimpel",
+    "current_stage": "Recovery & Growth (<1.000 followers — bio link TikTok belum clickable)",
+    "positioning_recommended": "Trik AI gratis & kerja digital praktis 1 menit untuk pekerja kantor, admin, UMKM, dan pelajar Indonesia — hal ribet langsung jadi hasil siap pakai."
+  },
+  "guardrails": {
+    "max_posts_per_day_recovery": 2,
+    "ideal_duration_seconds_organic": [36, 55],
+    "deep_story_duration_seconds": [65, 115],
+    "require_comment_trigger": true,
+    "avoid_buffer_burst": true,
+    "avoid_unnecessary_commercial_flag_on_organic": true,
+    "ad_budget_initial_idr": 50000
+  },
+  "products": [
+    {
+      "id": "ebook-ai",
+      "tier": "1-LeadMagnet",
+      "name": "GRATIS: E-book Panduan Prompting S.I.M.P.E.L. (Versi HP 16 Hal)",
+      "price_idr": 0,
+      "category": "AI",
+      "device": "HP & Laptop",
+      "url": "https://lynk.id/dibuatsimpel",
+      "companion_url": "https://dibuatsimpel26.pages.dev/salin",
+      "target_audience": "Pekerja kantor, UMKM, pelajar pemula AI",
+      "funnel_role": "TOFU -> MOFU (Bangun trust & buktikan manfaat 3 menit pertama)",
+      "notes": "Versi terbaru 31 Des 2026: 16 halaman ramah HP + tombol salin ke /salin. Catatan audit: index.html dan promo.mjs masih tertulis 10 halaman."
+    },
+    {
+      "id": "rekap-gratis",
+      "tier": "1B-LeadMagnet",
+      "name": "Gratis: Excel Rekap Penjualan Harian",
+      "price_idr": 0,
+      "category": "Excel",
+      "device": "Laptop (Microsoft Excel)",
+      "url": "https://lynk.id/dibuatsimpel/x9qey59ooy11",
+      "target_audience": "Admin toko online & pemilik UMKM",
+      "funnel_role": "Lead magnet khusus peminat Excel menuju Paket Admin Beres",
+      "notes": "1 lembar Excel, 500 baris penjualan, rekap cara bayar + teks WA."
+    },
+    {
+      "id": "kartu-prompt",
+      "tier": "2A-Tripwire",
+      "name": "Kartu Prompt Perakit Customize AI (Gemini, ChatGPT, Claude)",
+      "price_idr": 10000,
+      "category": "AI",
+      "device": "HP & Laptop",
+      "url": "https://lynk.id/dibuatsimpel",
+      "target_audience": "Pemula yang malas baca e-book panjang, ingin 5 menit langsung jadi",
+      "funnel_role": "Tripwire konversi pertama (harga kopi Rp10rb, friksi sangat rendah)",
+      "notes": "3 kartu .txt + PDF Mini versi HP. Sudah termasuk bonus di Paket Lengkap Rp59rb."
+    },
+    {
+      "id": "admin-beres",
+      "tier": "2B-CoreExcel",
+      "name": "Paket Admin Beres: Excel Kas, Stok, dan Laporan Toko",
+      "price_idr": 29000,
+      "normal_price_idr": 49000,
+      "category": "Excel",
+      "device": "Laptop (Microsoft Excel)",
+      "url": "https://lynk.id/dibuatsimpel/de65nne8kpvl",
+      "target_audience": "Admin toko, admin kantor kecil, pemilik usaha",
+      "funnel_role": "Core product segmen toko/admin (harga perkenalan 20 pembeli pertama)",
+      "notes": "Catatan audit: cover 5-admin-beres.png masih memakai screenshot file Rekap Gratis, dan produk ini belum tercantum di website dibuatsimpel26.pages.dev."
+    },
+    {
+      "id": "paket-lengkap",
+      "tier": "2C-CoreAI",
+      "name": "Paket Lengkap: Metode S.I.M.P.E.L. Customize AI + 5 Asisten",
+      "price_idr": 59000,
+      "category": "AI",
+      "device": "HP & Laptop",
+      "url": "https://lynk.id/dibuatsimpel",
+      "target_audience": "Pekerja kantor, UMKM, guru, mahasiswa yang pakai AI setiap hari",
+      "funnel_role": "Flagship core product profit utama",
+      "notes": "E-book 18 hal versi HP + 5 Template Asisten (.txt) + Aturan Umum + Profil + Bonus 3 Kartu Prompt."
+    }
+  ]
+}

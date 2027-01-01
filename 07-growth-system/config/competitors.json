@@ -1,0 +1,21 @@
+{
+  "description": "Daftar akun benchmark & kompetitor niche AI, Excel, dan produktivitas kerja Indonesia. Tambahkan handle baru di sini untuk pemantauan mingguan.",
+  "max_videos_per_account": 15,
+  "accounts": [
+    {
+      "handle": "ignasiusryan",
+      "niche": "Excel, Google Sheets, ChatGPT & Produktivitas Kerja",
+      "role": "Benchmark Utama (Excel + AI Kerja)"
+    },
+    {
+      "handle": "agusleohalim",
+      "niche": "AI Tools, Workflow Konten & Monetisasi Digital",
+      "role": "Benchmark AI & Produk Digital"
+    },
+    {
+      "handle": "vmuliana",
+      "niche": "Karier, Kerja Kantor, Wawancara & Belajar",
+      "role": "Benchmark Audiens Pekerja & Pelajar (Hook & Komentar)"
+    }
+  ]
+}

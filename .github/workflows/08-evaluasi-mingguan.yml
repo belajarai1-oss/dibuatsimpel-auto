@@ -1,0 +1,37 @@
+name: 08 - Evaluasi Mingguan TikTok ke Telegram
+
+on:
+  schedule:
+    # Setiap Jumat pukul 20:00 WIB (13:00 UTC)
+    - cron: '0 13 * * 5'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluasi-mingguan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Ambil kode proyek
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python 3.12 & yt-dlp
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Pasang yt-dlp
+        run: pip install -q yt-dlp
+
+      - name: Tarik metrik live TikTok & outlier kompetitor
+        run: |
+          python 07-growth-system/scripts/sync_tiktok_metrics.py
+          python 07-growth-system/scripts/competitor_monitor.py
+
+      - name: Kirim ringkasan evaluasi ke Telegram HP
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python 07-growth-system/scripts/kirim_evaluasi_telegram.py
