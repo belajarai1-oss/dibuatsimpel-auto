@@ -13,8 +13,8 @@ export function buatCaptionDefault({
 
   const kalimatAkhir =
     mode === 'community'
-      ? `Kamu sendiri biasanya pakai cara apa? Cerita di komentar ya.`
-      : `Simpan dulu video ini biar nanti pas lagi butuh tinggal langsung praktik.`;
+      ? `Kamu sendiri biasanya pakai cara apa? Tulis singkat di komentar ya, nanti kita bahas bareng!`
+      : `Simpan dulu biar nanti tinggal praktik — kamu paling sering pakai buat kerjaan apa? Tulis di komentar ya!`;
 
   const pembuka = (hook || judul || 'Satu cara simpel biar pakai AI gratis makin terasa manfaatnya.').trim();
   const isi = (
@@ -37,9 +37,9 @@ export function buatCaptionDefault({
   const tiktok = [
     pembuka,
     kalimatAkhir,
-    '#dibuatsimpel #tipsai #aigratis #belajarai #produktivitas',
+    '#dibuatsimpel #carapakaiai #tipsai #aigratis #tipskerja',
   ]
-    .join(' ')
+    .join('\n')
     .slice(0, 2200);
 
   return {ig, tiktok, ctaKeyword: kw, outroMode: mode};

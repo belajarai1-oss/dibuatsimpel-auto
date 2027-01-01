@@ -2,8 +2,8 @@
   "brand": "@dibuatsimpel26",
   "zonaWaktu": "Asia/Jakarta",
   "aturanProduksi": {
-    "fase": "Pertumbuhan Organik FYP (~60 -> 1.000+ pengikut)",
-    "rasioKonten": "AI untuk kerjaan sehari-hari jadi yang utama, Excel pelengkap (1 dari 10 video biasa, 1 dari 4 promo)",
+    "fase": "Pemulihan Organik & Growth (75 -> 1.000+ pengikut · 1 video/hari, utamakan upload manual HP + Carousel)",
+    "rasioKonten": "AI untuk kerjaan sehari-hari jadi yang utama, Excel pelengkap + Kartu Prompt Rp10rb sebagai tripwire",
     "studioKamarBaruWajib": true,
     "bgModeDiizinkan": [
       "studio_corner",
@@ -18,8 +18,8 @@
       "zoom_computer"
     ],
     "openingDioramaWajib": true,
-    "gayaBicara": "Santai, jujur, rendah hati, terasa seperti ngobrol dengan teman yang berbagi cara praktis, langsung ke isi. Dilarang lebay, dramatis, klikbait berlebihan, atau bahasa kaku ala robot AI.",
-    "durasi": "lebih dari 1 menit"
+    "gayaBicara": "Santai, jujur, rendah hati, terasa seperti ngobrol dengan teman yang berbagi cara praktis, langsung ke isi, wajib ditutup pemicu komentar ringan.",
+    "durasi": "42-55 detik (sweet spot organik) atau 65-115 detik khusus cerita multi-karakter"
   },
   "defaultOpening": {
     "enabled": true,
@@ -49,22 +49,21 @@
     "platform": [
       "tiktok"
     ],
-    "videoPerHari": 3,
+    "videoPerHari": 1,
     "jamProduksi": "05:00",
     "jamTayang": [
-      "08:00",
-      "12:30"
+      "12:00"
     ],
     "promo": {
-      "aktif": true,
+      "aktif": false,
       "jam": "18:30",
       "produk": [
         "ebook-ai",
+        "kartu-prompt",
         "paket-lengkap",
-        "ebook-ai",
         "rekap-gratis",
-        "paket-lengkap",
         "ebook-ai",
+        "kartu-prompt",
         "paket-lengkap",
         "admin-beres"
       ]
@@ -74,155 +73,7 @@
       46
     ]
   },
-  "pekerjaan": [
-    {
-      "slug": "DS-18",
-      "nomor": 18,
-      "judul": "Cara Balas Pelanggan yang Nawar Harga Terlalu Rendah",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 112,
-      "estimasiDetik": 45,
-      "caption": {
-        "ig": "Pernah merasa tidak enak hati saat harus menolak tawaran pembeli? Apalagi kalau tawaran mereka jauh di bawah modal kita.\n\nTenang, sekarang kita bisa minta bantuan AI untuk membuatkan kalimat penolakan yang tetap halus dan profesional. Fokus saja jelaskan kualitas produk kita dan berikan sedikit bonus sebagai penggantinya.\n\nSimpan video ini supaya kamu punya contekan saat ada pelanggan yang menawar sadis nanti ya!",
-        "tiktok": "Cara sopan tolak pembeli yang menawar harga terlalu rendah. Pakai bantuan AI biar tidak pusing merangkai kata sendiri. Simpan buat stok balasan nanti ya!",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-26T22:04:27.187Z",
-      "status": "MENUNGGU_RENDER"
-    },
-    {
-      "slug": "DS-36",
-      "nomor": 36,
-      "judul": "Admin Pilih Laptop atau HP",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 105,
-      "estimasiDetik": 43,
-      "caption": {
-        "ig": "Sering merasa rekap data di HP itu melelahkan? Wajar saja, karena layar HP memang tidak didesain untuk melihat ribuan baris data Excel.\n\nTips simpelnya: gunakan HP khusus untuk membalas chat pelanggan dengan cepat. Tapi untuk urusan hitung laporan bulanan, wajib pindah ke laptop. Layar yang luas bikin mata tidak cepat lelah dan rumus jadi lebih mudah terlihat.\n\nSemoga membantu kerjaan admin kamu hari ini!",
-        "tiktok": "Admin pilih Laptop atau HP? HP buat chat pelanggan, Laptop buat rekap laporan bulanan. Kerja jadi lebih cepat dan minim salah ketik! #admin #tipsadmin #belajarexcel #umkmindonesia",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-28T22:43:15.184Z",
-      "status": "TERJADWAL_WIB",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-36/DS-36.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-36/cover-DS-36.jpg",
-      "releaseTag": "render-DS-36",
-      "ukuranMB": 30.9,
-      "durasiDetik": 46.6,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2027-01-02T01:00:00.000Z",
-      "tanggalTargetWIB": "2027-01-02",
-      "jadwalLabel": "Sab, 2027-01-02 pukul 08:00 WIB"
-    },
-    {
-      "slug": "DS-38",
-      "nomor": 38,
-      "judul": "Cara Balas Chat Pembeli yang Tanya Stok Padahal Jelas",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 112,
-      "estimasiDetik": 45,
-      "caption": {
-        "ig": "Sering kesal karena pembeli tetap tanya stok padahal sudah ditulis jelas? Tenang, jangan balas dengan jutek agar pelanggan tidak lari.\n\nGunakan draf pesan yang sopan untuk mengonfirmasi stok dan tawarkan bantuan proses pengiriman hari ini.\n\nSimpan video ini agar mudah dicari saat butuh panduan membalas chat pembeli.\n\n#AdminToko #TipsOnline #KelolaToko #JualanLaris #PesanPelanggan",
-        "tiktok": "Cara sabar membalas chat pembeli yang tanya stok padahal sudah jelas di keterangan.\n\nSimpan video ini agar tidak lupa cara membalas chat dengan sopan.\n\n#AdminToko #TipsOnline #KelolaToko #JualanLaris",
-        "ctaKeyword": "SIMPAN",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-28T22:44:51.400Z",
-      "status": "TERJADWAL_WIB",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-38/DS-38.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-38/cover-DS-38.jpg",
-      "releaseTag": "render-DS-38",
-      "ukuranMB": 30,
-      "durasiDetik": 45,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2027-01-03T01:00:00.000Z",
-      "tanggalTargetWIB": "2027-01-03",
-      "jadwalLabel": "Min, 2027-01-03 pukul 08:00 WIB"
-    },
-    {
-      "slug": "DS-43",
-      "nomor": 43,
-      "judul": "Cara Ambil Data Nama dan Alamat dari Chat Berantakan",
-      "sumber": "ide-ai",
-      "outroMode": "community",
-      "totalKata": 111,
-      "estimasiDetik": 45,
-      "caption": {
-        "ig": "Pusing lihat chat pesanan yang formatnya berantakan? Jangan disalin manual satu-satu lagi ya. Cukup pakai bantuan AI gratis, semua data pembeli langsung jadi tabel rapi. Pekerjaan admin jadi lebih ringan dan minim salah ketik.\n\nKamu biasanya paling sering dapat format chat yang seperti apa? Yuk, cerita di kolom komentar!",
-        "tiktok": "Cara simpel rapihkan alamat dari chat berantakan. Pakai AI gratis saja biar cepat dan akurat! Kamu sering dapat chat berantakan juga? Share di komentar ya. #adminonline #tokoonline #tipsexcel #bisnisanakmuda #dibuatsimpel",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "community"
-      },
-      "diperbaruiPada": "2026-12-28T22:39:01.761Z",
-      "status": "TERJADWAL_WIB",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-43/DS-43.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-43/cover-DS-43.jpg",
-      "releaseTag": "render-DS-43",
-      "ukuranMB": 32.6,
-      "durasiDetik": 48.3,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2027-01-02T05:30:00.000Z",
-      "tanggalTargetWIB": "2027-01-02",
-      "jadwalLabel": "Sab, 2027-01-02 pukul 12:30 WIB"
-    },
-    {
-      "slug": "DS-35",
-      "nomor": 35,
-      "judul": "Cara Pantau Absen Karyawan Toko Pakai Google Form Gratis",
-      "sumber": "ide-ai",
-      "outroMode": "community",
-      "totalKata": 112,
-      "estimasiDetik": 45,
-      "caption": {
-        "ig": "Masih pakai buku tulis buat absen karyawan? Selain rawan hilang, rekapnya juga bikin pusing. Pakai Google Form saja, gratis dan jam pengisian tercatat otomatis oleh sistem. Tetap ingat buat mencocokkan dengan kehadiran fisik ya. Teman-teman punya kendala apa saat mengurus absen di toko? Cerita di kolom komentar yuk!",
-        "tiktok": "Cara pantau absen karyawan toko pakai Google Form gratis. Jam pengisian tercatat otomatis, rekap jadi lebih rapi. Teman-teman biasanya pakai cara apa buat absen? #absenkaryawan #adminindonesia #tipsbisnis #googleform #dibuatsimpel",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "community"
-      },
-      "diperbaruiPada": "2026-12-30T06:00:43.158Z",
-      "status": "TERJADWAL_WIB",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-35/DS-35.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-35/cover-DS-35.jpg",
-      "releaseTag": "render-DS-35",
-      "ukuranMB": 35.3,
-      "durasiDetik": 50.5,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2027-01-04T01:00:00.000Z",
-      "tanggalTargetWIB": "2027-01-04",
-      "jadwalLabel": "Sen, 2027-01-04 pukul 08:00 WIB"
-    },
-    {
-      "slug": "DS-40",
-      "nomor": 40,
-      "judul": "Cara Cepat Cari Harga Barang Tanpa Scroll Tabel Panjang",
-      "sumber": "ide-ai",
-      "outroMode": "save",
-      "totalKata": 112,
-      "estimasiDetik": 45,
-      "caption": {
-        "ig": "Masih zamannya scroll tabel ratusan baris cuma buat cari satu harga? 😰\n\nKasihan mata kamu kalau harus melototin layar terus. Mending pakai cara simpel ini: buat satu kotak pencarian otomatis pakai rumus VLOOKUP. Cukup ketik nama barangnya, harganya langsung muncul di sebelah.\n\nJangan lupa tambahkan kata FALSE di akhir rumus supaya Excel mencari nama yang benar-benar sama persis. Simpan video ini ya buat dipraktikkan besok di kantor! ✨\n\n#vlookup #belajarexcel #adminlife #tipsadmin #umkmindonesia #dibuatsimpel",
-        "tiktok": "Cara cepat cari harga barang tanpa scroll tabel panjang! 🚀 Cukup pakai rumus VLOOKUP sederhana ini buat bantu kerjaan admin kamu. Simpan dulu biar nggak lupa rumusnya ya! #belajarexcel #adminasik #tipsbisnis #umkm #dibuatsimpel",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "save"
-      },
-      "diperbaruiPada": "2026-12-30T05:57:56.265Z",
-      "status": "TERJADWAL_WIB",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-40/DS-40.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-40/cover-DS-40.jpg",
-      "releaseTag": "render-DS-40",
-      "ukuranMB": 33.1,
-      "durasiDetik": 45.8,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2027-01-03T05:30:00.000Z",
-      "tanggalTargetWIB": "2027-01-03",
-      "jadwalLabel": "Min, 2027-01-03 pukul 12:30 WIB"
-    }
-  ],
+  "pekerjaan": [],
   "riwayat": [
     {
       "slug": "DS-39",

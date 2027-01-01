@@ -16,9 +16,9 @@ export const polaHook = (nomor) => POLA_HOOK[nomor % POLA_HOOK.length];
 
 export function panduanStruktur(nomor, panduanOutro) {
   const [nama, cara, contoh] = polaHook(nomor);
-  return `2. STRUKTUR PENAHAN PENONTON (21–23 SCENE · TOTAL 168–182 KATA · LEBIH DARI 1 MENIT):
-   Jumlah kata WAJIB 168–182. Kurang dari itu videonya tidak sampai 1 menit. Isi waktunya dengan contoh nyata, bukan mengulang.
-   Penonton memutuskan lanjut atau geser dalam 1–3 detik. Tulis 3 calon kalimat pertama di "calonHook", pilih yang paling konkret, baru tulis naskahnya.
+  return `2. STRUKTUR PENAHAN PENONTON (15–22 SCENE · TOTAL 115–175 KATA · 42–65 DETIK):
+   Targetkan 115–155 kata (sweet spot organik 42–55 detik) atau hingga 175 kata bila contoh nyatanya butuh lebih panjang. Isi waktunya dengan contoh nyata, bukan mengulang.
+   Penonton memutuskan lanjut atau geser dalam 1–3 detik. Tulis 3 calon kalimat pertama di "calonHook", pilih yang paling konkret dan mengandung kata kunci pencarian audiens, baru tulis naskahnya.
    - Scene 1 (HOOK, 5–10 kata, "card": null, "closeup"): pakai pola ${nama}: ${cara}. Contoh nada (jangan disalin): "${contoh}" Sebut benda atau kejadian nyata. DILARANG menyapa (halo, hai, teman-teman), memperkenalkan video, atau membuka dengan "Sering", "Pernah", "Masih", "Pusing", "Capek", "Bingung", "Malas", "Apakah".
    - Scene 2 (TARUHAN): akibatnya kalau dibiarkan, atau detail yang bikin penonton merasa "ini aku". Jangan mengulang isi scene 1 dengan kata lain.
    - Scene 3 (INTIP HASIL, wajib pakai kartu): perlihatkan hasil akhir atau sebelum-sesudahnya dengan "card_comparison" atau layar contoh, supaya penonton tahu apa yang ditunggu.
@@ -28,7 +28,7 @@ export function panduanStruktur(nomor, panduanOutro) {
    - Scene 12–16 (NAIK SATU TINGKAT): contoh kedua yang berbeda, atau satu trik tambahan yang membuat hasilnya lebih pas. Pakai kartu baru.
    - Scene 16–17 (PENGAIT 2): satu lagi kalimat seperti Pengait 1 dengan kata pembuka yang berbeda. Cocok untuk pengingat mengecek hasil AI atau menghapus data pribadi, langsung dijelaskan di scene berikutnya.
    - Scene 18–21 (HASIL): keadaan sesudahnya secara konkret, lalu satu kalimat pelajaran yang gampang diingat.
-   - Scene terakhir (PENUTUP, 5–12 kata): satu ajakan saja yang menyambung ke kejadian di scene 1, lalu selesai. Pakai lagi satu kata penting dari scene 1 atau 2. Jangan menambah salam, terima kasih, atau harapan.
+   - Scene terakhir (PENUTUP, 5–12 kata): satu ajakan saja yang menyambung ke kejadian di scene 1, lalu selesai. Untuk video non-promo, prioritaskan pertanyaan pilihan super mudah dijawab 1 kata/angka di komentar (atau simpan + pertanyaan singkat) agar memicu diskusi alami. Pakai lagi satu kata penting dari scene 1 atau 2. Jangan menambah salam, terima kasih, atau harapan.
      ${panduanOutro}
    - Hubungkan antar-scene dengan sebab-akibat ("tapi", "jadi", "makanya"), bukan daftar yang berdiri sendiri. Setiap scene harus membawa informasi baru. Kalau kalimatnya bisa dihapus tanpa ada yang hilang, hapus.
    - DILARANG kalimat pengisi: "semoga membantu", "semoga bermanfaat", "sangat membantu", "cara sederhana ini", "lebih produktif", "jauh lebih tenang", "dalam sekejap", "pekerjaan jadi lebih mudah".`;
@@ -39,8 +39,8 @@ const PEMBUKA_UMUM = /^\W*(?:sering|pernah|masih|pusing|capek|lelah|bingung|mala
 const PENGISI = /semoga (?:membantu|bermanfaat|berguna)|sangat membantu|cara (?:sederhana|simpel|mudah) ini|lebih produktif|jauh lebih tenang|(?:dalam )?sekejap|pekerjaan(?:mu| kamu)? (?:jadi|menjadi) lebih (?:mudah|ringan)|terima kasih sudah/i;
 const PENGAIT = /^\W*(?:tapi|tetapi|ternyata|masalahnya|justru|padahal|sayangnya|namun)\b/i;
 const AJAKAN = /\b(?:simpan|bookmark)\b[^.?!]*\bvideo\b|\bdi (?:kolom )?komentar\b/i;
-// Suara di video lama berkisar 2,1–2,6 kata per detik, jadi 160 kata selalu lewat 1 menit
-export const KATA_MIN = 160;
+// Sweet spot organik akun @dibuatsimpel26 adalah 42–55 detik (~110–155 kata), tetap kompatibel hingga ~185 kata untuk naskah panjang
+export const KATA_MIN = 110;
 const jumlahKata = (t) => String(t).split(/\s+/).filter(Boolean).length;
 const UMUM = new Set('yang untuk dengan tanpa kamu kami kita saya video simpan buat dulu biar nanti bisa akan sudah belum tidak bukan lebih juga satu dari pada atau tapi kalau karena jadi saja lagi sama coba tulis komentar cerita ketik alamat layar browser'.split(' '));
 const kataPenting = (t) =>
@@ -65,8 +65,8 @@ export function kekuranganNaskah(storyboard, {promo = false, menit = 1} = {}) {
     if (jumlahKata(x.text) > 14) kurang.push(`kalimat terlalu panjang: "${x.text}"`);
   }
   const total = jumlahKata(s.map((x) => x.text).join(' '));
-  if (total < KATA_MIN * menit * (menit > 1 ? 0.85 : 1)) kurang.push(`naskah baru ${total} kata, videonya belum sampai 1 menit. Tambah contoh nyata sampai 168–182 kata`);
-  if (total > 200 * menit) kurang.push(`naskah ${total} kata, kepanjangan. Target 168–182 kata`);
+  if (total < KATA_MIN * menit * (menit > 1 ? 0.85 : 1)) kurang.push(`naskah baru ${total} kata, terlalu singkat. Tambah contoh nyata minimal ${KATA_MIN} kata (target 115–155 kata)`);
+  if (total > 200 * menit) kurang.push(`naskah ${total} kata, kepanjangan. Target 115–175 kata`);
   const ajakan = s.slice(0, -1).find((x) => AJAKAN.test(x.text));
   if (ajakan) kurang.push(`ajakan muncul sebelum penutup: "${ajakan.text}"`);
   const akhir = s.at(-1)?.text || '';

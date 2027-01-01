@@ -18,7 +18,8 @@ export const PRODUK = {
     syarat: 'Bisa dibuka di HP atau laptop.',
     kartu: 'e-book AI, gratis',
     fakta: [
-      'E-book PDF 10 halaman untuk pemula, tanpa coding, bisa dipraktikkan di akun gratis Gemini, ChatGPT, atau Claude',
+      'E-book PDF 16 halaman ramah layar HP untuk pemula, tanpa coding, bisa dipraktikkan di akun gratis Gemini, ChatGPT, atau Claude',
+      'Dilengkapi contoh perbandingan nyata AI polos vs AI diatur serta tombol salin sekali ketuk di halaman salin website',
       'Menjelaskan satu rumus enam bagian untuk menulis perintah ke AI: situasi, instruksi, materi, pantangan, ekspektasi hasil, lalu latih dan simpan',
       'Berisi satu kerangka perintah umum siap salin dan tiga perintah bonus: pekerja kantor, usaha kecil, dan pelajar',
       'Ada satu halaman contekan yang bisa disimpan di galeri HP',
@@ -37,6 +38,32 @@ export const PRODUK = {
       {type: 'screen_gemini', typedText: 'Dilarang keras mengarang nama penanggung jawab (PIC), nominal anggaran, atau tenggat waktu. Jika tidak ada di catatan, wajib tulis [Perlu dicek].'},
       {type: 'screen_gemini', typedText: 'Untuk setiap istilah asing atau konsep sulit, berikan 1 analogi kehidupan sehari-hari di Indonesia.'},
       {type: 'screen_gemini', typedText: 'Susun dalam tabel 5 kolom: Prioritas | Nama Alat | Alasan Praktis | Perkiraan Biaya | Status.'},
+    ],
+  },
+  'kartu-prompt': {
+    nama: 'Kartu Prompt Perakit Customize AI',
+    jenis: 'ai',
+    bentuk: 'tiga berkas teks kartu wawancara AI dan panduan bergambar versi HP',
+    sampul: 'Tempel, jawab 6 hal, jadi asisten',
+    harga: 'Harga Rp10.000.',
+    syarat: 'Bisa dipakai di akun gratis Gemini, ChatGPT, atau Claude, dari HP atau laptop.',
+    kartu: '3 kartu wawancara AI (Rp10rb)',
+    fakta: [
+      'Cocok untuk yang malas membaca panduan panjang: tinggal tempel satu berkas teks ke Gemini, ChatGPT, atau Claude',
+      'AI mewawancarai kamu dengan enam pertanyaan singkat dua per dua disertai contoh jawaban, lalu menyusun pengaturan asisten sendiri',
+      'Hasil yang disusun AI: aturan umum anti-ngarang, catatan profil singkat, instruksi satu asisten, dan langkah memasangnya',
+      'Isi paket: tiga kartu teks (Gemini, ChatGPT, Claude), panduan bergambar 5 halaman versi HP, dan petunjuk cara pakai',
+      'Batasnya: hasilnya disusun AI jadi perlu dicek sebelum dipasang, dan ketiga kartu ini sudah termasuk di Paket Lengkap Rp59.000',
+    ],
+    sudut: [
+      'ingin punya asisten AI sendiri tetapi malas membaca e-book panjang',
+      'bingung menulis instruksi panjang ke pengaturan AI dari nol',
+      'takut salah ketuk karena nama menu di aplikasi AI HP sering berubah',
+      'tiap pagi mengulang cerita pekerjaan yang sama ke obrolan baru',
+    ],
+    contoh: [
+      {type: 'screen_gemini', typedText: 'Tanyakan 6 hal singkat dua per dua disertai contoh jawaban, lalu rakitkan aturan umum dan instruksi asisten kerja untukku.'},
+      {type: 'screen_gemini', typedText: 'Dilarang mengarang fakta, angka, atau harga. Jika ada data yang belum kusebutkan, wajib tulis [Perlu dicek].'},
     ],
   },
   'paket-lengkap': {
