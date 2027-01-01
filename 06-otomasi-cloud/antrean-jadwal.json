@@ -145,41 +145,6 @@
       "jadwalLabel": "Min, 2027-01-03 pukul 08:00 WIB"
     },
     {
-      "slug": "DS-39",
-      "nomor": 39,
-      "judul": "Cara Aman Bagikan Link Google Sheets Tanpa Takut Data Dirusak",
-      "sumber": "ide-ai",
-      "outroMode": "community",
-      "totalKata": 106,
-      "estimasiDetik": 43,
-      "caption": {
-        "ig": "Pernah panik lihat data di Google Sheets tiba-tiba hilang atau berubah? Biasanya ini terjadi karena kita salah kasih akses link ke orang lain. \n\nYuk, mulai sekarang ubah pengaturannya jadi 'Lihat Saja' supaya data jualan tetap aman. Bagikan video ini ke teman admin lainnya ya!\n\n#dibuatsimpel #googlesheets #adminindonesia #belajarexcel #tipskantor #umkmindonesia #catatanbisnis",
-        "tiktok": "Data Google Sheets berantakan karena salah kasih akses link? Ubah jadi 'Lihat Saja' biar aman. Simak caranya di video! #googlesheets #tipsadmin #umkm #dibuatsimpel #tutorial",
-        "ctaKeyword": "SIMPEL",
-        "outroMode": "community"
-      },
-      "diperbaruiPada": "2026-12-28T22:44:14.687Z",
-      "status": "SEDANG_TAYANG",
-      "videoUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-39/DS-39.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/dibuatsimpel-auto/releases/download/render-DS-39/cover-DS-39.jpg",
-      "releaseTag": "render-DS-39",
-      "ukuranMB": 29.2,
-      "durasiDetik": 43.3,
-      "ttsDipakai": "gemini",
-      "tayangPada": "2027-01-01T05:30:00.000Z",
-      "tanggalTargetWIB": "2027-01-01",
-      "jadwalLabel": "Jum, 2027-01-01 pukul 12:30 WIB",
-      "diklaimPada": "2027-01-01T05:30:38.163Z",
-      "hasilUpload": {
-        "tiktok": {
-          "status": "DIPROSES",
-          "via": "buffer",
-          "id": "6b373a031ce30ac4b7db3910",
-          "pesan": "Sudah diterima Buffer, tapi belum ada kabar tayang. Cek lagi beberapa menit lagi."
-        }
-      }
-    },
-    {
       "slug": "DS-43",
       "nomor": 43,
       "judul": "Cara Ambil Data Nama dan Alamat dari Chat Berantakan",
@@ -259,6 +224,21 @@
     }
   ],
   "riwayat": [
+    {
+      "slug": "DS-39",
+      "nomor": 39,
+      "judul": "Cara Aman Bagikan Link Google Sheets Tanpa Takut Data Dirusak",
+      "selesaiPada": "2027-01-01T05:32:26.035Z",
+      "hasil": {
+        "tiktok": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b373a031ce30ac4b7db3910",
+          "url": "https://tiktok.com/@dibuatsimpel26/video/7725707458420837653",
+          "pesan": "Tayang otomatis lewat Buffer"
+        }
+      }
+    },
     {
       "slug": "DS-34",
       "nomor": 34,
